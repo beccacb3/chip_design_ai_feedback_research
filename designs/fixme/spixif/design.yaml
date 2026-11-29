@@ -1,0 +1,8 @@
+name: spixif
+top_module: SPIxIF
+original_name: SPIxIF
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/SPIxIF

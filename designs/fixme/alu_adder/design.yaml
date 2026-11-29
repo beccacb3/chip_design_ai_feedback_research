@@ -1,0 +1,8 @@
+name: alu_adder
+top_module: alu_adder
+original_name: alu_adder
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/alu_adder

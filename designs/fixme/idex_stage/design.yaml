@@ -1,0 +1,8 @@
+name: idex_stage
+top_module: IDEX_Stage
+original_name: IDEX_Stage
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/IDEX_Stage

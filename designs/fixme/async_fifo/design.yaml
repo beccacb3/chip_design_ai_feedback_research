@@ -1,0 +1,8 @@
+name: async_fifo
+top_module: async_fifo
+original_name: async_fifo
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L3
+source_path: data/TBGen/L3/Text/async_fifo

@@ -1,0 +1,8 @@
+name: crc_7
+top_module: CRC_7
+original_name: CRC_7
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/CRC_7

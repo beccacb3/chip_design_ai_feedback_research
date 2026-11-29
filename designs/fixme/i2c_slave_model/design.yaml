@@ -1,0 +1,8 @@
+name: i2c_slave_model
+top_module: i2c_slave_model
+original_name: i2c_slave_model
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/i2c_slave_model

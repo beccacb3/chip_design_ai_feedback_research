@@ -1,0 +1,8 @@
+name: a25_wishbone_buf
+top_module: a25_wishbone_buf
+original_name: a25_wishbone_buf
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/a25_wishbone_buf

@@ -1,0 +1,8 @@
+name: spi_master
+top_module: spi_master
+original_name: spi_master
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L3
+source_path: data/TBGen/L3/Text/spi_master

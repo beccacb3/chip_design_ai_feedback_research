@@ -1,0 +1,8 @@
+name: rtcdate
+top_module: rtcdate
+original_name: rtcdate
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/rtcdate
