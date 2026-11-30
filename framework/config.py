@@ -41,9 +41,11 @@ REQUIRED_KEYS = [
 ]
 
 
-def load_yaml(path: str) -> dict:
-    """Read a YAML file relative to REPO_ROOT, applying top-level `extends:` if present."""
-    data = yaml.safe_load((REPO_ROOT / path).read_text())
+def load_yaml(path: str | Path) -> dict:
+    """Read a YAML file relative to REPO_ROOT (or absolute), applying top-level `extends:` if present."""
+    p = Path(path)
+    full_path = p if p.is_absolute() else (REPO_ROOT / p)
+    data = yaml.safe_load(full_path.read_text())
     if "extends" in data:
         parent = load_yaml(data.pop("extends"))
         parent.update(data)  # child keys replace parent keys

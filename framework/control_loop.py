@@ -332,7 +332,10 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path |
                 print("  -> reusing completed trial")
             else:
                 if trial_dir.exists():
-                    raise RuntimeError(f"Incomplete trial at {trial_dir}; archive it outside the run folder before resuming. Its API costs remain spent.")
+                    archive_name = f"{trial_dir.name}__incomplete_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}"
+                    archive_dir = trial_dir.parent / archive_name
+                    print(f"  -> incomplete trial at {trial_dir.name}; archiving to {archive_name} and re-running")
+                    trial_dir.rename(archive_dir)
                 _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
                 tmp = checkpoint.with_suffix(".tmp")
                 tmp.write_text(json.dumps(asdict(eval_res), indent=2) + "\n")
@@ -349,7 +352,8 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path |
             )
 
     write_summary(run_root, config.name, config.model.model_id, evals)
-    print(f"[{config.name}] finished -> {run_root.relative_to(REPO_ROOT)}")
+    rel_root = run_root.relative_to(REPO_ROOT) if run_root.is_relative_to(REPO_ROOT) else run_root
+    print(f"[{config.name}] finished -> {rel_root}")
     return run_root
 
 

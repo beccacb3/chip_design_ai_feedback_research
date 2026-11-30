@@ -2,12 +2,60 @@
 
 import json
 import os
+import urllib.error
 from pathlib import Path
 from tempfile import TemporaryDirectory
+
+from unittest.mock import MagicMock, patch
+import io
 
 from framework.config import load_yaml
 from framework.llm import call_llm, extract_code_block, get_api_key
 from framework.models import ModelConfig
+
+
+def test_retry_on_transient_error():
+    model = ModelConfig(name="test", model_id="google/gemini-2.5-flash-lite", max_tokens=10)
+    attempts = 0
+
+    def mock_urlopen(request, timeout):
+        nonlocal attempts
+        attempts += 1
+        if attempts < 3:
+            raise urllib.error.HTTPError("http://test", 429, "Too Many Requests", {}, io.BytesIO(b"rate limit"))
+        resp = MagicMock()
+        resp.read.return_value = json.dumps({
+            "id": "gen-1",
+            "choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 5, "completion_tokens": 2, "cost": 0.00001},
+        }).encode("utf-8")
+        resp.__enter__.return_value = resp
+        resp.__exit__.return_value = False
+        return resp
+
+    with patch("urllib.request.urlopen", side_effect=mock_urlopen):
+        res = call_llm(model, "hi", max_retries=3, initial_backoff_s=0.01)
+        assert attempts == 3
+        assert res.response == "ok"
+
+    print("[PASS] LLM retry on transient HTTP 429 with backoff")
+
+    # Verify exhaustion raises RuntimeError
+    attempts = 0
+    def mock_failing(request, timeout):
+        nonlocal attempts
+        attempts += 1
+        raise urllib.error.HTTPError("http://test", 503, "Service Unavailable", {}, io.BytesIO(b"overloaded"))
+
+    with patch("urllib.request.urlopen", side_effect=mock_failing):
+        try:
+            call_llm(model, "hi", max_retries=2, initial_backoff_s=0.01)
+            assert False, "Should have raised RuntimeError"
+        except RuntimeError as exc:
+            assert "OpenRouter HTTP 503" in str(exc)
+            assert attempts == 3
+
+    print("[PASS] LLM retry exhaustion raises RuntimeError after max_retries")
 
 
 def test_token_lookup():
@@ -76,6 +124,7 @@ def test_live_openrouter_call():
 def main():
     test_token_lookup()
     test_extract_code_block()
+    test_retry_on_transient_error()
     test_live_openrouter_call()
     print("\nALL LLM TESTS PASSED")
 

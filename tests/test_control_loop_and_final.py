@@ -10,7 +10,7 @@ from designs.standardize import load_design
 from evaluation.final import eval_computational_cost, eval_golden_rtl_acceptance
 from evaluation.report import build_report
 from framework.config import load_experiment
-from framework.control_loop import run_design, write_summary
+from framework.control_loop import run_design, run_experiment, write_summary
 from framework.feedback import decompose_design_requirements
 from framework.models import CheckResult, DesignRun, LLMCall, ModelConfig, SimulationConfig
 
@@ -183,10 +183,65 @@ def test_e4_per_requirement_group_loop_and_final_stage():
     print("[PASS] Per-requirement-group E4 control loop + Section 4.1.1-4.1.7 final evaluation + report table")
 
 
+def test_resume_auto_recovery_of_incomplete_trial():
+    from framework.control_loop import collect_provenance
+    from datetime import datetime, timezone
+    from dataclasses import asdict
+    import json
+
+    from unittest.mock import patch
+
+    with TemporaryDirectory() as tmp:
+        tmp_dir = Path(tmp)
+        test_cfg_path = tmp_dir / "test_exp.yaml"
+        test_cfg_path.write_text("""extends: configs/experiments/e1_monolithic.yaml
+designs: configs/designs/examples.yaml
+max_iterations: 1
+""")
+        config = load_experiment(str(test_cfg_path))
+
+        good_tb = Path("designs/examples/counter4/golden/tb/counter4_tb.sv").read_text()
+
+        def fake_llm(m, msgs, seed=None):
+            return LLMCall(
+                model=m.model_id,
+                prompt="test",
+                response=f"```systemverilog\n{good_tb}\n```",
+                prompt_tokens=100,
+                completion_tokens=50,
+                cost_usd=0.0005,
+                wall_time_s=0.1,
+            )
+
+        run_root = tmp_dir / "run_resume_test"
+        run_root.mkdir()
+        (run_root / "config.yaml").write_text(yaml.safe_dump(asdict(config), sort_keys=False))
+        prov = collect_provenance(datetime.now(timezone.utc).isoformat())
+        prov.git_dirty = False  # Simulate clean commit state for test
+        (run_root / "provenance.json").write_text(json.dumps(asdict(prov), indent=2) + "\n")
+
+        # Create an incomplete trial directory (no completed_eval.json)
+        trial_dir = run_root / "counter4__seed0"
+        trial_dir.mkdir()
+        (trial_dir / "incomplete_marker.txt").write_text("crashed midway")
+
+        # Resume should detect incomplete trial, archive it, and cleanly finish
+        with patch("framework.control_loop.collect_provenance", return_value=prov):
+            run_experiment(str(test_cfg_path), llm_fn=fake_llm, resume=run_root)
+
+        assert (trial_dir / "completed_eval.json").is_file()
+        archived = list(run_root.glob("counter4__seed0__incomplete_*"))
+        assert len(archived) == 1
+        assert (archived[0] / "incomplete_marker.txt").read_text() == "crashed midway"
+
+    print("[PASS] Incomplete trial auto-recovery and archiving on --resume")
+
+
 def main():
     test_llm_requirement_decomposition()
     test_final_only_evaluations()
     test_e4_per_requirement_group_loop_and_final_stage()
+    test_resume_auto_recovery_of_incomplete_trial()
     print("\nALL CONTROL LOOP & FINAL EVALUATION TESTS PASSED")
 
 

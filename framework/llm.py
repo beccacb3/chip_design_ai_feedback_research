@@ -7,6 +7,7 @@ API key lookup order:
      or `~` to search for any JSON file containing `openrouter.api_key`).
 """
 
+import http.client
 import json
 from datetime import datetime, timezone
 import os
@@ -117,8 +118,10 @@ def call_llm(
     model: ModelConfig,
     prompt: str | list[dict[str, str]],
     seed: int | None = None,
+    max_retries: int = 3,
+    initial_backoff_s: float = 2.0,
 ) -> LLMCall:
-    """Send a prompt (or message list) to OpenRouter and return an LLMCall record."""
+    """Send a prompt (or message list) to OpenRouter and return an LLMCall record with retry logic."""
     api_key = get_api_key(model.token_file)
 
     if isinstance(prompt, str):
@@ -156,24 +159,50 @@ def call_llm(
         if spent + estimate > float(budget):
             raise RuntimeError(f"Local budget check: spent ${spent:.6f}, estimated next call ${estimate:.6f}, limit ${budget}")
 
-    request = urllib.request.Request(
-        OPENROUTER_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
+    request_data = json.dumps(payload).encode("utf-8")
+    transient_status_codes = {408, 429, 500, 502, 503, 504}
+    body = None
+    wall_time_s = 0.0
 
-    start = time.monotonic()
-    try:
-        with urllib.request.urlopen(request, timeout=120) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
-    wall_time_s = round(time.monotonic() - start, 4)
+    for attempt in range(max_retries + 1):
+        request = urllib.request.Request(
+            OPENROUTER_URL,
+            data=request_data,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        start = time.monotonic()
+        try:
+            with urllib.request.urlopen(request, timeout=120) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            wall_time_s = round(time.monotonic() - start, 4)
+            break
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            is_transient = exc.code in transient_status_codes
+            if attempt < max_retries and is_transient:
+                backoff = initial_backoff_s * (2 ** attempt)
+                print(f"[WARN] OpenRouter HTTP {exc.code} ({err_body[:100]}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{max_retries})...")
+                time.sleep(backoff)
+                continue
+            raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionResetError,
+            http.client.RemoteDisconnected,
+            http.client.IncompleteRead,
+            json.JSONDecodeError,
+        ) as exc:
+            if attempt < max_retries:
+                backoff = initial_backoff_s * (2 ** attempt)
+                print(f"[WARN] OpenRouter network error ({exc}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{max_retries})...")
+                time.sleep(backoff)
+                continue
+            raise RuntimeError(f"OpenRouter connection failed after {max_retries + 1} attempts: {exc}") from exc
 
     usage = body.get("usage", {}) or {}
     choices = body.get("choices") or []
