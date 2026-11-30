@@ -1,0 +1,4 @@
+extends: configs/experiments/e4_functional_coverage.yaml
+name: pilot_e4_functional_coverage
+model: configs/models/gemini_flash_lite.yaml
+designs: configs/designs/fixme_pilot.yaml

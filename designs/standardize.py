@@ -143,21 +143,46 @@ def check():
 
 
 def decompose_cmd(targets: list[str]) -> int:
+    import argparse
+
     from framework.config import load_yaml
     from framework.feedback import decompose_design_requirements
 
-    model = ModelConfig(**load_yaml("configs/models/gpt4o.yaml"))
-    folders = (
-        [Path(t).resolve() for t in targets]
-        if targets
-        else sorted(p for p in DESIGNS.glob("*/*") if p.is_dir())
+    parser = argparse.ArgumentParser(
+        prog="standardize.py decompose"
     )
-    for folder in folders:
-        design = load_design(folder)
+    parser.add_argument("targets", nargs="+")
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(targets)
+
+    model = ModelConfig(**load_yaml(args.model))
+    folders = [Path(t).resolve() for t in args.targets]
+
+    # Validate all selected designs before making API calls.
+    designs = [(folder, load_design(folder)) for folder in folders]
+
+    print(f"Model: {model.model_id}")
+    print(f"Selected designs: {len(designs)}")
+
+    for folder, design in designs:
         out_path = folder / "requirements.yaml"
-        print(f"decomposing {folder.relative_to(REPO_ROOT)} with {model.model_id}...")
-        decompose_design_requirements(design, model, out_path=out_path)
-        print(f"  -> wrote {out_path.relative_to(REPO_ROOT)}")
+
+        if out_path.exists() and not args.force:
+            print(f"[SKIP] {design.name}: requirements already exist")
+            continue
+
+        if args.dry_run:
+            print(f"[DRY RUN] Would decompose {design.name}")
+            continue
+
+        print(f"Decomposing {design.name} with {model.model_id}...")
+        decompose_design_requirements(
+            design, model, out_path=out_path
+        )
+        print(f"[DONE] {out_path.relative_to(REPO_ROOT)}")
+
     return 0
 
 

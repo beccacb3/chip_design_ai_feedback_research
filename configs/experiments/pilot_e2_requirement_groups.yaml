@@ -1,0 +1,4 @@
+extends: configs/experiments/e2_requirement_groups.yaml
+name: pilot_e2_requirement_groups
+model: configs/models/gemini_flash_lite.yaml
+designs: configs/designs/fixme_pilot.yaml
