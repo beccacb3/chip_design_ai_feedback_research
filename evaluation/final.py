@@ -43,15 +43,17 @@ def eval_golden_tb_comparison(
     if not design.golden_tb:
         return CheckResult(
             name="golden_tb_comparison",
-            passed=True,
-            summary="No reference golden testbench present for comparison.",
+            passed=False,
+            summary="Reference testbench comparison unavailable: no reference testbench present.",
             details={
-                "golden_code_coverage": 0.0,
+                "available": False,
+                "reason": "no_reference_testbench",
+                "golden_code_coverage": None,
                 "generated_code_coverage": gen_cov_score,
-                "golden_functional_coverage": 0.0,
+                "golden_functional_coverage": None,
                 "generated_functional_coverage": gen_fcov_score,
                 "missed_scenarios_vs_golden": [],
-                "extra_scenarios_over_golden": sorted(gen_hit_cps),
+                "extra_scenarios_over_golden": [],
             },
         )
 
@@ -82,6 +84,7 @@ def eval_golden_tb_comparison(
         passed=passed,
         summary=summary,
         details={
+            "available": True,
             "golden_code_coverage": g_cov_score,
             "generated_code_coverage": gen_cov_score,
             "golden_functional_coverage": g_fcov_score,

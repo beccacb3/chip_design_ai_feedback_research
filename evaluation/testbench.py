@@ -493,6 +493,15 @@ def check_mutations(
     timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
     min_kill_rate = float(cfg.options.get("min_kill_rate", 1.0))
 
+    if not design.golden_mutants:
+        report_data = {
+            "available": False, "reason": "no_mutants_available",
+            "mutants_total": 0, "mutants_killed": 0,
+            "mutation_score": None, "killed_list": [], "survived_list": [],
+        }
+        (iter_dir / "mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
+        return CheckResult("mutations", False, "Mutation testing unavailable: no mutants present.", report_data)
+
     killed, survived = [], []
     for rel_mutant in design.golden_mutants:
         mutant_path = REPO_ROOT / rel_mutant
@@ -513,10 +522,11 @@ def check_mutations(
             survived.append(name)
 
     total = len(design.golden_mutants)
-    score = (len(killed) / total) if total > 0 else 1.0
+    score = len(killed) / total
     passed = score >= min_kill_rate
 
     report_data = {
+        "available": True,
         "mutants_total": total,
         "mutants_killed": len(killed),
         "mutation_score": round(score, 4),

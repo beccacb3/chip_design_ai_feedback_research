@@ -263,6 +263,8 @@ def run_design(
 def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: list[EvalResult]) -> dict:
     """Aggregate all EvalResults in a run folder into summary.json."""
     n = len(evals) or 1
+    mutation_scores = [e.mutation_score for e in evals if e.mutation_score is not None]
+    reference_evals = [e for e in evals if e.golden_tb_comparison_available]
     summary = {
         "experiment": experiment_name,
         "model": model_id,
@@ -273,7 +275,8 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
         "golden_rtl_acceptance_rate": round(sum(e.golden_rtl_passed for e in evals) / n, 4),
         "false_positive_rate": round(sum(e.false_positive for e in evals) / n, 4),
         # 4.1.2 Mutation Testing
-        "avg_mutation_score": round(sum(e.mutation_score for e in evals) / n, 4),
+        "avg_mutation_score": round(sum(mutation_scores) / len(mutation_scores), 4) if mutation_scores else None,
+        "mutation_trials": len(mutation_scores),
         # 4.1.5 Code Coverage
         "avg_code_coverage": round(sum(e.code_coverage_score for e in evals) / n, 4),
         # 4.1.6 Requirement Group Coverage
@@ -281,7 +284,8 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
         # 4.1.7 Functional Coverage
         "avg_functional_coverage": round(sum(e.functional_coverage_score for e in evals) / n, 4),
         # 4.1.1 FixMe Golden TB Comparison
-        "avg_missed_scenarios_vs_golden": round(sum(len(e.missed_scenarios_vs_golden) for e in evals) / n, 2),
+        "avg_missed_scenarios_vs_golden": round(sum(len(e.missed_scenarios_vs_golden) for e in reference_evals) / len(reference_evals), 2) if reference_evals else None,
+        "reference_comparison_trials": len(reference_evals),
         # 4.1.4 Computational Cost
         "avg_turns": round(sum(e.turns for e in evals) / n, 2),
         "total_llm_calls": sum(e.num_llm_calls for e in evals),
@@ -318,7 +322,7 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm) -> Path:
             evals.append(eval_res)
             print(
                 f"  -> golden_accept={eval_res.golden_rtl_passed}, "
-                f"mutation_score={eval_res.mutation_score:.0%}, "
+                f"mutation_score={format(eval_res.mutation_score, '.0%') if eval_res.mutation_score is not None else 'N/A'}, "
                 f"code_cov={eval_res.code_coverage_score:.0%}, "
                 f"req_cov={eval_res.req_group_coverage_score:.0%}, "
                 f"func_cov={eval_res.functional_coverage_score:.0%}, "

@@ -137,6 +137,14 @@ def run_final_evaluations(
 
     gtb_res = by_name.get("golden_tb_comparison")
     gtb_details = gtb_res.details if gtb_res else {}
+    gtb_available = bool(gtb_details.get("available", False))
+    # Keep a zero score for a rejected golden RTL when mutants exist;
+    # missing or unrequested mutation testing is not a measured zero.
+    mutation_score = (
+        None if not design.golden_mutants or mut_res is None
+        else 0.0 if not golden_rtl_passed
+        else mut_details.get("mutation_score")
+    )
 
     eval_result = EvalResult(
         design=design.name,
@@ -146,11 +154,12 @@ def run_final_evaluations(
         false_positive=fp,
         mutants_total=int(mut_details.get("mutants_total", len(design.golden_mutants))),
         mutants_killed=int(mut_details.get("mutants_killed", 0)),
-        mutation_score=float(mut_details.get("mutation_score", 0.0)),
+        mutation_score=mutation_score,
         code_coverage_score=cov_score,
         req_group_coverage_score=req_score,
         functional_coverage_score=fcov_score,
-        golden_tb_functional_coverage=float(gtb_details.get("golden_functional_coverage", 0.0)),
+        golden_tb_functional_coverage=gtb_details.get("golden_functional_coverage") if gtb_available else None,
+        golden_tb_comparison_available=gtb_available,
         missed_scenarios_vs_golden=list(gtb_details.get("missed_scenarios_vs_golden", [])),
         extra_scenarios_over_golden=list(gtb_details.get("extra_scenarios_over_golden", [])),
         turns=len(design_run.iterations),
