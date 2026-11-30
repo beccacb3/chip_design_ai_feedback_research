@@ -1,0 +1,162 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T03:59:11.196970+00:00'
+requirements:
+- id: REQ_WRITE_REQUEST_BUFFERING
+  description: Buffers eligible incoming requests when the buffer has capacity and the push condition
+    is satisfied. Both read and write requests can be buffered. Request fields are stored at the write
+    pointer, which toggles on a push.
+  rtl_lines:
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 38
+  coverpoints:
+    write_request_with_buffer_space: i_req == 1'b1 && i_write == 1'b1 && busy_reading_r == 1'b0 && wbuf_used_r
+      == 2'd0
+    write_request_buffer_one_slot: i_req == 1'b1 && i_write == 1'b1 && busy_reading_r == 1'b0 && wbuf_used_r
+      == 2'd1
+    write_request_buffer_full: i_req == 1'b1 && i_write == 1'b1 && busy_reading_r == 1'b0 && wbuf_used_r
+      == 2'd2
+    buffered_read_request: push == 1'b1 && i_write == 1'b0
+    buffered_write_request: push == 1'b1 && i_write == 1'b1
+- id: REQ_BUFFER_POP_FORWARDING
+  description: 'When the buffer is non-empty and the current output is valid and accepted by the bus,
+
+    the buffered request is popped. The read pointer toggles to point to the next buffered
+
+    entry, and the buffer used count decrements. This forwards buffered requests to
+
+    the bus in FIFO order.
+
+    '
+  rtl_lines:
+  - 57
+  - 40
+  coverpoints:
+    pop_buffered_request: o_valid == 1'b1 && i_accepted == 1'b1 && wbuf_used_r == 2'd1
+    pop_with_multiple_buffered: o_valid == 1'b1 && i_accepted == 1'b1 && wbuf_used_r == 2'd2
+- id: REQ_SIMULTANEOUS_PUSH_POP
+  description: 'When a push and pop occur simultaneously (a new request is buffered while an existing
+
+    buffered request is forwarded and accepted), the buffer used count remains unchanged
+
+    since one entry is added and one is removed.
+
+    '
+  rtl_lines:
+  - 36
+  coverpoints:
+    simultaneous_push_pop: push == 1'b1 && pop == 1'b1 && wbuf_used_r == 2'd1
+- id: REQ_ACK_OWED_MANAGEMENT
+  description: 'An acknowledgment is owed when a write request is pushed while the output acknowledgment
+
+    is not currently asserted. This occurs when a write is buffered but not immediately
+
+    acknowledged. The owed acknowledgment is cleared when there is no new request and the
+
+    output acknowledgment is asserted, indicating the pending write has been acknowledged.
+
+    '
+  rtl_lines:
+  - 43
+  - 45
+  coverpoints:
+    ack_owed_set: push == 1'b1 && in_wreq == 1'b1 && o_ack == 1'b0
+    ack_owed_clear: i_req == 1'b0 && o_ack == 1'b1
+- id: REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT
+  description: 'The output data, write flag, address, and byte enable are selected from the buffered
+
+    request at the read pointer when the buffer is non-empty. When the buffer is empty,
+
+    these outputs directly reflect the current input request. For read requests (i_write low),
+
+    the byte enable output is set to all ones (16''hffff) when the buffer is empty.
+
+    '
+  rtl_lines:
+  - 58
+  - 59
+  - 60
+  - 61
+  coverpoints:
+    output_from_buffer: wbuf_used_r == 2'd1 && wbuf_rp_r == 1'b0
+    output_direct_write: wbuf_used_r == 2'd0 && i_write == 1'b1
+    output_direct_read: wbuf_used_r == 2'd0 && i_write == 1'b0
+- id: REQ_ACKNOWLEDGMENT_GENERATION
+  description: 'The acknowledgment output is asserted when a write request is accepted directly (buffer
+
+    empty) or when read data becomes valid for a read request. Additionally, an acknowledgment
+
+    is asserted when a previously owed acknowledgment is satisfied by a pop. This ensures
+
+    the master is informed of completed transactions.
+
+    '
+  rtl_lines:
+  - 62
+  coverpoints:
+    ack_direct_write: in_wreq == 1'b1 && wbuf_used_r == 2'd0
+    ack_read_data_valid: in_wreq == 1'b0 && i_rdata_valid == 1'b1
+    ack_owed_pop: ack_owed_r == 1'b1 && pop == 1'b1
+- id: REQ_VALID_OUTPUT_CONTROL
+  description: 'The valid output is asserted when there is a buffered request or a new request, and the
+
+    module is not waiting for read data to become valid. This indicates that the current
+
+    output represents a valid request that should be processed.
+
+    '
+  rtl_lines:
+  - 63
+  coverpoints:
+    valid_with_buffered: wbuf_used_r == 2'd1 && wait_rdata_valid_r == 1'b0
+    valid_with_new_request: wbuf_used_r == 2'd0 && i_req == 1'b1 && wait_rdata_valid_r == 1'b0
+    valid_suppressed_waiting_rdata: wbuf_used_r == 2'd1 && wait_rdata_valid_r == 1'b1
+- id: REQ_READ_DATA_FORWARDING
+  description: 'Read data received from the bus is directly forwarded to the output read data port.
+
+    This provides the master with the data returned from a read operation.
+
+    '
+  rtl_lines:
+  - 64
+  coverpoints:
+    valid_zero_read_data: i_rdata_valid == 1'b1 && i_rdata == 0
+    valid_nonzero_read_data: i_rdata_valid == 1'b1 && i_rdata != 0
+- id: REQ_BUSY_READING_STATE
+  description: 'The busy reading flag is set when a valid read request is output (valid high, write low),
+
+    indicating the module is handling a read transaction. It is cleared when read data
+
+    becomes valid, indicating the read transaction is complete.
+
+    '
+  rtl_lines:
+  - 67
+  - 69
+  coverpoints:
+    busy_reading_set: o_valid == 1'b1 && o_write == 1'b0
+    busy_reading_clear: i_rdata_valid == 1'b1 && busy_reading_r == 1'b1
+- id: REQ_WAIT_RDATA_VALID_STATE
+  description: 'The wait for read data valid flag is set when a valid read request is accepted by the
+
+    bus, indicating the module is waiting for the read data to return. It is cleared when
+
+    read data becomes valid, allowing subsequent requests to proceed.
+
+    '
+  rtl_lines:
+  - 72
+  - 74
+  coverpoints:
+    wait_rdata_set: o_valid == 1'b1 && o_write == 1'b0 && i_accepted == 1'b1
+    wait_rdata_clear: i_rdata_valid == 1'b1 && wait_rdata_valid_r == 1'b1
+manual_review_notes:
+- Clarified read/write buffering and replaced arbitrary DEADBEEF stimulus with zero/nonzero valid data
+  scenarios.
+- Coverpoint hits measure scenario occurrence, not functional correctness.
+manually_refined: true
+manual_review_timestamp: '2026-11-30T04:07:36.969853+00:00'
