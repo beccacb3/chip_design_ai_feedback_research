@@ -56,7 +56,7 @@ def _cmd_output(cmd: list[str], default: str = "unknown") -> str:
 def collect_provenance(timestamp: str) -> Provenance:
     """Record git commit, dirty state, and simulator version for the run folder."""
     sha = _cmd_output(["git", "rev-parse", "--short", "HEAD"])
-    dirty_out = _cmd_output(["git", "status", "--porcelain"], default="")
+    dirty_out = _cmd_output(["git", "status", "--porcelain", "-uno"], default="")
     iverilog_ver = _cmd_output(["iverilog", "-V"], default="iverilog not found")
     return Provenance(
         timestamp=timestamp,

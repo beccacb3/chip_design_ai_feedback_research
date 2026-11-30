@@ -8,15 +8,17 @@ def compile_verilog(
     sources: list[Path],
     out_bin: Path,
     args: list[str] | None = None,
+    cwd: Path | None = None,
 ) -> tuple[bool, str]:
     """Compile Verilog sources with iverilog. Returns (success, diagnostics)."""
     if not sources:
         return False, "No Verilog source files provided."
 
-    out_bin = Path(out_bin)
+    out_bin = Path(out_bin).resolve()
     out_bin.parent.mkdir(parents=True, exist_ok=True)
-
     out_bin.unlink(missing_ok=True)
+
+    comp_cwd = Path(cwd).resolve() if cwd is not None else None
 
     command = [
         "iverilog",
@@ -24,7 +26,7 @@ def compile_verilog(
         *(args or []),
         "-o",
         str(out_bin),
-        *(str(source) for source in sources),
+        *(str(Path(source).resolve()) for source in sources),
     ]
 
     try:
@@ -33,6 +35,7 @@ def compile_verilog(
             capture_output=True,
             text=True,
             timeout=60,
+            cwd=comp_cwd,
             check=False,
         )
     except FileNotFoundError:
@@ -47,14 +50,19 @@ def compile_verilog(
 def run_simulation(
     sim_bin: Path,
     timeout_s: int = 10,
+    cwd: Path | None = None,
 ) -> tuple[bool, str, str]:
     """Run a compiled simulation binary with vvp. Returns (passed, stdout, stderr)."""
+    sim_bin = Path(sim_bin).resolve()
+    sim_cwd = Path(cwd).resolve() if cwd is not None else sim_bin.parent
+
     try:
         result = subprocess.run(
             ["vvp", str(sim_bin)],
             capture_output=True,
             text=True,
             timeout=timeout_s,
+            cwd=sim_cwd,
             check=False,
         )
     except FileNotFoundError:

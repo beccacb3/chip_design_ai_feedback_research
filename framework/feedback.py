@@ -116,6 +116,7 @@ def decompose_design_requirements(
     model: ModelConfig,
     out_path: Path | None = None,
     llm_fn: Callable = call_llm,
+    max_retries: int = 2,
 ) -> tuple[list[RequirementGroup], LLMCall]:
     """Use the LLM to decompose `spec.md` into RequirementGroups and save requirements.yaml."""
     template = (REPO_ROOT / "prompts/decompose_spec.md").read_text()
@@ -126,32 +127,54 @@ def decompose_design_requirements(
         numbered_rtl=_numbered_rtl(design),
     )
 
-    llm_call = llm_fn(model, prompt, seed=0)
-    matches = YAML_BLOCK_RE.findall(llm_call.response)
-    yaml_text = matches[-1] if matches else llm_call.response
-    parsed = yaml.safe_load(yaml_text)
+    messages: list[dict[str, str]] = [{"role": "user", "content": prompt}]
+    last_call: LLMCall | None = None
+    last_error: str | None = None
+    reqs: list[RequirementGroup] = []
 
-    if isinstance(parsed, dict):
-        raw_reqs = parsed.get("requirements")
-    elif isinstance(parsed, list):
-        raw_reqs = parsed
-    else:
-        raise ValueError("Invalid requirement decomposition format")
+    for attempt in range(max_retries + 1):
+        if attempt > 0:
+            retry_prompt = (
+                f"Your previous requirement decomposition had errors:\n{last_error}\n\n"
+                "Please fix these errors and output the complete corrected YAML block."
+            )
+            messages.append({"role": "user", "content": retry_prompt})
 
-    if not isinstance(raw_reqs, list) or not raw_reqs:
-        raise ValueError("Requirement decomposition is empty or invalid")
+        llm_call = llm_fn(model, list(messages), seed=0)
+        last_call = llm_call
+        messages.append({"role": "assistant", "content": llm_call.response})
 
-    reqs = [
-        RequirementGroup(
-            id=str(r["id"]).strip(),
-            description=str(r["description"]).strip(),
-            rtl_lines=[int(x) for x in r.get("rtl_lines", [])],
-            coverpoints={str(k): str(v) for k, v in (r.get("coverpoints") or {}).items()},
-        )
-        for r in raw_reqs
-    ]
+        matches = YAML_BLOCK_RE.findall(llm_call.response)
+        yaml_text = matches[-1] if matches else llm_call.response
+        try:
+            parsed = yaml.safe_load(yaml_text)
+            if isinstance(parsed, dict):
+                raw_reqs = parsed.get("requirements")
+            elif isinstance(parsed, list):
+                raw_reqs = parsed
+            else:
+                raise ValueError("Invalid requirement decomposition format; root must be a list or dict with 'requirements'")
 
-    validate_requirements(design, reqs)
+            if not isinstance(raw_reqs, list) or not raw_reqs:
+                raise ValueError("Requirement decomposition is empty or invalid")
+
+            reqs = [
+                RequirementGroup(
+                    id=str(r["id"]).strip(),
+                    description=str(r["description"]).strip(),
+                    rtl_lines=[int(x) for x in r.get("rtl_lines", [])],
+                    coverpoints={str(k): str(v) for k, v in (r.get("coverpoints") or {}).items()},
+                )
+                for r in raw_reqs
+            ]
+            validate_requirements(design, reqs)
+            break
+        except Exception as exc:
+            last_error = str(exc)
+            if attempt == max_retries:
+                raise ValueError(
+                    f"Requirement decomposition failed after {max_retries + 1} attempts:\n{last_error}"
+                ) from exc
 
     if out_path is None:
         out_path = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
@@ -163,7 +186,7 @@ def decompose_design_requirements(
     }
     Path(out_path).write_text(yaml.safe_dump(payload, sort_keys=False))
     design.requirements = reqs
-    return reqs, llm_call
+    return reqs, last_call
 
 
 def ensure_requirements(

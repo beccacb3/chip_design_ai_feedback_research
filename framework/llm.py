@@ -89,6 +89,30 @@ def extract_code_block(response: str) -> str:
     return response.strip() + "\n"
 
 
+# Estimated pricing per 1M tokens (input_usd, output_usd) for pre-flight budget checks.
+MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
+    "google/gemini-2.5-flash-lite": (0.10, 0.40),
+    "google/gemini-2.5-flash": (0.15, 0.60),
+    "google/gemini-2.5-pro": (1.25, 5.00),
+    "openai/gpt-4o-2024-08-06": (2.50, 10.00),
+    "openai/gpt-4o": (2.50, 10.00),
+    "openai/gpt-4o-mini": (0.15, 0.60),
+    "anthropic/claude-3.5-sonnet": (3.00, 15.00),
+    "anthropic/claude-3-5-sonnet-20241022": (3.00, 15.00),
+}
+
+
+def _estimate_call_cost(model: ModelConfig, messages: list[dict[str, str]]) -> float:
+    """Conservative pre-flight cost estimate for an LLM call in USD."""
+    rate_in, rate_out = MODEL_PRICING_PER_M.get(
+        model.model_id,
+        (3.00, 15.00)  # Conservative upper bound default
+    )
+    raw_bytes = len(json.dumps(messages, ensure_ascii=False).encode("utf-8"))
+    estimated_input_tokens = (raw_bytes // 3) + 1024
+    return (estimated_input_tokens * rate_in + model.max_tokens * rate_out) / 1_000_000
+
+
 def call_llm(
     model: ModelConfig,
     prompt: str | list[dict[str, str]],
@@ -113,23 +137,22 @@ def call_llm(
     if seed is not None:
         payload["seed"] = seed
 
-    # Conservative local estimate for the selected model only.
+    # Conservative local estimate for budget safeguards.
     # The provider-side key limit is the authoritative budget restriction.
     budget = os.environ.get("LLM_BUDGET_USD")
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
-        if model.model_id != "google/gemini-2.5-flash-lite":
-            raise RuntimeError("Budget estimate only configured for Gemini 2.5 Flash-Lite")
         spent = 0.0
         if log_path.exists():
             for line in log_path.read_text().splitlines():
+                if not line.strip():
+                    continue
                 record = json.loads(line)
                 if record.get("cost_usd") is None:
                     raise RuntimeError("Unresolved API cost in usage log; reconcile before continuing")
                 spent += float(record["cost_usd"])
-        estimated_input = len(json.dumps(messages, ensure_ascii=False).encode("utf-8")) + 1024
-        estimate = (estimated_input * 0.10 + model.max_tokens * 0.40) / 1_000_000
+        estimate = _estimate_call_cost(model, messages)
         if spent + estimate > float(budget):
             raise RuntimeError(f"Local budget check: spent ${spent:.6f}, estimated next call ${estimate:.6f}, limit ${budget}")
 

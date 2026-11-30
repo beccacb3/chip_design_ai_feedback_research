@@ -21,6 +21,13 @@ def main():
         if selected and Path(path).name not in selected:
             continue
         design = load_design(Path(path))
+        if not (Path(path) / "requirements.yaml").is_file() and not design.requirements:
+            if selected:
+                failures += 1
+                print(f"[FAIL] {design.name}: No requirements.yaml present")
+            else:
+                print(f"[PENDING] {design.name}: No requirements.yaml present (pending decomposition)")
+            continue
         try:
             validate_requirements(design, design.requirements)
             with TemporaryDirectory() as tmp:
