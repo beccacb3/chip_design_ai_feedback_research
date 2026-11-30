@@ -8,6 +8,7 @@ API key lookup order:
 """
 
 import json
+from datetime import datetime, timezone
 import os
 import re
 import time
@@ -112,6 +113,26 @@ def call_llm(
     if seed is not None:
         payload["seed"] = seed
 
+    # Conservative local estimate for the selected model only.
+    # The provider-side key limit is the authoritative budget restriction.
+    budget = os.environ.get("LLM_BUDGET_USD")
+    log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    if budget is not None:
+        if model.model_id != "google/gemini-2.5-flash-lite":
+            raise RuntimeError("Budget estimate only configured for Gemini 2.5 Flash-Lite")
+        spent = 0.0
+        if log_path.exists():
+            for line in log_path.read_text().splitlines():
+                record = json.loads(line)
+                if record.get("cost_usd") is None:
+                    raise RuntimeError("Unresolved API cost in usage log; reconcile before continuing")
+                spent += float(record["cost_usd"])
+        estimated_input = len(json.dumps(messages, ensure_ascii=False).encode("utf-8")) + 1024
+        estimate = (estimated_input * 0.10 + model.max_tokens * 0.40) / 1_000_000
+        if spent + estimate > float(budget):
+            raise RuntimeError(f"Local budget check: spent ${spent:.6f}, estimated next call ${estimate:.6f}, limit ${budget}")
+
     request = urllib.request.Request(
         OPENROUTER_URL,
         data=json.dumps(payload).encode("utf-8"),
@@ -131,8 +152,29 @@ def call_llm(
         raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
     wall_time_s = round(time.monotonic() - start, 4)
 
-    content = body["choices"][0]["message"]["content"]
-    usage = body.get("usage", {})
+    usage = body.get("usage", {}) or {}
+    choices = body.get("choices") or []
+    choice = choices[0] if choices else {}
+    cost = usage.get("cost")
+    with log_path.open("a", encoding="utf-8") as log:
+        log.write(json.dumps({
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "model": model.model_id,
+            "generation_id": body.get("id"),
+            "prompt_tokens": usage.get("prompt_tokens"),
+            "completion_tokens": usage.get("completion_tokens"),
+            "cost_usd": cost,
+            "finish_reason": choice.get("finish_reason"),
+        }) + "\n")
+        log.flush()
+        os.fsync(log.fileno())
+    if cost is None and budget is not None:
+        raise RuntimeError("API response omitted cost; reconcile usage before continuing")
+    if choice.get("finish_reason") != "stop":
+        raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+    content = (choice.get("message") or {}).get("content")
+    if not isinstance(content, str) or not content.strip():
+        raise RuntimeError("Empty model response")
 
     return LLMCall(
         model=model.model_id,
