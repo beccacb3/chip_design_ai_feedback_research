@@ -21,8 +21,8 @@ from framework.models import LLMCall, ModelConfig
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 CODE_BLOCK_RE = re.compile(
-    r"```(?:systemverilog|verilog|sv|v)?\s*\n(.*?)```",
-    re.DOTALL | re.IGNORECASE,
+    r"^[ \t]*```(?:systemverilog|verilog|sv|v)?(?:[ \t]+[^\r\n]*)?[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$",
+    re.DOTALL | re.IGNORECASE | re.MULTILINE,
 )
 
 
