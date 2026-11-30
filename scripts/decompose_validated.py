@@ -27,6 +27,16 @@ def parse(text):
     for r in rows:
         if not isinstance(r, dict) or not isinstance(r.get('id'), str) or not isinstance(r.get('description'), str) or not isinstance(r.get('rtl_lines'), list) or not all(type(n) is int for n in r['rtl_lines']) or not isinstance(r.get('coverpoints'), dict) or not all(isinstance(k,str) and isinstance(v,str) for k,v in r['coverpoints'].items()):
             raise ValueError('Invalid requirement fields; quote all coverpoint expressions')
+    for r in rows:
+        normalized = {}
+        for name, expr in r['coverpoints'].items():
+            key = name.lower()
+            if key in normalized:
+                raise ValueError(
+                    f"Coverpoint name collision in {r['id']}: {name}"
+                )
+            normalized[key] = expr
+        r['coverpoints'] = normalized
     return [RequirementGroup(**r) for r in rows]
 
 def lint(reqs):
@@ -56,6 +66,26 @@ def lint(reqs):
                 errors.append(f'{r.id}/{name}: {reason}: {expr}')
             seen.add(e)
     return errors
+
+def supported_rtl_statements(design, sim):
+    """Discover supported mappings using the actual instrumentation."""
+    with TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        sources, probes = _prepare_probes(
+            replace(design, requirements=[]), work
+        )
+        ok, diag = compile_verilog(
+            sources, work / "probe.out",
+            args=[*sim.args, "-s", design.top_module]
+        )
+        if not ok:
+            raise ValueError(
+                "Instrumented RTL compilation failed:\n" + diag
+            )
+        if not probes:
+            raise ValueError("No supported RTL statements found")
+        return list(probes.values())
+
 
 def validate(design, reqs, sim):
     validate_requirements(design, reqs)
@@ -120,6 +150,24 @@ def main():
         log.mkdir(parents=True)
         base = (ROOT/'prompts/decompose_spec.md').read_text().format(top_module=design.top_module, spec=(ROOT/design.spec_path).read_text(), numbered_rtl=_numbered_rtl(design))
         base += '\nUse explicit comparisons even for single-bit signals. Do not use bare signals or redundant constant operands. Scenario names must not claim temporal events that the expression cannot detect.\n'
+        try:
+            supported = supported_rtl_statements(design, sim)
+        except ValueError as exc:
+            print(f"[FAIL] {design.name}: {exc}")
+            failures += 1
+            continue
+
+        base += (
+            "\n## Authoritative supported RTL mappings\n"
+            "Use ONLY the line numbers listed below for rtl_lines. "
+            "Map each requirement to relevant supported statements. "
+            "Do not omit a specified behavior merely because its "
+            "direct implementation line is unsupported. "
+            "Do not invent unrelated mappings.\n"
+            + "\n".join(supported)
+            + "\n"
+        )
+
         previous = None
         if a.repair_existing:
             previous = dest.read_text()

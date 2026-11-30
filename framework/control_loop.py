@@ -212,6 +212,30 @@ def run_design(
                 if all(c.passed for c in checks):
                     break
 
+        # Fallback when no localized repair was performed.
+        if not tb_path.exists():
+            if not all(c.passed for c in checks):
+                feedback_text = format_feedback(
+                    checks, config.feedback, iter_dir=iter_dir
+                )
+                current_tb_code, new_calls, history = _call_repair(
+                    config, current_tb_code, feedback_text,
+                    history, seed, llm_fn
+                )
+                llm_calls.extend(new_calls)
+                tb_path.write_text(current_tb_code)
+
+                sim_start = time.monotonic()
+                checks = run_iteration_checks(
+                    design, tb_path, iter_dir,
+                    config.simulation, config.testing
+                )
+                sim_elapsed_total += round(
+                    time.monotonic() - sim_start, 4
+                )
+            else:
+                tb_path.write_text(current_tb_code)
+
         (iter_dir / "llm_calls.json").write_text(
             json.dumps([asdict(c) for c in llm_calls], indent=2) + "\n"
         )

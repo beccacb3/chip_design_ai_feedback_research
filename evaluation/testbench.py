@@ -104,10 +104,27 @@ def check_simulate(
 # --------------------------------------------------------------------- shared probe runner
 
 
+
+# Assignment targets may include nested array indexing.
+_LHS = r"[A-Za-z_]\w*(?:\s*\[(?:[^\[\]]|\[[^\[\]]*\])+\])*"
+
 _STMT_RE = re.compile(
-    r"^(\s*)(?:(else\s+if\s*\([^)]*\)|if\s*\([^)]*\)|else)\s+)?([A-Za-z_]\w*(?:\[[^\]]*\])?\s*<=?\s*[^;]+;)\s*(//.*)?$"
+    r"^(\s*)"
+    r"(?:(else\s+if\s*\([^)]*\)|if\s*\([^)]*\)|else|"
+    r"default\s*:|[\w'?, \t]+\s*:)\s*)?"
+    r"(" + _LHS + r"\s*(?:<=|=(?!=))\s*[^;]+;)"
+    r"\s*(//.*)?$"
 )
-_ASSIGN_RE = re.compile(r"^\s*assign\s+([A-Za-z_]\w*(?:\[[^\]]*\])?)\s*=\s*([^;]+);")
+
+_ASSIGN_RE = re.compile(
+    r"^\s*assign\s+(" + _LHS + r")\s*="
+)
+
+_WIRE_ASSIGN_RE = re.compile(
+    r"^\s*wire\s+(?:signed\s+)?"
+    r"(?:\[[^\]]+\]\s*)?"
+    r"([A-Za-z_]\w*)\s*="
+)
 
 
 def _prepare_probes(
@@ -130,6 +147,7 @@ def _prepare_probes(
         out_lines = []
         end_monitors = []
         in_always = False
+        in_function = False
 
         for lineno, line in enumerate(rtl_path.read_text().splitlines(), start=1):
             stripped = line.strip()
@@ -137,10 +155,19 @@ def _prepare_probes(
                 in_always = True
             elif stripped.startswith("endmodule"):
                 in_always = False
+                in_function = False
+
+            if re.match(r"^function\b", stripped):
+                in_function = True
+            elif re.match(r"^endfunction\b", stripped):
+                in_function = False
 
             tag = f"{rtl_path.name}:{lineno}"
-            m_assign = _ASSIGN_RE.match(line)
-            m_stmt = _STMT_RE.match(line) if (in_always and not m_assign) else None
+            m_assign = (
+                _ASSIGN_RE.match(line)
+                or _WIRE_ASSIGN_RE.match(line)
+            )
+            m_stmt = _STMT_RE.match(line) if ((in_always or in_function) and not m_assign) else None
 
             if (
                 m_stmt

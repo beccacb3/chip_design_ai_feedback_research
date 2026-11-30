@@ -147,6 +147,29 @@ Use scenario names that accurately describe the expression.
 Do not claim temporal events that instantaneous expressions
 cannot detect.
 
+
+## Requirement granularity
+
+Decompose the specification into cohesive behavioral
+requirements, not individual RTL statements.
+
+- Prefer approximately 4-10 requirement groups per design.
+- Use additional groups only when necessary to preserve
+  distinct specification behaviors.
+- Combine related RTL statements into one behavioral group.
+- Represent different scenarios using multiple coverpoints
+  within a group.
+- Do not create separate requirements for every FSM state,
+  register assignment, internal signal, or function call.
+- Do not omit specified behaviors to satisfy a group count.
+- Distinguish runtime scenarios from elaboration-time
+  parameter configurations.
+- Do not require mutually exclusive parameter configurations
+  unless the evaluation explicitly supports both.
+- Do not use constant expressions as coverpoints.
+- Coverpoints measure scenario occurrence, not proof of
+  functional correctness.
+
 ## Specification
 {spec}
 
