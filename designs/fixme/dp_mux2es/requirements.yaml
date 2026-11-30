@@ -49,3 +49,13 @@ manual_review_notes:
 - Preserved logical equality and inequality for known equal and unequal input data scenarios.
 - Coverage targets the default SIZE=1 configuration; alternative widths require separate elaboration.
 - Functional coverpoints measure scenario occurrence rather than output correctness.
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

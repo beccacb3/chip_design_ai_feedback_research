@@ -108,11 +108,13 @@ def check_simulate(
 # Assignment targets may include nested array indexing.
 _LHS = r"[A-Za-z_]\w*(?:\s*\[(?:[^\[\]]|\[[^\[\]]*\])+\])*"
 
+_PROC_LHS = (r"(?:" + _LHS + r"|\{\s*" + _LHS + r"(?:\s*,\s*" + _LHS + r")+\s*\})")
+
 _STMT_RE = re.compile(
     r"^(\s*)"
     r"(?:(else\s+if\s*\([^)]*\)|if\s*\([^)]*\)|else|"
-    r"default\s*:|[\w'?, \t]+\s*:)\s*)?"
-    r"(" + _LHS + r"\s*(?:<=|=(?!=))\s*[^;]+;)"
+    r"default\s*:|(?:[\w'?]+(?:\s*\[[^\[\]\n]+\])*)(?:\s*,\s*[\w'?]+(?:\s*\[[^\[\]\n]+\])*)*\s*:)\s*)?"
+    r"(" + _PROC_LHS + r"\s*(?:<=|=(?!=))\s*[^;]+;)"
     r"\s*(//.*)?$"
 )
 

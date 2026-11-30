@@ -160,3 +160,13 @@ manual_review_notes:
 - Coverpoint hits measure scenario occurrence, not functional correctness.
 manually_refined: true
 manual_review_timestamp: '2026-11-30T04:07:36.969853+00:00'
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

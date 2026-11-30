@@ -60,7 +60,7 @@ def lint(reqs):
                 reason = 'self comparison'
             elif e in seen:
                 reason = 'duplicate expression within requirement'
-            elif re.search(r'[$;`\n\r]|//|/\*|\*/|"', expr):
+            elif re.search(r'[$;`\n\r]|//|/\*|\*/|"', re.sub(r'(?<![\w$])\$signed(?=\s*\()', 'signed', expr)):
                 reason = 'unsupported or unsafe expression syntax'
             if reason:
                 errors.append(f'{r.id}/{name}: {reason}: {expr}')
