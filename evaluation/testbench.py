@@ -148,9 +148,68 @@ def _prepare_probes(
         end_monitors = []
         in_always = False
         in_function = False
+        generate_depth = 0
+        generate_vars = set()
+        in_specify = False
+        in_parameter_decl = False
+        formal_depth = 0
 
         for lineno, line in enumerate(rtl_path.read_text().splitlines(), start=1):
             stripped = line.strip()
+
+            # Preserve formal-only regions without adding probes.
+            if formal_depth:
+                if re.match(r"^`(?:ifdef|ifndef)\b", stripped):
+                    formal_depth += 1
+                elif re.match(r"^`endif\b", stripped):
+                    formal_depth -= 1
+                out_lines.append(line)
+                continue
+
+            if re.match(r"^`ifdef\s+FORMAL\b", stripped):
+                formal_depth = 1
+                out_lines.append(line)
+                continue
+
+            # Timing declarations are not procedural statements.
+            if re.match(r"^specify\b", stripped):
+                in_specify = True
+
+            if in_specify:
+                out_lines.append(line)
+                if re.search(r"\bendspecify\b", stripped):
+                    in_specify = False
+                continue
+
+            # Preserve multiline parameter declarations.
+            if re.match(r"^(?:parameter|localparam|specparam)\b", stripped):
+                in_parameter_decl = True
+
+            if in_parameter_decl:
+                out_lines.append(line)
+                if ";" in stripped or stripped.endswith(")"):
+                    in_parameter_decl = False
+                elif stripped.endswith(",") and not in_always:
+                    in_parameter_decl = False
+                continue
+
+            if re.match(r"^generate\b", stripped):
+                generate_depth += 1
+
+            if generate_depth:
+                genvar_match = re.match(
+                    r"^genvar\s+(.+?);", stripped
+                )
+                if genvar_match:
+                    generate_vars.update(
+                        re.findall(r"[A-Za-z_]\w*", genvar_match.group(1))
+                    )
+
+            if re.search(r"\bendgenerate\b", stripped):
+                generate_depth = max(0, generate_depth - 1)
+                if generate_depth == 0:
+                    generate_vars.clear()
+
             if stripped.startswith("always"):
                 in_always = True
             elif stripped.startswith("endmodule"):
@@ -189,9 +248,19 @@ def _prepare_probes(
                 lhs = m_assign.group(1)
                 line_probes[tag] = f"{rtl_path.name}:{lineno}: {stripped}"
                 out_lines.append(line)
-                end_monitors.append(
-                    f'always @({lhs}) if ({lhs} !== 1\'bx) $display("__COV__:{tag}");'
+                monitor = (
+                    f'always @({lhs}) if ({lhs} !== 1\'bx) '
+                    f'$display("__COV__:{tag}");'
                 )
+
+                lhs_identifiers = set(
+                    re.findall(r"[A-Za-z_]\w*", lhs)
+                )
+
+                if generate_depth and lhs_identifiers & generate_vars:
+                    out_lines.append(monitor)
+                else:
+                    end_monitors.append(monitor)
             else:
                 out_lines.append(line)
 
