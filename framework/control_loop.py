@@ -79,7 +79,11 @@ def _call_repair(
     rc_prompt, fix_prompt = build_repair_prompts(
         current_tb_code, feedback_text, config.feedback
     )
-    active_msgs = list(history) if config.feedback.history == "full" else []
+    # Preserve the original specification and generation instructions,
+    # but do not resend previous testbench versions and repair responses.
+    active_msgs = [
+        dict(history[0])
+    ] if history else []
     calls: list[LLMCall] = []
 
     if rc_prompt:
@@ -93,7 +97,9 @@ def _call_repair(
     calls.append(fix_call)
     active_msgs.append({"role": "assistant", "content": fix_call.response})
 
-    new_history = active_msgs if config.feedback.history == "full" else history
+    # Historical calls are recorded separately in iteration artifacts.
+    # Keep only the original generation prompt for future repairs.
+    new_history = history[:1]
     return extract_code_block(fix_call.response), calls, new_history
 
 
@@ -118,8 +124,12 @@ def run_design(
     iterations: list[Iteration] = []
     history: list[dict[str, str]] = []
     current_tb_code = ""
+    max_repairs = 4
+    repairs_used = 0
 
     for idx in range(config.max_iterations):
+        if idx > 0 and repairs_used >= max_repairs:
+            break
         iter_dir = iters_root / f"iter_{idx}"
         iter_dir.mkdir(parents=True, exist_ok=True)
         llm_calls: list[LLMCall] = []
@@ -154,6 +164,7 @@ def run_design(
                 config, current_tb_code, feedback_text, history, seed, llm_fn
             )
             llm_calls.extend(new_calls)
+            repairs_used += 1
 
             tb_path = iter_dir / "testbench.sv"
             tb_path.write_text(current_tb_code)
@@ -179,6 +190,7 @@ def run_design(
                     config, current_tb_code, comp_fb, history, seed, llm_fn
                 )
                 llm_calls.extend(new_calls)
+                repairs_used += 1
                 tb_path.write_text(current_tb_code)
                 sim_start = time.monotonic()
                 prev_checks = run_iteration_checks(
@@ -189,6 +201,8 @@ def run_design(
             # Now iterate over each requirement group in design.requirements
             checks = prev_checks
             for req in design.requirements:
+                if repairs_used >= max_repairs:
+                    break
                 if is_requirement_passing(checks, req.id):
                     continue
 
@@ -200,6 +214,7 @@ def run_design(
                     config, current_tb_code, req_fb, history, seed, llm_fn
                 )
                 llm_calls.extend(new_calls)
+                repairs_used += 1
 
                 (req_dir / "testbench.sv").write_text(current_tb_code)
                 tb_path.write_text(current_tb_code)
@@ -214,7 +229,7 @@ def run_design(
 
         # Fallback when no localized repair was performed.
         if not tb_path.exists():
-            if not all(c.passed for c in checks):
+            if repairs_used < max_repairs and not all(c.passed for c in checks):
                 feedback_text = format_feedback(
                     checks, config.feedback, iter_dir=iter_dir
                 )
@@ -223,6 +238,7 @@ def run_design(
                     history, seed, llm_fn
                 )
                 llm_calls.extend(new_calls)
+                repairs_used += 1
                 tb_path.write_text(current_tb_code)
 
                 sim_start = time.monotonic()
@@ -253,6 +269,13 @@ def run_design(
         )
         if all_passed:
             break
+
+    if repairs_used >= max_repairs and not iterations[-1].passed:
+        print(
+            f"  [STOP] Repair budget exhausted "
+            f"({repairs_used}/{max_repairs})",
+            flush=True,
+        )
 
     # Copy the winning (or last) iteration's testbench to final/testbench.sv
     final_dir = design_run_dir / "final"

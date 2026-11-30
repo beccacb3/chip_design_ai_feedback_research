@@ -144,12 +144,30 @@ def call_llm(
     )
 
     start = time.monotonic()
-    try:
-        with urllib.request.urlopen(request, timeout=120) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
+    retry_delays = (15, 30, 60, 120, 120)
+
+    for attempt in range(len(retry_delays) + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=120) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            break
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+
+            if exc.code != 429 or attempt == len(retry_delays):
+                raise RuntimeError(
+                    f"OpenRouter HTTP {exc.code}: {err_body}"
+                ) from exc
+
+            delay = retry_delays[attempt]
+
+            print(
+                f"[API] HTTP 429: retry "
+                f"{attempt + 1}/{len(retry_delays)} "
+                f"in {delay}s",
+                flush=True,
+            )
+            time.sleep(delay)
     wall_time_s = round(time.monotonic() - start, 4)
 
     usage = body.get("usage", {}) or {}
