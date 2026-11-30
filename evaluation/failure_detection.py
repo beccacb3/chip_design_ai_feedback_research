@@ -10,12 +10,12 @@ def is_functional_failure(output: str) -> bool:
     if re.search(r"(?im)\b(?:timed out|timeout)\b", output):
         return False
 
-    # Convention 1: $fatal(1, "FAIL: ...")
-    if re.search(r"(?im)^FATAL:[^\n]*\bFAIL\b", output):
+    # Convention 1: $fatal with explicit failure marker (FAIL / FAILED)
+    if re.search(r"(?im)^FATAL:[^\n]*\b(?:FAIL|FAILED)\b", output):
         return True
 
-    # Convention 2: $display("FAIL: ...") followed by $fatal.
-    if re.search(r"(?im)^\s*FAIL\s*:", output):
+    # Convention 2: $display failure marker (FAIL / ERROR / MISMATCH) followed by $fatal.
+    if re.search(r"(?im)^\s*(?:FAIL|ERROR|MISMATCH)\s*[:*]|\bmismatch\s*[:*]?", output):
         if re.search(r"(?im)^FATAL:", output):
             return True
 

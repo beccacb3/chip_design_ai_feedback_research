@@ -117,7 +117,12 @@ def check_design(folder):
     req_file = folder / "requirements.yaml"
     if req_file.is_file():
         req_data = yaml.safe_load(req_file.read_text()) or {}
-        if req_data.get("generated_by") != "llm":
+        gen_by = req_data.get("generated_by") or (
+            req_data.get("metadata", {}).get("generated_by")
+            if isinstance(req_data.get("metadata"), dict)
+            else None
+        )
+        if gen_by != "llm":
             problems.append("requirements.yaml missing `generated_by: llm` metadata")
         if not req_data.get("requirements"):
             problems.append("requirements.yaml has empty `requirements` list")

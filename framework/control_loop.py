@@ -426,7 +426,12 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
     return summary
 
 
-def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path | None = None) -> Path:
+def run_experiment(
+    config_path: str,
+    llm_fn: Callable = call_llm,
+    resume: Path | None = None,
+    auto_archive: bool = False,
+) -> Path:
     """Load config, create runs/<experiment>/<timestamp>_<git_sha>/, and run all designs."""
     config = load_experiment(config_path)
     now = datetime.now(timezone.utc)
@@ -461,10 +466,13 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path |
                 print("  -> reusing completed trial")
             else:
                 if trial_dir.exists():
-                    archive_name = f"{trial_dir.name}__incomplete_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}"
-                    archive_dir = trial_dir.parent / archive_name
-                    print(f"  -> incomplete trial at {trial_dir.name}; archiving to {archive_name} and re-running")
-                    trial_dir.rename(archive_dir)
+                    if auto_archive:
+                        archive_name = f"{trial_dir.name}__incomplete_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}"
+                        archive_dir = trial_dir.parent / archive_name
+                        print(f"  -> incomplete trial at {trial_dir.name}; archiving to {archive_name} and re-running")
+                        trial_dir.rename(archive_dir)
+                    else:
+                        raise RuntimeError(f"Incomplete trial at {trial_dir}; archive it outside the run folder before resuming. Its API costs remain spent.")
                 _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
                 tmp = checkpoint.with_suffix(".tmp")
                 tmp.write_text(json.dumps(asdict(eval_res), indent=2) + "\n")
@@ -539,7 +547,7 @@ def main():
         reevaluate_run(Path(args[1]))
         return 0
     if len(args) == 3 and args[0] == "--resume":
-        run_experiment(args[1], resume=Path(args[2]))
+        run_experiment(args[1], resume=Path(args[2]), auto_archive=True)
         return 0
     if len(args) == 1:
         run_experiment(args[0])

@@ -120,7 +120,8 @@ def call_llm(
     model: ModelConfig,
     prompt: str | list[dict[str, str]],
     seed: int | None = None,
-    max_retries: int = 3,
+    retry_delays: tuple[float, ...] | None = None,
+    max_retries: int | None = None,
     initial_backoff_s: float = 2.0,
 ) -> LLMCall:
     """Send a prompt (or message list) to OpenRouter and return an LLMCall record with retry logic."""
@@ -153,6 +154,14 @@ def call_llm(
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
+        supported_models = {
+            "google/gemini-2.5-flash-lite",
+            "deepseek/deepseek-v4-flash-0731",
+        }
+        if model.model_id not in supported_models:
+            raise RuntimeError(
+                f"Budget estimate not configured for {model.model_id}"
+            )
         spent = 0.0
         if log_path.exists():
             for line in log_path.read_text().splitlines():
@@ -171,7 +180,16 @@ def call_llm(
     body = None
     wall_time_s = 0.0
 
-    for attempt in range(max_retries + 1):
+    if retry_delays is not None:
+        delays = list(retry_delays)
+    elif max_retries is not None:
+        delays = [initial_backoff_s * (2 ** i) for i in range(max_retries)]
+    else:
+        delays = [15.0, 30.0, 60.0, 120.0, 120.0]
+
+    num_attempts = len(delays) + 1
+
+    for attempt in range(num_attempts):
         request = urllib.request.Request(
             OPENROUTER_URL,
             data=request_data,
@@ -190,9 +208,9 @@ def call_llm(
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
             is_transient = exc.code in transient_status_codes
-            if attempt < max_retries and is_transient:
-                backoff = initial_backoff_s * (2 ** attempt)
-                print(f"[WARN] OpenRouter HTTP {exc.code} ({err_body[:100]}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{max_retries})...")
+            if attempt < len(delays) and is_transient:
+                backoff = delays[attempt]
+                print(f"[WARN] OpenRouter HTTP {exc.code} ({err_body[:100]}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})...")
                 time.sleep(backoff)
                 continue
             raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
@@ -204,12 +222,12 @@ def call_llm(
             http.client.IncompleteRead,
             json.JSONDecodeError,
         ) as exc:
-            if attempt < max_retries:
-                backoff = initial_backoff_s * (2 ** attempt)
-                print(f"[WARN] OpenRouter network error ({exc}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{max_retries})...")
+            if attempt < len(delays):
+                backoff = delays[attempt]
+                print(f"[WARN] OpenRouter network error ({exc}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})...")
                 time.sleep(backoff)
                 continue
-            raise RuntimeError(f"OpenRouter connection failed after {max_retries + 1} attempts: {exc}") from exc
+            raise RuntimeError(f"OpenRouter connection failed after {num_attempts} attempts: {exc}") from exc
 
     usage = body.get("usage", {}) or {}
     choices = body.get("choices") or []

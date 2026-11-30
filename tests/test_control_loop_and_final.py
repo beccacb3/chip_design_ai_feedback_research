@@ -84,7 +84,7 @@ def test_final_only_evaluations():
             sim_wall_time_s=0.4,
         )
 
-        # 4.1.3 Golden RTL Acceptance: compiled=True, simulate=False -> false_positive=True
+        # 4.1.3 Golden RTL Acceptance: compiled=True, simulate=False (explicit rejection) -> false_positive=True
         acc_res = eval_golden_rtl_acceptance(
             design,
             dummy_run,
@@ -92,7 +92,12 @@ def test_final_only_evaluations():
             sim,
             {
                 "compile": CheckResult(name="compile", passed=True, summary=""),
-                "simulate": CheckResult(name="simulate", passed=False, summary=""),
+                "simulate": CheckResult(
+                    name="simulate",
+                    passed=False,
+                    summary="Simulation failed",
+                    details={"stdout": "FAIL: mismatch\nFATAL: tb.sv:10: Output mismatch"},
+                ),
             },
         )
         assert not acc_res.passed
@@ -227,7 +232,7 @@ max_iterations: 1
 
         # Resume should detect incomplete trial, archive it, and cleanly finish
         with patch("framework.control_loop.collect_provenance", return_value=prov):
-            run_experiment(str(test_cfg_path), llm_fn=fake_llm, resume=run_root)
+            run_experiment(str(test_cfg_path), llm_fn=fake_llm, resume=run_root, auto_archive=True)
 
         assert (trial_dir / "completed_eval.json").is_file()
         archived = list(run_root.glob("counter4__seed0__incomplete_*"))
