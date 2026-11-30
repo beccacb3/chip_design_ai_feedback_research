@@ -109,6 +109,7 @@ def call_llm(
         "messages": messages,
         "temperature": model.temperature,
         "max_tokens": model.max_tokens,
+        "reasoning": {"max_tokens": 0},
     }
     if seed is not None:
         payload["seed"] = seed
@@ -181,6 +182,13 @@ def call_llm(
             "generation_id": body.get("id"),
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
+            "reasoning_tokens": (
+                usage.get("completion_tokens_details") or {}
+            ).get("reasoning_tokens"),
+            "response_chars": len(
+                (choice.get("message") or {}).get("content") or ""
+            ),
+            "requested_reasoning": payload.get("reasoning"),
             "cost_usd": cost,
             "finish_reason": choice.get("finish_reason"),
         }) + "\n")
