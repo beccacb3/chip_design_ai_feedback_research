@@ -169,17 +169,17 @@ class EvalResult:
     # 4.1.3 Golden RTL Acceptance
     compiles: bool
     golden_rtl_passed: bool
-    false_positive: bool
+    false_positive: bool | None
     # 4.1.2 Mutation Testing
     mutants_total: int
     mutants_killed: int
     mutation_score: float | None
     # 4.1.5 Code Coverage
-    code_coverage_score: float
+    code_coverage_score: float | None
     # 4.1.6 Requirement Group Coverage
-    req_group_coverage_score: float
+    req_group_coverage_score: float | None
     # 4.1.7 Functional Coverage
-    functional_coverage_score: float
+    functional_coverage_score: float | None
     # 4.1.1 FixMe Golden Testbench Comparison
     golden_tb_functional_coverage: float | None
     missed_scenarios_vs_golden: list[str] = field(default_factory=list)

@@ -267,6 +267,11 @@ def check_requirement_groups(
         return CheckResult(
             name="requirement_groups",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "req_group_coverage_score": None,
+            },
             summary="Requirement group probe compilation, mapping, or simulation failed.",
         )
 
@@ -316,10 +321,11 @@ def check_requirement_groups(
     passed = total > 0 and passing_count == total
 
     report_data = {
+        "available": total > 0,
         "total_groups": total,
         "exercised_groups": exercised_count,
         "passing_groups": passing_count,
-        "req_group_coverage_score": round(score, 4),
+        "req_group_coverage_score": round(score, 4) if total > 0 else None,
         "groups": groups_report,
     }
     (iter_dir / "requirement_groups.json").write_text(json.dumps(report_data, indent=2) + "\n")
@@ -359,6 +365,11 @@ def check_req_code_coverage(
         return CheckResult(
             name="req_code_coverage",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "coverage_score": None,
+            },
             summary=f"Code coverage probe failed:\n{diag.strip()}",
         )
 
@@ -390,9 +401,10 @@ def check_req_code_coverage(
         g["coverage_score"] >= min_cov for g in per_group.values()
     )
     report_data = {
+        "available": total > 0,
         "total_points": total,
         "covered_points": covered,
-        "coverage_score": round(score, 4),
+        "coverage_score": round(score, 4) if total > 0 else None,
         "uncovered_lines": uncovered,
         "per_requirement_group": per_group,
     }
@@ -440,6 +452,11 @@ def check_req_functional_coverage(
         return CheckResult(
             name="req_functional_coverage",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "functional_coverage_score": None,
+            },
             summary=f"Functional coverage probe failed:\n{diag.strip()}",
         )
 
@@ -473,9 +490,10 @@ def check_req_functional_coverage(
 
     passed = total > 0 and score >= min_fcov
     report_data = {
+        "available": total > 0,
         "total_coverpoints": total,
         "hit_coverpoints_count": len(hit_list),
-        "functional_coverage_score": round(score, 4),
+        "functional_coverage_score": round(score, 4) if total > 0 else None,
         "hit_coverpoints": hit_list,
         "missed_coverpoints": missed_list,
         "per_requirement_group": per_group,
@@ -516,7 +534,9 @@ def check_mutations(
     sim: SimulationConfig,
     cfg: TestingConfig,
 ) -> CheckResult:
-    """§4.1.2: Run tb_path against each file in golden/mutants/ and write mutations.json."""
+    """Evaluate mutants using explicit functional failure evidence."""
+    from evaluation.failure_detection import is_functional_failure
+
     iter_dir = Path(iter_dir)
     iter_dir.mkdir(parents=True, exist_ok=True)
     mutants_dir = iter_dir / "mutants_work"
@@ -525,58 +545,126 @@ def check_mutations(
     timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
     min_kill_rate = float(cfg.options.get("min_kill_rate", 1.0))
 
-    if not design.golden_mutants:
-        report_data = {
-            "available": False, "reason": "no_mutants_available",
-            "mutants_total": 0, "mutants_killed": 0,
-            "mutation_score": None, "killed_list": [], "survived_list": [],
-        }
-        (iter_dir / "mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
-        return CheckResult("mutations", False, "Mutation testing unavailable: no mutants present.", report_data)
+    killed = []
+    survived = []
+    invalid = []
+    inconclusive = []
 
-    killed, survived = [], []
+    def finish(reason=None):
+        total = len(design.golden_mutants)
+        available = (
+            total > 0
+            and reason is None
+            and not invalid
+            and not inconclusive
+        )
+
+        score = len(killed) / total if available else None
+
+        report_data = {
+            "available": available,
+            "reason": reason,
+            "mutants_total": total,
+            "mutants_killed": len(killed),
+            "mutants_survived": len(survived),
+            "mutants_invalid": len(invalid),
+            "mutants_inconclusive": len(inconclusive),
+            "mutation_score": (
+                round(score, 4) if score is not None else None
+            ),
+            "killed_list": killed,
+            "survived_list": survived,
+            "invalid_list": invalid,
+            "inconclusive_list": inconclusive,
+        }
+
+        (iter_dir / "mutations.json").write_text(
+            json.dumps(report_data, indent=2) + "\n"
+        )
+
+        summary = (
+            f"Killed {len(killed)}/{total} mutants ({score:.0%})."
+            if available
+            else f"Mutation score unavailable: {reason}."
+        )
+
+        return CheckResult(
+            name="mutations",
+            passed=available and score >= min_kill_rate,
+            summary=summary,
+            details=report_data,
+        )
+
+    if not design.golden_mutants:
+        return finish("no_mutants_available")
+
+    # Require the same testbench to accept the golden RTL first.
+    golden_bin = mutants_dir / "golden.out"
+
+    golden_ok, diagnostics = compile_verilog(
+        [*_rtl_paths(design), Path(tb_path)],
+        golden_bin,
+        args=sim.args,
+    )
+
+    (mutants_dir / "golden_compile.log").write_text(diagnostics)
+
+    if not golden_ok:
+        return finish("golden_compile_failed")
+
+    golden_passed, stdout, stderr = run_simulation(
+        golden_bin, timeout_s=timeout_s
+    )
+
+    (mutants_dir / "golden_sim.log").write_text(
+        stdout + "\n" + stderr
+    )
+
+    if not golden_passed:
+        return finish("golden_simulation_failed")
+
     for rel_mutant in design.golden_mutants:
         mutant_path = REPO_ROOT / rel_mutant
         name = mutant_path.name
         out_bin = mutants_dir / f"{mutant_path.stem}.out"
-        sources = [*_sources_for_mutant(design, mutant_path), Path(tb_path)]
 
-        ok, _ = compile_verilog(sources, out_bin, args=sim.args)
+        sources = [
+            *_sources_for_mutant(design, mutant_path),
+            Path(tb_path),
+        ]
+
+        ok, diagnostics = compile_verilog(
+            sources, out_bin, args=sim.args
+        )
+
+        (mutants_dir / f"{name}.compile.log").write_text(
+            diagnostics
+        )
+
         if not ok:
-            survived.append(name)
+            invalid.append(name)
             continue
 
-        sim_passed, _, _ = run_simulation(out_bin, timeout_s=timeout_s)
-        # A mutant is killed when the testbench detects the bug (simulation fails).
-        if not sim_passed:
+        sim_passed, stdout, stderr = run_simulation(
+            out_bin, timeout_s=timeout_s
+        )
+
+        combined = stdout + "\n" + stderr
+
+        (mutants_dir / f"{name}.sim.log").write_text(
+            combined
+        )
+
+        if sim_passed:
+            survived.append(name)
+        elif is_functional_failure(combined):
             killed.append(name)
         else:
-            survived.append(name)
+            inconclusive.append(name)
 
-    total = len(design.golden_mutants)
-    score = len(killed) / total
-    passed = score >= min_kill_rate
-
-    report_data = {
-        "available": True,
-        "mutants_total": total,
-        "mutants_killed": len(killed),
-        "mutation_score": round(score, 4),
-        "killed_list": killed,
-        "survived_list": survived,
-    }
-    (iter_dir / "mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
-
-    if passed:
-        summary = f"Killed {len(killed)}/{total} mutants ({score:.0%})."
-    else:
-        summary = (
-            f"Killed {len(killed)}/{total} mutants ({score:.0%}, target {min_kill_rate:.0%}). "
-            f"Survived mutants: {', '.join(survived)}."
-        )
-    return CheckResult(
-        name="mutations",
-        passed=passed,
-        summary=summary,
-        details=report_data,
+    reason = (
+        "invalid_or_inconclusive_mutants"
+        if invalid or inconclusive else None
     )
+
+    return finish(reason)

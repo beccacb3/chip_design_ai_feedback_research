@@ -31,3 +31,18 @@ Do not write code yet.
 
 ## Testbench
 {testbench}
+
+## Evidence-grounded diagnosis
+
+- Prioritize actual compiler and elaboration errors.
+- If compilation failed, simulation behavior is unobserved.
+- Do not invent functional failures or coverage results.
+- Distinguish observed failures from hypothetical issues.
+- If golden simulation failed, diagnose the actual mismatch
+  before attempting coverage closure.
+- Check expected values against previous stimulus and the
+  original specification.
+- Do not assume that increasing delays fixes a timing problem.
+- Preserve the original DUT interface and specification intent.
+- A proposed repair is not verified until it is recompiled
+  and simulated.

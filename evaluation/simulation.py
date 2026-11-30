@@ -51,7 +51,7 @@ def run_simulation(
     """Run a compiled simulation binary with vvp. Returns (passed, stdout, stderr)."""
     try:
         result = subprocess.run(
-            ["vvp", str(sim_bin)],
+            ["vvp", "-N", str(sim_bin)],
             capture_output=True,
             text=True,
             timeout=timeout_s,
