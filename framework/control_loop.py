@@ -109,11 +109,9 @@ def run_design(
     iters_root = design_run_dir / "iterations"
     iters_root.mkdir(parents=True, exist_ok=True)
 
-    # Always ensure requirements are decomposed and saved (used in E2-E4 loop and in E1-E4 final_eval)
-    decomp_call = ensure_requirements(design, config.model, llm_fn=llm_fn)
-    req_file = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
-    if req_file.is_file():
-        shutil.copy2(req_file, design_run_dir / "requirements.yaml")
+    # Always ensure requirements are decomposed and saved in the run directory (keeping designs/ read-only)
+    run_req_file = design_run_dir / "requirements.yaml"
+    decomp_call = ensure_requirements(design, config.model, out_path=run_req_file, llm_fn=llm_fn)
 
     iterations: list[Iteration] = []
     history: list[dict[str, str]] = []

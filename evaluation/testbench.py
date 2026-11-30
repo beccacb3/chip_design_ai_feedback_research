@@ -191,6 +191,22 @@ def _prepare_probes(
 
 
 def _run_instrumented_probes(design, tb_path, work_dir, sim, timeout_s):
+    work_dir = Path(work_dir)
+    work_dir.mkdir(parents=True, exist_ok=True)
+    cache_file = work_dir / ".probe_cache.json"
+    if cache_file.is_file():
+        try:
+            cached = json.loads(cache_file.read_text())
+            return (
+                cached["sim_ok"],
+                set(cached["hit_cov"]),
+                set(cached["hit_fcov"]),
+                cached["line_probes"],
+                cached["combined"],
+            )
+        except Exception:
+            pass
+
     inst_sources, line_probes = _prepare_probes(design, work_dir)
     expected = {ln for req in design.requirements for ln in req.rtl_lines}
     mapped = {int(tag.rsplit(":", 1)[1]) for tag in line_probes}
@@ -213,6 +229,21 @@ def _run_instrumented_probes(design, tb_path, work_dir, sim, timeout_s):
         for ln in combined.splitlines()
         if "__FCOV__:" in ln
     }
+
+    try:
+        cache_file.write_text(
+            json.dumps({
+                "sim_ok": sim_ok,
+                "hit_cov": sorted(hit_cov),
+                "hit_fcov": sorted(hit_fcov),
+                "line_probes": line_probes,
+                "combined": combined,
+            })
+            + "\n"
+        )
+    except Exception:
+        pass
+
     return sim_ok, hit_cov, hit_fcov, line_probes, combined
 
 

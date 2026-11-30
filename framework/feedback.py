@@ -11,6 +11,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 import re
+import shutil
 from typing import Callable
 
 import yaml
@@ -192,18 +193,25 @@ def decompose_design_requirements(
 def ensure_requirements(
     design: Design,
     model: ModelConfig,
+    out_path: Path | None = None,
     llm_fn: Callable = call_llm,
 ) -> LLMCall | None:
     """Ensure `design.requirements` is loaded from `requirements.yaml`, or decompose via LLM if missing."""
-    req_file = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
-    if design.requirements and req_file.is_file():
+    design_req_file = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
+    if design.requirements:
+        if out_path and not Path(out_path).is_file() and design_req_file.is_file():
+            shutil.copy2(design_req_file, out_path)
         return None
-    if req_file.is_file():
-        data = yaml.safe_load(req_file.read_text()) or {}
+    if design_req_file.is_file():
+        data = yaml.safe_load(design_req_file.read_text()) or {}
         design.requirements = [RequirementGroup(**r) for r in data.get("requirements", [])]
         if design.requirements:
+            if out_path and not Path(out_path).is_file():
+                shutil.copy2(design_req_file, out_path)
             return None
-    _, call_rec = decompose_design_requirements(design, model, out_path=req_file, llm_fn=llm_fn)
+
+    save_path = Path(out_path) if out_path is not None else design_req_file
+    _, call_rec = decompose_design_requirements(design, model, out_path=save_path, llm_fn=llm_fn)
     return call_rec
 
 
