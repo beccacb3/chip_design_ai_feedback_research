@@ -1,0 +1,82 @@
+"""Offline tests: no real OpenRouter requests are made."""
+import json
+import os
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch, MagicMock
+from framework.llm import call_llm
+from framework.models import ModelConfig
+
+
+class TestAPISafeguards(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.log = Path(self.tmp.name) / 'usage.jsonl'
+        env = patch.dict(os.environ, {'OPENROUTER_API_KEY': 'offline-test-key', 'LLM_BUDGET_USD': '0.50', 'LLM_USAGE_LOG': str(self.log)})
+        env.start()
+        self.addCleanup(env.stop)
+        network = patch('framework.llm.urllib.request.urlopen')
+        self.urlopen = network.start()
+        self.addCleanup(network.stop)
+        self.model = ModelConfig(name='gemini_flash_lite', model_id='google/gemini-2.5-flash-lite', max_tokens=8192)
+
+    def response(self, cost=0.001, finish='stop', content='module tb; endmodule'):
+        usage = {'prompt_tokens': 100, 'completion_tokens': 50}
+        if cost is not None:
+            usage['cost'] = cost
+        body = {'id': 'offline-generation', 'usage': usage, 'choices': [{'finish_reason': finish, 'message': {'content': content}}]}
+        self.urlopen.return_value.__enter__.return_value.read.return_value = json.dumps(body).encode()
+
+    def records(self):
+        return [json.loads(line) for line in self.log.read_text().splitlines()]
+
+    def test_success_and_persistent_usage(self):
+        self.response()
+        for _ in range(2):
+            result = call_llm(self.model, 'offline prompt', seed=0)
+            self.assertEqual(result.cost_usd, 0.001)
+        self.assertEqual(self.urlopen.call_count, 2)
+        self.assertEqual(len(self.records()), 2)
+        self.assertEqual(self.records()[0]['prompt_tokens'], 100)
+        self.assertEqual(self.records()[0]['completion_tokens'], 50)
+        self.assertEqual(self.records()[0]['generation_id'], 'offline-generation')
+
+    def test_budget_blocks_before_network(self):
+        self.log.write_text(json.dumps({'cost_usd': 0.499}) + '\n')
+        with self.assertRaisesRegex(RuntimeError, 'Local budget check'):
+            call_llm(self.model, 'offline prompt')
+        self.urlopen.assert_not_called()
+
+    def test_missing_cost_blocks_future_requests(self):
+        self.response(cost=None)
+        with self.assertRaisesRegex(RuntimeError, 'omitted cost'):
+            call_llm(self.model, 'offline prompt')
+        self.assertIsNone(self.records()[0]['cost_usd'])
+        with self.assertRaisesRegex(RuntimeError, 'Unresolved API cost'):
+            call_llm(self.model, 'offline prompt')
+        self.assertEqual(self.urlopen.call_count, 1)
+
+    def test_truncated_response_still_logged(self):
+        self.response(finish='length')
+        with self.assertRaisesRegex(RuntimeError, 'Incomplete model response'):
+            call_llm(self.model, 'offline prompt')
+        self.assertEqual(self.records()[0]['cost_usd'], 0.001)
+        self.assertEqual(self.records()[0]['finish_reason'], 'length')
+
+    def test_empty_response_still_logged(self):
+        self.response(content='  ')
+        with self.assertRaisesRegex(RuntimeError, 'Empty model response'):
+            call_llm(self.model, 'offline prompt')
+        self.assertEqual(self.records()[0]['cost_usd'], 0.001)
+
+    def test_unsupported_model_blocked(self):
+        model = ModelConfig(name='other', model_id='openai/gpt-4o')
+        with self.assertRaisesRegex(RuntimeError, 'Budget estimate only configured'):
+            call_llm(model, 'offline prompt')
+        self.urlopen.assert_not_called()
+
+
+if __name__ == '__main__':
+    unittest.main(verbosity=2)
