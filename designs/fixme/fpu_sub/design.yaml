@@ -1,0 +1,8 @@
+name: fpu_sub
+top_module: fpu_sub
+original_name: fpu_sub
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/fpu_sub

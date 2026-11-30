@@ -263,6 +263,8 @@ def run_design(
 def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: list[EvalResult]) -> dict:
     """Aggregate all EvalResults in a run folder into summary.json."""
     n = len(evals) or 1
+    mutation_scores = [e.mutation_score for e in evals if e.mutation_score is not None]
+    reference_evals = [e for e in evals if e.golden_tb_comparison_available]
     summary = {
         "experiment": experiment_name,
         "model": model_id,
@@ -273,7 +275,8 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
         "golden_rtl_acceptance_rate": round(sum(e.golden_rtl_passed for e in evals) / n, 4),
         "false_positive_rate": round(sum(e.false_positive for e in evals) / n, 4),
         # 4.1.2 Mutation Testing
-        "avg_mutation_score": round(sum(e.mutation_score for e in evals) / n, 4),
+        "avg_mutation_score": round(sum(mutation_scores) / len(mutation_scores), 4) if mutation_scores else None,
+        "mutation_trials": len(mutation_scores),
         # 4.1.5 Code Coverage
         "avg_code_coverage": round(sum(e.code_coverage_score for e in evals) / n, 4),
         # 4.1.6 Requirement Group Coverage
@@ -281,7 +284,8 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
         # 4.1.7 Functional Coverage
         "avg_functional_coverage": round(sum(e.functional_coverage_score for e in evals) / n, 4),
         # 4.1.1 FixMe Golden TB Comparison
-        "avg_missed_scenarios_vs_golden": round(sum(len(e.missed_scenarios_vs_golden) for e in evals) / n, 2),
+        "avg_missed_scenarios_vs_golden": round(sum(len(e.missed_scenarios_vs_golden) for e in reference_evals) / len(reference_evals), 2) if reference_evals else None,
+        "reference_comparison_trials": len(reference_evals),
         # 4.1.4 Computational Cost
         "avg_turns": round(sum(e.turns for e in evals) / n, 2),
         "total_llm_calls": sum(e.num_llm_calls for e in evals),
@@ -295,18 +299,26 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
     return summary
 
 
-def run_experiment(config_path: str, llm_fn: Callable = call_llm) -> Path:
+def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path | None = None) -> Path:
     """Load config, create runs/<experiment>/<timestamp>_<git_sha>/, and run all designs."""
     config = load_experiment(config_path)
     now = datetime.now(timezone.utc)
     ts = now.strftime("%Y-%m-%d_%H%M%S")
     prov = collect_provenance(now.isoformat())
 
-    run_root = REPO_ROOT / "runs" / config.name / f"{ts}_{prov.git_commit}"
-    run_root.mkdir(parents=True, exist_ok=True)
-
-    (run_root / "config.yaml").write_text(yaml.safe_dump(asdict(config), sort_keys=False))
-    (run_root / "provenance.json").write_text(json.dumps(asdict(prov), indent=2) + "\n")
+    run_root = Path(resume).resolve() if resume else REPO_ROOT / "runs" / config.name / f"{ts}_{prov.git_commit}"
+    if resume:
+        if not run_root.is_dir():
+            raise ValueError("Resume directory does not exist")
+        if yaml.safe_load((run_root / "config.yaml").read_text()) != asdict(config):
+            raise ValueError("Resume configuration differs from saved configuration")
+        saved = json.loads((run_root / "provenance.json").read_text())
+        if saved["git_commit"] != prov.git_commit or saved["git_dirty"] or prov.git_dirty:
+            raise ValueError("Resume requires the same clean git commit")
+    else:
+        run_root.mkdir(parents=True, exist_ok=False)
+        (run_root / "config.yaml").write_text(yaml.safe_dump(asdict(config), sort_keys=False))
+        (run_root / "provenance.json").write_text(json.dumps(asdict(prov), indent=2) + "\n")
 
     evals: list[EvalResult] = []
     for d_rel in config.designs.paths:
@@ -314,11 +326,24 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm) -> Path:
         for seed in config.seeds:
             trial_dir = run_root / f"{design.name}__seed{seed}"
             print(f"[{config.name}] running {design.name} (seed={seed})...")
-            _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+            checkpoint = trial_dir / "completed_eval.json"
+            if resume and checkpoint.is_file():
+                raw = json.loads(checkpoint.read_text())
+                raw["checks"] = [CheckResult(**c) for c in raw.get("checks", [])]
+                eval_res = EvalResult(**raw)
+                print("  -> reusing completed trial")
+            else:
+                if trial_dir.exists():
+                    raise RuntimeError(f"Incomplete trial at {trial_dir}; archive it outside the run folder before resuming. Its API costs remain spent.")
+                _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                tmp = checkpoint.with_suffix(".tmp")
+                tmp.write_text(json.dumps(asdict(eval_res), indent=2) + "\n")
+                tmp.replace(checkpoint)
             evals.append(eval_res)
+            write_summary(run_root, config.name, config.model.model_id, evals)
             print(
                 f"  -> golden_accept={eval_res.golden_rtl_passed}, "
-                f"mutation_score={eval_res.mutation_score:.0%}, "
+                f"mutation_score={format(eval_res.mutation_score, '.0%') if eval_res.mutation_score is not None else 'N/A'}, "
                 f"code_cov={eval_res.code_coverage_score:.0%}, "
                 f"req_cov={eval_res.req_group_coverage_score:.0%}, "
                 f"func_cov={eval_res.functional_coverage_score:.0%}, "
@@ -381,6 +406,9 @@ def main():
     args = sys.argv[1:]
     if len(args) == 2 and args[0] == "--eval-only":
         reevaluate_run(Path(args[1]))
+        return 0
+    if len(args) == 3 and args[0] == "--resume":
+        run_experiment(args[1], resume=Path(args[2]))
         return 0
     if len(args) == 1:
         run_experiment(args[0])

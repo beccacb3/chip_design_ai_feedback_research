@@ -1,0 +1,8 @@
+name: dp_mux2es
+top_module: dp_mux2es
+original_name: dp_mux2es
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/dp_mux2es

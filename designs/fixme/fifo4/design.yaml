@@ -1,0 +1,8 @@
+name: fifo4
+top_module: fifo4
+original_name: fifo4
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/fifo4

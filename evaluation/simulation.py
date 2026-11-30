@@ -16,6 +16,8 @@ def compile_verilog(
     out_bin = Path(out_bin)
     out_bin.parent.mkdir(parents=True, exist_ok=True)
 
+    out_bin.unlink(missing_ok=True)
+
     command = [
         "iverilog",
         "-g2012",

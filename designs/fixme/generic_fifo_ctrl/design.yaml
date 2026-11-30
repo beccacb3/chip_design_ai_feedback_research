@@ -1,0 +1,8 @@
+name: generic_fifo_ctrl
+top_module: generic_fifo_ctrl
+original_name: generic_fifo_ctrl
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/generic_fifo_ctrl

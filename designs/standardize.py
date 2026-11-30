@@ -16,6 +16,9 @@ Usage:
     python3 designs/standardize.py decompose [<design_folder> ...]
     python3 designs/standardize.py import-verilogeval <source_folder> <group> [--apply]
 """
+import shutil
+import yaml
+from pathlib import Path
 
 import re
 import shutil
@@ -204,14 +207,183 @@ def import_verilogeval(source, group, apply):
 
 def main():
     args = sys.argv[1:]
+
     if args == ["check"]:
         return check()
+
     if args and args[0] == "decompose":
         return decompose_cmd(args[1:])
+
     if len(args) >= 3 and args[0] == "import-verilogeval":
-        return import_verilogeval(args[1], args[2], apply="--apply" in args)
+        return import_verilogeval(
+            args[1],
+            args[2],
+            apply="--apply" in args,
+        )
+
+    if args and args[0] == "import-fixme":
+        if len(args) < 4 or "--manifest" not in args:
+            print(
+                "Usage: import-fixme <source> "
+                "--manifest <manifest_path> [--apply]"
+            )
+            return 2
+
+        manifest_idx = args.index("--manifest")
+
+        if manifest_idx + 1 >= len(args):
+            print("Error: Missing manifest path.")
+            return 2
+
+        return import_fixme(
+            source=args[1],
+            manifest=args[manifest_idx + 1],
+            apply="--apply" in args,
+        )
+
     print(__doc__)
     return 2
+
+
+def import_fixme(source, manifest, apply=False):
+    """Import selected FIXME TBGen designs into the standard layout."""
+    source = Path(source).expanduser().resolve()
+    manifest = Path(manifest).resolve()
+
+    if not source.is_dir():
+        raise SystemExit(f"FIXME source not found: {source}")
+
+    if not manifest.is_file():
+        raise SystemExit(f"Manifest not found: {manifest}")
+
+    selection = yaml.safe_load(manifest.read_text())
+
+    planned = []
+    skipped = []
+    errors = []
+    seen = set()
+
+    for level in ("L1", "L2", "L3"):
+        for original_name in selection.get(level, []):
+            name = clean_name(original_name)
+            src = source / level / "Text" / original_name
+            target = DESIGNS / "fixme" / name
+
+            if name in seen:
+                errors.append(f"{name}: Duplicate normalized name")
+                continue
+
+            seen.add(name)
+
+            if not src.is_dir():
+                errors.append(f"{original_name}: Source not found")
+                continue
+
+            spec_files = sorted(src.glob("*_spec.txt"))
+            rtl_files = sorted(
+                p for p in src.iterdir()
+                if p.is_file()
+                and p.suffix.lower() in {".v", ".sv"}
+            )
+
+            if len(spec_files) != 1:
+                errors.append(
+                    f"{original_name}: Expected exactly one spec"
+                )
+                continue
+
+            if not rtl_files:
+                errors.append(f"{original_name}: Missing RTL")
+                continue
+
+            modules = [
+                module
+                for rtl in rtl_files
+                for module in module_names(rtl)
+            ]
+
+            if original_name in modules:
+                top_module = original_name
+            elif len(modules) == 1:
+                top_module = modules[0]
+            else:
+                errors.append(
+                    f"{original_name}: Ambiguous top module: {modules}"
+                )
+                continue
+
+            if target.exists():
+                skipped.append(name)
+                print(f"[KEEP]   {level} {name}")
+                continue
+
+            metadata = {
+                "name": name,
+                "top_module": top_module,
+                "original_name": original_name,
+                "source": "FIXME",
+                "task": "TBGen",
+                "modality": "Text",
+                "difficulty": level,
+                "source_path": f"data/TBGen/{level}/Text/{original_name}",
+            }
+
+            planned.append({
+                "name": name,
+                "target": target,
+                "spec": spec_files[0],
+                "rtl": rtl_files,
+                "metadata": metadata,
+            })
+
+            print(
+                f"[IMPORT] {level} {original_name:25} "
+                f"-> {name} (top: {top_module})"
+            )
+
+    print("\nIMPORT SUMMARY")
+    print(f"Selected: {len(seen)}")
+    print(f"New designs: {len(planned)}")
+    print(f"Existing designs preserved: {len(skipped)}")
+    print(f"Errors: {len(errors)}")
+
+    if errors:
+        for error in errors:
+            print(f"[ERROR] {error}")
+
+        raise SystemExit("Import cancelled due to validation errors.")
+
+    if not apply:
+        print("\nDry run only. Use --apply to import.")
+        return
+
+    for item in planned:
+        target = item["target"]
+
+        rtl_dir = target / "golden" / "rtl"
+        tb_dir = target / "golden" / "tb"
+        mutants_dir = target / "golden" / "mutants"
+
+        rtl_dir.mkdir(parents=True, exist_ok=False)
+        tb_dir.mkdir(parents=True, exist_ok=True)
+        mutants_dir.mkdir(parents=True, exist_ok=True)
+
+        shutil.copy2(item["spec"], target / "spec.md")
+
+        for rtl in item["rtl"]:
+            shutil.copy2(rtl, rtl_dir / rtl.name)
+
+        (target / "design.yaml").write_text(
+            yaml.safe_dump(
+                item["metadata"],
+                sort_keys=False,
+            )
+        )
+
+        print(f"[DONE] {item['name']}")
+
+    print(f"\nSuccessfully imported {len(planned)} designs.")
+
 
 
 if __name__ == "__main__":

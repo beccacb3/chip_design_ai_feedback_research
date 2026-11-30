@@ -1,0 +1,8 @@
+name: mdio_slave
+top_module: mdio_slave
+original_name: mdio_slave
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L3
+source_path: data/TBGen/L3/Text/mdio_slave

@@ -1,0 +1,8 @@
+name: vga_controller
+top_module: vga_controller
+original_name: vga_controller
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/vga_controller

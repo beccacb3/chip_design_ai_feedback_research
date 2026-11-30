@@ -1,0 +1,8 @@
+name: raminfr
+top_module: raminfr
+original_name: raminfr
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L1
+source_path: data/TBGen/L1/Text/raminfr

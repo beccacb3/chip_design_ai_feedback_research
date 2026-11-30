@@ -1,0 +1,8 @@
+name: ae18_core
+top_module: ae18_core
+original_name: ae18_core
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L3
+source_path: data/TBGen/L3/Text/ae18_core

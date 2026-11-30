@@ -1,0 +1,8 @@
+name: wishbonearb
+top_module: wishboneArb
+original_name: wishboneArb
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/wishboneArb

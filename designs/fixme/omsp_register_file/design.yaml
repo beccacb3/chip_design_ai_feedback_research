@@ -1,0 +1,8 @@
+name: omsp_register_file
+top_module: omsp_register_file
+original_name: omsp_register_file
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L3
+source_path: data/TBGen/L3/Text/omsp_register_file

@@ -173,7 +173,7 @@ class EvalResult:
     # 4.1.2 Mutation Testing
     mutants_total: int
     mutants_killed: int
-    mutation_score: float
+    mutation_score: float | None
     # 4.1.5 Code Coverage
     code_coverage_score: float
     # 4.1.6 Requirement Group Coverage
@@ -181,7 +181,7 @@ class EvalResult:
     # 4.1.7 Functional Coverage
     functional_coverage_score: float
     # 4.1.1 FixMe Golden Testbench Comparison
-    golden_tb_functional_coverage: float
+    golden_tb_functional_coverage: float | None
     missed_scenarios_vs_golden: list[str] = field(default_factory=list)
     extra_scenarios_over_golden: list[str] = field(default_factory=list)
     # 4.1.4 Computational Cost
@@ -194,3 +194,4 @@ class EvalResult:
     killed_list: list[str] = field(default_factory=list)
     survived_list: list[str] = field(default_factory=list)
     checks: list[CheckResult] = field(default_factory=list)
+    golden_tb_comparison_available: bool = False

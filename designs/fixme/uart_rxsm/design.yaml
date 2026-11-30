@@ -1,0 +1,8 @@
+name: uart_rxsm
+top_module: UART_RXSM
+original_name: UART_RXSM
+source: FIXME
+task: TBGen
+modality: Text
+difficulty: L2
+source_path: data/TBGen/L2/Text/UART_RXSM
