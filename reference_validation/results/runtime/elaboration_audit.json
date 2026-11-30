@@ -1,0 +1,841 @@
+{
+  "a25_wishbone_buf": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "a25_wishbone_buf.v:38",
+        "a25_wishbone_buf.v:40",
+        "a25_wishbone_buf.v:49",
+        "a25_wishbone_buf.v:50",
+        "a25_wishbone_buf.v:51",
+        "a25_wishbone_buf.v:52",
+        "a25_wishbone_buf.v:53",
+        "a25_wishbone_buf.v:57",
+        "a25_wishbone_buf.v:58",
+        "a25_wishbone_buf.v:59",
+        "a25_wishbone_buf.v:60",
+        "a25_wishbone_buf.v:61",
+        "a25_wishbone_buf.v:62",
+        "a25_wishbone_buf.v:63",
+        "a25_wishbone_buf.v:64"
+      ],
+      "functional_hits": [
+        "REQ_ACKNOWLEDGMENT_GENERATION:ack_direct_write",
+        "REQ_ACK_OWED_MANAGEMENT:ack_owed_set",
+        "REQ_BUFFER_POP_FORWARDING:pop_buffered_request",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_write",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer",
+        "REQ_VALID_OUTPUT_CONTROL:valid_with_buffered",
+        "REQ_VALID_OUTPUT_CONTROL:valid_with_new_request",
+        "REQ_WRITE_REQUEST_BUFFERING:buffered_write_request",
+        "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_one_slot",
+        "REQ_WRITE_REQUEST_BUFFERING:write_request_with_buffer_space"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "a25_wishbone_buf.v:38",
+        "a25_wishbone_buf.v:40",
+        "a25_wishbone_buf.v:49",
+        "a25_wishbone_buf.v:50",
+        "a25_wishbone_buf.v:51",
+        "a25_wishbone_buf.v:52",
+        "a25_wishbone_buf.v:53",
+        "a25_wishbone_buf.v:57",
+        "a25_wishbone_buf.v:58",
+        "a25_wishbone_buf.v:59",
+        "a25_wishbone_buf.v:60",
+        "a25_wishbone_buf.v:61",
+        "a25_wishbone_buf.v:62",
+        "a25_wishbone_buf.v:63",
+        "a25_wishbone_buf.v:64"
+      ],
+      "functional_hits": [
+        "REQ_ACKNOWLEDGMENT_GENERATION:ack_direct_write",
+        "REQ_ACK_OWED_MANAGEMENT:ack_owed_set",
+        "REQ_BUFFER_POP_FORWARDING:pop_buffered_request",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_write",
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer",
+        "REQ_VALID_OUTPUT_CONTROL:valid_with_buffered",
+        "REQ_VALID_OUTPUT_CONTROL:valid_with_new_request",
+        "REQ_WRITE_REQUEST_BUFFERING:buffered_write_request",
+        "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_one_slot",
+        "REQ_WRITE_REQUEST_BUFFERING:write_request_with_buffer_space"
+      ]
+    }
+  },
+  "alu_adder": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "alu_adder.v:31",
+        "alu_adder.v:32",
+        "alu_adder.v:33",
+        "alu_adder.v:34",
+        "alu_adder.v:35",
+        "alu_adder.v:36",
+        "alu_adder.v:39",
+        "alu_adder.v:42",
+        "alu_adder.v:43"
+      ],
+      "functional_hits": [
+        "REQ_ADDITION_WITH_XORSEL:xorsel_disabled",
+        "REQ_BITWISE_AND:and_operands_nonzero",
+        "REQ_BITWISE_OR:or_operands_nonzero",
+        "REQ_BITWISE_XOR:xor_operands_different",
+        "REQ_CARRY_IN_INIT:carry_in_one",
+        "REQ_CARRY_IN_INIT:carry_in_zero",
+        "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "alu_adder.v:31",
+        "alu_adder.v:32",
+        "alu_adder.v:33",
+        "alu_adder.v:34",
+        "alu_adder.v:35",
+        "alu_adder.v:36",
+        "alu_adder.v:39",
+        "alu_adder.v:42",
+        "alu_adder.v:43"
+      ],
+      "functional_hits": [
+        "REQ_ADDITION_WITH_XORSEL:xorsel_disabled",
+        "REQ_BITWISE_AND:and_operands_nonzero",
+        "REQ_BITWISE_OR:or_operands_nonzero",
+        "REQ_BITWISE_XOR:xor_operands_different",
+        "REQ_CARRY_IN_INIT:carry_in_one",
+        "REQ_CARRY_IN_INIT:carry_in_zero",
+        "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate"
+      ]
+    }
+  },
+  "alu_select": {
+    "status": "MATCH",
+    "automatic": {
+      "passed": true,
+      "code_hits": [
+        "alu_select.v:72",
+        "alu_select.v:73",
+        "alu_select.v:74",
+        "alu_select.v:75",
+        "alu_select.v:76",
+        "alu_select.v:77",
+        "alu_select.v:78",
+        "alu_select.v:79",
+        "alu_select.v:80",
+        "alu_select.v:81",
+        "alu_select.v:82",
+        "alu_select.v:83",
+        "alu_select.v:84",
+        "alu_select.v:85",
+        "alu_select.v:86",
+        "alu_select.v:87",
+        "alu_select.v:88"
+      ],
+      "functional_hits": [
+        "REQ_CORE_FLAGS:all_high",
+        "REQ_CORE_FLAGS:all_low",
+        "REQ_CORE_FLAGS:alternating_0",
+        "REQ_CORE_FLAGS:alternating_1",
+        "REQ_CORE_FLAGS:alu_core_r_0",
+        "REQ_CORE_FLAGS:alu_core_r_1",
+        "REQ_CORE_FLAGS:alu_core_s_0",
+        "REQ_CORE_FLAGS:alu_core_s_1",
+        "REQ_CORE_FLAGS:alu_core_v_0",
+        "REQ_CORE_FLAGS:alu_core_v_1",
+        "REQ_OPERAND_SELECTS:all_high",
+        "REQ_OPERAND_SELECTS:all_low",
+        "REQ_OPERAND_SELECTS:alternating_0",
+        "REQ_OPERAND_SELECTS:alternating_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+        "REQ_OUTPUT_ENABLES:all_high",
+        "REQ_OUTPUT_ENABLES:all_low",
+        "REQ_OUTPUT_ENABLES:alternating_0",
+        "REQ_OUTPUT_ENABLES:alternating_1",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_1"
+      ]
+    },
+    "explicit": {
+      "passed": true,
+      "code_hits": [
+        "alu_select.v:72",
+        "alu_select.v:73",
+        "alu_select.v:74",
+        "alu_select.v:75",
+        "alu_select.v:76",
+        "alu_select.v:77",
+        "alu_select.v:78",
+        "alu_select.v:79",
+        "alu_select.v:80",
+        "alu_select.v:81",
+        "alu_select.v:82",
+        "alu_select.v:83",
+        "alu_select.v:84",
+        "alu_select.v:85",
+        "alu_select.v:86",
+        "alu_select.v:87",
+        "alu_select.v:88"
+      ],
+      "functional_hits": [
+        "REQ_CORE_FLAGS:all_high",
+        "REQ_CORE_FLAGS:all_low",
+        "REQ_CORE_FLAGS:alternating_0",
+        "REQ_CORE_FLAGS:alternating_1",
+        "REQ_CORE_FLAGS:alu_core_r_0",
+        "REQ_CORE_FLAGS:alu_core_r_1",
+        "REQ_CORE_FLAGS:alu_core_s_0",
+        "REQ_CORE_FLAGS:alu_core_s_1",
+        "REQ_CORE_FLAGS:alu_core_v_0",
+        "REQ_CORE_FLAGS:alu_core_v_1",
+        "REQ_OPERAND_SELECTS:all_high",
+        "REQ_OPERAND_SELECTS:all_low",
+        "REQ_OPERAND_SELECTS:alternating_0",
+        "REQ_OPERAND_SELECTS:alternating_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+        "REQ_OUTPUT_ENABLES:all_high",
+        "REQ_OUTPUT_ENABLES:all_low",
+        "REQ_OUTPUT_ENABLES:alternating_0",
+        "REQ_OUTPUT_ENABLES:alternating_1",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_1"
+      ]
+    }
+  },
+  "crc_7": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "CRC_7.v:10",
+        "CRC_7.v:13",
+        "CRC_7.v:17",
+        "CRC_7.v:18",
+        "CRC_7.v:19",
+        "CRC_7.v:20",
+        "CRC_7.v:21",
+        "CRC_7.v:22",
+        "CRC_7.v:23"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_asserted",
+        "REQ_ENABLE_GATING:disabled_with_bitval_zero",
+        "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one",
+        "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero",
+        "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one",
+        "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "CRC_7.v:10",
+        "CRC_7.v:13",
+        "CRC_7.v:17",
+        "CRC_7.v:18",
+        "CRC_7.v:19",
+        "CRC_7.v:20",
+        "CRC_7.v:21",
+        "CRC_7.v:22",
+        "CRC_7.v:23"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_asserted",
+        "REQ_ENABLE_GATING:disabled_with_bitval_zero",
+        "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one",
+        "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero",
+        "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one",
+        "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one"
+      ]
+    }
+  },
+  "dffr_async": {
+    "status": "MATCH",
+    "automatic": {
+      "passed": true,
+      "code_hits": [
+        "dffr_async.v:17",
+        "dffr_async.v:18"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_clock_high",
+        "REQ_ASYNC_RESET:reset_clock_low",
+        "REQ_ASYNC_RESET:reset_normal_mode",
+        "REQ_ASYNC_RESET:reset_scan_mode",
+        "REQ_NORMAL_CAPTURE:normal_distinct_inputs",
+        "REQ_NORMAL_CAPTURE:normal_nonzero",
+        "REQ_NORMAL_CAPTURE:normal_zero",
+        "REQ_SCAN_CAPTURE:scan_distinct_inputs",
+        "REQ_SCAN_CAPTURE:scan_nonzero",
+        "REQ_SCAN_CAPTURE:scan_zero"
+      ]
+    },
+    "explicit": {
+      "passed": true,
+      "code_hits": [
+        "dffr_async.v:17",
+        "dffr_async.v:18"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_clock_high",
+        "REQ_ASYNC_RESET:reset_clock_low",
+        "REQ_ASYNC_RESET:reset_normal_mode",
+        "REQ_ASYNC_RESET:reset_scan_mode",
+        "REQ_NORMAL_CAPTURE:normal_distinct_inputs",
+        "REQ_NORMAL_CAPTURE:normal_nonzero",
+        "REQ_NORMAL_CAPTURE:normal_zero",
+        "REQ_SCAN_CAPTURE:scan_distinct_inputs",
+        "REQ_SCAN_CAPTURE:scan_nonzero",
+        "REQ_SCAN_CAPTURE:scan_zero"
+      ]
+    }
+  },
+  "dp_mux2es": {
+    "status": "MATCH",
+    "automatic": {
+      "passed": true,
+      "code_hits": [
+        "dp_mux2es.v:12",
+        "dp_mux2es.v:13",
+        "dp_mux2es.v:17",
+        "dp_mux2es.v:20"
+      ],
+      "functional_hits": [
+        "REQ_DEFAULT_EQUAL_INPUTS:default_sel_equal_inputs",
+        "REQ_DEFAULT_EQUAL_INPUTS:default_sel_x_equal_inputs",
+        "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_unequal_inputs",
+        "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_x_unequal_inputs",
+        "REQ_SEL_HIGH:sel_high",
+        "REQ_SEL_HIGH:sel_high_distinct_data",
+        "REQ_SEL_HIGH:sel_high_same_data",
+        "REQ_SEL_LOW:sel_low",
+        "REQ_SEL_LOW:sel_low_distinct_data",
+        "REQ_SEL_LOW:sel_low_same_data"
+      ]
+    },
+    "explicit": {
+      "passed": true,
+      "code_hits": [
+        "dp_mux2es.v:12",
+        "dp_mux2es.v:13",
+        "dp_mux2es.v:17",
+        "dp_mux2es.v:20"
+      ],
+      "functional_hits": [
+        "REQ_DEFAULT_EQUAL_INPUTS:default_sel_equal_inputs",
+        "REQ_DEFAULT_EQUAL_INPUTS:default_sel_x_equal_inputs",
+        "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_unequal_inputs",
+        "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_x_unequal_inputs",
+        "REQ_SEL_HIGH:sel_high",
+        "REQ_SEL_HIGH:sel_high_distinct_data",
+        "REQ_SEL_HIGH:sel_high_same_data",
+        "REQ_SEL_LOW:sel_low",
+        "REQ_SEL_LOW:sel_low_distinct_data",
+        "REQ_SEL_LOW:sel_low_same_data"
+      ]
+    }
+  },
+  "fifo4": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "fifo4.v:20",
+        "fifo4.v:24",
+        "fifo4.v:25",
+        "fifo4.v:28",
+        "fifo4.v:33",
+        "fifo4.v:34",
+        "fifo4.v:36",
+        "fifo4.v:37",
+        "fifo4.v:38",
+        "fifo4.v:40"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_asserted",
+        "REQ_EMPTY_FLAG:fifo_is_empty",
+        "REQ_WRITE_OPERATION:write_to_first_slot",
+        "REQ_WRITE_OPERATION:write_when_empty",
+        "REQ_WRITE_OPERATION:write_when_not_full"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "fifo4.v:20",
+        "fifo4.v:24",
+        "fifo4.v:25",
+        "fifo4.v:28",
+        "fifo4.v:33",
+        "fifo4.v:34",
+        "fifo4.v:36",
+        "fifo4.v:37",
+        "fifo4.v:38",
+        "fifo4.v:40"
+      ],
+      "functional_hits": [
+        "REQ_ASYNC_RESET:reset_asserted",
+        "REQ_EMPTY_FLAG:fifo_is_empty",
+        "REQ_WRITE_OPERATION:write_to_first_slot",
+        "REQ_WRITE_OPERATION:write_when_empty",
+        "REQ_WRITE_OPERATION:write_when_not_full"
+      ]
+    }
+  },
+  "idex_stage": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [],
+      "functional_hits": []
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [],
+      "functional_hits": []
+    }
+  },
+  "mix_columns": {
+    "status": "MATCH",
+    "automatic": {
+      "passed": true,
+      "code_hits": [
+        "mix_columns.v:17",
+        "mix_columns.v:23",
+        "mix_columns.v:30",
+        "mix_columns.v:37",
+        "mix_columns.v:38",
+        "mix_columns.v:41",
+        "mix_columns.v:42",
+        "mix_columns.v:43",
+        "mix_columns.v:44"
+      ],
+      "functional_hits": [
+        "REQ_BYTE_EXTRACTION:all_bytes_distinct",
+        "REQ_BYTE_EXTRACTION:byte0_distinct",
+        "REQ_BYTE_EXTRACTION:byte3_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_all_bytes_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_input_nonzero",
+        "REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_zero_input",
+        "REQ_DEC_Y0_Y1:both_inputs_nonzero",
+        "REQ_DEC_Y0_Y1:y0_input_nonzero",
+        "REQ_DEC_Y0_Y1:y1_input_nonzero",
+        "REQ_DEC_Y2:y0_y1_distinct",
+        "REQ_DEC_Y2:y0_y1_same",
+        "REQ_ENC_MIXCOLUMNS:all_bytes_distinct",
+        "REQ_ENC_MIXCOLUMNS:byte0_input_nonzero",
+        "REQ_ENC_MIXCOLUMNS:byte3_input_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p0_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+        "REQ_ENC_SUM_PARTIAL:sum_p3_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+        "REQ_GF_MULT_02:operand_msb_clear",
+        "REQ_GF_MULT_02:operand_msb_set",
+        "REQ_GF_MULT_04:y0_upper_bits_00",
+        "REQ_GF_MULT_04:y0_upper_bits_01",
+        "REQ_GF_MULT_04:y0_upper_bits_10",
+        "REQ_GF_MULT_04:y0_upper_bits_11",
+        "REQ_GF_MULT_04:y1_upper_bits_00",
+        "REQ_GF_MULT_04:y1_upper_bits_01",
+        "REQ_GF_MULT_04:y1_upper_bits_10",
+        "REQ_GF_MULT_04:y1_upper_bits_11"
+      ]
+    },
+    "explicit": {
+      "passed": true,
+      "code_hits": [
+        "mix_columns.v:17",
+        "mix_columns.v:23",
+        "mix_columns.v:30",
+        "mix_columns.v:37",
+        "mix_columns.v:38",
+        "mix_columns.v:41",
+        "mix_columns.v:42",
+        "mix_columns.v:43",
+        "mix_columns.v:44"
+      ],
+      "functional_hits": [
+        "REQ_BYTE_EXTRACTION:all_bytes_distinct",
+        "REQ_BYTE_EXTRACTION:byte0_distinct",
+        "REQ_BYTE_EXTRACTION:byte3_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_all_bytes_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_input_nonzero",
+        "REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct",
+        "REQ_DEC_MIXCOLUMNS:dec_zero_input",
+        "REQ_DEC_Y0_Y1:both_inputs_nonzero",
+        "REQ_DEC_Y0_Y1:y0_input_nonzero",
+        "REQ_DEC_Y0_Y1:y1_input_nonzero",
+        "REQ_DEC_Y2:y0_y1_distinct",
+        "REQ_DEC_Y2:y0_y1_same",
+        "REQ_ENC_MIXCOLUMNS:all_bytes_distinct",
+        "REQ_ENC_MIXCOLUMNS:byte0_input_nonzero",
+        "REQ_ENC_MIXCOLUMNS:byte3_input_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p0_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+        "REQ_ENC_SUM_PARTIAL:sum_p3_nonzero",
+        "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+        "REQ_GF_MULT_02:operand_msb_clear",
+        "REQ_GF_MULT_02:operand_msb_set",
+        "REQ_GF_MULT_04:y0_upper_bits_00",
+        "REQ_GF_MULT_04:y0_upper_bits_01",
+        "REQ_GF_MULT_04:y0_upper_bits_10",
+        "REQ_GF_MULT_04:y0_upper_bits_11",
+        "REQ_GF_MULT_04:y1_upper_bits_00",
+        "REQ_GF_MULT_04:y1_upper_bits_01",
+        "REQ_GF_MULT_04:y1_upper_bits_10",
+        "REQ_GF_MULT_04:y1_upper_bits_11"
+      ]
+    }
+  },
+  "p16c5x_alu": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "P16C5x_ALU.v:100",
+        "P16C5x_ALU.v:101",
+        "P16C5x_ALU.v:105",
+        "P16C5x_ALU.v:110",
+        "P16C5x_ALU.v:114",
+        "P16C5x_ALU.v:119",
+        "P16C5x_ALU.v:120",
+        "P16C5x_ALU.v:121",
+        "P16C5x_ALU.v:126",
+        "P16C5x_ALU.v:30",
+        "P16C5x_ALU.v:34",
+        "P16C5x_ALU.v:35",
+        "P16C5x_ALU.v:36",
+        "P16C5x_ALU.v:43",
+        "P16C5x_ALU.v:44",
+        "P16C5x_ALU.v:53",
+        "P16C5x_ALU.v:54",
+        "P16C5x_ALU.v:65",
+        "P16C5x_ALU.v:66",
+        "P16C5x_ALU.v:75",
+        "P16C5x_ALU.v:76",
+        "P16C5x_ALU.v:77",
+        "P16C5x_ALU.v:83",
+        "P16C5x_ALU.v:86",
+        "P16C5x_ALU.v:96",
+        "P16C5x_ALU.v:98"
+      ],
+      "functional_hits": [
+        "REQ_ALU_ADDITION:carry_in_set",
+        "REQ_ALU_BIT_TEST:no_test",
+        "REQ_ALU_CARRY_FLAG:clock_disabled",
+        "REQ_ALU_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_CARRY_FLAG:reset_active",
+        "REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:reset_active",
+        "REQ_ALU_OPERAND_SELECTION:a_sel_data_input",
+        "REQ_ALU_OPERAND_SELECTION:b_not_inverted",
+        "REQ_ALU_OPERAND_SELECTION:b_sel_zero",
+        "REQ_ALU_OUTPUT_SELECTION:output_addition",
+        "REQ_ALU_OUTPUT_SELECTION:reset_active",
+        "REQ_ALU_W_REGISTER_UPDATE:clock_disabled",
+        "REQ_ALU_W_REGISTER_UPDATE:reset_active",
+        "REQ_ALU_W_REGISTER_UPDATE:write_disabled",
+        "REQ_ALU_ZERO_FLAG:clock_disabled",
+        "REQ_ALU_ZERO_FLAG:psw_write_enabled",
+        "REQ_ALU_ZERO_FLAG:reset_active"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "P16C5x_ALU.v:100",
+        "P16C5x_ALU.v:101",
+        "P16C5x_ALU.v:105",
+        "P16C5x_ALU.v:110",
+        "P16C5x_ALU.v:114",
+        "P16C5x_ALU.v:119",
+        "P16C5x_ALU.v:120",
+        "P16C5x_ALU.v:121",
+        "P16C5x_ALU.v:126",
+        "P16C5x_ALU.v:30",
+        "P16C5x_ALU.v:34",
+        "P16C5x_ALU.v:35",
+        "P16C5x_ALU.v:36",
+        "P16C5x_ALU.v:43",
+        "P16C5x_ALU.v:44",
+        "P16C5x_ALU.v:53",
+        "P16C5x_ALU.v:54",
+        "P16C5x_ALU.v:65",
+        "P16C5x_ALU.v:66",
+        "P16C5x_ALU.v:75",
+        "P16C5x_ALU.v:76",
+        "P16C5x_ALU.v:77",
+        "P16C5x_ALU.v:83",
+        "P16C5x_ALU.v:86",
+        "P16C5x_ALU.v:96",
+        "P16C5x_ALU.v:98"
+      ],
+      "functional_hits": [
+        "REQ_ALU_ADDITION:carry_in_set",
+        "REQ_ALU_BIT_TEST:no_test",
+        "REQ_ALU_CARRY_FLAG:clock_disabled",
+        "REQ_ALU_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_CARRY_FLAG:reset_active",
+        "REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:reset_active",
+        "REQ_ALU_OPERAND_SELECTION:a_sel_data_input",
+        "REQ_ALU_OPERAND_SELECTION:b_not_inverted",
+        "REQ_ALU_OPERAND_SELECTION:b_sel_zero",
+        "REQ_ALU_OUTPUT_SELECTION:output_addition",
+        "REQ_ALU_OUTPUT_SELECTION:reset_active",
+        "REQ_ALU_W_REGISTER_UPDATE:clock_disabled",
+        "REQ_ALU_W_REGISTER_UPDATE:reset_active",
+        "REQ_ALU_W_REGISTER_UPDATE:write_disabled",
+        "REQ_ALU_ZERO_FLAG:clock_disabled",
+        "REQ_ALU_ZERO_FLAG:psw_write_enabled",
+        "REQ_ALU_ZERO_FLAG:reset_active"
+      ]
+    }
+  },
+  "raminfr": {
+    "status": "MATCH",
+    "automatic": {
+      "passed": true,
+      "code_hits": [
+        "raminfr.v:20",
+        "raminfr.v:22"
+      ],
+      "functional_hits": [
+        "REQ_READ_ADDRESS_CHANGE:read_first_clock_high",
+        "REQ_READ_ADDRESS_CHANGE:read_first_clock_low",
+        "REQ_READ_ADDRESS_CHANGE:read_last_clock_high",
+        "REQ_READ_ADDRESS_CHANGE:read_last_clock_low",
+        "REQ_READ_OPERATION:read_first_address",
+        "REQ_READ_OPERATION:read_last_address",
+        "REQ_READ_OPERATION:read_nonzero_data",
+        "REQ_READ_OPERATION:read_zero_data",
+        "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last",
+        "REQ_READ_WRITE_INDEPENDENCE:write_last_read_first",
+        "REQ_WRITE_DISABLED:disabled_nonzero_data",
+        "REQ_WRITE_DISABLED:disabled_zero_data",
+        "REQ_WRITE_OPERATION:write_first_address",
+        "REQ_WRITE_OPERATION:write_last_address",
+        "REQ_WRITE_OPERATION:write_nonzero_data",
+        "REQ_WRITE_OPERATION:write_zero_data"
+      ]
+    },
+    "explicit": {
+      "passed": true,
+      "code_hits": [
+        "raminfr.v:20",
+        "raminfr.v:22"
+      ],
+      "functional_hits": [
+        "REQ_READ_ADDRESS_CHANGE:read_first_clock_high",
+        "REQ_READ_ADDRESS_CHANGE:read_first_clock_low",
+        "REQ_READ_ADDRESS_CHANGE:read_last_clock_high",
+        "REQ_READ_ADDRESS_CHANGE:read_last_clock_low",
+        "REQ_READ_OPERATION:read_first_address",
+        "REQ_READ_OPERATION:read_last_address",
+        "REQ_READ_OPERATION:read_nonzero_data",
+        "REQ_READ_OPERATION:read_zero_data",
+        "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last",
+        "REQ_READ_WRITE_INDEPENDENCE:write_last_read_first",
+        "REQ_WRITE_DISABLED:disabled_nonzero_data",
+        "REQ_WRITE_DISABLED:disabled_zero_data",
+        "REQ_WRITE_OPERATION:write_first_address",
+        "REQ_WRITE_OPERATION:write_last_address",
+        "REQ_WRITE_OPERATION:write_nonzero_data",
+        "REQ_WRITE_OPERATION:write_zero_data"
+      ]
+    }
+  },
+  "rtcdate": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "rtcdate.v:109",
+        "rtcdate.v:112",
+        "rtcdate.v:113",
+        "rtcdate.v:114",
+        "rtcdate.v:16",
+        "rtcdate.v:20",
+        "rtcdate.v:38",
+        "rtcdate.v:40",
+        "rtcdate.v:42",
+        "rtcdate.v:61",
+        "rtcdate.v:78",
+        "rtcdate.v:86"
+      ],
+      "functional_hits": [
+        "REQ_LEAP_YEAR_CALCULATION:century_leap_year",
+        "REQ_LEAP_YEAR_CALCULATION:nonleap_year",
+        "REQ_WISHBONE_READ:ack_asserted",
+        "REQ_WISHBONE_READ:no_stall",
+        "REQ_WISHBONE_READ:read_operation",
+        "REQ_WISHBONE_WRITE:write_day",
+        "REQ_WISHBONE_WRITE:write_month",
+        "REQ_WISHBONE_WRITE:write_year"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "rtcdate.v:109",
+        "rtcdate.v:112",
+        "rtcdate.v:113",
+        "rtcdate.v:114",
+        "rtcdate.v:16",
+        "rtcdate.v:20",
+        "rtcdate.v:38",
+        "rtcdate.v:40",
+        "rtcdate.v:42",
+        "rtcdate.v:61",
+        "rtcdate.v:78",
+        "rtcdate.v:86"
+      ],
+      "functional_hits": [
+        "REQ_LEAP_YEAR_CALCULATION:century_leap_year",
+        "REQ_LEAP_YEAR_CALCULATION:nonleap_year",
+        "REQ_WISHBONE_READ:ack_asserted",
+        "REQ_WISHBONE_READ:no_stall",
+        "REQ_WISHBONE_READ:read_operation",
+        "REQ_WISHBONE_WRITE:write_day",
+        "REQ_WISHBONE_WRITE:write_month",
+        "REQ_WISHBONE_WRITE:write_year"
+      ]
+    }
+  },
+  "ziptimer": {
+    "status": "BOTH_FAILED",
+    "automatic": {
+      "passed": false,
+      "code_hits": [
+        "ziptimer.v:16",
+        "ziptimer.v:22",
+        "ziptimer.v:24",
+        "ziptimer.v:35",
+        "ziptimer.v:36",
+        "ziptimer.v:42",
+        "ziptimer.v:49",
+        "ziptimer.v:51",
+        "ziptimer.v:57",
+        "ziptimer.v:59",
+        "ziptimer.v:61",
+        "ziptimer.v:64",
+        "ziptimer.v:65",
+        "ziptimer.v:68",
+        "ziptimer.v:70"
+      ],
+      "functional_hits": [
+        "REQ_AUTO_RELOAD_CONFIG:reload_disabled_write",
+        "REQ_INTERRUPT_GENERATION:interrupt_asserted",
+        "REQ_RUNNING_CONTROL:start_with_nonzero",
+        "REQ_RUNNING_CONTROL:stop_on_zero_no_reload",
+        "REQ_TIMER_COUNTDOWN:countdown_active",
+        "REQ_TIMER_COUNTDOWN:countdown_suspended_on_int",
+        "REQ_TIMER_RELOAD:no_reload_without_auto",
+        "REQ_TIMER_VALUE_LOAD:load_timer_value",
+        "REQ_WB_ACKNOWLEDGE:ack_cycle_strobe",
+        "REQ_WB_READ_DATA:read_auto_reload_disabled",
+        "REQ_WB_READ_DATA:read_nonzero_timer",
+        "REQ_WB_STALL:stall_deasserted",
+        "REQ_WB_WRITE_DETECTION:wb_write_asserted",
+        "REQ_WB_WRITE_DETECTION:wb_write_deasserted"
+      ]
+    },
+    "explicit": {
+      "passed": false,
+      "code_hits": [
+        "ziptimer.v:16",
+        "ziptimer.v:22",
+        "ziptimer.v:24",
+        "ziptimer.v:35",
+        "ziptimer.v:36",
+        "ziptimer.v:42",
+        "ziptimer.v:49",
+        "ziptimer.v:51",
+        "ziptimer.v:57",
+        "ziptimer.v:59",
+        "ziptimer.v:61",
+        "ziptimer.v:64",
+        "ziptimer.v:65",
+        "ziptimer.v:68",
+        "ziptimer.v:70"
+      ],
+      "functional_hits": [
+        "REQ_AUTO_RELOAD_CONFIG:reload_disabled_write",
+        "REQ_INTERRUPT_GENERATION:interrupt_asserted",
+        "REQ_RUNNING_CONTROL:start_with_nonzero",
+        "REQ_RUNNING_CONTROL:stop_on_zero_no_reload",
+        "REQ_TIMER_COUNTDOWN:countdown_active",
+        "REQ_TIMER_COUNTDOWN:countdown_suspended_on_int",
+        "REQ_TIMER_RELOAD:no_reload_without_auto",
+        "REQ_TIMER_VALUE_LOAD:load_timer_value",
+        "REQ_WB_ACKNOWLEDGE:ack_cycle_strobe",
+        "REQ_WB_READ_DATA:read_auto_reload_disabled",
+        "REQ_WB_READ_DATA:read_nonzero_timer",
+        "REQ_WB_STALL:stall_deasserted",
+        "REQ_WB_WRITE_DETECTION:wb_write_asserted",
+        "REQ_WB_WRITE_DETECTION:wb_write_deasserted"
+      ]
+    }
+  }
+}
