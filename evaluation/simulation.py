@@ -18,12 +18,20 @@ def compile_verilog(
 
     out_bin.unlink(missing_ok=True)
 
+    # Establish a consistent default timescale without
+    # modifying benchmark RTL or generated testbenches.
+    timescale_path = out_bin.with_name(
+        out_bin.name + ".timescale.v"
+    )
+    timescale_path.write_text("`timescale 1ns/1ps\n")
+
     command = [
         "iverilog",
         "-g2012",
         *(args or []),
         "-o",
         str(out_bin),
+        str(timescale_path),
         *(str(source) for source in sources),
     ]
 
