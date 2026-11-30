@@ -43,6 +43,73 @@ def _numbered_rtl(design: Design) -> str:
         blocks.append(f"// File: {p.name}\n{numbered}")
     return "\n\n".join(blocks)
 
+def validate_requirements(
+    design: Design,
+    reqs: list[RequirementGroup],
+) -> None:
+    """Validate requirement structure and RTL line references."""
+
+    errors = []
+    seen_ids = set()
+
+    if not reqs:
+        raise ValueError("No requirement groups generated")
+
+    rtl_files = [
+        REPO_ROOT / path for path in design.golden_rtl
+    ]
+
+    if len(rtl_files) != 1:
+        raise ValueError(
+            "RTL line validation currently requires "
+            "a single RTL file"
+        )
+
+    rtl_lines = rtl_files[0].read_text().splitlines()
+    total_lines = len(rtl_lines)
+
+    for req in reqs:
+        if not re.fullmatch(r"REQ_[A-Z0-9_]+", req.id):
+            errors.append(f"Invalid requirement ID: {req.id}")
+
+        if req.id in seen_ids:
+            errors.append(f"Duplicate requirement ID: {req.id}")
+
+        seen_ids.add(req.id)
+
+        if not req.description.strip():
+            errors.append(f"{req.id}: Empty description")
+
+        if not req.rtl_lines:
+            errors.append(f"{req.id}: No RTL line references")
+
+        for line in req.rtl_lines:
+            if not 1 <= line <= total_lines:
+                errors.append(
+                    f"{req.id}: RTL line {line} out of range "
+                    f"(1-{total_lines})"
+                )
+
+        if not req.coverpoints:
+            errors.append(f"{req.id}: No functional coverpoints")
+
+        for name, expression in req.coverpoints.items():
+            if not re.fullmatch(r"[a-z][a-z0-9_]*", name):
+                errors.append(
+                    f"{req.id}: Invalid coverpoint name {name}"
+                )
+
+            if not expression.strip():
+                errors.append(
+                    f"{req.id}: Empty coverpoint {name}"
+                )
+
+    if errors:
+        raise ValueError(
+            "Requirement validation failed:\n"
+            + "\n".join(errors)
+        )
+
 
 def decompose_design_requirements(
     design: Design,
@@ -62,8 +129,17 @@ def decompose_design_requirements(
     llm_call = llm_fn(model, prompt, seed=0)
     matches = YAML_BLOCK_RE.findall(llm_call.response)
     yaml_text = matches[-1] if matches else llm_call.response
-    parsed = yaml.safe_load(yaml_text) or {}
-    raw_reqs = parsed.get("requirements", parsed if isinstance(parsed, list) else [])
+    parsed = yaml.safe_load(yaml_text)
+
+    if isinstance(parsed, dict):
+        raw_reqs = parsed.get("requirements")
+    elif isinstance(parsed, list):
+        raw_reqs = parsed
+    else:
+        raise ValueError("Invalid requirement decomposition format")
+
+    if not isinstance(raw_reqs, list) or not raw_reqs:
+        raise ValueError("Requirement decomposition is empty or invalid")
 
     reqs = [
         RequirementGroup(
@@ -74,6 +150,8 @@ def decompose_design_requirements(
         )
         for r in raw_reqs
     ]
+
+    validate_requirements(design, reqs)
 
     if out_path is None:
         out_path = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"

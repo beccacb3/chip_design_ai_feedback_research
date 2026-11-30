@@ -110,13 +110,10 @@ _STMT_RE = re.compile(
 _ASSIGN_RE = re.compile(r"^\s*assign\s+([A-Za-z_]\w*(?:\[[^\]]*\])?)\s*=\s*([^;]+);")
 
 
-def _run_instrumented_probes(
+def _prepare_probes(
     design: Design,
-    tb_path: Path,
     work_dir: Path,
-    sim: SimulationConfig,
-    timeout_s: int,
-) -> tuple[bool, set[str], set[str], dict[str, str], str]:
+) -> tuple[list[Path], dict[str, str]]:
     """Instrument golden/rtl/ with line probes (`__COV__:<file>:<line>`) and
     requirement functional coverpoint probes (`__FCOV__:<req_id>:<cp_name>`).
 
@@ -190,12 +187,21 @@ def _run_instrumented_probes(
         dst.write_text("\n".join(final_lines) + "\n")
         inst_sources.append(dst)
 
+    return inst_sources, line_probes
+
+
+def _run_instrumented_probes(design, tb_path, work_dir, sim, timeout_s):
+    inst_sources, line_probes = _prepare_probes(design, work_dir)
+    expected = {ln for req in design.requirements for ln in req.rtl_lines}
+    mapped = {int(tag.rsplit(":", 1)[1]) for tag in line_probes}
+    if expected - mapped:
+        return False, set(), set(), line_probes, f"Unsupported RTL lines: {sorted(expected - mapped)}"
     cov_bin = work_dir / "probe.out"
     ok, diag = compile_verilog([*inst_sources, Path(tb_path)], cov_bin, args=sim.args)
     if not ok:
         return False, set(), set(), line_probes, diag
 
-    _, stdout, stderr = run_simulation(cov_bin, timeout_s=timeout_s)
+    sim_ok, stdout, stderr = run_simulation(cov_bin, timeout_s=timeout_s)
     combined = stdout + "\n" + stderr
     hit_cov = {
         ln.split("__COV__:", 1)[1].strip()
@@ -207,7 +213,7 @@ def _run_instrumented_probes(
         for ln in combined.splitlines()
         if "__FCOV__:" in ln
     }
-    return True, hit_cov, hit_fcov, line_probes, combined
+    return sim_ok, hit_cov, hit_fcov, line_probes, combined
 
 
 # --------------------------------------------------------------------- 3. E2: requirement_groups (§2.3 E2 & §4.1.6)
@@ -226,7 +232,6 @@ def check_requirement_groups(
     timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
 
     sim_log = (iter_dir / "sim.log").read_text() if (iter_dir / "sim.log").exists() else ""
-    tb_text = Path(tb_path).read_text() if Path(tb_path).exists() else ""
 
     ok, hit_cov, hit_fcov, _, _ = _run_instrumented_probes(
         design, tb_path, iter_dir / "probe_work", sim, timeout_s
@@ -235,7 +240,7 @@ def check_requirement_groups(
         return CheckResult(
             name="requirement_groups",
             passed=False,
-            summary="Requirement group check could not run because compilation failed.",
+            summary="Requirement group probe compilation, mapping, or simulation failed.",
         )
 
     hit_line_nums = {int(t.rsplit(":", 1)[1]) for t in hit_cov if ":" in t}
@@ -252,7 +257,7 @@ def check_requirement_groups(
 
     for req in design.requirements:
         # A requirement group is exercised if tagged in TB/log, or if its coverpoints/lines fired
-        tagged = (req.id in tb_text) or (req.id in sim_log)
+        tagged = f"[{req.id}]" in sim_log
         fcov_hits = [cp for cp in req.coverpoints if f"{req.id}:{cp}" in hit_fcov]
         line_hits = [ln for ln in req.rtl_lines if ln in hit_line_nums]
         exercised = tagged or bool(fcov_hits) or (
@@ -280,8 +285,8 @@ def check_requirement_groups(
         )
 
     total = len(design.requirements)
-    score = (exercised_count / total) if total > 0 else 1.0
-    passed = passing_count == total
+    score = (exercised_count / total) if total > 0 else 0.0
+    passed = total > 0 and passing_count == total
 
     report_data = {
         "total_groups": total,
@@ -327,12 +332,12 @@ def check_req_code_coverage(
         return CheckResult(
             name="req_code_coverage",
             passed=False,
-            summary=f"Code coverage compilation failed:\n{diag.strip()}",
+            summary=f"Code coverage probe failed:\n{diag.strip()}",
         )
 
     total = len(line_probes)
     covered = len(hit_cov & set(line_probes))
-    score = (covered / total) if total > 0 else 1.0
+    score = (covered / total) if total > 0 else 0.0
     uncovered = [desc for tag, desc in line_probes.items() if tag not in hit_cov]
 
     hit_line_nums = {int(t.rsplit(":", 1)[1]) for t in hit_cov if ":" in t}
@@ -342,7 +347,7 @@ def check_req_code_coverage(
         r_total = len(req.rtl_lines)
         r_hit = [ln for ln in req.rtl_lines if ln in hit_line_nums]
         r_missed = [ln for ln in req.rtl_lines if ln not in hit_line_nums]
-        r_score = (len(r_hit) / r_total) if r_total > 0 else 1.0
+        r_score = (len(r_hit) / r_total) if r_total > 0 else 0.0
         per_group[req.id] = {
             "rtl_lines": req.rtl_lines,
             "covered_lines": r_hit,
@@ -354,7 +359,7 @@ def check_req_code_coverage(
             + (f" -- uncovered RTL lines: {r_missed}" if r_missed else "")
         )
 
-    passed = score >= min_cov and all(
+    passed = total > 0 and score >= min_cov and all(
         g["coverage_score"] >= min_cov for g in per_group.values()
     )
     report_data = {
@@ -408,7 +413,7 @@ def check_req_functional_coverage(
         return CheckResult(
             name="req_functional_coverage",
             passed=False,
-            summary=f"Functional coverage compilation failed:\n{diag.strip()}",
+            summary=f"Functional coverage probe failed:\n{diag.strip()}",
         )
 
     all_cps = [
@@ -419,7 +424,7 @@ def check_req_functional_coverage(
     hit_list = [cp for cp in all_cps if cp in hit_fcov]
     missed_list = [cp for cp in all_cps if cp not in hit_fcov]
     total = len(all_cps)
-    score = (len(hit_list) / total) if total > 0 else 1.0
+    score = (len(hit_list) / total) if total > 0 else 0.0
 
     per_group = {}
     group_lines = []
@@ -427,7 +432,7 @@ def check_req_functional_coverage(
         g_total = len(req.coverpoints)
         g_hit = [cp for cp in req.coverpoints if f"{req.id}:{cp}" in hit_fcov]
         g_missed = [cp for cp in req.coverpoints if f"{req.id}:{cp}" not in hit_fcov]
-        g_score = (len(g_hit) / g_total) if g_total > 0 else 1.0
+        g_score = (len(g_hit) / g_total) if g_total > 0 else 0.0
         per_group[req.id] = {
             "description": req.description,
             "hit_coverpoints": g_hit,
@@ -439,7 +444,7 @@ def check_req_functional_coverage(
             + (f" -- missed scenarios: {g_missed}" if g_missed else "")
         )
 
-    passed = score >= min_fcov
+    passed = total > 0 and score >= min_fcov
     report_data = {
         "total_coverpoints": total,
         "hit_coverpoints_count": len(hit_list),
