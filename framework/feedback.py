@@ -324,13 +324,74 @@ def format_requirement_groups(design: Design) -> str:
     return "\n".join(lines)
 
 
+
+def _dut_interface_context(design):
+    """Extract module interfaces without internal subroutine ports."""
+    import re
+
+    declarations = []
+
+    for source in design.golden_rtl:
+        rtl = (REPO_ROOT / source).read_text()
+
+        rtl = re.sub(r"/\*.*?\*/", "", rtl, flags=re.S)
+        rtl = re.sub(r"//[^\n]*", "", rtl)
+
+        for module in re.finditer(
+            r"\bmodule\s+[^;]+;", rtl, flags=re.S
+        ):
+            header = module.group(0)
+            end = rtl.find("endmodule", module.end())
+            body = rtl[
+                module.end():end if end >= 0 else len(rtl)
+            ]
+
+            # Exclude internal function and task declarations.
+            body = re.sub(
+                r"\bfunction\b.*?\bendfunction\b",
+                "",
+                body,
+                flags=re.S,
+            )
+            body = re.sub(
+                r"\btask\b.*?\bendtask\b",
+                "",
+                body,
+                flags=re.S,
+            )
+
+            extra = re.findall(
+                r"(?m)^[ \t]*(?:input|output|inout|parameter)"
+                r"\b[^;]*;",
+                body,
+            )
+
+            declarations.append(
+                "\n".join([header] + extra)
+            )
+
+    if not declarations:
+        raise ValueError(
+            f"No DUT declarations found for {design.name}"
+        )
+
+    return (
+        "\n\n## Actual DUT interface\n"
+        "These declarations are extracted from the original RTL. "
+        "Use them only for interface compatibility. "
+        "The specification remains the source of expected behavior. "
+        "Do not redefine or include the DUT implementation.\n\n"
+        + "\n\n".join(declarations)
+    )
+
+
 def build_generate_prompt(design: Design, cfg: FeedbackConfig) -> str:
     """Fill `generate_prompt` with `{top_module}` and `{spec}` (plus requirement groups in E2-E4)."""
     template = (REPO_ROOT / cfg.generate_prompt).read_text()
     spec_text = (REPO_ROOT / design.spec_path).read_text().strip()
     if cfg.decompose_requirements:
         spec_text += format_requirement_groups(design)
-    return template.format(top_module=design.top_module, spec=spec_text)
+    return (template.format(top_module=design.top_module, spec=spec_text)) + _dut_interface_context(design)
 
 
 def build_repair_prompts(

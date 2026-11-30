@@ -104,10 +104,29 @@ def check_simulate(
 # --------------------------------------------------------------------- shared probe runner
 
 
+
+# Assignment targets may include nested array indexing.
+_LHS = r"[A-Za-z_]\w*(?:\s*\[(?:[^\[\]]|\[[^\[\]]*\])+\])*"
+
+_PROC_LHS = (r"(?:" + _LHS + r"|\{\s*" + _LHS + r"(?:\s*,\s*" + _LHS + r")+\s*\})")
+
 _STMT_RE = re.compile(
-    r"^(\s*)(?:(else\s+if\s*\([^)]*\)|if\s*\([^)]*\)|else)\s+)?([A-Za-z_]\w*(?:\[[^\]]*\])?\s*<=?\s*[^;]+;)\s*(//.*)?$"
+    r"^(\s*)"
+    r"(?:(else\s+if\s*\([^)]*\)|if\s*\([^)]*\)|else|"
+    r"default\s*:|(?:[\w'?]+(?:\s*\[[^\[\]\n]+\])*)(?:\s*,\s*[\w'?]+(?:\s*\[[^\[\]\n]+\])*)*\s*:)\s*)?"
+    r"(" + _PROC_LHS + r"\s*(?:<=|=(?!=))\s*[^;]+;)"
+    r"\s*(//.*)?$"
 )
-_ASSIGN_RE = re.compile(r"^\s*assign\s+([A-Za-z_]\w*(?:\[[^\]]*\])?)\s*=\s*([^;]+);")
+
+_ASSIGN_RE = re.compile(
+    r"^\s*assign\s+(" + _LHS + r")\s*="
+)
+
+_WIRE_ASSIGN_RE = re.compile(
+    r"^\s*wire\s+(?:signed\s+)?"
+    r"(?:\[[^\]]+\]\s*)?"
+    r"([A-Za-z_]\w*)\s*="
+)
 
 
 def _prepare_probes(
@@ -130,17 +149,86 @@ def _prepare_probes(
         out_lines = []
         end_monitors = []
         in_always = False
+        in_function = False
+        generate_depth = 0
+        generate_vars = set()
+        in_specify = False
+        in_parameter_decl = False
+        formal_depth = 0
 
         for lineno, line in enumerate(rtl_path.read_text().splitlines(), start=1):
             stripped = line.strip()
+
+            # Preserve formal-only regions without adding probes.
+            if formal_depth:
+                if re.match(r"^`(?:ifdef|ifndef)\b", stripped):
+                    formal_depth += 1
+                elif re.match(r"^`endif\b", stripped):
+                    formal_depth -= 1
+                out_lines.append(line)
+                continue
+
+            if re.match(r"^`ifdef\s+FORMAL\b", stripped):
+                formal_depth = 1
+                out_lines.append(line)
+                continue
+
+            # Timing declarations are not procedural statements.
+            if re.match(r"^specify\b", stripped):
+                in_specify = True
+
+            if in_specify:
+                out_lines.append(line)
+                if re.search(r"\bendspecify\b", stripped):
+                    in_specify = False
+                continue
+
+            # Preserve multiline parameter declarations.
+            if re.match(r"^(?:parameter|localparam|specparam)\b", stripped):
+                in_parameter_decl = True
+
+            if in_parameter_decl:
+                out_lines.append(line)
+                if ";" in stripped or stripped.endswith(")"):
+                    in_parameter_decl = False
+                elif stripped.endswith(",") and not in_always:
+                    in_parameter_decl = False
+                continue
+
+            if re.match(r"^generate\b", stripped):
+                generate_depth += 1
+
+            if generate_depth:
+                genvar_match = re.match(
+                    r"^genvar\s+(.+?);", stripped
+                )
+                if genvar_match:
+                    generate_vars.update(
+                        re.findall(r"[A-Za-z_]\w*", genvar_match.group(1))
+                    )
+
+            if re.search(r"\bendgenerate\b", stripped):
+                generate_depth = max(0, generate_depth - 1)
+                if generate_depth == 0:
+                    generate_vars.clear()
+
             if stripped.startswith("always"):
                 in_always = True
             elif stripped.startswith("endmodule"):
                 in_always = False
+                in_function = False
+
+            if re.match(r"^function\b", stripped):
+                in_function = True
+            elif re.match(r"^endfunction\b", stripped):
+                in_function = False
 
             tag = f"{rtl_path.name}:{lineno}"
-            m_assign = _ASSIGN_RE.match(line)
-            m_stmt = _STMT_RE.match(line) if (in_always and not m_assign) else None
+            m_assign = (
+                _ASSIGN_RE.match(line)
+                or _WIRE_ASSIGN_RE.match(line)
+            )
+            m_stmt = _STMT_RE.match(line) if ((in_always or in_function) and not m_assign) else None
 
             if (
                 m_stmt
@@ -162,9 +250,19 @@ def _prepare_probes(
                 lhs = m_assign.group(1)
                 line_probes[tag] = f"{rtl_path.name}:{lineno}: {stripped}"
                 out_lines.append(line)
-                end_monitors.append(
-                    f'always @({lhs}) if ({lhs} !== 1\'bx) $display("__COV__:{tag}");'
+                monitor = (
+                    f'always @({lhs}) if ({lhs} !== 1\'bx) '
+                    f'$display("__COV__:{tag}");'
                 )
+
+                lhs_identifiers = set(
+                    re.findall(r"[A-Za-z_]\w*", lhs)
+                )
+
+                if generate_depth and lhs_identifiers & generate_vars:
+                    out_lines.append(monitor)
+                else:
+                    end_monitors.append(monitor)
             else:
                 out_lines.append(line)
 
@@ -271,6 +369,11 @@ def check_requirement_groups(
         return CheckResult(
             name="requirement_groups",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "req_group_coverage_score": None,
+            },
             summary="Requirement group probe compilation, mapping, or simulation failed.",
         )
 
@@ -320,10 +423,11 @@ def check_requirement_groups(
     passed = total > 0 and passing_count == total
 
     report_data = {
+        "available": total > 0,
         "total_groups": total,
         "exercised_groups": exercised_count,
         "passing_groups": passing_count,
-        "req_group_coverage_score": round(score, 4),
+        "req_group_coverage_score": round(score, 4) if total > 0 else None,
         "groups": groups_report,
     }
     (iter_dir / "requirement_groups.json").write_text(json.dumps(report_data, indent=2) + "\n")
@@ -363,6 +467,11 @@ def check_req_code_coverage(
         return CheckResult(
             name="req_code_coverage",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "coverage_score": None,
+            },
             summary=f"Code coverage probe failed:\n{diag.strip()}",
         )
 
@@ -394,9 +503,10 @@ def check_req_code_coverage(
         g["coverage_score"] >= min_cov for g in per_group.values()
     )
     report_data = {
+        "available": total > 0,
         "total_points": total,
         "covered_points": covered,
-        "coverage_score": round(score, 4),
+        "coverage_score": round(score, 4) if total > 0 else None,
         "uncovered_lines": uncovered,
         "per_requirement_group": per_group,
     }
@@ -444,6 +554,11 @@ def check_req_functional_coverage(
         return CheckResult(
             name="req_functional_coverage",
             passed=False,
+            details={
+                "available": False,
+                "reason": "probe_failed",
+                "functional_coverage_score": None,
+            },
             summary=f"Functional coverage probe failed:\n{diag.strip()}",
         )
 
@@ -477,9 +592,10 @@ def check_req_functional_coverage(
 
     passed = total > 0 and score >= min_fcov
     report_data = {
+        "available": total > 0,
         "total_coverpoints": total,
         "hit_coverpoints_count": len(hit_list),
-        "functional_coverage_score": round(score, 4),
+        "functional_coverage_score": round(score, 4) if total > 0 else None,
         "hit_coverpoints": hit_list,
         "missed_coverpoints": missed_list,
         "per_requirement_group": per_group,
@@ -520,7 +636,9 @@ def check_mutations(
     sim: SimulationConfig,
     cfg: TestingConfig,
 ) -> CheckResult:
-    """§4.1.2: Run tb_path against each file in golden/mutants/ and write mutations.json."""
+    """Evaluate mutants using explicit functional failure evidence."""
+    from evaluation.failure_detection import is_functional_failure
+
     iter_dir = Path(iter_dir)
     iter_dir.mkdir(parents=True, exist_ok=True)
     mutants_dir = iter_dir / "mutants_work"
@@ -529,58 +647,126 @@ def check_mutations(
     timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
     min_kill_rate = float(cfg.options.get("min_kill_rate", 1.0))
 
-    if not design.golden_mutants:
-        report_data = {
-            "available": False, "reason": "no_mutants_available",
-            "mutants_total": 0, "mutants_killed": 0,
-            "mutation_score": None, "killed_list": [], "survived_list": [],
-        }
-        (iter_dir / "mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
-        return CheckResult("mutations", False, "Mutation testing unavailable: no mutants present.", report_data)
+    killed = []
+    survived = []
+    invalid = []
+    inconclusive = []
 
-    killed, survived = [], []
+    def finish(reason=None):
+        total = len(design.golden_mutants)
+        available = (
+            total > 0
+            and reason is None
+            and not invalid
+            and not inconclusive
+        )
+
+        score = len(killed) / total if available else None
+
+        report_data = {
+            "available": available,
+            "reason": reason,
+            "mutants_total": total,
+            "mutants_killed": len(killed),
+            "mutants_survived": len(survived),
+            "mutants_invalid": len(invalid),
+            "mutants_inconclusive": len(inconclusive),
+            "mutation_score": (
+                round(score, 4) if score is not None else None
+            ),
+            "killed_list": killed,
+            "survived_list": survived,
+            "invalid_list": invalid,
+            "inconclusive_list": inconclusive,
+        }
+
+        (iter_dir / "mutations.json").write_text(
+            json.dumps(report_data, indent=2) + "\n"
+        )
+
+        summary = (
+            f"Killed {len(killed)}/{total} mutants ({score:.0%})."
+            if available
+            else f"Mutation score unavailable: {reason}."
+        )
+
+        return CheckResult(
+            name="mutations",
+            passed=available and score >= min_kill_rate,
+            summary=summary,
+            details=report_data,
+        )
+
+    if not design.golden_mutants:
+        return finish("no_mutants_available")
+
+    # Require the same testbench to accept the golden RTL first.
+    golden_bin = mutants_dir / "golden.out"
+
+    golden_ok, diagnostics = compile_verilog(
+        [*_rtl_paths(design), Path(tb_path)],
+        golden_bin,
+        args=sim.args,
+    )
+
+    (mutants_dir / "golden_compile.log").write_text(diagnostics)
+
+    if not golden_ok:
+        return finish("golden_compile_failed")
+
+    golden_passed, stdout, stderr = run_simulation(
+        golden_bin, timeout_s=timeout_s
+    )
+
+    (mutants_dir / "golden_sim.log").write_text(
+        stdout + "\n" + stderr
+    )
+
+    if not golden_passed:
+        return finish("golden_simulation_failed")
+
     for rel_mutant in design.golden_mutants:
         mutant_path = REPO_ROOT / rel_mutant
         name = mutant_path.name
         out_bin = mutants_dir / f"{mutant_path.stem}.out"
-        sources = [*_sources_for_mutant(design, mutant_path), Path(tb_path)]
 
-        ok, _ = compile_verilog(sources, out_bin, args=sim.args)
+        sources = [
+            *_sources_for_mutant(design, mutant_path),
+            Path(tb_path),
+        ]
+
+        ok, diagnostics = compile_verilog(
+            sources, out_bin, args=sim.args
+        )
+
+        (mutants_dir / f"{name}.compile.log").write_text(
+            diagnostics
+        )
+
         if not ok:
-            survived.append(name)
+            invalid.append(name)
             continue
 
-        sim_passed, _, _ = run_simulation(out_bin, timeout_s=timeout_s)
-        # A mutant is killed when the testbench detects the bug (simulation fails).
-        if not sim_passed:
+        sim_passed, stdout, stderr = run_simulation(
+            out_bin, timeout_s=timeout_s
+        )
+
+        combined = stdout + "\n" + stderr
+
+        (mutants_dir / f"{name}.sim.log").write_text(
+            combined
+        )
+
+        if sim_passed:
+            survived.append(name)
+        elif is_functional_failure(combined):
             killed.append(name)
         else:
-            survived.append(name)
+            inconclusive.append(name)
 
-    total = len(design.golden_mutants)
-    score = len(killed) / total
-    passed = score >= min_kill_rate
-
-    report_data = {
-        "available": True,
-        "mutants_total": total,
-        "mutants_killed": len(killed),
-        "mutation_score": round(score, 4),
-        "killed_list": killed,
-        "survived_list": survived,
-    }
-    (iter_dir / "mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
-
-    if passed:
-        summary = f"Killed {len(killed)}/{total} mutants ({score:.0%})."
-    else:
-        summary = (
-            f"Killed {len(killed)}/{total} mutants ({score:.0%}, target {min_kill_rate:.0%}). "
-            f"Survived mutants: {', '.join(survived)}."
-        )
-    return CheckResult(
-        name="mutations",
-        passed=passed,
-        summary=summary,
-        details=report_data,
+    reason = (
+        "invalid_or_inconclusive_mutants"
+        if invalid or inconclusive else None
     )
+
+    return finish(reason)

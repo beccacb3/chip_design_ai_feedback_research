@@ -100,9 +100,23 @@ def run_final_evaluations(
         if metric in ("compile", "simulate"):
             continue
         if metric in TESTBENCH_CHECKS:
-            res = TESTBENCH_CHECKS[metric](
-                design, final_tb, final_dir, sim, TestingConfig(name=metric)
-            )
+            if not (
+                by_name["compile"].passed
+                and by_name["simulate"].passed
+            ):
+                res = CheckResult(
+                    name=metric,
+                    passed=False,
+                    summary="Evaluation unavailable: golden RTL acceptance failed.",
+                    details={
+                        "available": False,
+                        "reason": "golden_rtl_rejected",
+                    },
+                )
+            else:
+                res = TESTBENCH_CHECKS[metric](
+                    design, final_tb, final_dir, sim, TestingConfig(name=metric)
+                )
             by_name[metric] = res
             by_name[res.name] = res
             ordered_checks.append(res)
@@ -120,31 +134,44 @@ def run_final_evaluations(
 
     compiles = by_name["compile"].passed
     golden_rtl_passed = compiles and by_name["simulate"].passed
-    fp = bool(compiles and not golden_rtl_passed)
+
+    acceptance = by_name.get("golden_rtl_acceptance")
+    if acceptance is None:
+        acceptance = FINAL_ONLY_EVALS["golden_rtl_acceptance"](
+            design, design_run, design_run_dir, sim, by_name
+        )
+
+    fp = acceptance.details.get("false_positive")
+
+    def valid_coverage(result, key):
+        if not golden_rtl_passed or result is None:
+            return None
+        if result.details.get("available") is False:
+            return None
+        value = result.details.get(key)
+        return float(value) if value is not None else None
 
     cov_res = by_name.get("req_code_coverage") or by_name.get("code_coverage")
-    cov_score = float(cov_res.details.get("coverage_score", 0.0)) if (cov_res and compiles) else 0.0
+    cov_score = valid_coverage(cov_res, "coverage_score")
 
     req_res = by_name.get("requirement_groups") or by_name.get("requirement_group_coverage")
-    req_score = float(req_res.details.get("req_group_coverage_score", 0.0)) if (req_res and compiles) else 0.0
+    req_score = valid_coverage(req_res, "req_group_coverage_score")
 
     fcov_res = by_name.get("req_functional_coverage") or by_name.get("functional_coverage")
-    fcov_score = float(fcov_res.details.get("functional_coverage_score", 0.0)) if (fcov_res and compiles) else 0.0
+    fcov_score = valid_coverage(fcov_res, "functional_coverage_score")
 
-    # A testbench that fails on the valid golden RTL (Eval1) cannot validly kill mutants (Eval2)
     mut_res = by_name.get("mutations") or by_name.get("mutation_testing")
     mut_details = mut_res.details if (mut_res and golden_rtl_passed) else {}
 
-    gtb_res = by_name.get("golden_tb_comparison")
-    gtb_details = gtb_res.details if gtb_res else {}
-    gtb_available = bool(gtb_details.get("available", False))
-    # Keep a zero score for a rejected golden RTL when mutants exist;
-    # missing or unrequested mutation testing is not a measured zero.
     mutation_score = (
-        None if not design.golden_mutants or mut_res is None
-        else 0.0 if not golden_rtl_passed
-        else mut_details.get("mutation_score")
+        mut_details.get("mutation_score")
+        if design.golden_mutants and golden_rtl_passed
+        else None
     )
+
+    gtb_res = by_name.get("golden_tb_comparison")
+    gtb_details = gtb_res.details if gtb_res and golden_rtl_passed else {}
+    gtb_available = bool(gtb_details.get("available", False))
 
     eval_result = EvalResult(
         design=design.name,

@@ -22,8 +22,8 @@ from framework.models import LLMCall, ModelConfig
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 CODE_BLOCK_RE = re.compile(
-    r"```(?:systemverilog|verilog|sv|v)?\s*\n(.*?)```",
-    re.DOTALL | re.IGNORECASE,
+    r"^[ \t]*```(?:systemverilog|verilog|sv|v)?(?:[ \t]+[^\r\n]*)?[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$",
+    re.DOTALL | re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -95,6 +95,8 @@ MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
     "google/gemini-2.5-flash-lite": (0.10, 0.40),
     "google/gemini-2.5-flash": (0.15, 0.60),
     "google/gemini-2.5-pro": (1.25, 5.00),
+    "deepseek/deepseek-v4-flash-0731": (0.0456, 0.27),
+    "deepseek/deepseek-chat": (0.14, 0.28),
     "openai/gpt-4o-2024-08-06": (2.50, 10.00),
     "openai/gpt-4o": (2.50, 10.00),
     "openai/gpt-4o-mini": (0.15, 0.60),
@@ -137,6 +139,11 @@ def call_llm(
         "temperature": model.temperature,
         "max_tokens": model.max_tokens,
     }
+    if model.model_id == "google/gemini-2.5-flash-lite":
+        payload["reasoning"] = {"max_tokens": 0}
+    elif model.model_id == "deepseek/deepseek-v4-flash-0731":
+        payload["reasoning"] = {"enabled": False}
+
     if seed is not None:
         payload["seed"] = seed
 
@@ -215,6 +222,13 @@ def call_llm(
             "generation_id": body.get("id"),
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
+            "reasoning_tokens": (
+                usage.get("completion_tokens_details") or {}
+            ).get("reasoning_tokens"),
+            "response_chars": len(
+                (choice.get("message") or {}).get("content") or ""
+            ),
+            "requested_reasoning": payload.get("reasoning"),
             "cost_usd": cost,
             "finish_reason": choice.get("finish_reason"),
         }) + "\n")

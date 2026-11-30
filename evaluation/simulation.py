@@ -20,12 +20,18 @@ def compile_verilog(
 
     comp_cwd = Path(cwd).resolve() if cwd is not None else None
 
+    # Establish a consistent default timescale without
+    # modifying benchmark RTL or generated testbenches.
+    timescale_path = out_bin.with_name(out_bin.name + ".timescale.v")
+    timescale_path.write_text("`timescale 1ns/1ps\n")
+
     command = [
         "iverilog",
         "-g2012",
         *(args or []),
         "-o",
         str(out_bin),
+        str(timescale_path),
         *(str(Path(source).resolve()) for source in sources),
     ]
 
@@ -58,7 +64,7 @@ def run_simulation(
 
     try:
         result = subprocess.run(
-            ["vvp", str(sim_bin)],
+            ["vvp", "-N", str(sim_bin)],
             capture_output=True,
             text=True,
             timeout=timeout_s,

@@ -67,6 +67,30 @@ def collect_provenance(timestamp: str) -> Provenance:
     )
 
 
+
+def _call_with_truncation_retry(llm_fn, model, messages, *, seed):
+    """Retry a length-truncated response once.
+
+    Each request passes through the original API safeguards.
+    Other exceptions propagate without retry.
+    """
+    for attempt in range(2):
+        try:
+            return llm_fn(model, list(messages), seed=seed)
+        except RuntimeError as exc:
+            if (
+                str(exc) != "Incomplete model response: length"
+                or attempt == 1
+            ):
+                raise
+
+            print(
+                "[API] Truncated response; retrying once "
+                "with identical request settings.",
+                flush=True,
+            )
+
+
 def _call_repair(
     config: ExperimentConfig,
     current_tb_code: str,
@@ -79,21 +103,27 @@ def _call_repair(
     rc_prompt, fix_prompt = build_repair_prompts(
         current_tb_code, feedback_text, config.feedback
     )
-    active_msgs = list(history) if config.feedback.history == "full" else []
+    # Preserve the original specification and generation instructions,
+    # but do not resend previous testbench versions and repair responses.
+    active_msgs = [
+        dict(history[0])
+    ] if history else []
     calls: list[LLMCall] = []
 
     if rc_prompt:
         active_msgs.append({"role": "user", "content": rc_prompt})
-        rc_call = llm_fn(config.model, list(active_msgs), seed=seed)
+        rc_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
         calls.append(rc_call)
         active_msgs.append({"role": "assistant", "content": rc_call.response})
 
     active_msgs.append({"role": "user", "content": fix_prompt})
-    fix_call = llm_fn(config.model, list(active_msgs), seed=seed)
+    fix_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
     calls.append(fix_call)
     active_msgs.append({"role": "assistant", "content": fix_call.response})
 
-    new_history = active_msgs if config.feedback.history == "full" else history
+    # Historical calls are recorded separately in iteration artifacts.
+    # Keep only the original generation prompt for future repairs.
+    new_history = history[:1]
     return extract_code_block(fix_call.response), calls, new_history
 
 
@@ -116,8 +146,12 @@ def run_design(
     iterations: list[Iteration] = []
     history: list[dict[str, str]] = []
     current_tb_code = ""
+    max_repairs = 4
+    repairs_used = 0
 
     for idx in range(config.max_iterations):
+        if idx > 0 and repairs_used >= max_repairs:
+            break
         iter_dir = iters_root / f"iter_{idx}"
         iter_dir.mkdir(parents=True, exist_ok=True)
         llm_calls: list[LLMCall] = []
@@ -129,7 +163,7 @@ def run_design(
         if idx == 0:
             gen_prompt = build_generate_prompt(design, config.feedback)
             history.append({"role": "user", "content": gen_prompt})
-            call_rec = llm_fn(config.model, list(history), seed=seed)
+            call_rec = _call_with_truncation_retry(llm_fn, config.model, list(history), seed=seed)
             llm_calls.append(call_rec)
             history.append({"role": "assistant", "content": call_rec.response})
             current_tb_code = extract_code_block(call_rec.response)
@@ -152,6 +186,7 @@ def run_design(
                 config, current_tb_code, feedback_text, history, seed, llm_fn
             )
             llm_calls.extend(new_calls)
+            repairs_used += 1
 
             tb_path = iter_dir / "testbench.sv"
             tb_path.write_text(current_tb_code)
@@ -169,24 +204,66 @@ def run_design(
             tb_path = iter_dir / "testbench.sv"
 
             # If the previous iteration failed to compile, repair compilation first
-            if "compile" in by_name and not by_name["compile"].passed:
-                comp_fb = format_feedback(
-                    [by_name["compile"]], config.feedback, iter_dir=iter_dir / "compile_fix"
+            # Resolve basic testbench validity before coverage repairs.
+            while repairs_used < max_repairs:
+                by_name = {c.name: c for c in prev_checks}
+                failed = next(
+                    (
+                        by_name[name]
+                        for name in ("compile", "simulate")
+                        if name in by_name and not by_name[name].passed
+                    ),
+                    None,
                 )
+
+                if failed is None:
+                    break
+
+                repair_dir = iter_dir / f"validity_fix_{repairs_used}"
+                repair_dir.mkdir(parents=True, exist_ok=True)
+
+                feedback_text = format_feedback(
+                    [failed],
+                    config.feedback,
+                    iter_dir=repair_dir,
+                )
+
                 current_tb_code, new_calls, history = _call_repair(
-                    config, current_tb_code, comp_fb, history, seed, llm_fn
+                    config,
+                    current_tb_code,
+                    feedback_text,
+                    history,
+                    seed,
+                    llm_fn,
                 )
                 llm_calls.extend(new_calls)
+                repairs_used += 1
+
                 tb_path.write_text(current_tb_code)
+                (repair_dir / "testbench.sv").write_text(current_tb_code)
+
                 sim_start = time.monotonic()
                 prev_checks = run_iteration_checks(
-                    design, tb_path, iter_dir, config.simulation, config.testing
+                    design,
+                    tb_path,
+                    repair_dir,
+                    config.simulation,
+                    config.testing,
                 )
-                sim_elapsed_total += round(time.monotonic() - sim_start, 4)
+                sim_elapsed_total += round(
+                    time.monotonic() - sim_start, 4
+                )
 
-            # Now iterate over each requirement group in design.requirements
             checks = prev_checks
             for req in design.requirements:
+                validity = {c.name: c.passed for c in checks}
+                if not (
+                    validity.get("compile", False)
+                    and validity.get("simulate", False)
+                ):
+                    break
+                if repairs_used >= max_repairs:
+                    break
                 if is_requirement_passing(checks, req.id):
                     continue
 
@@ -198,6 +275,7 @@ def run_design(
                     config, current_tb_code, req_fb, history, seed, llm_fn
                 )
                 llm_calls.extend(new_calls)
+                repairs_used += 1
 
                 (req_dir / "testbench.sv").write_text(current_tb_code)
                 tb_path.write_text(current_tb_code)
@@ -209,6 +287,31 @@ def run_design(
                 sim_elapsed_total += round(time.monotonic() - sim_start, 4)
                 if all(c.passed for c in checks):
                     break
+
+        # Fallback when no localized repair was performed.
+        if not tb_path.exists():
+            if repairs_used < max_repairs and not all(c.passed for c in checks):
+                feedback_text = format_feedback(
+                    checks, config.feedback, iter_dir=iter_dir
+                )
+                current_tb_code, new_calls, history = _call_repair(
+                    config, current_tb_code, feedback_text,
+                    history, seed, llm_fn
+                )
+                llm_calls.extend(new_calls)
+                repairs_used += 1
+                tb_path.write_text(current_tb_code)
+
+                sim_start = time.monotonic()
+                checks = run_iteration_checks(
+                    design, tb_path, iter_dir,
+                    config.simulation, config.testing
+                )
+                sim_elapsed_total += round(
+                    time.monotonic() - sim_start, 4
+                )
+            else:
+                tb_path.write_text(current_tb_code)
 
         (iter_dir / "llm_calls.json").write_text(
             json.dumps([asdict(c) for c in llm_calls], indent=2) + "\n"
@@ -227,6 +330,13 @@ def run_design(
         )
         if all_passed:
             break
+
+    if repairs_used >= max_repairs and not iterations[-1].passed:
+        print(
+            f"  [STOP] Repair budget exhausted "
+            f"({repairs_used}/{max_repairs})",
+            flush=True,
+        )
 
     # Copy the winning (or last) iteration's testbench to final/testbench.sv
     final_dir = design_run_dir / "final"
@@ -262,6 +372,21 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
     """Aggregate all EvalResults in a run folder into summary.json."""
     n = len(evals) or 1
     mutation_scores = [e.mutation_score for e in evals if e.mutation_score is not None]
+
+    def valid_scores(field):
+        return [
+            getattr(e, field) for e in evals
+            if getattr(e, field) is not None
+        ]
+
+    def average(values):
+        return round(sum(values) / len(values), 4) if values else None
+
+    code_scores = valid_scores("code_coverage_score")
+    req_scores = valid_scores("req_group_coverage_score")
+    func_scores = valid_scores("functional_coverage_score")
+    fp_scores = valid_scores("false_positive")
+
     reference_evals = [e for e in evals if e.golden_tb_comparison_available]
     summary = {
         "experiment": experiment_name,
@@ -271,16 +396,20 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
         # 4.1.3 Golden RTL Acceptance
         "compile_pass_rate": round(sum(e.compiles for e in evals) / n, 4),
         "golden_rtl_acceptance_rate": round(sum(e.golden_rtl_passed for e in evals) / n, 4),
-        "false_positive_rate": round(sum(e.false_positive for e in evals) / n, 4),
+        "false_positive_rate": average(fp_scores),
+        "false_positive_trials": len(fp_scores),
         # 4.1.2 Mutation Testing
         "avg_mutation_score": round(sum(mutation_scores) / len(mutation_scores), 4) if mutation_scores else None,
         "mutation_trials": len(mutation_scores),
         # 4.1.5 Code Coverage
-        "avg_code_coverage": round(sum(e.code_coverage_score for e in evals) / n, 4),
+        "avg_code_coverage": average(code_scores),
+        "code_coverage_trials": len(code_scores),
         # 4.1.6 Requirement Group Coverage
-        "avg_req_group_coverage": round(sum(e.req_group_coverage_score for e in evals) / n, 4),
+        "avg_req_group_coverage": average(req_scores),
+        "req_group_coverage_trials": len(req_scores),
         # 4.1.7 Functional Coverage
-        "avg_functional_coverage": round(sum(e.functional_coverage_score for e in evals) / n, 4),
+        "avg_functional_coverage": average(func_scores),
+        "functional_coverage_trials": len(func_scores),
         # 4.1.1 FixMe Golden TB Comparison
         "avg_missed_scenarios_vs_golden": round(sum(len(e.missed_scenarios_vs_golden) for e in reference_evals) / len(reference_evals), 2) if reference_evals else None,
         "reference_comparison_trials": len(reference_evals),
@@ -345,9 +474,9 @@ def run_experiment(config_path: str, llm_fn: Callable = call_llm, resume: Path |
             print(
                 f"  -> golden_accept={eval_res.golden_rtl_passed}, "
                 f"mutation_score={format(eval_res.mutation_score, '.0%') if eval_res.mutation_score is not None else 'N/A'}, "
-                f"code_cov={eval_res.code_coverage_score:.0%}, "
-                f"req_cov={eval_res.req_group_coverage_score:.0%}, "
-                f"func_cov={eval_res.functional_coverage_score:.0%}, "
+                f"code_cov={format(eval_res.code_coverage_score, '.0%') if eval_res.code_coverage_score is not None else 'N/A'}, "
+                f"req_cov={format(eval_res.req_group_coverage_score, '.0%') if eval_res.req_group_coverage_score is not None else 'N/A'}, "
+                f"func_cov={format(eval_res.functional_coverage_score, '.0%') if eval_res.functional_coverage_score is not None else 'N/A'}, "
                 f"turns={eval_res.turns}"
             )
 

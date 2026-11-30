@@ -1,0 +1,38 @@
+{
+  "negative_signed": {
+    "passed": true,
+    "simulation_passed": true,
+    "expected": [
+      "REQ_SIGNED:signed_less",
+      "REQ_SIGNED:unsigned_not_less"
+    ],
+    "actual": [
+      "REQ_SIGNED:signed_less",
+      "REQ_SIGNED:unsigned_not_less"
+    ]
+  },
+  "positive_signed": {
+    "passed": true,
+    "simulation_passed": true,
+    "expected": [
+      "REQ_SIGNED:signed_not_less",
+      "REQ_SIGNED:unsigned_less"
+    ],
+    "actual": [
+      "REQ_SIGNED:signed_not_less",
+      "REQ_SIGNED:unsigned_less"
+    ]
+  },
+  "equal": {
+    "passed": true,
+    "simulation_passed": true,
+    "expected": [
+      "REQ_SIGNED:signed_not_less",
+      "REQ_SIGNED:unsigned_not_less"
+    ],
+    "actual": [
+      "REQ_SIGNED:signed_not_less",
+      "REQ_SIGNED:unsigned_not_less"
+    ]
+  }
+}

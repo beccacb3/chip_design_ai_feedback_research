@@ -1,0 +1,3 @@
+extends: configs/experiments/smoke_e1_monolithic.yaml
+name: smoke_e1_deepseek
+model: configs/models/deepseek_v4_flash.yaml

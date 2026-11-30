@@ -1,0 +1,90 @@
+{
+  "negative": {
+    "simulation_passed": true,
+    "code_hits": [
+      "mix_columns.v:17",
+      "mix_columns.v:23"
+    ],
+    "functional_hits": [],
+    "functional_total": 29,
+    "missing_expected": [],
+    "unexpected_hits": [],
+    "passed": false
+  },
+  "restricted": {
+    "simulation_passed": true,
+    "code_hits": [
+      "mix_columns.v:17",
+      "mix_columns.v:23",
+      "mix_columns.v:30",
+      "mix_columns.v:37",
+      "mix_columns.v:38",
+      "mix_columns.v:41",
+      "mix_columns.v:42",
+      "mix_columns.v:43",
+      "mix_columns.v:44"
+    ],
+    "functional_hits": [
+      "REQ_DEC_MIXCOLUMNS:dec_zero_input",
+      "REQ_DEC_Y2:y0_y1_same",
+      "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+      "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+      "REQ_GF_MULT_02:operand_msb_clear",
+      "REQ_GF_MULT_04:y0_upper_bits_00",
+      "REQ_GF_MULT_04:y1_upper_bits_00"
+    ],
+    "functional_total": 29,
+    "missing_expected": [],
+    "unexpected_hits": [],
+    "passed": true
+  },
+  "expanded": {
+    "simulation_passed": true,
+    "code_hits": [
+      "mix_columns.v:17",
+      "mix_columns.v:23",
+      "mix_columns.v:30",
+      "mix_columns.v:37",
+      "mix_columns.v:38",
+      "mix_columns.v:41",
+      "mix_columns.v:42",
+      "mix_columns.v:43",
+      "mix_columns.v:44"
+    ],
+    "functional_hits": [
+      "REQ_BYTE_EXTRACTION:all_bytes_distinct",
+      "REQ_BYTE_EXTRACTION:byte0_distinct",
+      "REQ_BYTE_EXTRACTION:byte3_distinct",
+      "REQ_DEC_MIXCOLUMNS:dec_all_bytes_distinct",
+      "REQ_DEC_MIXCOLUMNS:dec_input_nonzero",
+      "REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct",
+      "REQ_DEC_MIXCOLUMNS:dec_zero_input",
+      "REQ_DEC_Y0_Y1:both_inputs_nonzero",
+      "REQ_DEC_Y0_Y1:y0_input_nonzero",
+      "REQ_DEC_Y0_Y1:y1_input_nonzero",
+      "REQ_DEC_Y2:y0_y1_distinct",
+      "REQ_DEC_Y2:y0_y1_same",
+      "REQ_ENC_MIXCOLUMNS:all_bytes_distinct",
+      "REQ_ENC_MIXCOLUMNS:byte0_input_nonzero",
+      "REQ_ENC_MIXCOLUMNS:byte3_input_nonzero",
+      "REQ_ENC_SUM_PARTIAL:sum_p0_nonzero",
+      "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+      "REQ_ENC_SUM_PARTIAL:sum_p3_nonzero",
+      "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+      "REQ_GF_MULT_02:operand_msb_clear",
+      "REQ_GF_MULT_02:operand_msb_set",
+      "REQ_GF_MULT_04:y0_upper_bits_00",
+      "REQ_GF_MULT_04:y0_upper_bits_01",
+      "REQ_GF_MULT_04:y0_upper_bits_10",
+      "REQ_GF_MULT_04:y0_upper_bits_11",
+      "REQ_GF_MULT_04:y1_upper_bits_00",
+      "REQ_GF_MULT_04:y1_upper_bits_01",
+      "REQ_GF_MULT_04:y1_upper_bits_10",
+      "REQ_GF_MULT_04:y1_upper_bits_11"
+    ],
+    "functional_total": 29,
+    "missing_expected": [],
+    "unexpected_hits": [],
+    "passed": true
+  }
+}
