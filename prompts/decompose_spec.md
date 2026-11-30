@@ -113,6 +113,40 @@ Before returning the YAML, verify that:
 5. All explicitly specified runtime behaviors are represented.
 6. Temporal behavior is not confused with instantaneous coverage.
 
+
+## Verilog expression examples
+
+Hardware signals are numeric bit vectors, not strings.
+Never compare a signal against an empty string or empty literal.
+Never use expressions such as signal != ''.
+
+Examples of valid scenario expressions:
+- enable == 1'b1
+- enable == 1'b0
+- address == 0
+- address == depth - 1
+- data == 8'h00
+- data == 8'hFF
+- enable == 1'b1 && write_addr != read_addr
+
+These are illustrative examples only. Adapt signal names,
+widths, values, and conditions to the actual specification and RTL.
+
+Do not merely replace a bare signal with an arbitrary comparison.
+Choose meaningful scenarios, including distinct input values,
+operating modes, and relevant boundary conditions.
+
+Combine conditions when a requirement depends on their
+simultaneous occurrence.
+
+A clock level is not a clock edge.
+A nonzero address is not an address transition.
+A data value is not proof of correct data transfer.
+
+Use scenario names that accurately describe the expression.
+Do not claim temporal events that instantaneous expressions
+cannot detect.
+
 ## Specification
 {spec}
 

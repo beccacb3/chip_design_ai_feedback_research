@@ -38,7 +38,9 @@ def lint(reqs):
             while e.startswith('(') and e.endswith(')') and '(' not in e[1:-1] and ')' not in e[1:-1]:
                 e = e[1:-1]
             reason = None
-            if re.fullmatch(r'[A-Za-z_]\w*', e):
+            if "''" in e:
+                reason = 'invalid empty Verilog literal; compare against a meaningful numeric value'
+            elif re.fullmatch(r'[A-Za-z_]\w*', e):
                 reason = 'bare signal; use explicit comparison (including for single-bit signals)'
             elif re.fullmatch(r"(?:\d+|(?:\d+)?'[sS]?[bBoOdDhH][0-9a-fA-F_xXzZ?]+|'[01xXzZ])", e):
                 reason = 'constant expression'
@@ -69,6 +71,20 @@ def validate(design, reqs, sim):
             ok, diag = compile_verilog(sources, work/'probe.out', args=[*sim.args, '-s', design.top_module])
             if not ok:
                 errors.append(diag)
+                errors.append("Generated functional coverpoint expressions:")
+                for req in reqs:
+                    for name, expr in req.coverpoints.items():
+                        errors.append(f"{req.id}/{name}: {expr}")
+                for source in sources:
+                    numbered = "\n".join(
+                        f"{n}: {line}"
+                        for n, line in enumerate(
+                            source.read_text().splitlines(), 1
+                        )
+                    )
+                    errors.append(
+                        f"Instrumented RTL {source.name}:\n{numbered}"
+                    )
     if errors:
         raise ValueError('\n'.join(errors))
 
