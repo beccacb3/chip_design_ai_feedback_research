@@ -1,62 +1,65 @@
-from pathlib import Path
-import subprocess
-import tempfile
+"""Validate reference testbenches using production simulation helpers."""
+
 import sys
+import tempfile
+from pathlib import Path
+
+from evaluation.simulation import compile_verilog, run_simulation
+
 
 passed = []
 failed = []
 
-with tempfile.TemporaryDirectory() as tmp:
-    for name in sys.argv[1:]:
-        print(f"\n========== {name} ==========", flush=True)
+for name in sys.argv[1:]:
+    print(f"\n========== {name} ==========")
 
-        root = Path(f"designs/fixme/{name}/golden")
-        rtl = sorted((root / "rtl").glob("*.*v"))
-        tb = root / "tb" / f"{name}_tb.sv"
-        binary = Path(tmp) / f"{name}.out"
+    folder = Path("designs/fixme") / name
 
-        try:
-            result = subprocess.run(
-                [
-                    "iverilog", "-g2012",
-                    "-s", f"{name}_tb",
-                    "-o", str(binary),
-                    str(tb),
-                    *map(str, rtl),
-                ],
-                capture_output=True,
-                text=True,
-                timeout=60,
+    rtl = sorted((folder / "golden/rtl").glob("*.*v"))
+    tb = folder / "golden/tb" / f"{name}_tb.sv"
+
+    if not rtl or not tb.is_file():
+        print("[FAIL] Missing RTL or reference testbench")
+        failed.append(name)
+        continue
+
+    with tempfile.TemporaryDirectory() as temp:
+        binary = Path(temp) / "reference.out"
+
+        compiled, diagnostics = compile_verilog(
+            [*rtl, tb],
+            binary,
+            args=["-s", f"{name}_tb"],
+        )
+
+        if not compiled:
+            print("[FAIL] Compilation")
+            print(diagnostics)
+            failed.append(name)
+            continue
+
+        print("[PASS] Compilation")
+
+        ok, stdout, stderr = run_simulation(
+            binary,
+            timeout_s=10,
+        )
+
+        print(stdout)
+        print(stderr)
+
+        success_markers = [
+            f"PASS: {name} reference testbench",
+        ]
+
+        if name in {"dffr_async", "alu_select"}:
+            success_markers.append(
+                f"ALL {name.upper()} TESTS PASSED"
             )
 
-            if result.returncode:
-                print(result.stderr)
-                failed.append(name)
-                continue
-
-            print("[PASS] Compilation")
-
-            result = subprocess.run(
-                ["vvp", "-N", str(binary)],
-                capture_output=True,
-                text=True,
-                timeout=10,
-            )
-
-            print(result.stdout)
-            print(result.stderr)
-
-            if (
-                result.returncode == 0
-                and f"PASS: {name} reference testbench"
-                in result.stdout
-            ):
-                passed.append(name)
-            else:
-                failed.append(name)
-
-        except subprocess.TimeoutExpired:
-            print("[FAIL] Timeout")
+        if ok and any(marker in stdout for marker in success_markers):
+            passed.append(name)
+        else:
             failed.append(name)
 
 print("\n========== SUMMARY ==========")

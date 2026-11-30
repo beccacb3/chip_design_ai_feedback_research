@@ -27,6 +27,11 @@ DESIGNS = [
     "generic_fifo_ctrl",
     "fpu_sub",
     "uart_rxsm",
+    "omsp_register_file",
+    "async_fifo",
+    "bresenham_line",
+    "fpu_addsub",
+    "mt48lc8m16a2",
 ]
 
 sim = load_experiment(
