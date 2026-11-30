@@ -109,19 +109,31 @@ def call_llm(
         "messages": messages,
         "temperature": model.temperature,
         "max_tokens": model.max_tokens,
-        "reasoning": {"max_tokens": 0},
     }
+    if model.model_id == "google/gemini-2.5-flash-lite":
+        payload["reasoning"] = {"max_tokens": 0}
+    elif model.model_id == "deepseek/deepseek-v4-flash-0731":
+        payload["reasoning"] = {"enabled": False}
+
     if seed is not None:
         payload["seed"] = seed
 
-    # Conservative local estimate for the selected model only.
+    # Conservative local token estimate for supported models.
     # The provider-side key limit is the authoritative budget restriction.
     budget = os.environ.get("LLM_BUDGET_USD")
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
-        if model.model_id != "google/gemini-2.5-flash-lite":
-            raise RuntimeError("Budget estimate only configured for Gemini 2.5 Flash-Lite")
+        # USD per million tokens.
+        model_prices = {
+            "google/gemini-2.5-flash-lite": (0.10, 0.40),
+            "deepseek/deepseek-v4-flash-0731": (0.0456, 0.27),
+        }
+        if model.model_id not in model_prices:
+            raise RuntimeError(
+                f"Budget estimate not configured for {model.model_id}"
+            )
+        input_price, output_price = model_prices[model.model_id]
         spent = 0.0
         if log_path.exists():
             for line in log_path.read_text().splitlines():
@@ -130,7 +142,10 @@ def call_llm(
                     raise RuntimeError("Unresolved API cost in usage log; reconcile before continuing")
                 spent += float(record["cost_usd"])
         estimated_input = len(json.dumps(messages, ensure_ascii=False).encode("utf-8")) + 1024
-        estimate = (estimated_input * 0.10 + model.max_tokens * 0.40) / 1_000_000
+        estimate = (
+            estimated_input * input_price
+            + model.max_tokens * output_price
+        ) / 1_000_000
         if spent + estimate > float(budget):
             raise RuntimeError(f"Local budget check: spent ${spent:.6f}, estimated next call ${estimate:.6f}, limit ${budget}")
 

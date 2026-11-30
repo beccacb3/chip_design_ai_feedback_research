@@ -73,8 +73,68 @@ class TestAPISafeguards(unittest.TestCase):
 
     def test_unsupported_model_blocked(self):
         model = ModelConfig(name='other', model_id='openai/gpt-4o')
-        with self.assertRaisesRegex(RuntimeError, 'Budget estimate only configured'):
+        with self.assertRaisesRegex(RuntimeError, 'Budget estimate not configured'):
             call_llm(model, 'offline prompt')
+        self.urlopen.assert_not_called()
+
+
+    def test_deepseek_success_and_reasoning(self):
+        model = ModelConfig(
+            name="deepseek_v4_flash",
+            model_id="deepseek/deepseek-v4-flash-0731",
+            max_tokens=16384,
+        )
+
+        self.response()
+        result = call_llm(model, "offline prompt", seed=0)
+
+        self.assertEqual(result.cost_usd, 0.001)
+
+        request = self.urlopen.call_args.args[0]
+        payload = json.loads(request.data)
+
+        self.assertEqual(payload["model"], model.model_id)
+        self.assertEqual(payload["reasoning"], {"enabled": False})
+        self.assertEqual(payload["max_tokens"], 16384)
+        self.assertEqual(payload["seed"], 0)
+
+        record = self.records()[0]
+        self.assertEqual(record["model"], model.model_id)
+        self.assertEqual(
+            record["requested_reasoning"], {"enabled": False}
+        )
+
+    def test_deepseek_pricing(self):
+        model = ModelConfig(
+            name="deepseek_v4_flash",
+            model_id="deepseek/deepseek-v4-flash-0731",
+            max_tokens=16384,
+        )
+
+        self.log.write_text(
+            json.dumps({"cost_usd": 0.495}) + "\n"
+        )
+
+        self.response()
+        call_llm(model, "offline prompt")
+        self.urlopen.assert_called_once()
+
+    def test_deepseek_budget_blocks_before_network(self):
+        model = ModelConfig(
+            name="deepseek_v4_flash",
+            model_id="deepseek/deepseek-v4-flash-0731",
+            max_tokens=16384,
+        )
+
+        self.log.write_text(
+            json.dumps({"cost_usd": 0.499}) + "\n"
+        )
+
+        with self.assertRaisesRegex(
+            RuntimeError, "Local budget check"
+        ):
+            call_llm(model, "offline prompt")
+
         self.urlopen.assert_not_called()
 
 
