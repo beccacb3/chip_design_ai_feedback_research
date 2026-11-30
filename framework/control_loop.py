@@ -67,6 +67,30 @@ def collect_provenance(timestamp: str) -> Provenance:
     )
 
 
+
+def _call_with_truncation_retry(llm_fn, model, messages, *, seed):
+    """Retry a length-truncated response once.
+
+    Each request passes through the original API safeguards.
+    Other exceptions propagate without retry.
+    """
+    for attempt in range(2):
+        try:
+            return llm_fn(model, list(messages), seed=seed)
+        except RuntimeError as exc:
+            if (
+                str(exc) != "Incomplete model response: length"
+                or attempt == 1
+            ):
+                raise
+
+            print(
+                "[API] Truncated response; retrying once "
+                "with identical request settings.",
+                flush=True,
+            )
+
+
 def _call_repair(
     config: ExperimentConfig,
     current_tb_code: str,
@@ -88,12 +112,12 @@ def _call_repair(
 
     if rc_prompt:
         active_msgs.append({"role": "user", "content": rc_prompt})
-        rc_call = llm_fn(config.model, list(active_msgs), seed=seed)
+        rc_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
         calls.append(rc_call)
         active_msgs.append({"role": "assistant", "content": rc_call.response})
 
     active_msgs.append({"role": "user", "content": fix_prompt})
-    fix_call = llm_fn(config.model, list(active_msgs), seed=seed)
+    fix_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
     calls.append(fix_call)
     active_msgs.append({"role": "assistant", "content": fix_call.response})
 
@@ -141,7 +165,7 @@ def run_design(
         if idx == 0:
             gen_prompt = build_generate_prompt(design, config.feedback)
             history.append({"role": "user", "content": gen_prompt})
-            call_rec = llm_fn(config.model, list(history), seed=seed)
+            call_rec = _call_with_truncation_retry(llm_fn, config.model, list(history), seed=seed)
             llm_calls.append(call_rec)
             history.append({"role": "assistant", "content": call_rec.response})
             current_tb_code = extract_code_block(call_rec.response)
