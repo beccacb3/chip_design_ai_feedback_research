@@ -12,6 +12,8 @@ testbenches follow their specifications across the 30-design FIXME benchmark sui
   [`docs/design.md`](docs/design.md) and [`framework/models.py`](framework/models.py)
 - **Testbench Refinement & Regression Strategies:**
   [`docs/refinement_strategies.md`](docs/refinement_strategies.md)
+- **FixMe-30 Benchmark Audit (Spec–RTL Discrepancies & RTL Quirks):**
+  [`docs/fixme30_issues.md`](docs/fixme30_issues.md)
 
 ## Benchmark Suite (`fixme30`)
 All 30 benchmark designs under `designs/fixme/` include:

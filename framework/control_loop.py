@@ -232,7 +232,13 @@ def _run_design_per_requirement_files(
                         for n in ("compile", "simulate")
                         if n in by_name and not by_name[n].passed
                     ]
-                    req_fb = format_feedback(failed, config.feedback, iter_dir=req_work)
+                    validity_fb = format_feedback(failed, config.feedback, iter_dir=req_work)
+                    req_context = (
+                        f"### Requirement Group `[{req.id}]`\n"
+                        f"Requirement: {req.description}\n\n"
+                    )
+                    req_fb = req_context + validity_fb
+                    (req_work / "feedback.md").write_text(req_fb + "\n")
                 else:
                     req_fb = format_requirement_feedback(
                         prev_r_checks, req, config.feedback, req_dir=req_work
