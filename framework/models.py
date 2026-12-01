@@ -99,7 +99,8 @@ class Design:
     spec_path: str                 # designs/<group>/<name>/spec.md
     golden_rtl: list[str]          # designs/<group>/<name>/golden/rtl/*
     golden_tb: list[str] = field(default_factory=list)       # golden/tb/*
-    golden_mutants: list[str] = field(default_factory=list)  # golden/mutants/*
+    golden_mutants: list[str] = field(default_factory=list)  # golden/mutants/* (held-out §4.1.2 eval)
+    feedback_mutants: list[str] = field(default_factory=list)  # feedback_mutants/* (disjoint training/feedback pool)
     requirements: list[RequirementGroup] = field(default_factory=list)
 
 

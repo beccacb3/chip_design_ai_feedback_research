@@ -258,6 +258,13 @@ def is_requirement_passing(results: list[CheckResult], req_id: str) -> bool:
         if float(g.get("functional_coverage_score", 0.0)) < 1.0:
             return False
 
+    if "req_mutation_testing" in by_name:
+        details = by_name["req_mutation_testing"].details
+        if details.get("available"):
+            g = details.get("per_requirement_group", {}).get(req_id, {})
+            if g.get("mutants_total", 0) > 0 and g.get("mutants_survived", 0) > 0:
+                return False
+
     return True
 
 
@@ -299,6 +306,21 @@ def format_requirement_feedback(
             f"- Requirement functional coverage: {g.get('functional_coverage_score', 0.0):.0%} "
             f"(hit scenarios: {g.get('hit_coverpoints', [])}, missed scenarios: {g.get('missed_coverpoints', [])})"
         )
+
+    if "req_mutation_testing" in by_name:
+        details = by_name["req_mutation_testing"].details
+        g = details.get("per_requirement_group", {}).get(req.id, {})
+        if details.get("available") and g.get("mutants_total", 0) > 0:
+            lines.append(
+                f"- Requirement mutation testing: {g.get('mutants_killed', 0)}/{g.get('mutants_total', 0)} "
+                f"faulty RTL variants caught ({g.get('mutation_score', 0.0):.0%})"
+                + (
+                    f" -- {g['mutants_survived']} faulty variant(s) affecting [{req.id}] survived; "
+                    f"strengthen output/state assertions and edge-case checks for [{req.id}]."
+                    if g.get("mutants_survived", 0) > 0
+                    else ""
+                )
+            )
 
     lines.append(
         f"\nUpdate the testbench to thoroughly test and verify `[{req.id}]` while keeping all other passing requirement groups intact."

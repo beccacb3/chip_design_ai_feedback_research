@@ -1,7 +1,8 @@
 """Rule-based mutation generator for Verilog hardware designs.
 
-Generates syntactically valid, compile-checked faulty RTL variants under golden/mutants/
-without requiring any external API costs.
+Generates syntactically valid, compile-checked faulty RTL variants under either:
+  - `golden/mutants/`   (default `--pool golden`: held-out §4.1.2 final evaluation pool)
+  - `feedback_mutants/` (`--pool feedback`: strictly disjoint training/feedback pool for E5+)
 
 Mutation operators:
   - AOR: Arithmetic Operator Replacement (+ <-> -, * <-> +)
@@ -14,6 +15,7 @@ Mutation operators:
 
 from collections.abc import Callable
 from dataclasses import dataclass
+import hashlib
 from pathlib import Path
 import re
 import sys
@@ -91,8 +93,19 @@ def is_mutable_line(line: str) -> bool:
     return True
 
 
-def generate_candidate_mutants(source_text: str) -> list[tuple[str, str, str]]:
-    """Generate (mutated_source, operator_name, rule_desc) tuples."""
+def _inside_brackets(text: str, pos: int) -> bool:
+    """Return True if character index `pos` lies inside square brackets `[...]` (bit-slice/index)."""
+    depth = 0
+    for ch in text[:pos]:
+        if ch == "[":
+            depth += 1
+        elif ch == "]" and depth > 0:
+            depth -= 1
+    return depth > 0
+
+
+def generate_candidate_mutants(source_text: str) -> list[tuple[str, str, str, int]]:
+    """Generate (mutated_source, operator_name, rule_desc, 1-indexed lineno) tuples."""
     candidates = []
     lines = source_text.splitlines()
 
@@ -107,28 +120,52 @@ def generate_candidate_mutants(source_text: str) -> list[tuple[str, str, str]]:
             pattern = rule.pattern
             replacement = rule.replacement
 
-            if re.search(pattern, code_part):
-                # Apply substitution only to code_part
-                mutated_code = re.sub(pattern, replacement, code_part, count=1)
+            for m in re.finditer(pattern, code_part):
+                # Avoid mutating arithmetic operators inside bit-slice ranges like [31:24] or [N-1:0].
+                if rule.category == "AOR" and _inside_brackets(code_part, m.start()):
+                    continue
+                repl_text = replacement(m) if callable(replacement) else m.expand(replacement)
+                mutated_code = code_part[: m.start()] + repl_text + code_part[m.end() :]
                 if mutated_code != code_part:
                     new_lines = list(lines)
                     new_lines[idx] = mutated_code + comment_part
                     candidate_text = "\n".join(new_lines) + "\n"
                     tag = f"{rule.category.lower()}_{rule.description}"
-                    candidates.append((candidate_text, rule.category, tag))
+                    candidates.append((candidate_text, rule.category, tag, idx + 1))
+                break
 
     return candidates
 
 
-def generate_mutants_for_design(design_folder: Path, max_mutants: int = 3, force: bool = False) -> list[Path]:
-    """Generate up to max_mutants compiling mutants under golden/mutants/ for a design."""
+def _diff_lines(golden_text: str, mutant_text: str) -> set[int]:
+    g_lines = golden_text.splitlines()
+    m_lines = mutant_text.splitlines()
+    return {
+        i for i, (g, m) in enumerate(zip(g_lines, m_lines), start=1) if g != m
+    }
+
+
+def generate_mutants_for_design(
+    design_folder: Path,
+    max_mutants: int = 3,
+    force: bool = False,
+    pool: str = "golden",
+) -> list[Path]:
+    """Generate up to max_mutants compiling mutants under `golden/mutants/` or `feedback_mutants/`."""
     design_folder = Path(design_folder)
-    mutants_dir = design_folder / "golden" / "mutants"
+    if pool == "feedback":
+        mutants_dir = design_folder / "feedback_mutants"
+        prefix = "fb_mutant"
+    elif pool == "golden":
+        mutants_dir = design_folder / "golden" / "mutants"
+        prefix = "mutant"
+    else:
+        raise ValueError(f"Unknown mutant pool: {pool!r} (expected 'golden' or 'feedback')")
     mutants_dir.mkdir(parents=True, exist_ok=True)
 
-    existing = sorted(mutants_dir.glob("mutant_*.v*"))
+    existing = sorted(mutants_dir.glob(f"{prefix}_*.v*"))
     if existing and not force:
-        print(f"[{design_folder.name}] Already has {len(existing)} mutant(s); skipping (use --force to overwrite)")
+        print(f"[{design_folder.name}] Already has {len(existing)} {pool} mutant(s); skipping (use --force to overwrite)")
         return existing
 
     rtl_files = sorted((design_folder / "golden" / "rtl").glob("*.*v"))
@@ -147,16 +184,41 @@ def generate_mutants_for_design(design_folder: Path, max_mutants: int = 3, force
             break
 
     source_text = primary_rtl.read_text()
+
+    # For feedback pool, strictly exclude any mutant identical to held-out golden/mutants/
+    # and prefer mutating disjoint RTL lines that map to requirements.yaml.
+    excluded_hashes: set[str] = set()
+    golden_lines_used: set[int] = set()
+    req_lines: set[int] = set()
+    if pool == "feedback":
+        for gm in sorted((design_folder / "golden" / "mutants").glob("*.*v")):
+            gm_bytes = gm.read_bytes()
+            excluded_hashes.add(hashlib.sha256(gm_bytes).hexdigest())
+            golden_lines_used.update(_diff_lines(source_text, gm_bytes.decode(errors="replace")))
+        req_file = design_folder / "requirements.yaml"
+        if req_file.is_file():
+            req_data = yaml.safe_load(req_file.read_text()) or {}
+            for r in req_data.get("requirements", []):
+                req_lines.update(int(x) for x in r.get("rtl_lines", []))
+
     candidates = generate_candidate_mutants(source_text)
+    if pool == "feedback":
+        # Prioritize candidates on: (1) lines not mutated in golden/mutants/, (2) lines inside requirements.yaml
+        candidates.sort(
+            key=lambda c: (
+                1 if c[3] in golden_lines_used else 0,
+                0 if (not req_lines or c[3] in req_lines) else 1,
+                c[3],
+            )
+        )
 
     # Filter candidates by compile validation
     valid_mutants = []
-    seen_hashes = set()
-    used_categories = set()
+    seen_hashes = set(excluded_hashes)
 
     with tempfile.TemporaryDirectory() as tmp:
-        for idx, (mut_text, category, tag) in enumerate(candidates):
-            h = hash(mut_text)
+        for idx, (mut_text, category, tag, lineno) in enumerate(candidates):
+            h = hashlib.sha256(mut_text.encode("utf-8")).hexdigest()
             if h in seen_hashes:
                 continue
             seen_hashes.add(h)
@@ -170,28 +232,36 @@ def generate_mutants_for_design(design_folder: Path, max_mutants: int = 3, force
 
             ok, _ = compile_verilog(sources, tmp_out, args=["-s", top_module])
             if ok:
-                valid_mutants.append((mut_text, category, tag))
-                used_categories.add(category)
-                if len(valid_mutants) >= max_mutants * 3:
+                valid_mutants.append((mut_text, category, tag, lineno))
+                if len(valid_mutants) >= max_mutants * 4:
                     break
 
     if not valid_mutants:
-        print(f"[{design_folder.name}] Warning: No valid compiling mutants could be generated.")
+        print(f"[{design_folder.name}] Warning: No valid compiling {pool} mutants could be generated.")
         return []
 
-    # Select up to max_mutants ensuring diversity of categories
+    # Select up to max_mutants ensuring diversity of categories and lines
     selected = []
-    # 1. Round-robin by category
-    by_cat = {}
+    by_cat: dict[str, list] = {}
     for m in valid_mutants:
         by_cat.setdefault(m[1], []).append(m)
 
+    used_lines: set[int] = set()
     while len(selected) < max_mutants and any(by_cat.values()):
+        progressed = False
         for cat in list(by_cat.keys()):
-            if by_cat[cat]:
-                selected.append(by_cat[cat].pop(0))
-                if len(selected) >= max_mutants:
-                    break
+            if not by_cat[cat]:
+                continue
+            # Prefer a line not yet chosen in this pool
+            pick_idx = next((i for i, m in enumerate(by_cat[cat]) if m[3] not in used_lines), 0)
+            chosen = by_cat[cat].pop(pick_idx)
+            selected.append(chosen)
+            used_lines.add(chosen[3])
+            progressed = True
+            if len(selected) >= max_mutants:
+                break
+        if not progressed:
+            break
 
     # Clean existing if force
     if force:
@@ -200,12 +270,13 @@ def generate_mutants_for_design(design_folder: Path, max_mutants: int = 3, force
 
     generated_paths = []
     ext = primary_rtl.suffix
-    for i, (mut_text, _, tag) in enumerate(selected, start=1):
-        filename = f"mutant_{i:02d}_{tag}{ext}"
+    rel_sub = "feedback_mutants" if pool == "feedback" else "golden/mutants"
+    for i, (mut_text, _, tag, _) in enumerate(selected, start=1):
+        filename = f"{prefix}_{i:02d}_{tag}{ext}"
         out_path = mutants_dir / filename
         out_path.write_text(mut_text)
         generated_paths.append(out_path)
-        print(f"  + Generated {design_folder.name}/golden/mutants/{filename}")
+        print(f"  + Generated {design_folder.name}/{rel_sub}/{filename}")
 
     return generated_paths
 
@@ -213,26 +284,52 @@ def generate_mutants_for_design(design_folder: Path, max_mutants: int = 3, force
 def main():
     args = sys.argv[1:]
     force = "--force" in args
-    design_names = [a for a in args if not a.startswith("--")]
+    pool = "golden"
+    max_mutants = 3
+    design_names: list[str] = []
+    i = 0
+    while i < len(args):
+        a = args[i]
+        if a == "--force":
+            i += 1
+        elif a == "--pool" and i + 1 < len(args):
+            pool = args[i + 1]
+            i += 2
+        elif a == "--max-mutants" and i + 1 < len(args):
+            max_mutants = int(args[i + 1])
+            i += 2
+        elif not a.startswith("--"):
+            design_names.append(a)
+            i += 1
+        else:
+            raise SystemExit(f"Unknown option: {a}")
 
     if not design_names:
-        # Run on all 30 FIXME designs + examples
         benchmark_yaml = REPO_ROOT / "configs" / "designs" / "fixme30.yaml"
         if benchmark_yaml.is_file():
             paths = yaml.safe_load(benchmark_yaml.read_text()).get("paths", [])
             design_dirs = [REPO_ROOT / p for p in paths]
         else:
             design_dirs = sorted((REPO_ROOT / "designs" / "fixme").iterdir())
+        example_counter = REPO_ROOT / "designs" / "examples" / "counter4"
+        if example_counter.is_dir():
+            design_dirs.append(example_counter)
     else:
-        design_dirs = [REPO_ROOT / "designs" / "fixme" / name for name in design_names]
+        design_dirs = []
+        for name in design_names:
+            p = Path(name)
+            if p.is_dir() and (p / "design.yaml").is_file():
+                design_dirs.append(p)
+            else:
+                design_dirs.append(REPO_ROOT / "designs" / "fixme" / name)
 
     total_generated = 0
     for d in design_dirs:
         if d.is_dir() and (d / "design.yaml").is_file():
-            mutants = generate_mutants_for_design(d, max_mutants=3, force=force)
+            mutants = generate_mutants_for_design(d, max_mutants=max_mutants, force=force, pool=pool)
             total_generated += len(mutants)
 
-    print(f"\nDone! Generated/verified {total_generated} mutants across {len(design_dirs)} designs.")
+    print(f"\nDone! Generated/verified {total_generated} {pool} mutants across {len(design_dirs)} designs.")
 
 
 if __name__ == "__main__":

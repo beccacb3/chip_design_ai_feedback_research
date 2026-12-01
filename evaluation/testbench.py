@@ -814,3 +814,235 @@ def check_mutations(
     )
 
     return finish(reason)
+
+
+# --------------------------------------------------------------------- 7. E5+: req_mutation_testing (composable feedback)
+
+
+def _mutated_line_numbers(design: Design, mutant_path: Path) -> set[int]:
+    """Return 1-indexed RTL line numbers where `mutant_path` differs from its matching golden RTL file."""
+    rtl_files = _rtl_paths(design)
+    if not rtl_files:
+        return set()
+    target_rtl = rtl_files[0]
+    if len(rtl_files) > 1:
+        mutant_mods = set(module_names(mutant_path))
+        for rf in rtl_files:
+            if set(module_names(rf)) & mutant_mods:
+                target_rtl = rf
+                break
+    golden_lines = target_rtl.read_text().splitlines()
+    mutant_lines = mutant_path.read_text().splitlines()
+    diff_lines = {
+        lineno
+        for lineno, (g, m) in enumerate(zip(golden_lines, mutant_lines), start=1)
+        if g != m
+    }
+    if len(mutant_lines) != len(golden_lines):
+        start = min(len(golden_lines), len(mutant_lines)) + 1
+        end = max(len(golden_lines), len(mutant_lines)) + 1
+        diff_lines.update(range(start, end))
+    return diff_lines
+
+
+def check_req_mutation_testing(
+    design: Design,
+    tb_path: Path,
+    iter_dir: Path,
+    sim: SimulationConfig,
+    cfg: TestingConfig,
+) -> CheckResult:
+    """Composable mutation feedback using ONLY disjoint `design.feedback_mutants`.
+
+    Held-out `design.golden_mutants` are NEVER touched by this check. Surviving
+    feedback mutants are mapped internally to requirement groups so the LLM receives
+    black-box, requirement-localized assertion feedback without leaking mutant RTL diffs.
+    """
+    from evaluation.failure_detection import is_functional_failure
+
+    iter_dir = Path(iter_dir)
+    iter_dir.mkdir(parents=True, exist_ok=True)
+    mutants_dir = iter_dir / "feedback_mutants_work"
+    mutants_dir.mkdir(exist_ok=True)
+
+    timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
+    min_kill_rate = float(cfg.options.get("min_kill_rate", 1.0))
+
+    total = len(design.feedback_mutants)
+    if total == 0:
+        report_data = {
+            "available": False,
+            "reason": "no_feedback_mutants_available",
+            "mutants_total": 0,
+            "mutants_killed": 0,
+            "mutants_survived": 0,
+            "mutation_score": None,
+            "per_requirement_group": {},
+        }
+        (iter_dir / "feedback_mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
+        return CheckResult(
+            name="req_mutation_testing",
+            passed=True,
+            summary="No feedback mutants configured for this design; skipping mutation feedback.",
+            details=report_data,
+        )
+
+    # Require golden RTL acceptance first so golden-failing testbenches do not claim kills.
+    golden_bin = mutants_dir / "golden.out"
+    golden_ok, diagnostics = compile_verilog(
+        [*_rtl_paths(design), Path(tb_path)],
+        golden_bin,
+        args=sim.args,
+    )
+    (mutants_dir / "golden_compile.log").write_text(diagnostics)
+    if not golden_ok:
+        report_data = {
+            "available": False,
+            "reason": "golden_compile_failed",
+            "mutants_total": total,
+            "mutants_killed": 0,
+            "mutants_survived": 0,
+            "mutation_score": None,
+            "per_requirement_group": {},
+        }
+        (iter_dir / "feedback_mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
+        return CheckResult(
+            name="req_mutation_testing",
+            passed=False,
+            summary="Mutation feedback unavailable: testbench failed to compile against golden RTL.",
+            details=report_data,
+        )
+
+    golden_passed, stdout, stderr = run_simulation(
+        golden_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
+    )
+    (mutants_dir / "golden_sim.log").write_text(stdout + "\n" + stderr)
+    if not golden_passed:
+        report_data = {
+            "available": False,
+            "reason": "golden_simulation_failed",
+            "mutants_total": total,
+            "mutants_killed": 0,
+            "mutants_survived": 0,
+            "mutation_score": None,
+            "per_requirement_group": {},
+        }
+        (iter_dir / "feedback_mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
+        return CheckResult(
+            name="req_mutation_testing",
+            passed=False,
+            summary="Mutation feedback unavailable: testbench failed simulation against golden RTL.",
+            details=report_data,
+        )
+
+    per_group: dict[str, dict] = {
+        req.id: {
+            "mutants_total": 0,
+            "mutants_killed": 0,
+            "mutants_survived": 0,
+            "mutation_score": 1.0,
+        }
+        for req in design.requirements
+    }
+    unmapped_survived = 0
+
+    killed = 0
+    survived = 0
+    invalid = 0
+    inconclusive = 0
+
+    for rel_mutant in design.feedback_mutants:
+        mutant_path = REPO_ROOT / rel_mutant
+        name = mutant_path.name
+        out_bin = mutants_dir / f"{mutant_path.stem}.out"
+        sources = [*_sources_for_mutant(design, mutant_path), Path(tb_path)]
+
+        ok, diag = compile_verilog(sources, out_bin, args=sim.args)
+        (mutants_dir / f"{name}.compile.log").write_text(diag)
+        if not ok:
+            invalid += 1
+            continue
+
+        sim_passed, m_stdout, m_stderr = run_simulation(
+            out_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
+        )
+        combined = m_stdout + "\n" + m_stderr
+        (mutants_dir / f"{name}.sim.log").write_text(combined)
+
+        diff_lines = _mutated_line_numbers(design, mutant_path)
+        matched_reqs = [
+            req.id for req in design.requirements if diff_lines & set(req.rtl_lines)
+        ]
+
+        if sim_passed:
+            survived += 1
+            if matched_reqs:
+                for rid in matched_reqs:
+                    per_group[rid]["mutants_total"] += 1
+                    per_group[rid]["mutants_survived"] += 1
+            else:
+                unmapped_survived += 1
+        elif is_functional_failure(combined):
+            killed += 1
+            for rid in matched_reqs:
+                per_group[rid]["mutants_total"] += 1
+                per_group[rid]["mutants_killed"] += 1
+        else:
+            inconclusive += 1
+            if matched_reqs:
+                for rid in matched_reqs:
+                    per_group[rid]["mutants_total"] += 1
+                    per_group[rid]["mutants_survived"] += 1
+            else:
+                unmapped_survived += 1
+
+    evaluable = killed + survived + inconclusive
+    for rid, stats in per_group.items():
+        gt = stats["mutants_total"]
+        stats["mutation_score"] = round(stats["mutants_killed"] / gt, 4) if gt > 0 else 1.0
+
+    score = (killed / evaluable) if evaluable > 0 else None
+    available = evaluable > 0
+    passed = available and score >= min_kill_rate
+
+    report_data = {
+        "available": available,
+        "reason": None if available else "no_evaluable_feedback_mutants",
+        "mutants_total": total,
+        "mutants_evaluable": evaluable,
+        "mutants_killed": killed,
+        "mutants_survived": survived,
+        "mutants_invalid": invalid,
+        "mutants_inconclusive": inconclusive,
+        "unmapped_survived": unmapped_survived,
+        "mutation_score": round(score, 4) if score is not None else None,
+        "per_requirement_group": per_group,
+    }
+    (iter_dir / "feedback_mutations.json").write_text(json.dumps(report_data, indent=2) + "\n")
+
+    # Black-box summary: report requirement-level survival counts without leaking RTL diffs or filenames.
+    summary_lines = [
+        f"Feedback mutation testing: caught {killed}/{evaluable} faulty RTL variants ({score:.0%}, target {min_kill_rate:.0%})."
+        if available
+        else "Feedback mutation testing unavailable: no evaluable feedback mutants."
+    ]
+    for req in design.requirements:
+        g = per_group[req.id]
+        if g["mutants_total"] > 0 and g["mutants_survived"] > 0:
+            summary_lines.append(
+                f"  - [{req.id}] mutation testing: {g['mutants_killed']}/{g['mutants_total']} caught "
+                f"({g['mutation_score']:.0%}) -- {g['mutants_survived']} faulty RTL variant(s) survived; "
+                f"strengthen behavioral assertions and edge-case checks for [{req.id}]."
+            )
+    if unmapped_survived:
+        summary_lines.append(
+            f"  - {unmapped_survived} additional faulty RTL variant(s) survived; "
+            f"strengthen end-to-end output and state assertions across the specification."
+        )
+
+    return CheckResult(
+        name="req_mutation_testing",
+        passed=passed,
+        summary="\n".join(summary_lines),
+        details=report_data,
+    )
