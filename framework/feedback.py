@@ -408,7 +408,7 @@ def build_requirement_generate_prompt(
         f"- Description: {req.description}\n"
         f"- Scenarios to cover: {cps}\n"
         f"- Name the testbench module `{mod_name}` (with no module ports).\n"
-        f"- Tag every `$fatal` failure message with `[{req.id}]`.\n"
+        f"- Tag every `$fatal` failure message with `FAIL: [{req.id}]` (e.g. `$fatal(1, \"FAIL: [{req.id}] <reason>\");`).\n"
         f"- End with `$display(\"PASS: [{req.id}]\"); $finish;` when all checks for `{req.id}` pass."
     )
     return (template.format(top_module=design.top_module, spec=spec_text + focus)) + _dut_interface_context(design)
@@ -452,7 +452,7 @@ def combine_requirement_testbenches(
             # Fallback if a fragment lacked a module header
             code = f"module {mod_name};\n    reg __req_done = 1'b0;\n{code}\nendmodule"
 
-        code = finish_re.sub("begin __req_done = 1'b1; end", code)
+        code = finish_re.sub("begin __req_done = 1'b1; wait (!__req_done); end", code)
         code = fatal_re.sub(r"begin if (!__req_done) \1 end", code)
 
         # Ensure sub-module signals completion even if the LLM omitted $finish
@@ -463,6 +463,9 @@ def combine_requirement_testbenches(
                 code,
                 count=1,
             )
+
+        if "`default_nettype" in code:
+            code += "\n`default_nettype wire"
 
         submodules.append(f"// ===== Requirement Group: {req_id} =====\n{code}")
         instances.append((mod_name, inst_name))

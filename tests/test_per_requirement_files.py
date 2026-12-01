@@ -294,6 +294,107 @@ endmodule
             self.assertEqual(rc, 0)
             mock_run.assert_called_once_with("cfg.yaml", resume=Path("runs/r1"), auto_archive=True)
 
+    def test_probe_cache_invalidates_when_testbench_overwritten_in_same_iter_dir(self):
+        from evaluation.testbench import check_req_functional_coverage
+        from framework.models import SimulationConfig, TestingConfig
+
+        design = load_design(Path("designs/examples/counter4"))
+        sim = SimulationConfig(name="iverilog", tool="iverilog", timeout_s=10)
+        cfg = TestingConfig(name="req_functional_coverage")
+
+        with TemporaryDirectory() as tmp:
+            iter_dir = Path(tmp) / "iter_1"
+            iter_dir.mkdir(parents=True)
+            tb_path = iter_dir / "testbench.sv"
+
+            # First write: weak TB (hits only reset, misses increment/wrap)
+            tb_path.write_text(TB_REQ_INCREMENT_WEAK)
+            r1 = check_req_functional_coverage(design, tb_path, iter_dir, sim, cfg)
+            self.assertLess(r1.details["functional_coverage_score"], 1.0)
+
+            # Second write in the SAME iter_dir: full TB (must invalidate .probe_cache.json!)
+            tb_path.write_text(TB_REQ_WRAP_GOOD)
+            r2 = check_req_functional_coverage(design, tb_path, iter_dir, sim, cfg)
+            self.assertGreater(
+                r2.details["functional_coverage_score"],
+                r1.details["functional_coverage_score"],
+            )
+
+    def test_combine_halts_early_finish_and_resets_default_nettype(self):
+        design = load_design(Path("designs/examples/counter4"))
+        tb_early = """`default_nettype none
+module tb_a;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    counter4 dut(.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        #12;
+        if (q !== 4'd0) $fatal(1, "FAIL: [REQ_RESET] bad");
+        $display("PASS: [REQ_RESET]");
+        $finish;
+        $fatal(1, "FAIL: [REQ_RESET] fell through past $finish!");
+    end
+endmodule
+"""
+        combined = combine_requirement_testbenches(
+            design,
+            {"REQ_RESET": tb_early, "REQ_HOLD": TB_REQ_HOLD_GOOD},
+        )
+        self.assertIn("`default_nettype wire", combined)
+        with TemporaryDirectory() as tmp:
+            tb_file = Path(tmp) / "combined.sv"
+            tb_file.write_text(combined)
+            sim_bin = Path(tmp) / "sim.out"
+            ok, diag = compile_verilog(
+                [Path(p) for p in design.golden_rtl] + [tb_file], sim_bin
+            )
+            self.assertTrue(ok, f"Combined TB failed to compile:\n{diag}")
+            passed, stdout, stderr = run_simulation(sim_bin, timeout_s=10)
+            self.assertTrue(passed, f"Early $finish fell through:\n{stdout}\n{stderr}")
+            self.assertIn("ALL TESTS PASSED", stdout)
+
+    def test_reevaluate_run_skips_archived_incomplete_trials(self):
+        import json
+        import yaml
+        from dataclasses import asdict
+        from framework.control_loop import reevaluate_run
+
+        design = load_design(Path("designs/examples/counter4"))
+        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+
+        with TemporaryDirectory() as tmp:
+            run_root = Path(tmp) / "run"
+            run_root.mkdir()
+            (run_root / "config.yaml").write_text(yaml.safe_dump(asdict(config), sort_keys=False))
+
+            # Valid trial
+            valid_dir = run_root / "counter4__seed0"
+            (valid_dir / "final").mkdir(parents=True)
+            (valid_dir / "final/testbench.sv").write_text(TB_REQ_WRAP_GOOD)
+            run_payload = {
+                "design": design.name,
+                "seed": 0,
+                "iterations": [],
+                "final_testbench": "final/testbench.sv",
+                "final_passed": True,
+                "total_tokens": 100,
+                "num_llm_calls": 1,
+                "total_cost_usd": 0.001,
+                "llm_wall_time_s": 0.1,
+                "sim_wall_time_s": 0.1,
+            }
+            (valid_dir / "run.json").write_text(json.dumps(run_payload))
+
+            # Archived incomplete trial that also has a stale run.json
+            inc_dir = run_root / "counter4__seed0__incomplete_20261201_000000"
+            (inc_dir / "final").mkdir(parents=True)
+            (inc_dir / "final/testbench.sv").write_text(TB_REQ_INCREMENT_WEAK)
+            (inc_dir / "run.json").write_text(json.dumps(run_payload))
+
+            summary = reevaluate_run(run_root)
+            self.assertEqual(summary["num_trials"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

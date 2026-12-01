@@ -714,6 +714,8 @@ def reevaluate_run(run_root: Path) -> dict:
     evals: list[EvalResult] = []
     for run_json in sorted(run_root.glob("*__seed*/run.json")):
         trial_dir = run_json.parent
+        if "__incomplete_" in trial_dir.name:
+            continue
         raw_run = json.loads(run_json.read_text())
         iters = [
             Iteration(
