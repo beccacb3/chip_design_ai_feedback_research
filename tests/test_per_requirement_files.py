@@ -395,6 +395,47 @@ endmodule
             summary = reevaluate_run(run_root)
             self.assertEqual(summary["num_trials"], 1)
 
+    def test_build_report_ignores_non_experiment_summary_json(self):
+        import json
+        from evaluation.report import build_report
+
+        with TemporaryDirectory() as tmp:
+            runs_root = Path(tmp)
+            # Non-experiment list-formatted summary (e.g. reference_validation)
+            ref_dir = runs_root / "reference_validation" / "2026-12-01_000000"
+            ref_dir.mkdir(parents=True)
+            (ref_dir / "summary.json").write_text(json.dumps([{"design": "crc_7"}]))
+
+            # Standard experiment summary
+            exp_dir = runs_root / "pilot_e4" / "2026-12-01_000001_abc1234"
+            exp_dir.mkdir(parents=True)
+            (exp_dir / "summary.json").write_text(json.dumps({
+                "experiment": "pilot_e4",
+                "model": "deepseek/deepseek-v4-flash-0731",
+                "num_trials": 1,
+                "golden_rtl_acceptance_rate": 1.0,
+                "false_positive_rate": 0.0,
+                "false_positive_trials": 1,
+                "avg_mutation_score": 1.0,
+                "mutation_trials": 1,
+                "avg_code_coverage": 1.0,
+                "code_coverage_trials": 1,
+                "avg_req_group_coverage": 1.0,
+                "req_group_coverage_trials": 1,
+                "avg_functional_coverage": 1.0,
+                "functional_coverage_trials": 1,
+                "avg_missed_scenarios_vs_golden": 0.0,
+                "reference_comparison_trials": 1,
+                "avg_turns": 1.0,
+                "total_llm_calls": 1,
+                "total_tokens": 100,
+                "total_cost_usd": 0.001,
+                "total_sim_wall_time_s": 0.1,
+            }))
+
+            table = build_report(runs_root)
+            self.assertIn("| pilot_e4 |", table)
+
 
 if __name__ == "__main__":
     unittest.main()
