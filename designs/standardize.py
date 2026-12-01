@@ -16,10 +16,6 @@ Usage:
     python3 designs/standardize.py decompose [<design_folder> ...]
     python3 designs/standardize.py import-verilogeval <source_folder> <group> [--apply]
 """
-import shutil
-import yaml
-from pathlib import Path
-
 import re
 import shutil
 import sys

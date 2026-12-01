@@ -50,6 +50,9 @@ make image
 # Run an experiment config
 python3 -m framework.control_loop configs/experiments/e4_functional_coverage.yaml
 
+# Run the opt-in per-requirement decomposed testbench + isolated simulation smoke test
+python3 -m framework.control_loop configs/experiments/smoke_e4_per_req_deepseek.yaml
+
 # Resume an interrupted run (strict by default; add --auto-archive to archive incomplete trials automatically)
 python3 -m framework.control_loop --resume configs/experiments/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha>
 python3 -m framework.control_loop --resume configs/experiments/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha> --auto-archive

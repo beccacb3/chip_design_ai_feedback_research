@@ -11,28 +11,19 @@ golden RTL implementations.
 
 ## Reference development
 
-The following 15 designs were assigned to this contributor.
+All 30 designs in `configs/designs/fixme30.yaml` now have validated reference testbenches (15 per contributor):
 
-### Level 1
-- dffr_async
-- alu_select
-- raminfr
-- dp_mux2es
-- alu_adder
+### Level 1 (10/10)
+- `dffr_async`, `alu_select`, `raminfr`, `dp_mux2es`, `alu_adder`
+- `crc_7`, `mix_columns`, `fifo4`, `ziptimer`, `a25_wishbone_buf`
 
-### Level 2
-- rtcdate
-- p16c5x_alu
-- generic_fifo_ctrl
-- fpu_sub
-- uart_rxsm
+### Level 2 (10/10)
+- `rtcdate`, `p16c5x_alu`, `generic_fifo_ctrl`, `fpu_sub`, `uart_rxsm`
+- `idex_stage`, `vga_controller`, `wishbonearb`, `spixif`, `i2c_slave_model`
 
-### Level 3
-- omsp_register_file
-- async_fifo
-- bresenham_line
-- fpu_addsub
-- mt48lc8m16a2
+### Level 3 (10/10)
+- `omsp_register_file`, `async_fifo`, `bresenham_line`, `fpu_addsub`, `mt48lc8m16a2`
+- `ima_adpcm_dec`, `spi_master`, `aximwr2wbsp`, `mdio_slave`, `ae18_core`
 
 New reference testbenches were developed with AI assistance,
 using the specifications and golden RTL as context, followed
@@ -62,19 +53,17 @@ The golden RTL and original specifications are not modified.
 
 ## Validation results
 
-Date: 2026-11-30
+Date: 2026-12-01 (Full 30-design `fixme30` suite)
 
-- Compilation success: 15/15
-- Golden RTL acceptance: 15/15
-- Mean requirement-mapped code coverage: 93.4%
-- Mean requirement-group coverage: 97.6%
-- Mean functional coverage: 88.2%
-- Framework regression tests: 63/63 passed
+- Compilation success: 30/30 (100.0%)
+- Golden RTL acceptance: 30/30 (100.0%)
+- Mean requirement-mapped code coverage: 96.4%
+- Mean requirement-group coverage: 98.8%
+- Mean functional coverage: 95.3%
+- Rule-based mutants generated & compile-verified: 86 across all 30 designs (`scripts/generate_mutants.py`)
+- Framework regression tests: 67/67 passed
 
-All coverage means are calculated across the 15 references.
-
-Production evaluation results:
-runs/reference_validation/20261130_132409_403918
+All coverage means are calculated across all 30 references. See [`docs/fixme30_issues.md`](../docs/fixme30_issues.md) for the full 30-design audit of spec–RTL discrepancies and RTL quirks.
 
 ## Limitations
 

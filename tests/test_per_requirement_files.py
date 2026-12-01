@@ -227,6 +227,73 @@ endmodule
             self.assertTrue((work / "isolated_test_artifact.vcd").is_file())
             self.assertFalse((Path.cwd() / "isolated_test_artifact.vcd").exists())
 
+    def test_yaml_preset_loads_opt_in_flags(self):
+        cfg = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        self.assertTrue(cfg.feedback.decompose_requirements)
+        self.assertTrue(cfg.feedback.per_requirement_files)
+        self.assertTrue(cfg.simulation.isolate_cwd)
+
+        baseline = load_experiment("configs/experiments/e4_functional_coverage_deepseek.yaml")
+        self.assertTrue(baseline.feedback.decompose_requirements)
+        self.assertFalse(baseline.feedback.per_requirement_files)
+        self.assertFalse(baseline.simulation.isolate_cwd)
+
+    def test_per_requirement_regression_rollback_preserves_valid_file(self):
+        design = load_design(Path("designs/examples/counter4"))
+        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config.max_iterations = 2
+
+        def fake_llm(model, messages, seed=None):
+            prompt = "\n".join(m["content"] for m in messages)
+            if len(messages) == 1:
+                if "REQ_RESET" in prompt:
+                    resp = f"```systemverilog\n{TB_REQ_RESET}\n```"
+                elif "REQ_INCREMENT" in prompt:
+                    resp = f"```systemverilog\n{TB_REQ_INCREMENT_WEAK}\n```"
+                elif "REQ_HOLD" in prompt:
+                    resp = f"```systemverilog\n{TB_REQ_HOLD_GOOD}\n```"
+                else:
+                    resp = f"```systemverilog\n{TB_REQ_WRAP_GOOD}\n```"
+            elif "Using your explanation above" not in messages[-1]["content"]:
+                resp = "Root cause: missing increment."
+            else:
+                # Deliberately return invalid syntax to verify rollback preserves WEAK (compiling) TB!
+                resp = "```systemverilog\nmodule tb_REQ_INCREMENT; BROKEN SYNTAX !!! endmodule\n```"
+            return LLMCall(
+                model=model.model_id,
+                prompt=prompt[:120],
+                response=resp,
+                prompt_tokens=20,
+                completion_tokens=20,
+                cost_usd=0.0,
+                wall_time_s=0.01,
+            )
+
+        with TemporaryDirectory() as tmp:
+            trial_dir = Path(tmp) / "counter4__seed0"
+            _, eval_res = run_design(config, design, seed=0, design_run_dir=trial_dir, llm_fn=fake_llm)
+            # Broken repair must be rolled back so the combined final testbench still compiles & passes golden!
+            saved_inc = (trial_dir / "iterations/iter_1/req_tbs/tb_REQ_INCREMENT.sv").read_text()
+            self.assertNotIn("BROKEN SYNTAX", saved_inc)
+            self.assertTrue(eval_res.compiles)
+            self.assertTrue(eval_res.golden_rtl_passed)
+
+    def test_cli_resume_auto_archive_flag_parsing(self):
+        from unittest.mock import patch
+        from framework import control_loop as loop
+
+        with patch.object(loop, "run_experiment") as mock_run:
+            with patch("sys.argv", ["control_loop", "--resume", "cfg.yaml", "runs/r1"]):
+                rc = loop.main()
+            self.assertEqual(rc, 0)
+            mock_run.assert_called_once_with("cfg.yaml", resume=Path("runs/r1"), auto_archive=False)
+
+        with patch.object(loop, "run_experiment") as mock_run:
+            with patch("sys.argv", ["control_loop", "--resume", "cfg.yaml", "runs/r1", "--auto-archive"]):
+                rc = loop.main()
+            self.assertEqual(rc, 0)
+            mock_run.assert_called_once_with("cfg.yaml", resume=Path("runs/r1"), auto_archive=True)
+
 
 if __name__ == "__main__":
     unittest.main()

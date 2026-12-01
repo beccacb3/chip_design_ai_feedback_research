@@ -51,9 +51,9 @@ configs/
   experiments/          e1_monolithic, e2_requirement_groups, e3_req_code_coverage, e4_functional_coverage
   models/               base.yaml + OpenRouter model configs (gpt4o, claude_sonnet)
   designs/              design sets (examples, fixme)
-  simulation/           iverilog simulator settings
+  simulation/           iverilog.yaml, iverilog_isolated.yaml (opt-in `isolate_cwd: true`)
   testing/              in-loop checks (compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage)
-  feedback/             e1_monolithic (monolithic spec) and e2_requirement_groups (decomposed spec)
+  feedback/             e1_monolithic, e2_requirement_groups, e2_per_requirement_files (opt-in `per_requirement_files: true`)
   final_eval/           standard.yaml (Section 4.1.1 - 4.1.7 metrics)
 
 prompts/                generate_testbench.md, find_root_cause.md, fix_testbench.md

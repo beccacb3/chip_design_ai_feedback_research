@@ -7,7 +7,6 @@ from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 from unittest.mock import patch
 from contextlib import ExitStack
-import yaml
 from framework import control_loop as loop
 
 @dataclass
