@@ -148,9 +148,16 @@ def _select_combinable_tbs(
     req_tbs: dict[str, str],
     req_checks: dict[str, list[CheckResult]],
 ) -> dict[str, str]:
-    """Prefer valid (compiling & golden-passing) requirement files; fall back to all if none passed."""
+    """Prefer valid (compiling & golden-passing) requirement files; then compiling files; else all."""
     valid = {rid: code for rid, code in req_tbs.items() if _req_file_valid(req_checks.get(rid, []))}
-    return valid if valid else dict(req_tbs)
+    if valid:
+        return valid
+    compiling = {
+        rid: code
+        for rid, code in req_tbs.items()
+        if any(c.name == "compile" and c.passed for c in req_checks.get(rid, []))
+    }
+    return compiling if compiling else dict(req_tbs)
 
 
 def _run_design_per_requirement_files(

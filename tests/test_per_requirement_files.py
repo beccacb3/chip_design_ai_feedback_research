@@ -436,6 +436,23 @@ endmodule
             table = build_report(runs_root)
             self.assertIn("| pilot_e4 |", table)
 
+    def test_select_combinable_tbs_prefers_compiling_when_none_pass_golden(self):
+        from framework.control_loop import _select_combinable_tbs
+        from framework.models import CheckResult
+
+        req_tbs = {"REQ_A": "good_compile_bad_sim", "REQ_B": "broken_syntax"}
+        req_checks = {
+            "REQ_A": [
+                CheckResult("compile", True, "ok"),
+                CheckResult("simulate", False, "fail"),
+            ],
+            "REQ_B": [
+                CheckResult("compile", False, "syntax error"),
+            ],
+        }
+        selected = _select_combinable_tbs(req_tbs, req_checks)
+        self.assertEqual(list(selected.keys()), ["REQ_A"])
+
 
 if __name__ == "__main__":
     unittest.main()
