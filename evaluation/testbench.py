@@ -148,6 +148,9 @@ def _prepare_probes(
         dst = work_dir / rtl_path.name
         out_lines = []
         end_monitors = []
+        stmt_hit_blocks: list[tuple[int, list[str]]] = []
+        current_stmt_decls: list[str] | None = None
+        stmt_hit_counter = 0
         in_always = False
         in_function = False
         generate_depth = 0
@@ -214,9 +217,13 @@ def _prepare_probes(
 
             if stripped.startswith("always"):
                 in_always = True
+                if generate_depth == 0 and current_stmt_decls is None:
+                    current_stmt_decls = []
+                    stmt_hit_blocks.append((len(out_lines), current_stmt_decls))
             elif stripped.startswith("endmodule"):
                 in_always = False
                 in_function = False
+                current_stmt_decls = None
 
             if re.match(r"^function\b", stripped):
                 in_function = True
@@ -243,25 +250,39 @@ def _prepare_probes(
                 )
                 line_probes[tag] = f"{rtl_path.name}:{lineno}: {stripped}"
                 prefix = f"{cond} " if cond else ""
-                out_lines.append(
-                    f'{indent}{prefix}begin $display("__COV__:{tag}"); {stmt} end {comment}'.rstrip()
-                )
+                if not in_function and generate_depth == 0 and current_stmt_decls is not None:
+                    hit_var = f"__cov_stmt_hit_{stmt_hit_counter}"
+                    stmt_hit_counter += 1
+                    current_stmt_decls.append(f"reg {hit_var} = 1'b0;")
+                    out_lines.append(
+                        f'{indent}{prefix}begin if (!{hit_var}) begin {hit_var} = 1\'b1; $display("__COV__:{tag}"); end {stmt} end {comment}'.rstrip()
+                    )
+                else:
+                    out_lines.append(
+                        f'{indent}{prefix}begin $display("__COV__:{tag}"); {stmt} end {comment}'.rstrip()
+                    )
             elif m_assign and (not req_lines or lineno in req_lines):
                 lhs = m_assign.group(1)
                 line_probes[tag] = f"{rtl_path.name}:{lineno}: {stripped}"
                 out_lines.append(line)
-                monitor = (
-                    f'always @({lhs}) if ({lhs} !== 1\'bx) '
-                    f'$display("__COV__:{tag}");'
-                )
 
                 lhs_identifiers = set(
                     re.findall(r"[A-Za-z_]\w*", lhs)
                 )
 
                 if generate_depth and lhs_identifiers & generate_vars:
+                    monitor = (
+                        f'always @({lhs}) if ({lhs} !== 1\'bx) '
+                        f'$display("__COV__:{tag}");'
+                    )
                     out_lines.append(monitor)
                 else:
+                    hit_var = f"__cov_assign_hit_{len(end_monitors)}"
+                    monitor = (
+                        f'reg {hit_var} = 1\'b0; always @({lhs}) '
+                        f'if (!{hit_var} && ({lhs} !== 1\'bx)) begin '
+                        f'{hit_var} = 1\'b1; $display("__COV__:{tag}"); end'
+                    )
                     end_monitors.append(monitor)
             else:
                 out_lines.append(line)
@@ -270,9 +291,17 @@ def _prepare_probes(
         if idx == 0:
             for req in design.requirements:
                 for cp_name, expr in req.coverpoints.items():
+                    hit_var = f"__fcov_hit_{len(end_monitors)}"
                     end_monitors.append(
-                        f'always @(*) if ({expr}) $display("__FCOV__:{req.id}:{cp_name}");'
+                        f'reg {hit_var} = 1\'b0; always @(*) '
+                        f'if (!{hit_var} && ({expr})) begin '
+                        f'{hit_var} = 1\'b1; $display("__FCOV__:{req.id}:{cp_name}"); end'
                     )
+
+        # Insert per-module statement-hit reg declarations before each module's first always block
+        for insert_pos, decls in reversed(stmt_hit_blocks):
+            if decls:
+                out_lines[insert_pos:insert_pos] = decls
 
         # Insert end_monitors right before `endmodule`
         final_lines = []
