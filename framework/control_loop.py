@@ -3,6 +3,9 @@
 Entry point for `make run`:
     python3 -m framework.control_loop configs/experiments/e1_monolithic.yaml
 
+Entry point for resuming an interrupted run (opt-in `--auto-archive` archives incomplete trials):
+    python3 -m framework.control_loop --resume configs/experiments/e1_monolithic.yaml runs/<exp>/<ts>_<sha> [--auto-archive]
+
 Entry point for `make eval` (re-runs only the final evaluation stage on a saved run):
     python3 -m framework.control_loop --eval-only runs/<experiment>/<timestamp>_<git_sha>
 """
@@ -24,6 +27,8 @@ from framework.config import REPO_ROOT, load_experiment
 from framework.feedback import (
     build_generate_prompt,
     build_repair_prompts,
+    build_requirement_generate_prompt,
+    combine_requirement_testbenches,
     ensure_requirements,
     format_feedback,
     format_requirement_feedback,
@@ -127,6 +132,192 @@ def _call_repair(
     return extract_code_block(fix_call.response), calls, new_history
 
 
+def _req_file_valid(checks: list[CheckResult]) -> bool:
+    by_name = {c.name: c for c in checks}
+    return bool(
+        by_name.get("compile", CheckResult("compile", True, "")).passed
+        and by_name.get("simulate", CheckResult("simulate", True, "")).passed
+    )
+
+
+def _req_file_passed(checks: list[CheckResult], req_id: str) -> bool:
+    return _req_file_valid(checks) and is_requirement_passing(checks, req_id)
+
+
+def _select_combinable_tbs(
+    req_tbs: dict[str, str],
+    req_checks: dict[str, list[CheckResult]],
+) -> dict[str, str]:
+    """Prefer valid (compiling & golden-passing) requirement files; fall back to all if none passed."""
+    valid = {rid: code for rid, code in req_tbs.items() if _req_file_valid(req_checks.get(rid, []))}
+    return valid if valid else dict(req_tbs)
+
+
+def _run_design_per_requirement_files(
+    config: ExperimentConfig,
+    design: Design,
+    seed: int,
+    design_run_dir: Path,
+    iters_root: Path,
+    decomp_call: LLMCall | None,
+    llm_fn: Callable = call_llm,
+) -> tuple[DesignRun, EvalResult]:
+    """Opt-in decomposed mode (`feedback.per_requirement_files: true`).
+
+    Generates one standalone testbench file per requirement group, iterates only on
+    failing requirement files (freezing passing files untouched), and deterministically
+    combines them into a single `testbench.sv` for final evaluation.
+    """
+    iterations: list[Iteration] = []
+    req_tbs: dict[str, str] = {}
+    req_histories: dict[str, list[dict[str, str]]] = {}
+    req_checks: dict[str, list[CheckResult]] = {}
+    req_passed: dict[str, bool] = {}
+
+    max_repairs = max(4, len(design.requirements) * max(1, config.max_iterations - 1))
+    repairs_used = 0
+
+    for idx in range(config.max_iterations):
+        if idx > 0 and repairs_used >= max_repairs:
+            break
+        iter_dir = iters_root / f"iter_{idx}"
+        req_tbs_dir = iter_dir / "req_tbs"
+        req_tbs_dir.mkdir(parents=True, exist_ok=True)
+        llm_calls: list[LLMCall] = []
+        if idx == 0 and decomp_call is not None:
+            llm_calls.append(decomp_call)
+
+        sim_elapsed_total = 0.0
+
+        if idx == 0:
+            for req in design.requirements:
+                gen_prompt = build_requirement_generate_prompt(design, req, config.feedback)
+                hist = [{"role": "user", "content": gen_prompt}]
+                call_rec = _call_with_truncation_retry(llm_fn, config.model, list(hist), seed=seed)
+                llm_calls.append(call_rec)
+                hist.append({"role": "assistant", "content": call_rec.response})
+
+                tb_code = extract_code_block(call_rec.response)
+                req_tbs[req.id] = tb_code
+                req_histories[req.id] = hist
+
+                req_tb_path = req_tbs_dir / f"tb_{req.id}.sv"
+                req_tb_path.write_text(tb_code)
+
+                req_work = iter_dir / req.id
+                sim_start = time.monotonic()
+                checks_r = run_iteration_checks(
+                    design, req_tb_path, req_work, config.simulation, config.testing
+                )
+                sim_elapsed_total += round(time.monotonic() - sim_start, 4)
+                req_checks[req.id] = checks_r
+                req_passed[req.id] = _req_file_passed(checks_r, req.id)
+        else:
+            # Copy current per-requirement files forward; iterate ONLY on failing ones.
+            for req in design.requirements:
+                req_tb_path = req_tbs_dir / f"tb_{req.id}.sv"
+                if req_passed.get(req.id, False):
+                    req_tb_path.write_text(req_tbs[req.id])
+                    continue
+                if repairs_used >= max_repairs:
+                    req_tb_path.write_text(req_tbs[req.id])
+                    continue
+
+                req_work = iter_dir / req.id
+                prev_r_checks = req_checks.get(req.id, [])
+                if not _req_file_valid(prev_r_checks):
+                    by_name = {c.name: c for c in prev_r_checks}
+                    failed = [
+                        by_name[n]
+                        for n in ("compile", "simulate")
+                        if n in by_name and not by_name[n].passed
+                    ]
+                    req_fb = format_feedback(failed, config.feedback, iter_dir=req_work)
+                else:
+                    req_fb = format_requirement_feedback(
+                        prev_r_checks, req, config.feedback, req_dir=req_work
+                    )
+
+                new_code, new_calls, new_hist = _call_repair(
+                    config, req_tbs[req.id], req_fb, req_histories[req.id], seed, llm_fn
+                )
+                llm_calls.extend(new_calls)
+                repairs_used += 1
+
+                req_tb_path.write_text(new_code)
+                sim_start = time.monotonic()
+                checks_r = run_iteration_checks(
+                    design, req_tb_path, req_work, config.simulation, config.testing
+                )
+                sim_elapsed_total += round(time.monotonic() - sim_start, 4)
+
+                # Guard against compile/golden regression on an already-valid file.
+                if _req_file_valid(prev_r_checks) and not _req_file_valid(checks_r):
+                    req_tb_path.write_text(req_tbs[req.id])
+                else:
+                    req_tbs[req.id] = new_code
+                    req_histories[req.id] = new_hist
+                    req_checks[req.id] = checks_r
+                    req_passed[req.id] = _req_file_passed(checks_r, req.id)
+
+        # Deterministically combine per-requirement files into one unified testbench.sv.
+        combinable = _select_combinable_tbs(req_tbs, req_checks)
+        combined_code = combine_requirement_testbenches(design, combinable)
+        tb_path = iter_dir / "testbench.sv"
+        tb_path.write_text(combined_code)
+
+        sim_start = time.monotonic()
+        checks = run_iteration_checks(
+            design, tb_path, iter_dir, config.simulation, config.testing
+        )
+        sim_elapsed_total += round(time.monotonic() - sim_start, 4)
+
+        (iter_dir / "llm_calls.json").write_text(
+            json.dumps([asdict(c) for c in llm_calls], indent=2) + "\n"
+        )
+        all_passed = all(c.passed for c in checks) and all(req_passed.values())
+
+        iterations.append(
+            Iteration(
+                index=idx,
+                testbench_path=f"iterations/iter_{idx}/testbench.sv",
+                llm_calls=llm_calls,
+                checks=checks,
+                passed=all_passed,
+                sim_wall_time_s=round(sim_elapsed_total, 4),
+            )
+        )
+        if all_passed:
+            break
+
+    final_dir = design_run_dir / "final"
+    final_dir.mkdir(parents=True, exist_ok=True)
+    last_tb = design_run_dir / iterations[-1].testbench_path
+    shutil.copy2(last_tb, final_dir / "testbench.sv")
+
+    all_calls = [c for it in iterations for c in it.llm_calls]
+    design_run = DesignRun(
+        design=design.name,
+        seed=seed,
+        iterations=iterations,
+        final_testbench="final/testbench.sv",
+        final_passed=iterations[-1].passed,
+        total_tokens=sum(c.prompt_tokens + c.completion_tokens for c in all_calls),
+        num_llm_calls=len(all_calls),
+        total_cost_usd=round(sum(c.cost_usd for c in all_calls), 6),
+        llm_wall_time_s=round(sum(c.wall_time_s for c in all_calls), 4),
+        sim_wall_time_s=round(sum(it.sim_wall_time_s for it in iterations), 4),
+    )
+    (design_run_dir / "run.json").write_text(
+        json.dumps(asdict(design_run), indent=2) + "\n"
+    )
+
+    eval_result = run_final_evaluations(
+        design, design_run, design_run_dir, config.simulation, config.final_eval
+    )
+    return design_run, eval_result
+
+
 def run_design(
     config: ExperimentConfig,
     design: Design,
@@ -142,6 +333,15 @@ def run_design(
     # Always ensure requirements are decomposed and saved in the run directory (keeping designs/ read-only)
     run_req_file = design_run_dir / "requirements.yaml"
     decomp_call = ensure_requirements(design, config.model, out_path=run_req_file, llm_fn=llm_fn)
+
+    if (
+        config.feedback.per_requirement_files
+        and config.feedback.decompose_requirements
+        and design.requirements
+    ):
+        return _run_design_per_requirement_files(
+            config, design, seed, design_run_dir, iters_root, decomp_call, llm_fn=llm_fn
+        )
 
     iterations: list[Iteration] = []
     history: list[dict[str, str]] = []
@@ -546,9 +746,12 @@ def main():
     if len(args) == 2 and args[0] == "--eval-only":
         reevaluate_run(Path(args[1]))
         return 0
-    if len(args) == 3 and args[0] == "--resume":
-        run_experiment(args[1], resume=Path(args[2]), auto_archive=True)
-        return 0
+    if args and args[0] == "--resume":
+        auto_archive = "--auto-archive" in args
+        pos = [a for a in args[1:] if a != "--auto-archive"]
+        if len(pos) == 2:
+            run_experiment(pos[0], resume=Path(pos[1]), auto_archive=auto_archive)
+            return 0
     if len(args) == 1:
         run_experiment(args[0])
         return 0

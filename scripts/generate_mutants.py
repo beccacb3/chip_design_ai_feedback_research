@@ -12,6 +12,7 @@ Mutation operators:
   - ICR: Inverted Condition Replacement (if (sig) <-> if (!sig))
 """
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 import re
@@ -23,7 +24,6 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from designs.standardize import load_design
 from evaluation.simulation import compile_verilog
 
 
@@ -31,13 +31,13 @@ from evaluation.simulation import compile_verilog
 class MutationRule:
     category: str
     pattern: str
-    replacement: str
+    replacement: str | Callable[[re.Match[str]], str]
     description: str
 
 
 RULES = [
     # Relational operators
-    MutationRule("ROR", r"(===|!==)", lambda m: "!===" if m.group(1) == "===" else "===", "invert_case_equality"),
+    MutationRule("ROR", r"(===|!==)", lambda m: "!==" if m.group(1) == "===" else "===", "invert_case_equality"),
     MutationRule("ROR", r"(!=)", "==", "swap_not_equal_to_equal"),
     MutationRule("ROR", r"(==)", "!=", "swap_equal_to_not_equal"),
     MutationRule("ROR", r"(<=)", "<", "off_by_one_less_equal"),
@@ -86,7 +86,7 @@ def is_mutable_line(line: str) -> bool:
         return False
     if stripped.startswith(("//", "/*", "*", "module", "endmodule", "input", "output", "inout", "wire", "reg")):
         return False
-    if stripped.startswith(("parameter", "localparam", "`timescale", "`include", "`define", "`default_nettype")):
+    if stripped.startswith(("parameter", "localparam", "`")):
         return False
     return True
 

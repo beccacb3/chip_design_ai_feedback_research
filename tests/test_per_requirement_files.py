@@ -1,0 +1,232 @@
+"""Tests for opt-in per-requirement testbench decomposition, deterministic combining,
+and opt-in simulation CWD isolation."""
+
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from designs.standardize import load_design
+from evaluation.simulation import compile_verilog, run_simulation
+from framework.config import load_experiment
+from framework.control_loop import run_design
+from framework.feedback import combine_requirement_testbenches
+from framework.models import LLMCall
+
+
+TB_REQ_RESET = """`timescale 1ns/1ps
+module tb_REQ_RESET;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    counter4 dut (.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        @(posedge clk); #1;
+        if (q !== 4'd0) $fatal(1, "FAIL: [REQ_RESET] q=%0d", q);
+        $display("PASS: [REQ_RESET]");
+        $finish;
+    end
+endmodule
+"""
+
+TB_REQ_INCREMENT_WEAK = """`timescale 1ns/1ps
+module tb_REQ_INCREMENT;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    counter4 dut (.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        @(posedge clk); #1;
+        $finish;
+    end
+endmodule
+"""
+
+TB_REQ_INCREMENT_GOOD = """`timescale 1ns/1ps
+module tb_REQ_INCREMENT;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    counter4 dut (.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        @(posedge clk); #1;
+        reset = 0; en = 1;
+        @(posedge clk); #1;
+        if (q !== 4'd1) $fatal(1, "FAIL: [REQ_INCREMENT] expected 1 got %0d", q);
+        @(posedge clk); #1;
+        if (q !== 4'd2) $fatal(1, "FAIL: [REQ_INCREMENT] expected 2 got %0d", q);
+        $display("PASS: [REQ_INCREMENT]");
+        $finish;
+    end
+endmodule
+"""
+
+TB_REQ_HOLD_GOOD = """`timescale 1ns/1ps
+module tb_REQ_HOLD;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    counter4 dut (.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        @(posedge clk); #1;
+        reset = 0; en = 1;
+        @(posedge clk); #1;
+        en = 0;
+        @(posedge clk); #1;
+        if (q !== 4'd1) $fatal(1, "FAIL: [REQ_HOLD] expected 1 got %0d", q);
+        $display("PASS: [REQ_HOLD]");
+        $finish;
+    end
+endmodule
+"""
+
+TB_REQ_WRAP_GOOD = """`timescale 1ns/1ps
+module tb_REQ_WRAP;
+    reg clk = 0, reset = 1, en = 0;
+    wire [3:0] q;
+    integer i;
+    counter4 dut (.clk(clk), .reset(reset), .en(en), .q(q));
+    always #5 clk = ~clk;
+    initial begin
+        @(posedge clk); #1;
+        reset = 0; en = 1;
+        for (i = 0; i < 16; i = i + 1) @(posedge clk);
+        #1;
+        if (q !== 4'd0) $fatal(1, "FAIL: [REQ_WRAP] expected 0 got %0d", q);
+        $display("PASS: [REQ_WRAP]");
+        $finish;
+    end
+endmodule
+"""
+
+
+class PerRequirementFilesTests(unittest.TestCase):
+    def test_combine_single_file_returns_verbatim(self):
+        design = load_design(Path("designs/examples/counter4"))
+        combined = combine_requirement_testbenches(design, {"REQ_RESET": TB_REQ_RESET})
+        self.assertEqual(combined, TB_REQ_RESET)
+
+    def test_combine_multiple_files_compiles_passes_golden_and_kills_mutants(self):
+        design = load_design(Path("designs/examples/counter4"))
+        combined = combine_requirement_testbenches(
+            design,
+            {
+                "REQ_RESET": TB_REQ_RESET,
+                "REQ_INCREMENT": TB_REQ_INCREMENT_GOOD,
+                "REQ_HOLD": TB_REQ_HOLD_GOOD,
+                "REQ_WRAP": TB_REQ_WRAP_GOOD,
+            },
+        )
+        self.assertIn("module counter4_combined_tb;", combined)
+        self.assertIn("tb_REQ_RESET u_REQ_RESET();", combined)
+        self.assertIn("tb_REQ_WRAP u_REQ_WRAP();", combined)
+
+        with TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            tb_file = tmp_dir / "combined_tb.sv"
+            tb_file.write_text(combined)
+            rtl = [Path(p) for p in design.golden_rtl]
+
+            # Golden passes
+            out_bin = tmp_dir / "golden.out"
+            ok, diag = compile_verilog([*rtl, tb_file], out_bin, args=["-g2012"])
+            self.assertTrue(ok, f"Combined TB failed to compile:\n{diag}")
+            passed, stdout, stderr = run_simulation(out_bin, timeout_s=10, isolate_cwd=True)
+            self.assertTrue(passed, f"Combined TB failed on golden:\n{stdout}\n{stderr}")
+            self.assertIn("ALL TESTS PASSED", stdout)
+
+            # Mutants fail (killed by combined TB)
+            for rel_m in design.golden_mutants:
+                m_bin = tmp_dir / f"{Path(rel_m).stem}.out"
+                m_ok, _ = compile_verilog([Path(rel_m), tb_file], m_bin, args=["-g2012"])
+                self.assertTrue(m_ok)
+                m_pass, m_out, _ = run_simulation(m_bin, timeout_s=10, isolate_cwd=True)
+                self.assertFalse(m_pass, f"Combined TB failed to kill {rel_m}")
+                self.assertIn("FAIL:", m_out)
+
+    def test_run_design_per_requirement_files_only_repairs_failures(self):
+        design = load_design(Path("designs/examples/counter4"))
+        config = load_experiment("configs/experiments/e4_functional_coverage.yaml")
+        config.feedback.per_requirement_files = True
+        config.max_iterations = 2
+
+        repaired_reqs: list[str] = []
+
+        def fake_llm(model, messages, seed=None):
+            prompt = "\n".join(m["content"] for m in messages)
+            if "Target Requirement Group (Standalone Testbench)" in prompt and "REQ_RESET" in prompt and len(messages) == 1:
+                resp = f"```systemverilog\n{TB_REQ_RESET}\n```"
+            elif "Target Requirement Group (Standalone Testbench)" in prompt and "REQ_INCREMENT" in prompt and len(messages) == 1:
+                resp = f"```systemverilog\n{TB_REQ_INCREMENT_WEAK}\n```"
+            elif "Target Requirement Group (Standalone Testbench)" in prompt and "REQ_HOLD" in prompt and len(messages) == 1:
+                resp = f"```systemverilog\n{TB_REQ_HOLD_GOOD}\n```"
+            elif "Target Requirement Group (Standalone Testbench)" in prompt and "REQ_WRAP" in prompt and len(messages) == 1:
+                resp = f"```systemverilog\n{TB_REQ_WRAP_GOOD}\n```"
+            else:
+                # Repair turn: record which requirement was repaired
+                for rid in ("REQ_RESET", "REQ_INCREMENT", "REQ_HOLD", "REQ_WRAP"):
+                    if f"`[{rid}]`" in prompt:
+                        repaired_reqs.append(rid)
+                if "Using your explanation above" not in messages[-1]["content"]:
+                    resp = "Root cause: en was never driven high in tb_REQ_INCREMENT."
+                else:
+                    resp = f"```systemverilog\n{TB_REQ_INCREMENT_GOOD}\n```"
+            return LLMCall(
+                model=model.model_id,
+                prompt=prompt[:200],
+                response=resp,
+                prompt_tokens=50,
+                completion_tokens=40,
+                cost_usd=0.0001,
+                wall_time_s=0.05,
+            )
+
+        with TemporaryDirectory() as tmp:
+            trial_dir = Path(tmp) / "counter4__seed0"
+            design_run, eval_res = run_design(config, design, seed=0, design_run_dir=trial_dir, llm_fn=fake_llm)
+
+            # REQ_RESET, REQ_HOLD, REQ_WRAP passed on iter_0 and MUST NOT be repaired!
+            self.assertNotIn("REQ_RESET", repaired_reqs)
+            self.assertNotIn("REQ_HOLD", repaired_reqs)
+            self.assertNotIn("REQ_WRAP", repaired_reqs)
+            self.assertIn("REQ_INCREMENT", repaired_reqs)
+
+            # Per-requirement files exist on disk AND final/testbench.sv is the combined file
+            self.assertTrue((trial_dir / "iterations/iter_0/req_tbs/tb_REQ_RESET.sv").is_file())
+            self.assertTrue((trial_dir / "iterations/iter_1/req_tbs/tb_REQ_INCREMENT.sv").is_file())
+            self.assertTrue((trial_dir / "final/testbench.sv").is_file())
+
+            self.assertTrue(design_run.final_passed)
+            self.assertTrue(eval_res.compiles)
+            self.assertTrue(eval_res.golden_rtl_passed)
+            self.assertEqual(eval_res.functional_coverage_score, 1.0)
+            self.assertEqual(eval_res.mutation_score, 1.0)
+
+    def test_opt_in_isolate_cwd(self):
+        tb_src = """`timescale 1ns/1ps
+module dump_tb;
+    initial begin
+        $dumpfile("isolated_test_artifact.vcd");
+        $dumpvars(0, dump_tb);
+        #5;
+        $display("PASS");
+        $finish;
+    end
+endmodule
+"""
+        with TemporaryDirectory() as tmp:
+            work = Path(tmp) / "sub_sim"
+            work.mkdir()
+            tb = work / "dump_tb.sv"
+            tb.write_text(tb_src)
+            out_bin = work / "dump.out"
+            ok, diag = compile_verilog([tb], out_bin, args=["-g2012"])
+            self.assertTrue(ok, diag)
+
+            passed, stdout, _ = run_simulation(out_bin, timeout_s=10, isolate_cwd=True)
+            self.assertTrue(passed, stdout)
+            self.assertTrue((work / "isolated_test_artifact.vcd").is_file())
+            self.assertFalse((Path.cwd() / "isolated_test_artifact.vcd").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

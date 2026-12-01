@@ -44,13 +44,13 @@ reg [WORD_LEN - 1:0]input_buffer;
 reg [WORD_LEN - 1:0]output_buffer;
 assign buffempty = ~(inbufffullp ^ inbufffulln);
 reg [2:0]prescallerbuff;
-`ifdef WRITE_ON_NEG_EDGE != 1
+`ifdef WRITE_ON_NEG_EDGE == 1
 always @ (negedge wr)
 `else
 always @ (posedge wr)
 `endif
 begin
-    if(wr && inbufffullp == inbufffulln && buffempty)
+    if(wr && inbufffullp != inbufffulln && buffempty)
     begin
             input_buffer <= data;
     end

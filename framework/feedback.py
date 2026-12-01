@@ -327,8 +327,6 @@ def format_requirement_groups(design: Design) -> str:
 
 def _dut_interface_context(design):
     """Extract module interfaces without internal subroutine ports."""
-    import re
-
     declarations = []
 
     for source in design.golden_rtl:
@@ -392,6 +390,100 @@ def build_generate_prompt(design: Design, cfg: FeedbackConfig) -> str:
     if cfg.decompose_requirements:
         spec_text += format_requirement_groups(design)
     return (template.format(top_module=design.top_module, spec=spec_text)) + _dut_interface_context(design)
+
+
+def build_requirement_generate_prompt(
+    design: Design,
+    req: RequirementGroup,
+    cfg: FeedbackConfig,
+) -> str:
+    """Build a focused generation prompt for a single standalone requirement testbench file."""
+    template = (REPO_ROOT / cfg.generate_prompt).read_text()
+    spec_text = (REPO_ROOT / design.spec_path).read_text().strip()
+    mod_name = f"tb_{re.sub(r'[^A-Za-z0-9_]', '_', req.id)}"
+    cps = ", ".join(req.coverpoints.keys())
+    focus = (
+        f"\n\n## Target Requirement Group (Standalone Testbench)\n"
+        f"Focus THIS testbench exclusively on verifying **`[{req.id}]`**:\n"
+        f"- Description: {req.description}\n"
+        f"- Scenarios to cover: {cps}\n"
+        f"- Name the testbench module `{mod_name}` (with no module ports).\n"
+        f"- Tag every `$fatal` failure message with `[{req.id}]`.\n"
+        f"- End with `$display(\"PASS: [{req.id}]\"); $finish;` when all checks for `{req.id}` pass."
+    )
+    return (template.format(top_module=design.top_module, spec=spec_text + focus)) + _dut_interface_context(design)
+
+
+def combine_requirement_testbenches(
+    design: Design,
+    req_tbs: dict[str, str],
+) -> str:
+    """Deterministically combine per-requirement standalone testbenches into one testbench.sv.
+
+    - If there is only a single testbench, returns it unchanged.
+    - If there are multiple per-requirement testbenches, wraps each as an isolated sub-module
+      with its own DUT instance and appends a deterministic top-level runner module.
+    """
+    if not req_tbs:
+        return ""
+    if len(req_tbs) == 1:
+        return next(iter(req_tbs.values()))
+
+    submodules: list[str] = []
+    instances: list[tuple[str, str]] = []
+    mod_decl_re = re.compile(r"\bmodule\s+[A-Za-z_]\w*(?:\s*\(\s*\))?\s*;")
+    timescale_re = re.compile(r"(?m)^\s*`timescale\b[^\n]*\n?")
+    finish_re = re.compile(r"\$finish\s*(?:\([^)]*\))?\s*;")
+    fatal_re = re.compile(r"(\$fatal(?:\s*\([^;]*\))?\s*;)")
+
+    for req_id, raw_code in req_tbs.items():
+        safe_id = re.sub(r"[^A-Za-z0-9_]", "_", req_id)
+        mod_name = f"tb_{safe_id}"
+        inst_name = f"u_{safe_id}"
+
+        code = timescale_re.sub("", raw_code).strip()
+        if mod_decl_re.search(code):
+            code = mod_decl_re.sub(
+                f"module {mod_name};\n    reg __req_done = 1'b0;",
+                code,
+                count=1,
+            )
+        else:
+            # Fallback if a fragment lacked a module header
+            code = f"module {mod_name};\n    reg __req_done = 1'b0;\n{code}\nendmodule"
+
+        code = finish_re.sub("begin __req_done = 1'b1; end", code)
+        code = fatal_re.sub(r"begin if (!__req_done) \1 end", code)
+
+        # Ensure sub-module signals completion even if the LLM omitted $finish
+        if "__req_done = 1'b1;" not in code:
+            code = re.sub(
+                r"\bendmodule\b",
+                "    initial begin #1; __req_done = 1'b1; end\nendmodule",
+                code,
+                count=1,
+            )
+
+        submodules.append(f"// ===== Requirement Group: {req_id} =====\n{code}")
+        instances.append((mod_name, inst_name))
+
+    top_tb_name = f"{re.sub(r'[^A-Za-z0-9_]', '_', design.name)}_combined_tb"
+    inst_lines = "\n".join(f"    {m} {u}();" for m, u in instances)
+    wait_cond = " && ".join(f"{u}.__req_done" for _, u in instances)
+
+    runner = (
+        f"// ===== Combined Top-Level Runner =====\n"
+        f"module {top_tb_name};\n"
+        f"{inst_lines}\n\n"
+        f"    initial begin\n"
+        f"        wait ({wait_cond});\n"
+        f"        $display(\"ALL TESTS PASSED\");\n"
+        f"        $finish;\n"
+        f"    end\n"
+        f"endmodule\n"
+    )
+
+    return "`timescale 1ns/1ps\n\n" + "\n\n".join(submodules) + "\n\n" + runner
 
 
 def build_repair_prompts(

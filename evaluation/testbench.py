@@ -84,7 +84,9 @@ def check_simulate(
             )
 
     timeout_s = int(cfg.options.get("timeout_s", sim.timeout_s))
-    passed, stdout, stderr = run_simulation(sim_bin, timeout_s=timeout_s)
+    passed, stdout, stderr = run_simulation(
+        sim_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
+    )
     combined = (stdout + ("\n" + stderr if stderr else "")).strip()
     (iter_dir / "sim.log").write_text(combined + "\n")
 
@@ -351,7 +353,9 @@ def _run_instrumented_probes(design, tb_path, work_dir, sim, timeout_s):
     if not ok:
         return False, set(), set(), line_probes, diag
 
-    sim_ok, stdout, stderr = run_simulation(cov_bin, timeout_s=timeout_s)
+    sim_ok, stdout, stderr = run_simulation(
+        cov_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
+    )
     combined = stdout + "\n" + stderr
     hit_cov = {
         ln.split("__COV__:", 1)[1].strip()
@@ -751,7 +755,7 @@ def check_mutations(
         return finish("golden_compile_failed")
 
     golden_passed, stdout, stderr = run_simulation(
-        golden_bin, timeout_s=timeout_s
+        golden_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
     )
 
     (mutants_dir / "golden_sim.log").write_text(
@@ -784,7 +788,7 @@ def check_mutations(
             continue
 
         sim_passed, stdout, stderr = run_simulation(
-            out_bin, timeout_s=timeout_s
+            out_bin, timeout_s=timeout_s, isolate_cwd=sim.isolate_cwd
         )
 
         combined = stdout + "\n" + stderr

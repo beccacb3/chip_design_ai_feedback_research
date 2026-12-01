@@ -34,6 +34,7 @@ class SimulationConfig:
     tool: str                      # "iverilog"
     args: list[str] = field(default_factory=list)
     timeout_s: int = 10
+    isolate_cwd: bool = False      # Opt-in: run vvp inside binary's temp/iter directory
 
 
 @dataclass
@@ -51,6 +52,7 @@ class FeedbackConfig:
     fix_prompt: str                # "prompts/fix_testbench.md"
     root_cause_prompt: str | None = None
     decompose_requirements: bool = False  # False in E1 (monolithic), True in E2-E4 (localized by requirement group)
+    per_requirement_files: bool = False   # Opt-in: generate/repair separate tb_<REQ_ID>.sv files, combine deterministically at end
     history: str = "full"          # "full" or "last_only"
     max_error_lines: int = 100
 

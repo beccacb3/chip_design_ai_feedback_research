@@ -17,21 +17,39 @@ from evaluation.testbench import (
 )
 
 DESIGNS = [
+    # Level 1
     "dffr_async",
-    "alu_select",
     "raminfr",
     "dp_mux2es",
+    "crc_7",
+    "mix_columns",
     "alu_adder",
+    "fifo4",
+    "ziptimer",
+    "a25_wishbone_buf",
+    "alu_select",
+    # Level 2
     "rtcdate",
+    "idex_stage",
     "p16c5x_alu",
-    "generic_fifo_ctrl",
-    "fpu_sub",
+    "vga_controller",
+    "wishbonearb",
     "uart_rxsm",
+    "generic_fifo_ctrl",
+    "spixif",
+    "fpu_sub",
+    "i2c_slave_model",
+    # Level 3
+    "ima_adpcm_dec",
     "omsp_register_file",
-    "async_fifo",
+    "spi_master",
     "bresenham_line",
+    "async_fifo",
+    "aximwr2wbsp",
     "fpu_addsub",
+    "mdio_slave",
     "mt48lc8m16a2",
+    "ae18_core",
 ]
 
 sim = load_experiment(

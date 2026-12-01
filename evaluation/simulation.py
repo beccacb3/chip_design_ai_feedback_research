@@ -57,10 +57,20 @@ def run_simulation(
     sim_bin: Path,
     timeout_s: int = 10,
     cwd: Path | None = None,
+    isolate_cwd: bool = False,
 ) -> tuple[bool, str, str]:
-    """Run a compiled simulation binary with vvp. Returns (passed, stdout, stderr)."""
+    """Run a compiled simulation binary with vvp. Returns (passed, stdout, stderr).
+
+    When `cwd` is provided, runs inside `cwd`. Otherwise, if `isolate_cwd` is True,
+    runs inside `sim_bin.parent` so generated dump/VCD files do not clutter the workspace.
+    """
     sim_bin = Path(sim_bin).resolve()
-    sim_cwd = Path(cwd).resolve() if cwd is not None else sim_bin.parent
+    if cwd is not None:
+        sim_cwd = Path(cwd).resolve()
+    elif isolate_cwd:
+        sim_cwd = sim_bin.parent
+    else:
+        sim_cwd = None
 
     try:
         result = subprocess.run(
