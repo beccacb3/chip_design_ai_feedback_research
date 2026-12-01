@@ -151,6 +151,7 @@ def _prepare_probes(
         stmt_hit_blocks: list[tuple[int, list[str]]] = []
         current_stmt_decls: list[str] | None = None
         stmt_hit_counter = 0
+        in_module_header = False
         in_always = False
         in_function = False
         generate_depth = 0
@@ -215,11 +216,17 @@ def _prepare_probes(
                 if generate_depth == 0:
                     generate_vars.clear()
 
+            if re.match(r"^module\b", stripped):
+                in_module_header = True
+                current_stmt_decls = None
+
+            if in_module_header and ";" in stripped:
+                in_module_header = False
+                current_stmt_decls = []
+                stmt_hit_blocks.append((len(out_lines) + 1, current_stmt_decls))
+
             if stripped.startswith("always"):
                 in_always = True
-                if generate_depth == 0 and current_stmt_decls is None:
-                    current_stmt_decls = []
-                    stmt_hit_blocks.append((len(out_lines), current_stmt_decls))
             elif stripped.startswith("endmodule"):
                 in_always = False
                 in_function = False
