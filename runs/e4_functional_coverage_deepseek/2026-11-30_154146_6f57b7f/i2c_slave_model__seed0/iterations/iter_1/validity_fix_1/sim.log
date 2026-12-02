@@ -1,0 +1,8 @@
+Starting I2C slave model tests...
+Testing start/stop detection...
+DEBUG i2c_slave; start condition detected at                30000
+DEBUG i2c_slave; stop condition detected at                72000
+DEBUG i2c_slave; start condition detected at               114000
+DEBUG i2c_slave; stop condition detected at               154000
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:201: FAIL [REQ_RESET_ON_START_STOP]: reset_dut - Expected sta=0 sto=0, got sta=0 sto=1
+       Time: 184000  Scope: tb_i2c_slave_model.reset_dut

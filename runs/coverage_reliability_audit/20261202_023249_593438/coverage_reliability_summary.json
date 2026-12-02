@@ -1,0 +1,73 @@
+{
+  "experiments": {
+    "E1": {
+      "trials": 30,
+      "testbench_files_checked": 165,
+      "structural_passes": 165,
+      "validity_repairs": 0,
+      "localized_repairs": 0,
+      "trials_reaching_localized_repairs": 0,
+      "unclassified_repairs": 105,
+      "runtime_status": {
+        "BOTH_FAILED": 25,
+        "MATCH": 5
+      },
+      "accepted_runtime_matches": 5
+    },
+    "E2": {
+      "trials": 30,
+      "testbench_files_checked": 188,
+      "structural_passes": 188,
+      "validity_repairs": 100,
+      "localized_repairs": 0,
+      "trials_reaching_localized_repairs": 0,
+      "unclassified_repairs": 0,
+      "runtime_status": {
+        "BOTH_FAILED": 23,
+        "MATCH": 7
+      },
+      "accepted_runtime_matches": 7
+    },
+    "E3": {
+      "trials": 30,
+      "testbench_files_checked": 186,
+      "structural_passes": 186,
+      "validity_repairs": 100,
+      "localized_repairs": 0,
+      "trials_reaching_localized_repairs": 0,
+      "unclassified_repairs": 0,
+      "runtime_status": {
+        "BOTH_FAILED": 24,
+        "MATCH": 6
+      },
+      "accepted_runtime_matches": 6
+    },
+    "E4": {
+      "trials": 30,
+      "testbench_files_checked": 191,
+      "structural_passes": 191,
+      "validity_repairs": 104,
+      "localized_repairs": 0,
+      "trials_reaching_localized_repairs": 0,
+      "unclassified_repairs": 0,
+      "runtime_status": {
+        "BOTH_FAILED": 25,
+        "MATCH": 5
+      },
+      "accepted_runtime_matches": 5
+    }
+  },
+  "trials": 120,
+  "testbench_files_checked": 730,
+  "runtime_comparisons": 120,
+  "review_items": [],
+  "integrity_issues": [],
+  "limitations": [
+    "Structural regex checks are not full HDL parsing.",
+    "Localized repair directories establish repair stage exposure, not exact prompt content.",
+    "Unclassified repairs may include monolithic or fallback repairs.",
+    "Both-failed simulations do not establish runtime equivalence.",
+    "Runtime comparisons cover final testbenches only.",
+    "Matching elaboration results do not establish semantic correctness of coverage instrumentation."
+  ]
+}

@@ -1,0 +1,13 @@
+Starting dp_mux2es testbench
+Test 1: Basic functionality
+Test 2: Same inputs
+Test 3: Boundary values
+Test 4: Alternating patterns
+Test 5: Default case (sel=X)
+Test 6: Random testing
+Test 7: Testing with different SIZE
+Test 8: All sel values with same data
+Test 9: All sel values with different data
+Test 10: Single bit SIZE verification
+ALL TESTS PASSED
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/dp_mux2es__seed0/iterations/iter_0/testbench.sv:159: $finish called at 92000 (1ps)

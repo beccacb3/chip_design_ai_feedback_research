@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest reset_asserted passed\nTest reset_asserted_with_we passed\nTest reset_asserted_with_re passed\nTest clear_asserted passed\nTest clear_asserted_with_we passed\nTest clear_asserted_with_re passed\nTest write_when_empty passed\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:93: [REQ_READ_OPERATION] FAIL: dout = 5a, expected a5\n       Time: 310000  Scope: tb_fifo4.check_dout",
+    "details": {
+      "stdout": "Test reset_asserted passed\nTest reset_asserted_with_we passed\nTest reset_asserted_with_re passed\nTest clear_asserted passed\nTest clear_asserted_with_we passed\nTest clear_asserted_with_re passed\nTest write_when_empty passed\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:93: [REQ_READ_OPERATION] FAIL: dout = 5a, expected a5\n       Time: 310000  Scope: tb_fifo4.check_dout",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:33\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest reset_asserted passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_we\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\nTest reset_asserted_with_we passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\nTest reset_asserted_with_re passed\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__COV__:fifo4.v:30\n__COV__:fifo4.v:22\n__COV__:fifo4.v:42\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest clear_asserted passed\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_we\n__COV__:fifo4.v:22\n__COV__:fifo4.v:30\n__COV__:fifo4.v:42\n__COV__:fifo4.v:36\nTest clear_asserted_with_we passed\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:30\n__COV__:fifo4.v:22\n__COV__:fifo4.v:42\nTest clear_asserted_with_re passed\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__COV__:fifo4.v:40\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\nTest write_when_empty passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_READ_OPERATION:read_when_not_empty\n__FCOV__:REQ_READ_OPERATION:read_from_first_slot\n__COV__:fifo4.v:32\n__COV__:fifo4.v:46\n__COV__:fifo4.v:33\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:34\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:93: [REQ_READ_OPERATION] FAIL: dout = 5a, expected a5\n       Time: 310000  Scope: tb_fifo4.check_dout",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:33\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest reset_asserted passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_we\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\nTest reset_asserted_with_we passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\nTest reset_asserted_with_re passed\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__COV__:fifo4.v:30\n__COV__:fifo4.v:22\n__COV__:fifo4.v:42\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest clear_asserted passed\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_we\n__COV__:fifo4.v:22\n__COV__:fifo4.v:30\n__COV__:fifo4.v:42\n__COV__:fifo4.v:36\nTest clear_asserted_with_we passed\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:30\n__COV__:fifo4.v:22\n__COV__:fifo4.v:42\nTest clear_asserted_with_re passed\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__COV__:fifo4.v:40\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\nTest write_when_empty passed\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:40\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:25\n__COV__:fifo4.v:37\n__FCOV__:REQ_READ_OPERATION:read_when_not_empty\n__FCOV__:REQ_READ_OPERATION:read_from_first_slot\n__COV__:fifo4.v:32\n__COV__:fifo4.v:46\n__COV__:fifo4.v:33\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\n__COV__:fifo4.v:34\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:93: [REQ_READ_OPERATION] FAIL: dout = 5a, expected a5\n       Time: 310000  Scope: tb_fifo4.check_dout",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

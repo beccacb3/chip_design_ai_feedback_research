@@ -1,0 +1,9 @@
+PASS [REQ_WRITE_CONTROL] write_reset
+PASS [REQ_WRITE_CONTROL] accepted_write
+PASS [REQ_WRITE_CONTROL] blocked_full_write
+PASS [REQ_WRITE_CONTROL] write_disabled
+PASS [REQ_WRITE_CONTROL] write_pointer_wrap
+PASS [REQ_READ_CONTROL] read_reset
+PASS [REQ_READ_CONTROL] accepted_read
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/generic_fifo_ctrl__seed0/final/testbench.sv:340: FAIL [REQ_READ_CONTROL] empty_read_request: mem_ren expected 0, got 1
+       Time: 1184000  Scope: tb_generic_fifo_ctrl.test_empty_read_request

@@ -1,0 +1,5 @@
+experiment,trials,golden_accepted,golden_rejected,trials_with_zero_inferred_repairs,accepted_with_zero_inferred_repairs,trials_with_inferred_repairs,accepted_with_inferred_repairs,mean_inferred_repairs,rejected_trials_with_nine_calls,rejected_trials_with_fewer_than_nine_calls,saved_validity_repairs,saved_localized_repairs,trials_reaching_localized_repair,unclassified_repairs
+E1,30,5,25,2,2,28,3,3.5,25,0,0,0,0,105
+E2,30,7,23,2,2,28,5,3.3333333333333335,23,0,100,0,0,0
+E3,30,6,24,4,4,26,2,3.3333333333333335,24,0,100,0,0,0
+E4,30,5,25,3,3,27,2,3.466666666666667,25,0,104,0,0,0

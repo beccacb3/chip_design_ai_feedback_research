@@ -1,0 +1,96 @@
+[
+  {
+    "classifier": "original",
+    "available_logs": 118,
+    "positive_predictions": 82,
+    "adjudicated_positive_logs": 90,
+    "adjudicated_positives_detected": 82,
+    "adjudicated_positives_missed": 8,
+    "missed_cases": [
+      {
+        "experiment": "E2",
+        "design": "omsp_register_file"
+      },
+      {
+        "experiment": "E2",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E2",
+        "design": "spixif"
+      },
+      {
+        "experiment": "E3",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E4",
+        "design": "a25_wishbone_buf"
+      },
+      {
+        "experiment": "E4",
+        "design": "fpu_sub"
+      },
+      {
+        "experiment": "E4",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E4",
+        "design": "spixif"
+      }
+    ]
+  },
+  {
+    "classifier": "local_corrected",
+    "available_logs": 118,
+    "positive_predictions": 84,
+    "adjudicated_positive_logs": 90,
+    "adjudicated_positives_detected": 84,
+    "adjudicated_positives_missed": 6,
+    "missed_cases": [
+      {
+        "experiment": "E2",
+        "design": "omsp_register_file"
+      },
+      {
+        "experiment": "E2",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E2",
+        "design": "spixif"
+      },
+      {
+        "experiment": "E3",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E4",
+        "design": "rtcdate"
+      },
+      {
+        "experiment": "E4",
+        "design": "spixif"
+      }
+    ]
+  },
+  {
+    "classifier": "improved",
+    "available_logs": 118,
+    "positive_predictions": 88,
+    "adjudicated_positive_logs": 90,
+    "adjudicated_positives_detected": 88,
+    "adjudicated_positives_missed": 2,
+    "missed_cases": [
+      {
+        "experiment": "E2",
+        "design": "spixif"
+      },
+      {
+        "experiment": "E4",
+        "design": "spixif"
+      }
+    ]
+  }
+]

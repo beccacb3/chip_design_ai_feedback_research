@@ -1,0 +1,52 @@
+Testing command decoding...
+at time       185 ns ERROR: Bank 0 is not Precharged.
+at time       195 ns ERROR: Bank 0 is not Precharged.
+at time       205 ns ERROR: Bank 0 is not Precharged.
+at time       245 ns ERROR: tRP violation during Activate bank 0
+at time       255 ns ERROR: Bank 0 is not Precharged.
+at time       265 ns ERROR: Bank 0 is not Precharged.
+at time       545 ns ERROR: tRP violation during Auto Refresh
+at time       555 ns ERROR: tRC violation during Auto Refresh
+at time       565 ns ERROR: tRC violation during Auto Refresh
+at time       575 ns ERROR: tRC violation during Auto Refresh
+at time       585 ns ERROR: tRC violation during Auto Refresh
+at time       595 ns ERROR: tRC violation during Auto Refresh
+at time       605 ns ERROR: tRC violation during Auto Refresh
+at time       615 ns ERROR: tRC violation during Auto Refresh
+at time       625 ns ERROR: tRC violation during Load Mode Register
+at time       635 ns ERROR: tRC violation during Load Mode Register
+at time       635 ns ERROR: tMRD violation during Load Mode Register
+at time       645 ns ERROR: tRC violation during Load Mode Register
+at time       645 ns ERROR: tMRD violation during Load Mode Register
+  [REQ_CMD_DECODE] Command decoding tests completed
+Testing mode register configuration...
+at time       695 ns ERROR: tMRD violation during Load Mode Register
+at time       705 ns ERROR: tMRD violation during Load Mode Register
+at time       715 ns ERROR: tMRD violation during Load Mode Register
+at time       725 ns ERROR: tMRD violation during Load Mode Register
+at time       735 ns ERROR: tMRD violation during Load Mode Register
+at time       745 ns ERROR: tMRD violation during Load Mode Register
+at time       755 ns ERROR: tMRD violation during Load Mode Register
+at time       765 ns ERROR: tMRD violation during Load Mode Register
+at time       775 ns ERROR: tMRD violation during Load Mode Register
+at time       785 ns ERROR: tMRD violation during Load Mode Register
+at time       795 ns ERROR: tMRD violation during Load Mode Register
+at time       805 ns ERROR: tMRD violation during Load Mode Register
+at time       815 ns ERROR: tMRD violation during Load Mode Register
+at time       825 ns ERROR: tMRD violation during Load Mode Register
+at time       835 ns ERROR: tMRD violation during Load Mode Register
+at time       845 ns ERROR: tMRD violation during Load Mode Register
+at time       855 ns ERROR: tMRD violation during Load Mode Register
+at time       865 ns ERROR: tMRD violation during Load Mode Register
+at time       875 ns ERROR: tMRD violation during Load Mode Register
+at time       885 ns ERROR: tMRD violation during Load Mode Register
+at time       895 ns ERROR: tMRD violation during Load Mode Register
+at time       905 ns ERROR: tMRD violation during Load Mode Register
+at time       915 ns ERROR: tMRD violation during Load Mode Register
+  [REQ_MODE_REGISTER_CONFIG] Mode register tests completed
+Testing bank activation...
+at time       955 ns ERROR: tRP violation during Activate bank 0
+at time       965 ns ERROR: Bank 0 is not Precharged.
+at time       975 ns ERROR: Bank 0 is not Precharged.
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:120: FAIL: tRAS violation - need 44.000000 ns, only 20.000000 ns elapsed
+       Time: 976000  Scope: tb_mt48lc8m16a2.check_timing

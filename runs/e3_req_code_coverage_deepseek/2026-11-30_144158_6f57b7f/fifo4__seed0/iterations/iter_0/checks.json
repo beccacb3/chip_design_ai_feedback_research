@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/fifo4__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:38: FAIL [reset_asserted]: full mismatch. Expected 0, got x\n       Time: 16000  Scope: tb_fifo4.check_state",
+    "details": {
+      "stdout": "FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:38: FAIL [reset_asserted]: full mismatch. Expected 0, got x\n       Time: 16000  Scope: tb_fifo4.check_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:33\n__COV__:fifo4.v:40\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/fifo4__seed0/iterations/iter_0/testbench.sv:38: FAIL [reset_asserted]: full mismatch. Expected 0, got x\n       Time: 16000  Scope: tb_fifo4.check_state\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

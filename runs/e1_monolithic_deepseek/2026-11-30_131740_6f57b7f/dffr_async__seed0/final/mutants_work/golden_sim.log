@@ -1,0 +1,17 @@
+Test 1 PASSED: Initial reset
+Test 2 PASSED: Normal data operation
+Test 3 PASSED: Scan data operation
+Test 4 PASSED: Reset during clock edge
+Test 5 PASSED: Reset deassertion timing
+Test 6 PASSED: Scan out functionality
+Test 7 PASSED: Boundary values
+Test 8 PASSED: Scan mode with reset
+Test 9 PASSED: Multiple clock cycles
+Test 10 PASSED: Reset priority over scan
+Test 11 PASSED: Random data patterns
+Test 12 PASSED: Random scan patterns
+Test 13 PASSED: Random resets
+Test 14 PASSED: so matches q
+ALL TESTS PASSED
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/dffr_async__seed0/final/testbench.sv:340: $finish called at 891000 (1ps)
+

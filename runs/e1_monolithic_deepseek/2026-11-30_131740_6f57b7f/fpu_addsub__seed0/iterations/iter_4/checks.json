@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fpu_addsub__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFAIL: Basic addition 1.0 + 2.0 - Expected: 400c000000000000, Got: 4008000000000000\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fpu_addsub__seed0/iterations/iter_4/testbench.sv:238: FAIL: Basic addition 1.0 + 2.0\n       Time: 285000  Scope: tb_fpu_addsub.check_result",
+    "details": {
+      "stdout": "FAIL: Basic addition 1.0 + 2.0 - Expected: 400c000000000000, Got: 4008000000000000\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fpu_addsub__seed0/iterations/iter_4/testbench.sv:238: FAIL: Basic addition 1.0 + 2.0\n       Time: 285000  Scope: tb_fpu_addsub.check_result",
+      "stderr": ""
+    }
+  }
+]

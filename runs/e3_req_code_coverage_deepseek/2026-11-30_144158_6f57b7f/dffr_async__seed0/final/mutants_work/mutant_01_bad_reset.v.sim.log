@@ -1,0 +1,4 @@
+Testing async reset with clock low...
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/dffr_async__seed0/final/testbench.sv:37: FAIL [REQ_ASYNC_RESET reset_clock_low]: q = f, expected 0
+       Time: 11000  Scope: tb_dffr_async.check_outputs
+

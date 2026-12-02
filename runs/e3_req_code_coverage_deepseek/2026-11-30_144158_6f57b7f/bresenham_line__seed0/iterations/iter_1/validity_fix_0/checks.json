@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/bresenham_line__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTEST 0: [REQ_RESET] reset_active PASSED\nTEST 1: [REQ_RESET] reset_release PASSED\nTEST 2: [REQ_WAIT_STATE] draw_started PASSED\nTEST 3: [REQ_WAIT_STATE] x_reversed PASSED\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/bresenham_line__seed0/iterations/iter_1/testbench.sv:144: [REQ_WAIT_STATE] FAIL: busy_o not set for x_normal\n       Time: 116000  Scope: tb_bresenham_line.check_wait_state",
+    "details": {
+      "stdout": "TEST 0: [REQ_RESET] reset_active PASSED\nTEST 1: [REQ_RESET] reset_release PASSED\nTEST 2: [REQ_WAIT_STATE] draw_started PASSED\nTEST 3: [REQ_WAIT_STATE] x_reversed PASSED\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/bresenham_line__seed0/iterations/iter_1/testbench.sv:144: [REQ_WAIT_STATE] FAIL: busy_o not set for x_normal\n       Time: 116000  Scope: tb_bresenham_line.check_wait_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__COV__:bresenham_line.v:40\n__FCOV__:REQ_RESET:reset_active\n__COV__:bresenham_line.v:40\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__FCOV__:REQ_RESET:reset_release\nTEST 0: [REQ_RESET] reset_active PASSED\nTEST 1: [REQ_RESET] reset_release PASSED\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__COV__:bresenham_line.v:40\n__FCOV__:REQ_RESET:reset_active\n__COV__:bresenham_line.v:40\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__FCOV__:REQ_RESET:reset_release\nTEST 2: [REQ_WAIT_STATE] draw_started PASSED\n__FCOV__:REQ_WAIT_STATE:x_reversed\n__FCOV__:REQ_WAIT_STATE:y_reversed\n__FCOV__:REQ_WAIT_STATE:draw_started\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:89\n__COV__:bresenham_line.v:90\n__COV__:bresenham_line.v:91\n__COV__:bresenham_line.v:92\n__COV__:bresenham_line.v:93\n__COV__:bresenham_line.v:96\n__COV__:bresenham_line.v:97\n__COV__:bresenham_line.v:45\n__FCOV__:REQ_LINE_PREP:x_major_selected\n__COV__:bresenham_line.v:47\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:129\n__COV__:bresenham_line.v:130\n__FCOV__:REQ_LINE_STATE_INIT:x_major_init\n__FCOV__:REQ_LINE_STATE_INIT:left_inside\nTEST 3: [REQ_WAIT_STATE] x_reversed PASSED\n__COV__:bresenham_line.v:143\n__COV__:bresenham_line.v:144\n__COV__:bresenham_line.v:145\n__COV__:bresenham_line.v:153\n__COV__:bresenham_line.v:154\n__COV__:bresenham_line.v:155\n__COV__:bresenham_line.v:156\n__COV__:bresenham_line.v:49\n__FCOV__:REQ_RASTER_VALIDITY:read_inside\n__FCOV__:REQ_RASTER_VALIDITY:prev_inside\n__FCOV__:REQ_RASTER_STEP_NEG_SLOPE:neg_slope_no_inc_minor\n__FCOV__:REQ_RASTER_DONE:line_complete\n__FCOV__:REQ_RASTER_VALIDITY:read_inside\n__FCOV__:REQ_RASTER_STEP_NEG_SLOPE:neg_slope_no_inc_minor\n__COV__:bresenham_line.v:160\n__COV__:bresenham_line.v:161\n__COV__:bresenham_line.v:210\n__COV__:bresenham_line.v:211\n__FCOV__:REQ_RASTER_VALIDITY:read_not_requested\n__COV__:bresenham_line.v:160\n__COV__:bresenham_line.v:161\n__COV__:bresenham_line.v:52\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:draw_started\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/bresenham_line__seed0/iterations/iter_1/testbench.sv:144: [REQ_WAIT_STATE] FAIL: busy_o not set for x_normal\n       Time: 116000  Scope: tb_bresenham_line.check_wait_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

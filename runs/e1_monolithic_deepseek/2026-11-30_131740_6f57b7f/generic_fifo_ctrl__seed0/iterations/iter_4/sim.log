@@ -1,0 +1,4 @@
+Reset state check passed
+Almost full state check passed
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/generic_fifo_ctrl__seed0/iterations/iter_4/testbench.sv:156: FAIL: wfull not 1 when FIFO full
+       Time: 257000  Scope: tb_generic_fifo_ctrl.check_full_state

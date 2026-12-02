@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:271: warning: Extra digits given for sized hex constant."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 8: Reset behavior\nTest 1: Single write transaction\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:238: FAIL: Response ID mismatch. Expected 3, got 0\n       Time: 86000  Scope: tb_aximwr2wbsp.wait_bresp",
+    "details": {
+      "stdout": "Test 8: Reset behavior\nTest 1: Single write transaction\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:238: FAIL: Response ID mismatch. Expected 3, got 0\n       Time: 86000  Scope: tb_aximwr2wbsp.wait_bresp",
+      "stderr": ""
+    }
+  }
+]

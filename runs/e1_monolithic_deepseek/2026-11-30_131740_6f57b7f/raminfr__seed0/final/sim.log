@@ -1,0 +1,16 @@
+Test 1: Write and read all addresses
+Test 2: Write with different data patterns
+Test 3: Simultaneous read and write at different addresses
+Test 4: Write enable low - no write
+Test 5: Write to same address multiple times
+Test 6: Boundary addresses
+Test 7: Random data patterns
+Test 8: Verify all memory contents
+Test 9: Asynchronous read behavior
+Test 10: Write with all ones and all zeros
+Test 11: Multiple writes in consecutive clock cycles
+Test 12: Read address changes without write
+Test 13: Write while reading same address
+Test 14: Final memory verification
+ALL TESTS PASSED
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/raminfr__seed0/final/testbench.sv:239: $finish called at 702000 (1ps)

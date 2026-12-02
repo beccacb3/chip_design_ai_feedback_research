@@ -1,0 +1,3 @@
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/alu_select__seed0/final/testbench.sv:101: FAIL: _sel_bus_1 [REQ_OPERAND_SELECTS] - Expected 00040, got 00440
+       Time: 14000  Scope: tb_alu_select.check_all
+

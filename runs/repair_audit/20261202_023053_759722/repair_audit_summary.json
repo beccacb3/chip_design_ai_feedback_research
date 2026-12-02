@@ -1,0 +1,137 @@
+{
+  "total_trials": 120,
+  "experiments": {
+    "E1": {
+      "trials": 30,
+      "recorded_turn_distribution": {
+        "5": 25,
+        "2": 2,
+        "1": 2,
+        "4": 1
+      },
+      "recorded_call_distribution": {
+        "9": 25,
+        "3": 2,
+        "1": 2,
+        "7": 1
+      },
+      "inferred_repair_distribution": {
+        "4": 25,
+        "1": 2,
+        "0": 2,
+        "3": 1
+      },
+      "rejected_trials_with_nine_calls": 25,
+      "rejected_trials_with_fewer_than_nine_calls": 0,
+      "final_matches_saved_revision": 30,
+      "final_matches_last_sorted_revision": 30
+    },
+    "E2": {
+      "trials": 30,
+      "recorded_turn_distribution": {
+        "2": 28,
+        "1": 2
+      },
+      "recorded_call_distribution": {
+        "9": 23,
+        "7": 1,
+        "1": 2,
+        "3": 3,
+        "5": 1
+      },
+      "inferred_repair_distribution": {
+        "4": 23,
+        "3": 1,
+        "0": 2,
+        "1": 3,
+        "2": 1
+      },
+      "rejected_trials_with_nine_calls": 23,
+      "rejected_trials_with_fewer_than_nine_calls": 0,
+      "final_matches_saved_revision": 30,
+      "final_matches_last_sorted_revision": 30
+    },
+    "E3": {
+      "trials": 30,
+      "recorded_turn_distribution": {
+        "2": 26,
+        "1": 4
+      },
+      "recorded_call_distribution": {
+        "9": 24,
+        "1": 4,
+        "3": 1,
+        "7": 1
+      },
+      "inferred_repair_distribution": {
+        "4": 24,
+        "0": 4,
+        "1": 1,
+        "3": 1
+      },
+      "rejected_trials_with_nine_calls": 24,
+      "rejected_trials_with_fewer_than_nine_calls": 0,
+      "final_matches_saved_revision": 30,
+      "final_matches_last_sorted_revision": 30
+    },
+    "E4": {
+      "trials": 30,
+      "recorded_turn_distribution": {
+        "2": 27,
+        "1": 3
+      },
+      "recorded_call_distribution": {
+        "9": 25,
+        "1": 3,
+        "7": 1,
+        "3": 1
+      },
+      "inferred_repair_distribution": {
+        "4": 25,
+        "0": 3,
+        "3": 1,
+        "1": 1
+      },
+      "rejected_trials_with_nine_calls": 25,
+      "rejected_trials_with_fewer_than_nine_calls": 0,
+      "final_matches_saved_revision": 30,
+      "final_matches_last_sorted_revision": 30
+    }
+  },
+  "ledger_gaps": [
+    {
+      "experiment": "E1",
+      "unattributed_calls": 2,
+      "unattributed_tokens": 43400,
+      "unattributed_cost_usd": 0.007937203888
+    },
+    {
+      "experiment": "E2",
+      "unattributed_calls": 2,
+      "unattributed_tokens": 38670,
+      "unattributed_cost_usd": 0.00952487248
+    },
+    {
+      "experiment": "E3",
+      "unattributed_calls": 3,
+      "unattributed_tokens": 63438,
+      "unattributed_cost_usd": 0.011199428464
+    },
+    {
+      "experiment": "E4",
+      "unattributed_calls": 4,
+      "unattributed_tokens": 53220,
+      "unattributed_cost_usd": 0.010845786776
+    }
+  ],
+  "review_items": [],
+  "integrity_issues": [],
+  "limitations": [
+    "Repair counts inferred from API calls are provisional.",
+    "Recorded turns may differ from actual repair attempts.",
+    "Saved revisions may not capture every intermediate repair.",
+    "Sorted revision order requires control-flow confirmation.",
+    "Coverage feedback delivery requires prompt inspection.",
+    "Unattributed ledger calls require individual attribution."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-11-30T15:41:46.165747+00:00",
+  "git_commit": "6f57b7f",
+  "git_dirty": false,
+  "docker_image": "spec-fidelity",
+  "iverilog_version": "Icarus Verilog version 13.0 (stable) (v13_0)"
+}

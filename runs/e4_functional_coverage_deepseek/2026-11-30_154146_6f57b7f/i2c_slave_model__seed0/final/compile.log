@@ -1,0 +1,3 @@
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/i2c_slave_model__seed0/final/testbench.sv:284: warning: returning 'bx for out of bounds array access mem[5].
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/i2c_slave_model__seed0/final/testbench.sv:285: warning: returning 'bx for out of bounds array access mem[5].
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/i2c_slave_model__seed0/final/testbench.sv:474: warning: ignoring out of bounds l-value array access mem[15].

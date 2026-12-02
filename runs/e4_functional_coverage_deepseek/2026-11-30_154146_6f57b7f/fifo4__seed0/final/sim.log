@@ -1,0 +1,5 @@
+Test reset_asserted passed
+Test reset_asserted_with_we passed
+Test reset_asserted_with_re passed
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fifo4__seed0/final/testbench.sv:85: [REQ_EMPTY_FLAG] FAIL: empty = 0, expected 1
+       Time: 140000  Scope: tb_fifo4.check_empty

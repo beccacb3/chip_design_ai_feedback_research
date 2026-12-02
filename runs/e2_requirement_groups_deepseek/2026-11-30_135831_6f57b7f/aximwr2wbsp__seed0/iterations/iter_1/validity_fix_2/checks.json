@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/aximwr2wbsp__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nVCD info: dumpfile tb_aximwr2wbsp.vcd opened for output.\nTest: Reset behavior\nTest: AW channel handshake\nTest: W channel handshake\nTest: Burst length zero\nTest: Burst length non-zero\nTest: Wishbone transaction start\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:274: [REQ_WB_TRANSACTION_START] FAIL: addr mismatch\n       Time: 316000  Scope: tb_aximwr2wbsp.test_wb_start",
+    "details": {
+      "stdout": "VCD info: dumpfile tb_aximwr2wbsp.vcd opened for output.\nTest: Reset behavior\nTest: AW channel handshake\nTest: W channel handshake\nTest: Burst length zero\nTest: Burst length non-zero\nTest: Wishbone transaction start\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:274: [REQ_WB_TRANSACTION_START] FAIL: addr mismatch\n       Time: 316000  Scope: tb_aximwr2wbsp.test_wb_start",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

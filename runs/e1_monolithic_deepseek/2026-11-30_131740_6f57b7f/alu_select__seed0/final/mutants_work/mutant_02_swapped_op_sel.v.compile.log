@@ -1,0 +1,3 @@
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/alu_select__seed0/final/testbench.sv:211: warning: Numeric constant truncated to 17 bits.
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/alu_select__seed0/final/testbench.sv:212: warning: Numeric constant truncated to 17 bits.
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/alu_select__seed0/final/testbench.sv:213: warning: Numeric constant truncated to 17 bits.

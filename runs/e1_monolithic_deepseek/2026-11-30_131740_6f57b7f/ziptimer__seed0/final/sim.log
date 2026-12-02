@@ -1,0 +1,3 @@
+Test 1: Basic countdown
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/ziptimer__seed0/final/testbench.sv:91: FAIL: Interrupt mismatch. Expected 1, got 0
+       Time: 75000  Scope: tb_ziptimer.check_interrupt

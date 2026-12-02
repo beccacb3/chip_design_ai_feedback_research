@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/p16c5x_alu__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting P16C5x_ALU tests...\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:72: FAIL [a_sel_immediate]: DO mismatch. Expected 05, got 00\n       Time: 17000  Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "stdout": "Starting P16C5x_ALU tests...\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:72: FAIL [a_sel_immediate]: DO mismatch. Expected 05, got 00\n       Time: 17000  Scope: tb_P16C5x_ALU.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting P16C5x_ALU tests...\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:43\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:126\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:83\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__COV__:P16C5x_ALU.v:86\n__COV__:P16C5x_ALU.v:98\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:72: FAIL [a_sel_immediate]: DO mismatch. Expected 05, got 00\n       Time: 17000  Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

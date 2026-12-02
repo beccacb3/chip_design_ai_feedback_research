@@ -1,0 +1,9 @@
+Test 1: Basic write/read in Bank 0
+Test 2: Write/read in all banks
+Test 3: Multiple rows in same bank
+Test 4: Data mask functionality
+Test 5: Partial data mask
+Test 6: Auto precharge
+ERROR: Auto precharge write data - Expected: aaaa, Actual: xxxx
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_4/testbench.sv:174: FAIL: Auto precharge write data
+       Time: 1696000  Scope: tb_mt48lc8m16a2.check_value

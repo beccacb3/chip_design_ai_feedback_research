@@ -1,0 +1,3 @@
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/alu_select__seed0/final/testbench.sv:90: FAIL: alu_oe_0 - Expected 00000000000000000, got 10000000000000000
+       Time: 2000  Scope: tb_alu_select.check_outputs
+

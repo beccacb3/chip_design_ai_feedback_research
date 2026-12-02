@@ -1,0 +1,5 @@
+TEST 0: [REQ_RESET] reset_active PASSED
+TEST 1: [REQ_RESET] reset_release PASSED
+TEST 2: [REQ_WAIT_STATE] draw_started PASSED
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/bresenham_line__seed0/final/testbench.sv:143: [REQ_WAIT_STATE] FAIL: valid_o not cleared after draw_line_i
+       Time: 86000  Scope: tb_bresenham_line.check_wait_state

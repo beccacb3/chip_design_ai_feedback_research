@@ -1,0 +1,27 @@
+Test reset_active passed
+Test reset_with_stall passed
+Test reset_with_flush passed
+Test normal_operation passed
+Test normal_with_data passed
+Test normal_with_control passed
+Test ex_stall_active passed
+Test ex_stall_with_id_stall passed
+Test ex_stall_with_flush passed
+Test stall_with_changed_operand passed
+Test id_stall_active passed
+Test id_flush_active passed
+Test id_stall_with_aluop passed
+Test id_flush_with_memread passed
+Test stall_with_register_write passed
+Test flush_with_memory_write passed
+Test positive_immediate passed
+Test negative_immediate passed
+Test zero_immediate passed
+Test link_operation passed
+Test rd_destination passed
+Test rt_destination passed
+Test rd_field_nonzero passed
+Test shamt_field_nonzero passed
+Test both_fields_zero passed
+ALL TESTS PASSED
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/idex_stage__seed0/final/testbench.sv:699: $finish called at 540000 (1ps)

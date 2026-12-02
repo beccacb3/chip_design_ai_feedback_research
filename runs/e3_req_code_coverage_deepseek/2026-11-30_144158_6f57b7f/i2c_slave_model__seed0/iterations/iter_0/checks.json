@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:323: warning: returning 'bx for out of bounds array access mem[4].\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:324: warning: returning 'bx for out of bounds array access mem[4]."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; start condition detected at                 2000\nDEBUG i2c_slave; stop condition detected at                 8000\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:114: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - sta=0 sto=1\n       Time: 14000  Scope: tb_i2c_slave_model",
+    "details": {
+      "stdout": "DEBUG i2c_slave; start condition detected at                 2000\nDEBUG i2c_slave; stop condition detected at                 8000\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:114: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - sta=0 sto=1\n       Time: 14000  Scope: tb_i2c_slave_model",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                 2000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                 8000\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:114: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - sta=0 sto=1\n       Time: 14000  Scope: tb_i2c_slave_model",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

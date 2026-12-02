@@ -1,0 +1,169 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:10:44.971051+00:00'
+requirements:
+- id: REQ_CLK_DIV_RESET
+  description: 'On reset (reset_n low), the 25 MHz divided clock (clk_25) is cleared to 0.
+
+    When reset is released, clk_25 toggles on every rising edge of clk_50,
+
+    producing a 25 MHz clock from the 50 MHz input.
+
+    '
+  rtl_lines:
+  - 26
+  - 29
+  coverpoints:
+    reset_active: reset_n == 1'b0
+    clock_toggle: clk_25 == 1'b0 && reset_n == 1'b1
+- id: REQ_HORIZONTAL_COUNTER_RESET
+  description: 'On reset (reset_n low), the horizontal counter (hc) is cleared to 0,
+
+    VGA_HS is deasserted (set to 1), and vsenable is cleared to 0.
+
+    '
+  rtl_lines:
+  - 35
+  - 36
+  - 37
+  coverpoints:
+    reset_active: reset_n == 1'b0
+- id: REQ_HORIZONTAL_SYNC_TIMING
+  description: "During normal operation, the horizontal counter increments from 0 to 799.\nVGA_HS is high\
+    \ during the visible region (hc < 640), front porch \n(640 <= hc < 656), and back porch (752 <= hc\
+    \ < 800). VGA_HS is low \nduring the sync pulse (656 <= hc < 752). When hc reaches 799, it resets\
+    \ \nto 0 and vsenable is asserted to signal the end of a horizontal line.\n"
+  rtl_lines:
+  - 40
+  - 42
+  - 45
+  - 46
+  - 50
+  - 51
+  - 55
+  - 56
+  - 60
+  - 61
+  - 62
+  coverpoints:
+    visible_region: hc < 640 && reset_n == 1'b1
+    front_porch: hc >= 640 && hc < 656 && reset_n == 1'b1
+    sync_pulse: hc >= 656 && hc < 752 && reset_n == 1'b1
+    back_porch: hc >= 752 && hc < 800 && reset_n == 1'b1
+    line_end: hc == 800 && reset_n == 1'b1
+    last_back_porch_count: hc == 799 && reset_n == 1'b1
+- id: REQ_VERTICAL_COUNTER_RESET
+  description: "On reset (reset_n low), the vertical counter (vc) is cleared to 0 and \nVGA_VS is deasserted\
+    \ (set to 1).\n"
+  rtl_lines:
+  - 68
+  - 69
+  coverpoints:
+    reset_active: reset_n == 1'b0
+- id: REQ_VERTICAL_SYNC_TIMING
+  description: "During normal operation, the vertical counter increments when vsenable \nis high. VGA_VS\
+    \ is high during the visible region (vc < 480), front porch \n(480 <= vc < 491), and back porch (493\
+    \ <= vc < 524). VGA_VS is low during \nthe sync pulse (491 <= vc < 493). When vc reaches 523, it resets\
+    \ to 0.\n"
+  rtl_lines:
+  - 73
+  - 76
+  - 79
+  - 82
+  - 85
+  - 88
+  - 89
+  coverpoints:
+    visible_region: vc < 480 && vsenable == 1'b1
+    front_porch: vc >= 480 && vc < 491 && vsenable == 1'b1
+    sync_pulse: vc >= 491 && vc < 493 && vsenable == 1'b1
+    back_porch: vc >= 493 && vc < 524 && vsenable == 1'b1
+    frame_end: vc == 524 && reset_n == 1'b1
+    last_back_porch_count: vc == 523 && reset_n == 1'b1
+- id: REQ_PIXEL_OUTPUT_BLANKING
+  description: "When the display is not in the visible region (vidon == 0), all RGB \noutput channels\
+    \ are driven to 0 (black). This occurs during horizontal \nand vertical blanking periods.\n"
+  rtl_lines:
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  coverpoints:
+    blanking_period: vidon == 1'b0
+    visible_outside_pattern: vidon == 1'b1 && (hc >= 480 || vc >= 400)
+- id: REQ_PIXEL_OUTPUT_VISIBLE
+  description: "When the display is in the visible region (vidon == 1) and the current \nposition is within\
+    \ the test pattern area (hc < 480 && vc < 400), the \nRGB outputs are driven from vid_data. The 12-bit\
+    \ vid_data is split into \n4-bit red, green, and blue channels.\n"
+  rtl_lines:
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  coverpoints:
+    test_pattern_area: vidon == 1'b1 && hc < 480 && vc < 400
+- id: REQ_READ_ADDR_GENERATION
+  description: "When the current position is within the read address generation area \n(hc < 400 && vc\
+    \ < 480), read_addr is calculated as hc/10 + (vc/10)*48 \nand vid_data is set to 12'd10. Otherwise,\
+    \ read_addr is set to 0 and \nvid_data is set to 12'b101010101010.\n"
+  rtl_lines:
+  - 125
+  - 126
+  - 129
+  - 130
+  coverpoints:
+    read_addr_active: hc < 400 && vc < 480
+    read_addr_inactive: hc >= 400 || vc >= 480
+- id: REQ_VISIBLE_REGION_DETECTION
+  description: "The vidon signal is asserted when the current position is within the \nvisible display\
+    \ area (hc < 640 && vc < 480), and deasserted otherwise.\n"
+  rtl_lines:
+  - 133
+  coverpoints:
+    visible_region: hc < 640 && vc < 480
+    non_visible_region: hc >= 640 || vc >= 480
+- id: REQ_LED_STATUS_OUTPUT
+  description: "The LEDR output reflects the state of the switches and reset signal. \nLEDR[8:0] mirrors\
+    \ SW[8:0] and LEDR[9] reflects the reset_n signal.\n"
+  rtl_lines:
+  - 21
+  - 22
+  coverpoints:
+    switch_status: SW == 9'b000000000
+    reset_status: reset_n == 1'b1
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:21:48.383342+00:00'
+  review_notes:
+  - Separated final porch counts from actual rollover counts.
+  - Added visible-region pixels outside the pattern area.
+  - RGB pattern area and read-address area use different horizontal and vertical limits.
+  spec_rtl_discrepancies:
+  - RTL horizontal counter reaches 800 before resetting.
+  - RTL vertical counter reaches 524 before resetting.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

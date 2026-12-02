@@ -1,0 +1,2 @@
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:281: [REQ_OUTPUT_GENERATION] FAIL: outSamp mismatch
+       Time: 136000  Scope: tb_ima_adpcm_dec.apply_input

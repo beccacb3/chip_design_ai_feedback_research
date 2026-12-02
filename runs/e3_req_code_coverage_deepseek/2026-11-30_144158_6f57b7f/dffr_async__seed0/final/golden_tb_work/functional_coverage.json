@@ -1,0 +1,56 @@
+{
+  "available": true,
+  "total_coverpoints": 10,
+  "hit_coverpoints_count": 6,
+  "functional_coverage_score": 0.6,
+  "hit_coverpoints": [
+    "REQ_ASYNC_RESET:reset_clock_low",
+    "REQ_ASYNC_RESET:reset_normal_mode",
+    "REQ_NORMAL_CAPTURE:normal_nonzero",
+    "REQ_NORMAL_CAPTURE:normal_distinct_inputs",
+    "REQ_SCAN_CAPTURE:scan_zero",
+    "REQ_SCAN_CAPTURE:scan_distinct_inputs"
+  ],
+  "missed_coverpoints": [
+    "REQ_ASYNC_RESET:reset_clock_high",
+    "REQ_ASYNC_RESET:reset_scan_mode",
+    "REQ_NORMAL_CAPTURE:normal_zero",
+    "REQ_SCAN_CAPTURE:scan_nonzero"
+  ],
+  "per_requirement_group": {
+    "REQ_ASYNC_RESET": {
+      "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+      "hit_coverpoints": [
+        "reset_clock_low",
+        "reset_normal_mode"
+      ],
+      "missed_coverpoints": [
+        "reset_clock_high",
+        "reset_scan_mode"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_NORMAL_CAPTURE": {
+      "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+      "hit_coverpoints": [
+        "normal_nonzero",
+        "normal_distinct_inputs"
+      ],
+      "missed_coverpoints": [
+        "normal_zero"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_SCAN_CAPTURE": {
+      "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+      "hit_coverpoints": [
+        "scan_zero",
+        "scan_distinct_inputs"
+      ],
+      "missed_coverpoints": [
+        "scan_nonzero"
+      ],
+      "functional_coverage_score": 0.6667
+    }
+  }
+}

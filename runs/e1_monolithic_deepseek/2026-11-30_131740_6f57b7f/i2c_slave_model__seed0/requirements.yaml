@@ -1,0 +1,211 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:12:11.910325+00:00'
+requirements:
+- id: REQ_START_STOP_DETECTION
+  description: 'Detects I2C start and stop conditions on the SDA line while SCL is high.
+
+    A start condition (SDA falling while SCL high) sets sta and clears sto.
+
+    A stop condition (SDA rising while SCL high) sets sto and clears sta.
+
+    Either condition asserts i2c_reset.
+
+    '
+  rtl_lines:
+  - 46
+  - 47
+  - 48
+  - 53
+  - 59
+  - 60
+  - 65
+  - 66
+  coverpoints:
+    start_detected: sta == 1'b1 && d_sta == 1'b0
+    stop_detected: sto == 1'b1 && scl == 1'b1
+    low_clock_data_zero: scl == 1'b0 && sda == 1'b0
+    low_clock_data_one: scl == 1'b0 && sda == 1'b1
+- id: REQ_RESET_ON_START_STOP
+  description: 'On a start or stop condition, the FSM is reset to idle, the SDA output is
+
+    released (sda_o set to 1), and the bit counter load signal is asserted.
+
+    This ensures the device is ready for a new transaction.
+
+    '
+  rtl_lines:
+  - 70
+  - 71
+  - 72
+  coverpoints:
+    start_reset: sta == 1'b1 && d_sta == 1'b0
+    stop_reset: sto == 1'b1
+- id: REQ_ADDRESS_RECOGNITION
+  description: 'After receiving a full byte (8 bits) in the shift register, the module
+
+    compares the upper 7 bits against the configured I2C address. A match
+
+    is indicated by my_adr. On a match, the FSM transitions to slave_ack,
+
+    captures the R/W bit, and drives SDA low to acknowledge.
+
+    '
+  rtl_lines:
+  - 34
+  - 35
+  - 82
+  - 83
+  - 84
+  coverpoints:
+    address_match_read: acc_done == 1'b1 && my_adr == 1'b1 && sr[0] == 1'b1
+    address_match_write: acc_done == 1'b1 && my_adr == 1'b1 && sr[0] == 1'b0
+    address_mismatch: state == idle && acc_done == 1'b1 && my_adr == 1'b0
+- id: REQ_READ_DATA_PRELOAD
+  description: 'When a read operation is requested (R/W bit set), the module preloads
+
+    the data from the current memory address into mem_do so it can be
+
+    shifted out on subsequent SCL cycles.
+
+    '
+  rtl_lines:
+  - 92
+  coverpoints:
+    read_preload: state == idle && acc_done == 1'b1 && my_adr == 1'b1 && sr[0] == 1'b1
+- id: REQ_SLAVE_ACK_STATE
+  description: 'In the slave_ack state, the module transitions to data state for read
+
+    operations (driving the MSB of mem_do onto SDA) or to get_mem_adr state
+
+    for write operations. The bit counter is reloaded for the next byte.
+
+    '
+  rtl_lines:
+  - 104
+  - 105
+  - 108
+  - 109
+  coverpoints:
+    read_after_ack: state == slave_ack && rw == 1'b1
+    write_after_ack: state == slave_ack && rw == 1'b0
+- id: REQ_MEMORY_ADDRESS_RECEPTION
+  description: 'In write operations, after the slave acknowledgment, the module receives
+
+    an 8-bit memory address. When the byte is complete, it stores the address,
+
+    transitions to gma_ack, and drives SDA low to acknowledge if the address
+
+    is within the valid memory range (0-15), otherwise it does not acknowledge.
+
+    '
+  rtl_lines:
+  - 114
+  - 115
+  - 116
+  coverpoints:
+    implemented_memory_address: state == get_mem_adr && acc_done == 1'b1 && sr <= 8'h03
+    acknowledged_out_of_range_address: state == get_mem_adr && acc_done == 1'b1 && sr > 8'h03 && sr <=
+      8'h0f
+    rejected_address: state == get_mem_adr && acc_done == 1'b1 && sr > 8'h0f
+- id: REQ_GMA_ACK_STATE
+  description: 'After acknowledging the memory address, the module transitions to the
+
+    data state and reloads the bit counter for the next byte transfer.
+
+    '
+  rtl_lines:
+  - 122
+  - 123
+  coverpoints:
+    gma_ack_active: state == gma_ack
+- id: REQ_WRITE_DATA_STORAGE
+  description: 'In write operations, when a full data byte is received, the module stores
+
+    the byte into the internal memory at the current memory address and
+
+    transitions to the data_ack state. The memory address is then incremented.
+
+    '
+  rtl_lines:
+  - 131
+  - 132
+  - 142
+  coverpoints:
+    write_data_complete: state == data && rw == 1'b0 && acc_done == 1'b1
+    write_data_in_progress: state == data && rw == 1'b0 && acc_done == 1'b0
+- id: REQ_READ_DATA_SHIFT_OUT
+  description: 'In read operations, the module shifts out the data from mem_do on each
+
+    SCL cycle. When the byte is complete, it transitions to data_ack and
+
+    acknowledges if the memory address is still within the valid range.
+
+    The memory address is incremented after each byte.
+
+    '
+  rtl_lines:
+  - 128
+  - 131
+  - 132
+  - 133
+  - 172
+  coverpoints:
+    read_data_shift: state == data && rw == 1'b1 && acc_done == 1'b0
+    read_data_complete_valid: state == data && rw == 1'b1 && acc_done == 1'b1 && mem_adr <= 8'h0F
+    read_data_complete_invalid: state == data && rw == 1'b1 && acc_done == 1'b1 && mem_adr > 8'h0F
+- id: REQ_DATA_ACK_STATE
+  description: 'In the data_ack state, the module handles the acknowledgment after a data
+
+    byte. For read operations, it checks the received bit to decide whether
+
+    to continue (state=data) or stop (state=idle). For write operations, it
+
+    transitions back to data state. The bit counter is reloaded.
+
+    '
+  rtl_lines:
+  - 150
+  - 154
+  - 155
+  - 159
+  - 160
+  - 164
+  - 165
+  coverpoints:
+    read_continue: state == data_ack && rw == 1'b1 && sr[0] == 1'b0
+    read_stop: state == data_ack && rw == 1'b1 && sr[0] == 1'b1
+    write_continue: state == data_ack && rw == 1'b0
+- id: REQ_SDA_OUTPUT_CONTROL
+  description: 'The SDA line is driven low when sda_o is 0, and released (high-impedance)
+
+    when sda_o is 1. This allows the slave to pull SDA low for acknowledgments
+
+    and data transmission, while letting the master control the line otherwise.
+
+    '
+  rtl_lines:
+  - 173
+  coverpoints:
+    sda_driven_low: sda_o == 1'b0
+    sda_released: sda_o == 1'b1
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:21:48.390190+00:00'
+  review_notes:
+  - Replaced misleading START/STOP level-only labels.
+  - START/STOP flags are event proxies, not temporal assertions.
+  - Read preload uses the incoming command direction bit.
+  - Distinguished implemented memory from acknowledged addresses.
+  spec_rtl_discrepancies:
+  - RTL declares four memory entries but acknowledges memory addresses from 0 through 15.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

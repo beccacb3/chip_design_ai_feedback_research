@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27: error: Variable 'Dq' cannot be driven by a primitive or continuous assignment with non-default strength.\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27: error: Inout port expression must support continuous assignment.\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27:      : Port 1 (Dq) of mt48lc8m16a2 is connected to Dq\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27: error: Variable 'Dq' cannot be driven by a primitive or continuous assignment with non-default strength.\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27: error: Inout port expression must support continuous assignment.\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:27:      : Port 1 (Dq) of mt48lc8m16a2 is connected to Dq\n2 error(s) during elaboration."
+    }
+  }
+]

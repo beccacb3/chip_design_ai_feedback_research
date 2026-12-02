@@ -1,0 +1,102 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/dffr_async__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Testing async reset with clock low...\nTesting async reset with clock high...\nTesting async reset in normal mode...\nTesting async reset in scan mode...\nTesting normal capture of zero...\nTesting normal capture of non-zero...\nTesting normal capture with distinct inputs...\nTesting scan capture of zero...\nTesting scan capture of non-zero...\nTesting scan capture with distinct inputs...\nTesting reset during normal operation...\nTesting reset during scan operation...\nTesting normal operation after reset...\nTesting scan operation after reset...\nTesting multiple clock cycles...\nTesting reset with all ones in data...\nTesting scan mode with all ones...\nTesting so follows q in normal mode...\nTesting so follows q in scan mode...\nTesting final reset...\nALL TESTS PASSED\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/dffr_async__seed0/iterations/iter_0/testbench.sv:300: $finish called at 228000 (1ps)",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SCAN_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 2/2 (100%)\n  - [REQ_NORMAL_CAPTURE] code coverage: 2/2 (100%)\n  - [REQ_SCAN_CAPTURE] code coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 2,
+      "covered_points": 2,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_ASYNC_RESET": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SCAN_CAPTURE": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

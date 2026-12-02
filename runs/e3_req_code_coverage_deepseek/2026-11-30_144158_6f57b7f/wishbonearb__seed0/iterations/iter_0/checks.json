@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/wishbonearb__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_RESET] reset_active PASSED\n[REQ_RESET] reset_active_with_master0_request PASSED\n[REQ_RESET] reset_active_with_master1_request PASSED\n[REQ_RESET] reset_active_with_master2_request PASSED\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/wishbonearb__seed0/iterations/iter_0/testbench.sv:191: [REQ_REQUEST_STATE_TRANSITIONS] FAIL: req0_active_in_req0 - gnt0 not asserted\n       Time: 136000  Scope: tb_wishboneArb",
+    "details": {
+      "stdout": "[REQ_RESET] reset_active PASSED\n[REQ_RESET] reset_active_with_master0_request PASSED\n[REQ_RESET] reset_active_with_master1_request PASSED\n[REQ_RESET] reset_active_with_master2_request PASSED\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/wishbonearb__seed0/iterations/iter_0/testbench.sv:191: [REQ_REQUEST_STATE_TRANSITIONS] FAIL: req0_active_in_req0 - gnt0 not asserted\n       Time: 136000  Scope: tb_wishboneArb",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n[REQ_RESET] reset_active PASSED\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__COV__:wishboneArb.v:87\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_inactive_in_req2\n[REQ_RESET] reset_active_with_master0_request PASSED\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1\n__COV__:wishboneArb.v:85\n__FCOV__:REQ_GRANT_MASTER1:master1_granted_with_request\n__FCOV__:REQ_GRANT_MASTER1:grant_acquisition\n[REQ_RESET] reset_active_with_master1_request PASSED\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_GRANT_MASTER1:master1_granted_request_released\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__COV__:wishboneArb.v:87\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_active_in_req2\n[REQ_RESET] reset_active_with_master2_request PASSED\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_inactive_in_req2\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__COV__:wishboneArb.v:87\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_inactive_in_req2\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/wishbonearb__seed0/iterations/iter_0/testbench.sv:191: [REQ_REQUEST_STATE_TRANSITIONS] FAIL: req0_active_in_req0 - gnt0 not asserted\n       Time: 136000  Scope: tb_wishboneArb",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,4 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/alu_select__seed0/iterations/iter_0/testbench.sv:86: FAIL: alu_oe mismatch. Expected 1, got 0
+       Time: 3000  Scope: tb_alu_select.check_outputs

@@ -1,0 +1,8 @@
+at time        45 ns ERROR: Bank 0 is not Precharged.
+at time        45 ns ERROR: tRC violation during Activate bank = 0
+at time        55 ns ERROR: Bank 0 is not Precharged.
+at time        55 ns ERROR: tRC violation during Activate bank = 0
+at time        65 ns ERROR: Bank 0 is not Precharged.
+at time        65 ns ERROR: tRC violation during Activate bank = 0
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/final/testbench.sv:191: FAIL: tRAS violation during Precharge bank 0
+       Time: 66000  Scope: tb_mt48lc8m16a2.precharge_bank

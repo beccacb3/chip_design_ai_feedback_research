@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ae18_core__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: Reset\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ae18_core__seed0/iterations/iter_0/testbench.sv:156: FAIL [REQ_RESET]: wb_rst_o should be high during reset\n       Time: 36000  Scope: tb_ae18_core",
+    "details": {
+      "stdout": "Test: Reset\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ae18_core__seed0/iterations/iter_0/testbench.sv:156: FAIL [REQ_RESET]: wb_rst_o should be high during reset\n       Time: 36000  Scope: tb_ae18_core",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTest: Reset\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:146\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ae18_core__seed0/iterations/iter_0/testbench.sv:156: FAIL [REQ_RESET]: wb_rst_o should be high during reset\n       Time: 36000  Scope: tb_ae18_core",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "available": false,
+  "reason": "no_mutants_available",
+  "mutants_total": 0,
+  "mutants_killed": 0,
+  "mutants_survived": 0,
+  "mutants_invalid": 0,
+  "mutants_inconclusive": 0,
+  "mutation_score": null,
+  "killed_list": [],
+  "survived_list": [],
+  "invalid_list": [],
+  "inconclusive_list": []
+}

@@ -1,0 +1,22 @@
+{
+  "project": "Evaluating Specification Fidelity in Agent-Generated Hardware Testbenches",
+  "original_framework_commit": "6f57b7f945a9692b7da71a9fe8a33009765d30c5",
+  "improved_framework_commit": "3537a93301adb81a3228952bf9159d276bc9b2f3",
+  "branch": "experimental-execution",
+  "original_runs": {
+    "E1": "runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f",
+    "E2": "runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f",
+    "E3": "runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f",
+    "E4": "runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f"
+  },
+  "adjudicated_results": "runs/consolidated_results/20261201_214600_114970_adjudicated",
+  "dataset_status": "preliminary_pending_team_freeze",
+  "trials": 120,
+  "designs": 30,
+  "configurations": 4,
+  "primary_mutant_pool": 75,
+  "supplementary_mutant_pool": 11,
+  "total_mutant_pool": 86,
+  "original_runs_rerun": false,
+  "live_api_calls_during_packaging": 0
+}

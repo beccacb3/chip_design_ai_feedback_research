@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/dp_mux2es__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Starting dp_mux2es testbench\nTest 1: Basic functionality\nTest 2: Same inputs\nTest 3: Boundary values\nTest 4: Alternating patterns\nTest 5: Default case (sel=X)\nTest 6: Random testing\nTest 7: Testing with different SIZE\nTest 8: All sel values with same data\nTest 9: All sel values with different data\nTest 10: Single bit SIZE verification\nALL TESTS PASSED\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/dp_mux2es__seed0/iterations/iter_0/testbench.sv:159: $finish called at 92000 (1ps)",
+      "stderr": ""
+    }
+  }
+]

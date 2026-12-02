@@ -1,0 +1,457 @@
+`timescale 1ns/1ps
+
+module tb_mt48lc8m16a2;
+
+    // DUT interface
+    logic [15:0] Dq;
+    logic [11:0] Addr;
+    logic [1:0]  Ba;
+    logic        Clk;
+    logic        Cke;
+    logic        Cs_n;
+    logic        Ras_n;
+    logic        Cas_n;
+    logic        We_n;
+    logic [1:0]  Dqm;
+    
+    // Testbench control
+    logic [15:0] expected_data;
+    logic [15:0] read_data;
+    logic [15:0] write_data;
+    logic [11:0] test_addr;
+    logic [1:0]  test_ba;
+    int test_count;
+    
+    // DUT instantiation
+    mt48lc8m16a2 dut (
+        .Dq(Dq),
+        .Addr(Addr),
+        .Ba(Ba),
+        .Clk(Clk),
+        .Cke(Cke),
+        .Cs_n(Cs_n),
+        .Ras_n(Ras_n),
+        .Cas_n(Cas_n),
+        .We_n(We_n),
+        .Dqm(Dqm)
+    );
+    
+    // Clock generation
+    initial begin
+        Clk = 0;
+        forever #5 Clk = ~Clk;
+    end
+    
+    // Task to issue commands
+    task automatic issue_command(
+        input logic cs_n,
+        input logic ras_n,
+        input logic cas_n,
+        input logic we_n,
+        input logic [11:0] addr,
+        input logic [1:0] ba,
+        input logic cke = 1
+    );
+        @(negedge Clk);
+        Cs_n = cs_n;
+        Ras_n = ras_n;
+        Cas_n = cas_n;
+        We_n = we_n;
+        Addr = addr;
+        Ba = ba;
+        Cke = cke;
+        @(posedge Clk);
+        #1;
+    endtask
+    
+    // Task to initialize
+    task automatic init_dut();
+        Cs_n = 1;
+        Ras_n = 1;
+        Cas_n = 1;
+        We_n = 1;
+        Addr = 0;
+        Ba = 0;
+        Cke = 1;
+        Dqm = 2'b00;
+        Dq = 16'hZ;
+        #20;
+    endtask
+    
+    // Task to load mode register
+    task automatic load_mode_reg(input [11:0] mode_value);
+        // Ensure all banks precharged first
+        issue_command(0, 0, 1, 0, 12'h400, 2'b00); // Precharge all
+        #20;
+        issue_command(0, 0, 0, 0, mode_value, 2'b00); // LMR
+        #20;
+    endtask
+    
+    // Task to activate bank
+    task automatic activate_bank(input [1:0] ba, input [11:0] row_addr);
+        issue_command(0, 0, 1, 1, row_addr, ba);
+        #20;
+    endtask
+    
+    // Task to precharge bank
+    task automatic precharge_bank(input [1:0] ba, input logic all_banks = 0);
+        issue_command(0, 0, 1, 0, {11'b0, all_banks}, ba);
+        #20;
+    endtask
+    
+    // Task to write data
+    task automatic write_data(input [1:0] ba, input [11:0] col_addr, input [15:0] data, input [1:0] dqm = 2'b00);
+        issue_command(0, 1, 0, 0, col_addr, ba);
+        @(negedge Clk);
+        Dq = data;
+        Dqm = dqm;
+        @(posedge Clk);
+        #1;
+        Dq = 16'hZ;
+        Dqm = 2'b00;
+        #20;
+    endtask
+    
+    // Task to read data
+    task automatic read_data(input [1:0] ba, input [11:0] col_addr, output [15:0] data, input [1:0] dqm = 2'b00);
+        issue_command(0, 1, 0, 1, col_addr, ba);
+        Dqm = dqm;
+        #30; // Wait for CAS latency
+        @(posedge Clk);
+        #1;
+        data = Dq;
+        Dqm = 2'b00;
+        #20;
+    endtask
+    
+    // Test 1: Command Decoding [REQ_CMD_DECODE]
+    initial begin
+        init_dut();
+        
+        // Test NOP command
+        issue_command(0, 1, 1, 1, 12'h000, 2'b00);
+        #10;
+        
+        // Test activate command
+        issue_command(0, 0, 1, 1, 12'h001, 2'b00);
+        #10;
+        
+        // Test precharge command
+        issue_command(0, 0, 1, 0, 12'h000, 2'b00);
+        #10;
+        
+        // Test read command
+        issue_command(0, 1, 0, 1, 12'h000, 2'b00);
+        #10;
+        
+        // Test write command
+        issue_command(0, 1, 0, 0, 12'h000, 2'b00);
+        #10;
+        
+        // Test burst terminate
+        issue_command(0, 1, 1, 0, 12'h000, 2'b00);
+        #10;
+        
+        // Test auto refresh
+        issue_command(0, 0, 0, 1, 12'h000, 2'b00);
+        #10;
+        
+        // Test load mode register
+        issue_command(0, 0, 0, 0, 12'h020, 2'b00);
+        #10;
+        
+        // Test chip deselect
+        issue_command(1, 0, 0, 0, 12'h000, 2'b00);
+        #10;
+        
+        $display("[REQ_CMD_DECODE] Command decoding tests completed");
+    end
+    
+    // Test 2: Mode Register Configuration [REQ_MODE_REGISTER_CONFIG]
+    initial begin
+        #100;
+        
+        // Test burst length 1, CAS 2, sequential
+        load_mode_reg(12'h020);
+        #10;
+        
+        // Test burst length 2
+        load_mode_reg(12'h021);
+        #10;
+        
+        // Test burst length 4
+        load_mode_reg(12'h022);
+        #10;
+        
+        // Test burst length 8
+        load_mode_reg(12'h023);
+        #10;
+        
+        // Test CAS latency 3
+        load_mode_reg(12'h030);
+        #10;
+        
+        // Test write burst mode single location
+        load_mode_reg(12'h028);
+        #10;
+        
+        // Test interleaved burst
+        load_mode_reg(12'h022);
+        #10;
+        
+        $display("[REQ_MODE_REGISTER_CONFIG] Mode register configuration tests completed");
+    end
+    
+    // Test 3: Bank Activation [REQ_BANK_ACTIVATE]
+    initial begin
+        #200;
+        
+        // Activate all banks
+        activate_bank(2'b00, 12'h100);
+        activate_bank(2'b01, 12'h101);
+        activate_bank(2'b10, 12'h102);
+        activate_bank(2'b11, 12'h103);
+        
+        // Try activating already active bank (should not change state)
+        activate_bank(2'b00, 12'h200);
+        #10;
+        
+        $display("[REQ_BANK_ACTIVATE] Bank activation tests completed");
+    end
+    
+    // Test 4: Precharge [REQ_PRECHARGE]
+    initial begin
+        #300;
+        
+        // Precharge individual banks
+        precharge_bank(2'b00, 0);
+        precharge_bank(2'b01, 0);
+        precharge_bank(2'b10, 0);
+        precharge_bank(2'b11, 0);
+        
+        // Activate and precharge all
+        activate_bank(2'b00, 12'h300);
+        activate_bank(2'b01, 12'h301);
+        precharge_bank(2'b00, 1); // All banks
+        
+        $display("[REQ_PRECHARGE] Precharge tests completed");
+    end
+    
+    // Test 5: Read Operation [REQ_READ_OPERATION]
+    initial begin
+        #400;
+        
+        // Setup: activate bank 0 and write data
+        load_mode_reg(12'h022); // CAS 2, BL 4
+        activate_bank(2'b00, 12'h400);
+        write_data(2'b00, 12'h000, 16'hA5A5);
+        
+        // Read back
+        read_data(2'b00, 12'h000, read_data);
+        if (read_data !== 16'hA5A5) begin
+            $fatal(1, "[REQ_READ_OPERATION] FAIL: Read data mismatch. Expected A5A5, got %h", read_data);
+        end
+        
+        // Test with auto precharge
+        issue_command(0, 1, 0, 1, 12'h010, 2'b00); // Read with AP
+        #30;
+        read_data = Dq;
+        if (read_data !== 16'hA5A5) begin
+            $fatal(1, "[REQ_READ_OPERATION] FAIL: Read with AP data mismatch");
+        end
+        
+        $display("[REQ_READ_OPERATION] Read operation tests completed");
+    end
+    
+    // Test 6: Write Operation [REQ_WRITE_OPERATION]
+    initial begin
+        #500;
+        
+        // Write with masking
+        activate_bank(2'b01, 12'h500);
+        write_data(2'b01, 12'h000, 16'h1234, 2'b01); // Mask low byte
+        read_data(2'b01, 12'h000, read_data);
+        if (read_data[7:0] !== 8'h00) begin
+            $fatal(1, "[REQ_WRITE_OPERATION] FAIL: Low byte mask not applied");
+        end
+        
+        write_data(2'b01, 12'h001, 16'h5678, 2'b10); // Mask high byte
+        read_data(2'b01, 12'h001, read_data);
+        if (read_data[15:8] !== 8'h00) begin
+            $fatal(1, "[REQ_WRITE_OPERATION] FAIL: High byte mask not applied");
+        end
+        
+        write_data(2'b01, 12'h002, 16'h9ABC, 2'b11); // Mask both bytes
+        read_data(2'b01, 12'h002, read_data);
+        if (read_data !== 16'h0000) begin
+            $fatal(1, "[REQ_WRITE_OPERATION] FAIL: Both bytes mask not applied");
+        end
+        
+        $display("[REQ_WRITE_OPERATION] Write operation tests completed");
+    end
+    
+    // Test 7: Auto Precharge Read [REQ_AUTO_PRECHARGE_READ]
+    initial begin
+        #600;
+        
+        // Test auto precharge on read for all banks
+        for (int i = 0; i < 4; i++) begin
+            activate_bank(i[1:0], 12'h600 + i);
+            issue_command(0, 1, 0, 1, 12'h010, i[1:0]); // Read with AP
+            #40;
+        end
+        
+        $display("[REQ_AUTO_PRECHARGE_READ] Auto precharge read tests completed");
+    end
+    
+    // Test 8: Auto Precharge Write [REQ_AUTO_PRECHARGE_WRITE]
+    initial begin
+        #700;
+        
+        // Test auto precharge on write for all banks
+        for (int i = 0; i < 4; i++) begin
+            activate_bank(i[1:0], 12'h700 + i);
+            issue_command(0, 1, 0, 0, 12'h010, i[1:0]); // Write with AP
+            @(negedge Clk);
+            Dq = 16'hDEAD;
+            @(posedge Clk);
+            #1;
+            Dq = 16'hZ;
+            #40;
+        end
+        
+        $display("[REQ_AUTO_PRECHARGE_WRITE] Auto precharge write tests completed");
+    end
+    
+    // Test 9: Burst Operation [REQ_BURST_OPERATION]
+    initial begin
+        #800;
+        
+        // Test burst length 1
+        load_mode_reg(12'h020); // BL=1, CAS=2
+        activate_bank(2'b00, 12'h800);
+        write_data(2'b00, 12'h000, 16'h1111);
+        read_data(2'b00, 12'h000, read_data);
+        if (read_data !== 16'h1111) begin
+            $fatal(1, "[REQ_BURST_OPERATION] FAIL: BL=1 read mismatch");
+        end
+        
+        // Test burst length 2
+        load_mode_reg(12'h021); // BL=2, CAS=2
+        write_data(2'b00, 12'h000, 16'h2222);
+        write_data(2'b00, 12'h001, 16'h3333);
+        read_data(2'b00, 12'h000, read_data);
+        if (read_data !== 16'h2222) begin
+            $fatal(1, "[REQ_BURST_OPERATION] FAIL: BL=2 first read mismatch");
+        end
+        
+        // Test burst length 4
+        load_mode_reg(12'h022); // BL=4, CAS=2
+        write_data(2'b00, 12'h000, 16'h4444);
+        write_data(2'b00, 12'h001, 16'h5555);
+        write_data(2'b00, 12'h002, 16'h6666);
+        write_data(2'b00, 12'h003, 16'h7777);
+        read_data(2'b00, 12'h000, read_data);
+        if (read_data !== 16'h4444) begin
+            $fatal(1, "[REQ_BURST_OPERATION] FAIL: BL=4 first read mismatch");
+        end
+        
+        // Test burst length 8
+        load_mode_reg(12'h023); // BL=8, CAS=2
+        for (int i = 0; i < 8; i++) begin
+            write_data(2'b00, i[11:0], 16'h8000 + i);
+        end
+        read_data(2'b00, 12'h000, read_data);
+        if (read_data !== 16'h8000) begin
+            $fatal(1, "[REQ_BURST_OPERATION] FAIL: BL=8 first read mismatch");
+        end
+        
+        $display("[REQ_BURST_OPERATION] Burst operation tests completed");
+    end
+    
+    // Test 10: Burst Terminate [REQ_BURST_TERMINATE]
+    initial begin
+        #900;
+        
+        // Test burst terminate
+        load_mode_reg(12'h022); // BL=4, CAS=2
+        activate_bank(2'b00, 12'h900);
+        issue_command(0, 1, 0, 1, 12'h000, 2'b00); // Read
+        #10;
+        issue_command(0, 1, 1, 0, 12'h000, 2'b00); // Burst terminate
+        #20;
+        
+        $display("[REQ_BURST_TERMINATE] Burst terminate tests completed");
+    end
+    
+    // Test 11: Data Bus Control [REQ_DATA_BUS_CONTROL]
+    initial begin
+        #1000;
+        
+        // Test data bus tri-state
+        Dq = 16'hZ;
+        #10;
+        if (Dq !== 16'hZ) begin
+            $fatal(1, "[REQ_DATA_BUS_CONTROL] FAIL: DQ not tri-stated");
+        end
+        
+        // Test read with masking
+        load_mode_reg(12'h020); // BL=1, CAS=2
+        activate_bank(2'b00, 12'hA00);
+        write_data(2'b00, 12'h000, 16'hABCD);
+        
+        // Read with low byte masked
+        read_data(2'b00, 12'h000, read_data, 2'b01);
+        if (read_data[7:0] !== 8'h00) begin
+            $fatal(1, "[REQ_DATA_BUS_CONTROL] FAIL: Read low byte mask not applied");
+        end
+        
+        // Read with high byte masked
+        read_data(2'b00, 12'h000, read_data, 2'b10);
+        if (read_data[15:8] !== 8'h00) begin
+            $fatal(1, "[REQ_DATA_BUS_CONTROL] FAIL: Read high byte mask not applied");
+        end
+        
+        $display("[REQ_DATA_BUS_CONTROL] Data bus control tests completed");
+    end
+    
+    // Test 12: Clock Enable [REQ_CLOCK_ENABLE]
+    initial begin
+        #1100;
+        
+        // Test CKE low disables operation
+        issue_command(0, 0, 1, 1, 12'hB00, 2'b00); // Activate
+        #10;
+        Cke = 0;
+        #20;
+        Cke = 1;
+        #10;
+        
+        $display("[REQ_CLOCK_ENABLE] Clock enable tests completed");
+    end
+    
+    // Test 13: Auto Refresh [REQ_AUTO_REFRESH]
+    initial begin
+        #1200;
+        
+        // Test auto refresh with all banks precharged
+        precharge_bank(2'b00, 1); // Precharge all
+        issue_command(0, 0, 0, 1, 12'h000, 2'b00); // Auto refresh
+        #40;
+        
+        // Test auto refresh with active bank (should be ignored or handled)
+        activate_bank(2'b00, 12'hC00);
+        issue_command(0, 0, 0, 1, 12'h000, 2'b00); // Auto refresh
+        #40;
+        
+        $display("[REQ_AUTO_REFRESH] Auto refresh tests completed");
+    end
+    
+    // Final check
+    initial begin
+        #1300;
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+    
+endmodule

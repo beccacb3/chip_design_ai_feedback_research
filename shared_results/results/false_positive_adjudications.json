@@ -1,0 +1,74 @@
+[
+  {
+    "experiment": "E2",
+    "design": "omsp_register_file",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "Byte increment wraparound failed",
+    "fatal_messages": "[REQ_REGISTER_INCREMENT] Byte increment wraparound failed",
+    "simulation_log_sha256": "ed2d58a5840c132c6113a6a2494653aad65523a116a8f40c063b87ce3bb8026e",
+    "testbench_sha256": "b652903a49bba043b6c3cf3d7c9be665939e140a4a5d634fab8d2930f36df359",
+    "method": "manual_review_of_explicit_functional_rejection"
+  },
+  {
+    "experiment": "E2",
+    "design": "rtcdate",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "Date mismatch",
+    "fatal_messages": "[not_december] Date mismatch: expected 20001131, got 20001201",
+    "simulation_log_sha256": "481957fe0043a6893dd00a92558e247d3fb4e5ce2f01ff29839b5724b4ae7efb",
+    "testbench_sha256": "5e4b8f25986bd9723be18bd01661335598a2dc16891aba2739c70bd30e4da80c",
+    "method": "manual_review_of_explicit_functional_rejection"
+  },
+  {
+    "experiment": "E2",
+    "design": "spixif",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "SS not high after reset",
+    "fatal_messages": "[REQ_RESET_INIT] SS not high after reset",
+    "simulation_log_sha256": "0c9deac6c43fcde83918bb0629bf2d92ebc4372433517548e9c0866f38a376bd",
+    "testbench_sha256": "4d123700b97d5fd10cb5869ff18e90c520c1593efdb909f79db709bc11aa2322",
+    "method": "manual_review_of_explicit_functional_rejection"
+  },
+  {
+    "experiment": "E3",
+    "design": "rtcdate",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "Date mismatch",
+    "fatal_messages": "[year_thousands_increment] Date mismatch: expected 00000101, got 20000101",
+    "simulation_log_sha256": "dd498c605454610056689b336126faac9e8e68e599307fbd846260fd1aa91678",
+    "testbench_sha256": "b40a5e5cc4a6bed69730c414cf0ca9065680cb3810bd73d606eff9a8f6fa04d2",
+    "method": "manual_review_of_explicit_functional_rejection"
+  },
+  {
+    "experiment": "E4",
+    "design": "rtcdate",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "Date mismatch",
+    "fatal_messages": "[last_day_reset] Date mismatch: expected day=50 mon=1 year=8227, got day=1 mon=2 year=8227",
+    "simulation_log_sha256": "7c393d11bce595fd9488431838dd2118fc208de9ed3c38ad6567d398342f44d6",
+    "testbench_sha256": "2fc4717f28845f4ff43277ea417f564966996d9e0f6d80f89b16049ccaaf707f",
+    "method": "manual_review_of_explicit_functional_rejection"
+  },
+  {
+    "experiment": "E4",
+    "design": "spixif",
+    "seed": 0,
+    "previous_false_positive": null,
+    "adjudicated_false_positive": true,
+    "reason": "SS not reset to 1",
+    "fatal_messages": "[REQ_RESET_INIT] SS not reset to 1",
+    "simulation_log_sha256": "9d41e5ef33112e2ecd7caea0df573d3f4ed2866480093562b9e61bec44f14388",
+    "testbench_sha256": "5547904c8360107f84b6f6b20fd2170d17af74eb0af995d110a47677273e29ec",
+    "method": "manual_review_of_explicit_functional_rejection"
+  }
+]

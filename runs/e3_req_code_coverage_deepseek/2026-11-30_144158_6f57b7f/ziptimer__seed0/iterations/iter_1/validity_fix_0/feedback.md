@@ -1,0 +1,9 @@
+### compile feedback
+Compilation failed:
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:155: error: Unable to bind wire/reg/memory `dut.r_auto_reload' in `tb_ziptimer.check_auto_reload'
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:155: error: Unable to elaborate condition expression.
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:154: Unable to elaborate statement in task tb_ziptimer.check_auto_reload at /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:153.
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:164: error: Unable to bind wire/reg/memory `dut.r_reload_value' in `tb_ziptimer.check_reload_value'
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:164: error: Unable to elaborate condition expression.
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:163: Unable to elaborate statement in task tb_ziptimer.check_reload_value at /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_0/testbench.sv:162.
+4 error(s) during elaboration.

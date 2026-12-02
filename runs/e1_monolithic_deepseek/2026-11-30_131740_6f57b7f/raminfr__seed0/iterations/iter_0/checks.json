@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/raminfr__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1: Write and read all addresses\nTest 2: Write with different data patterns\nTest 3: Simultaneous read and write at different addresses\nTest 4: Write enable low - no write\nTest 5: Write to same address multiple times\nTest 6: Boundary addresses\nTest 7: Random data patterns\nTest 8: Verify all memory contents\nTest 9: Asynchronous read behavior\nTest 10: Write with all ones and all zeros\nTest 11: Multiple writes in consecutive clock cycles\nTest 12: Read address changes without write\nTest 13: Write while reading same address\nTest 14: Final memory verification\nALL TESTS PASSED\n/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/raminfr__seed0/iterations/iter_0/testbench.sv:239: $finish called at 702000 (1ps)",
+      "stderr": ""
+    }
+  }
+]

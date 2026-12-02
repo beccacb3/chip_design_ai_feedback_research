@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/spixif__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/spixif__seed0/iterations/iter_1/testbench.sv:59: [REQ_RESET_INIT] SS not reset to 1\n       Time: 26000  Scope: tb_SPIxIF.reset_dut",
+    "details": {
+      "stdout": "FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/spixif__seed0/iterations/iter_1/testbench.sv:59: [REQ_RESET_INIT] SS not reset to 1\n       Time: 26000  Scope: tb_SPIxIF.reset_dut",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__FCOV__:REQ_CONFIG_CAPTURE:msb_first_selected\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\n__COV__:SPIxIF.v:33\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/spixif__seed0/iterations/iter_1/testbench.sv:59: [REQ_RESET_INIT] SS not reset to 1\n       Time: 26000  Scope: tb_SPIxIF.reset_dut",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__FCOV__:REQ_CONFIG_CAPTURE:msb_first_selected\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\n__COV__:SPIxIF.v:33\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/spixif__seed0/iterations/iter_1/testbench.sv:59: [REQ_RESET_INIT] SS not reset to 1\n       Time: 26000  Scope: tb_SPIxIF.reset_dut",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

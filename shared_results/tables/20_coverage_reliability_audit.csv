@@ -1,0 +1,5 @@
+experiment,trials,testbench_files_checked,structural_passes,runtime_matches,both_failed,other_runtime_statuses,accepted_runtime_matches
+E1,30,165,165,5,25,0,5
+E2,30,188,188,7,23,0,7
+E3,30,186,186,6,24,0,6
+E4,30,191,191,5,25,0,5

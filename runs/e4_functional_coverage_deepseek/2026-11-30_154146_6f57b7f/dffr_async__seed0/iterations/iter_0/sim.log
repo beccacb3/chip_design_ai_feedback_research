@@ -1,0 +1,14 @@
+Testing REQ_ASYNC_RESET: reset_clock_low
+Testing REQ_ASYNC_RESET: reset_clock_high
+Testing REQ_ASYNC_RESET: reset_normal_mode
+Testing REQ_ASYNC_RESET: reset_scan_mode
+Testing REQ_NORMAL_CAPTURE: normal_zero
+Testing REQ_NORMAL_CAPTURE: normal_nonzero
+Testing REQ_NORMAL_CAPTURE: normal_distinct_inputs
+Testing REQ_SCAN_CAPTURE: scan_zero
+Testing REQ_SCAN_CAPTURE: scan_nonzero
+Testing REQ_SCAN_CAPTURE: scan_distinct_inputs
+Testing mode switching
+Testing reset during operation
+ALL TESTS PASSED
+/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/dffr_async__seed0/iterations/iter_0/testbench.sv:211: $finish called at 185000 (1ps)

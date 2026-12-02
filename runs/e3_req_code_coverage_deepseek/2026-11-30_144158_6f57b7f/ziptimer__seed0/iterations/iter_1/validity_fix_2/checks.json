@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset behavior passed\nTest 2: Stall deasserted passed\nTest 3: Write detection and timer load passed\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_1/testbench.sv:138: [REQ_TIMER_COUNTDOWN] FAIL: Timer value mismatch. Expected 29, got 27\n       Time: 76000  Scope: tb_ziptimer.check_timer_value_direct",
+    "details": {
+      "stdout": "Test 1: Reset behavior passed\nTest 2: Stall deasserted passed\nTest 3: Write detection and timer load passed\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_1/testbench.sv:138: [REQ_TIMER_COUNTDOWN] FAIL: Timer value mismatch. Expected 29, got 27\n       Time: 76000  Scope: tb_ziptimer.check_timer_value_direct",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__COV__:ziptimer.v:64\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:61\nTest 1: Reset behavior passed\nTest 2: Stall deasserted passed\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:64\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:70\n__COV__:ziptimer.v:68\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:51\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:51\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__COV__:ziptimer.v:70\n__COV__:ziptimer.v:68\nTest 3: Write detection and timer load passed\n__COV__:ziptimer.v:51\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/ziptimer__seed0/iterations/iter_1/testbench.sv:138: [REQ_TIMER_COUNTDOWN] FAIL: Timer value mismatch. Expected 29, got 27\n       Time: 76000  Scope: tb_ziptimer.check_timer_value_direct",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

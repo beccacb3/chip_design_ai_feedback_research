@@ -1,0 +1,4 @@
+Test 1: Reset behavior
+Test 2: Single write transaction
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/final/testbench.sv:249: FAIL: Timeout waiting for bvalid
+       Time: 1235000  Scope: tb_aximwr2wbsp.wait_bresp

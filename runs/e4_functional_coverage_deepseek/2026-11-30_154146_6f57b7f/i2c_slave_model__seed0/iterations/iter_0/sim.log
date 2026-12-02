@@ -1,0 +1,6 @@
+Starting I2C slave model tests...
+Testing start/stop detection...
+DEBUG i2c_slave; start condition detected at                30000
+DEBUG i2c_slave; stop condition detected at                72000
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:171: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_one - Expected sta=0 sto=1, got sta=0 sto=0
+       Time: 116000  Scope: tb_i2c_slave_model.check_start_stop

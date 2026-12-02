@@ -1,0 +1,12 @@
+DEBUG i2c_slave; start condition detected at                 6000
+DEBUG i2c_slave; stop condition detected at                11000
+DEBUG i2c_slave; start condition detected at                26000
+DEBUG i2c_slave; start condition detected at                36000
+DEBUG i2c_slave; stop condition detected at                41000
+DEBUG i2c_slave; start condition detected at                54000
+DEBUG i2c_slave; stop condition detected at                56000
+DEBUG i2c_slave; start condition detected at                66000
+DEBUG i2c_slave; stop condition detected at                71000
+DEBUG i2c_slave; start condition detected at                86000
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:156: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - sta=1 sto=0
+       Time: 90000  Scope: tb_i2c_slave_model

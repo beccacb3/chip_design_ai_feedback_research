@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fifo4__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTime=0 rst=1 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=x rp=x gb=x\nTime=20000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=x rp=x gb=x\nTime=21000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=0 rp=0 gb=x\nTime=26000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=30000 rst=1 clr=0 we=0 re=0 din=00 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=40000 rst=1 clr=0 we=1 re=0 din=a5 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=46000 rst=1 clr=0 we=1 re=0 din=a5 dout=a5 full=0 empty=0 wp=1 rp=0 gb=0\nTime=50000: dout mismatch. Expected=a5, Got=xx\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fifo4__seed0/iterations/iter_4/testbench.sv:49: FAIL: dout mismatch in rite one element\n       Time: 50000  Scope: tb_fifo4.check_state\nTime=50000 rst=1 clr=0 we=0 re=0 din=a5 dout=a5 full=0 empty=0 wp=1 rp=0 gb=0",
+    "details": {
+      "stdout": "Time=0 rst=1 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=x rp=x gb=x\nTime=20000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=x rp=x gb=x\nTime=21000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=x empty=x wp=0 rp=0 gb=x\nTime=26000 rst=0 clr=0 we=0 re=0 din=00 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=30000 rst=1 clr=0 we=0 re=0 din=00 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=40000 rst=1 clr=0 we=1 re=0 din=a5 dout=xx full=0 empty=1 wp=0 rp=0 gb=0\nTime=46000 rst=1 clr=0 we=1 re=0 din=a5 dout=a5 full=0 empty=0 wp=1 rp=0 gb=0\nTime=50000: dout mismatch. Expected=a5, Got=xx\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/fifo4__seed0/iterations/iter_4/testbench.sv:49: FAIL: dout mismatch in rite one element\n       Time: 50000  Scope: tb_fifo4.check_state\nTime=50000 rst=1 clr=0 we=0 re=0 din=a5 dout=a5 full=0 empty=0 wp=1 rp=0 gb=0",
+      "stderr": ""
+    }
+  }
+]

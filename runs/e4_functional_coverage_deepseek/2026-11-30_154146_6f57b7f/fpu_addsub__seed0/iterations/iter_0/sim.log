@@ -1,0 +1,2 @@
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/fpu_addsub__seed0/iterations/iter_0/testbench.sv:71: FAIL: Timeout waiting for ready signal
+       Time: 275000  Scope: tb_fpu_addsub.wait_for_ready

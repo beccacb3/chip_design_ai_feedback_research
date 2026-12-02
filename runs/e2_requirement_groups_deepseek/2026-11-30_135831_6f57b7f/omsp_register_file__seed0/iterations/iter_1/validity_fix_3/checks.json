@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/omsp_register_file__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nPASS: [REQ_RESET] Reset test\nPASS: [REQ_RESET] Reset with pending write\nPASS: [REQ_RESET] Reset with SR write\nPASS: [REQ_DEST_REGISTER_WRITE] Word writes to all registers\nPASS: [REQ_DEST_REGISTER_WRITE] Byte writes to all registers\nPASS: [REQ_DEST_REGISTER_WRITE] Byte write upper byte zeroing\nPASS: [REQ_DEST_REGISTER_WRITE] SP bit 0 masking\nPASS: [REQ_STACK_POINTER_WRITE] SP write\nPASS: [REQ_STACK_POINTER_WRITE] SP odd value masking\nPASS: [REQ_STACK_POINTER_WRITE] SP write priority over increment\nPASS: [REQ_STACK_POINTER_WRITE] Destination write priority\nPASS: [REQ_REGISTER_INCREMENT] Word increments\nPASS: [REQ_REGISTER_INCREMENT] Byte increments\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/omsp_register_file__seed0/iterations/iter_1/testbench.sv:424: [REQ_REGISTER_INCREMENT] Byte increment wraparound failed\n       Time: 1081000  Scope: tb_omsp_register_file",
+    "details": {
+      "stdout": "PASS: [REQ_RESET] Reset test\nPASS: [REQ_RESET] Reset with pending write\nPASS: [REQ_RESET] Reset with SR write\nPASS: [REQ_DEST_REGISTER_WRITE] Word writes to all registers\nPASS: [REQ_DEST_REGISTER_WRITE] Byte writes to all registers\nPASS: [REQ_DEST_REGISTER_WRITE] Byte write upper byte zeroing\nPASS: [REQ_DEST_REGISTER_WRITE] SP bit 0 masking\nPASS: [REQ_STACK_POINTER_WRITE] SP write\nPASS: [REQ_STACK_POINTER_WRITE] SP odd value masking\nPASS: [REQ_STACK_POINTER_WRITE] SP write priority over increment\nPASS: [REQ_STACK_POINTER_WRITE] Destination write priority\nPASS: [REQ_REGISTER_INCREMENT] Word increments\nPASS: [REQ_REGISTER_INCREMENT] Byte increments\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e2_requirement_groups_deepseek/2026-11-30_135831_6f57b7f/omsp_register_file__seed0/iterations/iter_1/testbench.sv:424: [REQ_REGISTER_INCREMENT] Byte increment wraparound failed\n       Time: 1081000  Scope: tb_omsp_register_file",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

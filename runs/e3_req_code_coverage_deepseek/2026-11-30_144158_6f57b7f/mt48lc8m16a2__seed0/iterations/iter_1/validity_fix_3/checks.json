@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        45 ns ERROR: Bank 0 is not Precharged.\nat time        45 ns ERROR: tRC violation during Activate bank = 0\nat time        55 ns ERROR: Bank 0 is not Precharged.\nat time        55 ns ERROR: tRC violation during Activate bank = 0\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:191: FAIL: tRAS violation during Precharge bank 0\n       Time: 66000  Scope: tb_mt48lc8m16a2.precharge_bank",
+    "details": {
+      "stdout": "at time        45 ns ERROR: Bank 0 is not Precharged.\nat time        45 ns ERROR: tRC violation during Activate bank = 0\nat time        55 ns ERROR: Bank 0 is not Precharged.\nat time        55 ns ERROR: tRC violation during Activate bank = 0\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:191: FAIL: tRAS violation during Precharge bank 0\n       Time: 66000  Scope: tb_mt48lc8m16a2.precharge_bank",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:61\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__COV__:MT48LC8M16A2.v:112\n__FCOV__:REQ_CMD_DECODE:nop_command\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__COV__:MT48LC8M16A2.v:112\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\nat time        45 ns ERROR: Bank 0 is not Precharged.\nat time        45 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\nat time        55 ns ERROR: Bank 0 is not Precharged.\nat time        55 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:191: FAIL: tRAS violation during Precharge bank 0\n       Time: 66000  Scope: tb_mt48lc8m16a2.precharge_bank",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

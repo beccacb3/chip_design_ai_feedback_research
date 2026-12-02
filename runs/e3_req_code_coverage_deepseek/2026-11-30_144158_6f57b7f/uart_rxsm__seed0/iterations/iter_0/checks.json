@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/uart_rxsm__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting UART_RXSM testbench\nTest: Reset behavior [REQ_RESET]\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/uart_rxsm__seed0/iterations/iter_0/testbench.sv:155: [REQ_RESET] FAIL: BCnt not reset to 0\n       Time: 16000  Scope: tb_UART_RXSM.test_reset",
+    "details": {
+      "stdout": "Starting UART_RXSM testbench\nTest: Reset behavior [REQ_RESET]\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/uart_rxsm__seed0/iterations/iter_0/testbench.sv:155: [REQ_RESET] FAIL: BCnt not reset to 0\n       Time: 16000  Scope: tb_UART_RXSM.test_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting UART_RXSM testbench\nTest: Reset behavior [REQ_RESET]\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RESET:reset_released\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:94\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:94\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:114\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/uart_rxsm__seed0/iterations/iter_0/testbench.sv:155: [REQ_RESET] FAIL: BCnt not reset to 0\n       Time: 16000  Scope: tb_UART_RXSM.test_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

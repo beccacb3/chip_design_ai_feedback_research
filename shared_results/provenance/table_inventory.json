@@ -1,0 +1,152 @@
+[
+  {
+    "name": "01_per_trial_metrics.csv",
+    "rows": 120,
+    "source": "runs/research_results/20261201_212442_758178/tables/01_per_trial_metrics.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "02_primary_comparison.csv",
+    "rows": 5,
+    "source": "runs/research_results/20261201_212442_758178/tables/02_primary_comparison.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "03_coverage_summary.csv",
+    "rows": 32,
+    "source": "runs/research_results/20261201_212442_758178/tables/03_coverage_summary.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "04_cost_and_execution_summary.csv",
+    "rows": 24,
+    "source": "runs/research_results/20261201_212442_758178/tables/04_cost_and_execution_summary.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "05_per_design_golden_acceptance.csv",
+    "rows": 30,
+    "source": "runs/research_results/20261201_212442_758178/tables/05_per_design_golden_acceptance.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "06_paired_acceptance_comparisons.csv",
+    "rows": 6,
+    "source": "runs/research_results/20261201_212442_758178/tables/06_paired_acceptance_comparisons.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "07_common_accepted_designs.csv",
+    "rows": 4,
+    "source": "runs/research_results/20261201_212442_758178/tables/07_common_accepted_designs.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "08_dataset_mutation_eligibility.csv",
+    "rows": 30,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/08_dataset_mutation_eligibility.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "09_corrected_mutation_executions.csv",
+    "rows": 53,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/09_corrected_mutation_executions.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "10_mutation_pool_comparison.csv",
+    "rows": 15,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/10_mutation_pool_comparison.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "11_matched_design_mutation_comparison.csv",
+    "rows": 12,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/11_matched_design_mutation_comparison.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "12_matched_design_mutation_executions.csv",
+    "rows": 32,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/12_matched_design_mutation_executions.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "13_end_to_end_verification_effectiveness.csv",
+    "rows": 10,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/13_end_to_end_verification_effectiveness.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "14_reference_coverage_baseline.csv",
+    "rows": 3,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/14_reference_coverage_baseline.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "15_paired_reference_coverage.csv",
+    "rows": 69,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/15_paired_reference_coverage.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "16_reference_coverage_comparison.csv",
+    "rows": 24,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/16_reference_coverage_comparison.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "17_reference_scenario_recall.csv",
+    "rows": 23,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/17_reference_scenario_recall.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "18_reference_scenario_recall_summary.csv",
+    "rows": 8,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/18_reference_scenario_recall_summary.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "19_repair_and_feedback_exposure.csv",
+    "rows": 4,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/19_repair_and_feedback_exposure.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "20_coverage_reliability_audit.csv",
+    "rows": 4,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/20_coverage_reliability_audit.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "21_api_ledger_attribution_gaps.csv",
+    "rows": 4,
+    "source": "runs/research_results/20261201_212442_758178/supplementary/20261201_213130_737648/tables/21_api_ledger_attribution_gaps.csv",
+    "classification_status": "historical_pre_adjudication"
+  },
+  {
+    "name": "22_false_positive_adjudications.csv",
+    "rows": 6,
+    "source": "runs/consolidated_results/20261201_214600_114970_adjudicated/tables/22_false_positive_adjudications.csv",
+    "classification_status": "adjudicated"
+  },
+  {
+    "name": "23_classifier_comparison.csv",
+    "rows": 120,
+    "source": "runs/consolidated_results/20261201_214600_114970_adjudicated/tables/23_classifier_comparison.csv",
+    "classification_status": "adjudicated"
+  },
+  {
+    "name": "24_classifier_negative_controls.csv",
+    "rows": 18,
+    "source": "runs/consolidated_results/20261201_214600_114970_adjudicated/tables/24_classifier_negative_controls.csv",
+    "classification_status": "adjudicated"
+  },
+  {
+    "name": "25_adjudicated_primary_metrics.csv",
+    "rows": 5,
+    "source": "runs/consolidated_results/20261201_214600_114970_adjudicated/tables/25_adjudicated_primary_metrics.csv",
+    "classification_status": "adjudicated"
+  }
+]

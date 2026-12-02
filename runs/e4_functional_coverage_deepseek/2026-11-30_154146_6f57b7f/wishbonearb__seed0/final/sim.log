@@ -1,0 +1,2 @@
+FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e4_functional_coverage_deepseek/2026-11-30_154146_6f57b7f/wishbonearb__seed0/final/testbench.sv:77: [REQ_RESET] FAIL: Grant signals not deasserted after reset
+       Time: 56000  Scope: tb_wishboneArb.check_reset_state

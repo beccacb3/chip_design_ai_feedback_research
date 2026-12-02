@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:323: warning: Extra digits given for sized hex constant."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset behavior\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:292: FAIL: awready should be low after reset\n       Time: 26000  Scope: tb_aximwr2wbsp.test_reset",
+    "details": {
+      "stdout": "Test 1: Reset behavior\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e1_monolithic_deepseek/2026-11-30_131740_6f57b7f/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:292: FAIL: awready should be low after reset\n       Time: 26000  Scope: tb_aximwr2wbsp.test_reset",
+      "stderr": ""
+    }
+  }
+]

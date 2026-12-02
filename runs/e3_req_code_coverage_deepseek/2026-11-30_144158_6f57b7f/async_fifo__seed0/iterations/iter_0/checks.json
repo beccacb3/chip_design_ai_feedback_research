@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/async_fifo__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/async_fifo__seed0/iterations/iter_0/testbench.sv:168: [REQ_RESET] FAIL: aempty not 1 after reset\n       Time: 64000  Scope: tb_async_fifo.check_reset",
+    "details": {
+      "stdout": "FATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/async_fifo__seed0/iterations/iter_0/testbench.sv:168: [REQ_RESET] FAIL: aempty not 1 after reset\n       Time: 64000  Scope: tb_async_fifo.check_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__FCOV__:REQ_RESET:write_reset\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__FCOV__:REQ_RESET:read_reset\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:96\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:98\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:100\n__COV__:async_fifo.v:123\n__FCOV__:REQ_EMPTY_FLAGS:not_almost_empty\n__COV__:async_fifo.v:99\n__COV__:async_fifo.v:122\n__FCOV__:REQ_EMPTY_FLAGS:empty_asserted\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\nFATAL: /Users/yeshulokesh/Desktop/chip_design_ai_feedback_research/runs/e3_req_code_coverage_deepseek/2026-11-30_144158_6f57b7f/async_fifo__seed0/iterations/iter_0/testbench.sv:168: [REQ_RESET] FAIL: aempty not 1 after reset\n       Time: 64000  Scope: tb_async_fifo.check_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]
