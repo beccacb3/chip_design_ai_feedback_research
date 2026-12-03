@@ -7,6 +7,7 @@ API key lookup order:
      or `~` to search for any JSON file containing `openrouter.api_key`).
 """
 
+import http.client
 import json
 from datetime import datetime, timezone
 import os
@@ -21,8 +22,8 @@ from framework.models import LLMCall, ModelConfig
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 CODE_BLOCK_RE = re.compile(
-    r"```(?:systemverilog|verilog|sv|v)?\s*\n(.*?)```",
-    re.DOTALL | re.IGNORECASE,
+    r"^[ \t]*```(?:systemverilog|verilog|sv|v)?(?:[ \t]+[^\r\n]*)?[ \t]*\r?\n(.*?)^[ \t]*```[ \t]*\r?$",
+    re.DOTALL | re.IGNORECASE | re.MULTILINE,
 )
 
 
@@ -89,12 +90,41 @@ def extract_code_block(response: str) -> str:
     return response.strip() + "\n"
 
 
+# Estimated pricing per 1M tokens (input_usd, output_usd) for pre-flight budget checks.
+MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
+    "google/gemini-2.5-flash-lite": (0.10, 0.40),
+    "google/gemini-2.5-flash": (0.15, 0.60),
+    "google/gemini-2.5-pro": (1.25, 5.00),
+    "deepseek/deepseek-v4-flash-0731": (0.0456, 0.27),
+    "deepseek/deepseek-chat": (0.14, 0.28),
+    "openai/gpt-4o-2024-08-06": (2.50, 10.00),
+    "openai/gpt-4o": (2.50, 10.00),
+    "openai/gpt-4o-mini": (0.15, 0.60),
+    "anthropic/claude-3.5-sonnet": (3.00, 15.00),
+    "anthropic/claude-3-5-sonnet-20241022": (3.00, 15.00),
+}
+
+
+def _estimate_call_cost(model: ModelConfig, messages: list[dict[str, str]]) -> float:
+    """Conservative pre-flight cost estimate for an LLM call in USD."""
+    rate_in, rate_out = MODEL_PRICING_PER_M.get(
+        model.model_id,
+        (3.00, 15.00)  # Conservative upper bound default
+    )
+    raw_bytes = len(json.dumps(messages, ensure_ascii=False).encode("utf-8"))
+    estimated_input_tokens = (raw_bytes // 3) + 1024
+    return (estimated_input_tokens * rate_in + model.max_tokens * rate_out) / 1_000_000
+
+
 def call_llm(
     model: ModelConfig,
     prompt: str | list[dict[str, str]],
     seed: int | None = None,
+    retry_delays: tuple[float, ...] | None = None,
+    max_retries: int | None = None,
+    initial_backoff_s: float = 2.0,
 ) -> LLMCall:
-    """Send a prompt (or message list) to OpenRouter and return an LLMCall record."""
+    """Send a prompt (or message list) to OpenRouter and return an LLMCall record with retry logic."""
     api_key = get_api_key(model.token_file)
 
     if isinstance(prompt, str):
@@ -110,47 +140,94 @@ def call_llm(
         "temperature": model.temperature,
         "max_tokens": model.max_tokens,
     }
+    if model.model_id == "google/gemini-2.5-flash-lite":
+        payload["reasoning"] = {"max_tokens": 0}
+    elif model.model_id == "deepseek/deepseek-v4-flash-0731":
+        payload["reasoning"] = {"enabled": False}
+
     if seed is not None:
         payload["seed"] = seed
 
-    # Conservative local estimate for the selected model only.
+    # Conservative local estimate for budget safeguards.
     # The provider-side key limit is the authoritative budget restriction.
     budget = os.environ.get("LLM_BUDGET_USD")
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
-        if model.model_id != "google/gemini-2.5-flash-lite":
-            raise RuntimeError("Budget estimate only configured for Gemini 2.5 Flash-Lite")
+        supported_models = {
+            "google/gemini-2.5-flash-lite",
+            "deepseek/deepseek-v4-flash-0731",
+        }
+        if model.model_id not in supported_models:
+            raise RuntimeError(
+                f"Budget estimate not configured for {model.model_id}"
+            )
         spent = 0.0
         if log_path.exists():
             for line in log_path.read_text().splitlines():
+                if not line.strip():
+                    continue
                 record = json.loads(line)
                 if record.get("cost_usd") is None:
                     raise RuntimeError("Unresolved API cost in usage log; reconcile before continuing")
                 spent += float(record["cost_usd"])
-        estimated_input = len(json.dumps(messages, ensure_ascii=False).encode("utf-8")) + 1024
-        estimate = (estimated_input * 0.10 + model.max_tokens * 0.40) / 1_000_000
+        estimate = _estimate_call_cost(model, messages)
         if spent + estimate > float(budget):
             raise RuntimeError(f"Local budget check: spent ${spent:.6f}, estimated next call ${estimate:.6f}, limit ${budget}")
 
-    request = urllib.request.Request(
-        OPENROUTER_URL,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-        },
-        method="POST",
-    )
+    request_data = json.dumps(payload).encode("utf-8")
+    transient_status_codes = {408, 429, 500, 502, 503, 504}
+    body = None
+    wall_time_s = 0.0
 
-    start = time.monotonic()
-    try:
-        with urllib.request.urlopen(request, timeout=120) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        err_body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
-    wall_time_s = round(time.monotonic() - start, 4)
+    if retry_delays is not None:
+        delays = list(retry_delays)
+    elif max_retries is not None:
+        delays = [initial_backoff_s * (2 ** i) for i in range(max_retries)]
+    else:
+        delays = [15.0, 30.0, 60.0, 120.0, 120.0]
+
+    num_attempts = len(delays) + 1
+
+    for attempt in range(num_attempts):
+        request = urllib.request.Request(
+            OPENROUTER_URL,
+            data=request_data,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        start = time.monotonic()
+        try:
+            with urllib.request.urlopen(request, timeout=120) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            wall_time_s = round(time.monotonic() - start, 4)
+            break
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")
+            is_transient = exc.code in transient_status_codes
+            if attempt < len(delays) and is_transient:
+                backoff = delays[attempt]
+                print(f"[WARN] OpenRouter HTTP {exc.code} ({err_body[:100]}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})...")
+                time.sleep(backoff)
+                continue
+            raise RuntimeError(f"OpenRouter HTTP {exc.code}: {err_body}") from exc
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            ConnectionResetError,
+            http.client.RemoteDisconnected,
+            http.client.IncompleteRead,
+            json.JSONDecodeError,
+        ) as exc:
+            if attempt < len(delays):
+                backoff = delays[attempt]
+                print(f"[WARN] OpenRouter network error ({exc}); retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})...")
+                time.sleep(backoff)
+                continue
+            raise RuntimeError(f"OpenRouter connection failed after {num_attempts} attempts: {exc}") from exc
 
     usage = body.get("usage", {}) or {}
     choices = body.get("choices") or []
@@ -163,6 +240,13 @@ def call_llm(
             "generation_id": body.get("id"),
             "prompt_tokens": usage.get("prompt_tokens"),
             "completion_tokens": usage.get("completion_tokens"),
+            "reasoning_tokens": (
+                usage.get("completion_tokens_details") or {}
+            ).get("reasoning_tokens"),
+            "response_chars": len(
+                (choice.get("message") or {}).get("content") or ""
+            ),
+            "requested_reasoning": payload.get("reasoning"),
             "cost_usd": cost,
             "finish_reason": choice.get("finish_reason"),
         }) + "\n")

@@ -2,6 +2,11 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import yaml
 from designs.standardize import load_design
 from framework.feedback import validate_requirements
@@ -21,6 +26,13 @@ def main():
         if selected and Path(path).name not in selected:
             continue
         design = load_design(Path(path))
+        if not (Path(path) / "requirements.yaml").is_file() and not design.requirements:
+            if selected:
+                failures += 1
+                print(f"[FAIL] {design.name}: No requirements.yaml present")
+            else:
+                print(f"[PENDING] {design.name}: No requirements.yaml present (pending decomposition)")
+            continue
         try:
             validate_requirements(design, design.requirements)
             with TemporaryDirectory() as tmp:

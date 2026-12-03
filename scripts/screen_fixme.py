@@ -1,12 +1,13 @@
 
 import csv
+import os
 import re
 import shutil
 import subprocess
 import tempfile
 from pathlib import Path
 
-FIXME_ROOT = Path.home() / "Desktop" / "FIXME" / "data" / "TBGen"
+FIXME_ROOT = Path(os.environ.get("FIXME_ROOT", Path.home() / "Desktop" / "FIXME" / "data" / "TBGen"))
 OUTPUT = Path("benchmark_screening.csv")
 
 LEVELS = ["L1", "L2", "L3"]

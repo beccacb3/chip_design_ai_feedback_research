@@ -1,0 +1,279 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:14:41.198717+00:00'
+requirements:
+- id: REQ_RESET
+  description: On power-up clear (puc), all registers r1 through r15 are reset to zero, and the status
+    register r2 is cleared to zero, clearing all status flags and control bits.
+  rtl_lines:
+  - 65
+  - 81
+  - 93
+  - 100
+  - 107
+  - 114
+  - 121
+  - 128
+  - 135
+  - 142
+  - 149
+  - 156
+  - 163
+  - 170
+  - 177
+  coverpoints:
+    puc_asserted: puc == 1'b1
+    puc_with_dest_write: puc == 1'b1 && reg_dest_wr == 1'b1
+    puc_with_sr_write: puc == 1'b1 && reg_sr_wr == 1'b1
+- id: REQ_DEST_REGISTER_WRITE
+  description: When reg_dest_wr is asserted and a destination register is selected via inst_dest, the
+    selected register is written with the modified destination value reg_dest_val_in. For byte operations
+    (inst_bw=1), the upper 8 bits are zeroed; for word operations, the full 16-bit value is written. The
+    stack pointer r1 additionally masks bit 0 to zero.
+  rtl_lines:
+  - 66
+  - 94
+  - 101
+  - 108
+  - 115
+  - 122
+  - 129
+  - 136
+  - 143
+  - 150
+  - 157
+  - 164
+  - 171
+  - 178
+  coverpoints:
+    word_write_r1: puc == 1'b0 && r1_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r1: puc == 1'b0 && r1_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r3: puc == 1'b0 && r3_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r3: puc == 1'b0 && r3_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r4: puc == 1'b0 && r4_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r4: puc == 1'b0 && r4_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r5: puc == 1'b0 && r5_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r5: puc == 1'b0 && r5_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r6: puc == 1'b0 && r6_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r6: puc == 1'b0 && r6_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r7: puc == 1'b0 && r7_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r7: puc == 1'b0 && r7_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r8: puc == 1'b0 && r8_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r8: puc == 1'b0 && r8_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r9: puc == 1'b0 && r9_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r9: puc == 1'b0 && r9_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r10: puc == 1'b0 && r10_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r10: puc == 1'b0 && r10_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r11: puc == 1'b0 && r11_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r11: puc == 1'b0 && r11_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r12: puc == 1'b0 && r12_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r12: puc == 1'b0 && r12_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r13: puc == 1'b0 && r13_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r13: puc == 1'b0 && r13_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r14: puc == 1'b0 && r14_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r14: puc == 1'b0 && r14_wr == 1'b1 && inst_bw == 1'b1
+    word_write_r15: puc == 1'b0 && r15_wr == 1'b1 && inst_bw == 1'b0
+    byte_write_r15: puc == 1'b0 && r15_wr == 1'b1 && inst_bw == 1'b1
+    byte_write_nonzero_upper_byte: puc == 1'b0 && r3_wr == 1'b1 && inst_bw == 1'b1 && reg_dest_val[15:8]
+      != 0
+    odd_stack_pointer_destination: puc == 1'b0 && r1_wr == 1'b1 && reg_dest_val[0] == 1'b1
+- id: REQ_STACK_POINTER_WRITE
+  description: When reg_sp_wr is asserted, the stack pointer register r1 is updated with the stack pointer
+    value reg_sp_val, with bit 0 masked to zero. This takes priority over increment operations but not
+    over destination writes or reset.
+  rtl_lines:
+  - 67
+  coverpoints:
+    sp_write_active: puc == 1'b0 && r1_wr == 1'b0 && reg_sp_wr == 1'b1
+    sp_write_odd_value: puc == 1'b0 && r1_wr == 1'b0 && reg_sp_wr == 1'b1 && reg_sp_val[0] == 1'b1
+    sp_write_with_increment: puc == 1'b0 && r1_wr == 1'b0 && reg_sp_wr == 1'b1 && r1_inc == 1'b1
+    destination_write_priority: puc == 1'b0 && r1_wr == 1'b1 && reg_sp_wr == 1'b1
+- id: REQ_REGISTER_INCREMENT
+  description: When reg_incr is asserted and a source register is selected via inst_src (or inst_src_in
+    when reg_sr_clr is active), the selected register is incremented by 1 for byte operations or by 2
+    for word operations. The stack pointer r1 masks bit 0 to zero after increment.
+  rtl_lines:
+  - 68
+  - 95
+  - 102
+  - 109
+  - 116
+  - 123
+  - 130
+  - 137
+  - 144
+  - 151
+  - 158
+  - 165
+  - 172
+  - 179
+  coverpoints:
+    word_increment_r1: puc == 1'b0 && r1_inc == 1'b1 && r1_wr == 1'b0 && reg_sp_wr == 1'b0 && inst_bw
+      == 1'b0
+    byte_increment_r1: puc == 1'b0 && r1_inc == 1'b1 && r1_wr == 1'b0 && reg_sp_wr == 1'b0 && inst_bw
+      == 1'b1
+    word_increment_r3: puc == 1'b0 && r3_inc == 1'b1 && r3_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r3: puc == 1'b0 && r3_inc == 1'b1 && r3_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r4: puc == 1'b0 && r4_inc == 1'b1 && r4_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r4: puc == 1'b0 && r4_inc == 1'b1 && r4_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r5: puc == 1'b0 && r5_inc == 1'b1 && r5_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r5: puc == 1'b0 && r5_inc == 1'b1 && r5_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r6: puc == 1'b0 && r6_inc == 1'b1 && r6_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r6: puc == 1'b0 && r6_inc == 1'b1 && r6_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r7: puc == 1'b0 && r7_inc == 1'b1 && r7_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r7: puc == 1'b0 && r7_inc == 1'b1 && r7_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r8: puc == 1'b0 && r8_inc == 1'b1 && r8_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r8: puc == 1'b0 && r8_inc == 1'b1 && r8_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r9: puc == 1'b0 && r9_inc == 1'b1 && r9_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r9: puc == 1'b0 && r9_inc == 1'b1 && r9_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r10: puc == 1'b0 && r10_inc == 1'b1 && r10_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r10: puc == 1'b0 && r10_inc == 1'b1 && r10_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r11: puc == 1'b0 && r11_inc == 1'b1 && r11_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r11: puc == 1'b0 && r11_inc == 1'b1 && r11_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r12: puc == 1'b0 && r12_inc == 1'b1 && r12_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r12: puc == 1'b0 && r12_inc == 1'b1 && r12_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r13: puc == 1'b0 && r13_inc == 1'b1 && r13_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r13: puc == 1'b0 && r13_inc == 1'b1 && r13_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r14: puc == 1'b0 && r14_inc == 1'b1 && r14_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r14: puc == 1'b0 && r14_inc == 1'b1 && r14_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_r15: puc == 1'b0 && r15_inc == 1'b1 && r15_wr == 1'b0 && inst_bw == 1'b0
+    byte_increment_r15: puc == 1'b0 && r15_inc == 1'b1 && r15_wr == 1'b0 && inst_bw == 1'b1
+    word_increment_wraparound: puc == 1'b0 && r3_inc == 1'b1 && r3_wr == 1'b0 && inst_bw == 1'b0 && r3
+      == 16'hfffe
+    byte_increment_wraparound: puc == 1'b0 && r3_inc == 1'b1 && r3_wr == 1'b0 && inst_bw == 1'b1 && r3
+      == 16'hffff
+    increment_with_sr_clr: puc == 1'b0 && reg_sr_clr == 1'b1 && reg_incr == 1'b1 && inst_src[4] == 1'b1
+- id: REQ_STATUS_REGISTER_UPDATE
+  description: The status register r2 is updated on each clock edge. When reg_sr_clr is asserted, r2 is
+    cleared to zero. Otherwise, the status flags (carry, zero, negative, overflow) are updated from alu_stat
+    when the corresponding alu_stat_wr bits are set, or from the destination value when r2_wr is asserted,
+    or retain their previous values. The upper bits [7:3] are updated from the destination value when
+    r2_wr is asserted, otherwise retained.
+  rtl_lines:
+  - 82
+  - 83
+  coverpoints:
+    sr_clear_active: reg_sr_clr == 1'b1 && puc == 1'b0
+    sr_write_update: puc == 1'b0 && reg_sr_clr == 1'b0 && r2_wr == 1'b1 && alu_stat_wr == 4'b0000
+    sr_retain_flags: puc == 1'b0 && reg_sr_clr == 1'b0 && r2_wr == 1'b0 && alu_stat_wr == 4'b0000
+    alu_flag_0_write_0: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[0] == 1'b1 && alu_stat[0] ==
+      1'b0
+    alu_flag_0_write_1: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[0] == 1'b1 && alu_stat[0] ==
+      1'b1
+    alu_flag_1_write_0: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[1] == 1'b1 && alu_stat[1] ==
+      1'b0
+    alu_flag_1_write_1: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[1] == 1'b1 && alu_stat[1] ==
+      1'b1
+    alu_flag_2_write_0: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[2] == 1'b1 && alu_stat[2] ==
+      1'b0
+    alu_flag_2_write_1: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[2] == 1'b1 && alu_stat[2] ==
+      1'b1
+    alu_flag_3_write_0: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[3] == 1'b1 && alu_stat[3] ==
+      1'b0
+    alu_flag_3_write_1: puc == 1'b0 && reg_sr_clr == 1'b0 && alu_stat_wr[3] == 1'b1 && alu_stat[3] ==
+      1'b1
+    alu_priority_over_sr_write: puc == 1'b0 && reg_sr_clr == 1'b0 && r2_wr == 1'b1 && alu_stat_wr[0] ==
+      1'b1 && alu_stat[0] != reg_dest_val_in[0]
+- id: REQ_STATUS_OUTPUTS
+  description: The status register r2 drives the status output (bits 8, 2, 1, 0 for V, N, Z, C), the gie
+    output (bit 3), the cpuoff output (bit 4 or combinational next value when r2_wr is active), the oscoff
+    output (bit 5), and the scg1 output (bit 7).
+  rtl_lines:
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  coverpoints:
+    status_flags_output: r2[8] == 1'b1 && r2[2] == 1'b1 && r2[1] == 1'b1 && r2[0] == 1'b1
+    gie_output_set: r2[3] == 1'b1
+    cpuoff_output_set: r2[4] == 1'b1
+    oscoff_output_set: r2[5] == 1'b1
+    scg1_output_set: r2[7] == 1'b1
+    gie_output_clear: r2[3] == 1'b0
+    cpuoff_output_clear: r2[4] == 1'b0
+    oscoff_output_clear: r2[5] == 1'b0
+    scg1_output_clear: r2[7] == 1'b0
+    cpuoff_immediate_write: r2[4] == 1'b0 && r2_wr == 1'b1 && r2_nxt[4] == 1'b1
+- id: REQ_SOURCE_READ
+  description: The reg_src output is a mux of all registers r0-r15, selected by the one-hot inst_src_in
+    signal. When reg_sr_clr is asserted, inst_src_in forces selection of r2 (bit 2), otherwise it mirrors
+    inst_src. The r0 register always reflects the current pc value.
+  rtl_lines:
+  - 57
+  - 58
+  - 180
+  coverpoints:
+    read_r0: inst_src == 16'h0001 && reg_sr_clr == 1'b0
+    read_r2: inst_src == 16'h0004 && reg_sr_clr == 1'b0
+    read_r15: inst_src == 16'h8000 && reg_sr_clr == 1'b0
+    read_with_sr_clr: reg_sr_clr == 1'b1 && inst_src[4] == 1'b1
+    read_r1: inst_src == 16'h0002 && reg_sr_clr == 1'b0
+    read_r3: inst_src == 16'h0008 && reg_sr_clr == 1'b0
+    read_r4: inst_src == 16'h0010 && reg_sr_clr == 1'b0
+    read_r5: inst_src == 16'h0020 && reg_sr_clr == 1'b0
+    read_r6: inst_src == 16'h0040 && reg_sr_clr == 1'b0
+    read_r7: inst_src == 16'h0080 && reg_sr_clr == 1'b0
+    read_r8: inst_src == 16'h0100 && reg_sr_clr == 1'b0
+    read_r9: inst_src == 16'h0200 && reg_sr_clr == 1'b0
+    read_r10: inst_src == 16'h0400 && reg_sr_clr == 1'b0
+    read_r11: inst_src == 16'h0800 && reg_sr_clr == 1'b0
+    read_r12: inst_src == 16'h1000 && reg_sr_clr == 1'b0
+    read_r13: inst_src == 16'h2000 && reg_sr_clr == 1'b0
+    read_r14: inst_src == 16'h4000 && reg_sr_clr == 1'b0
+- id: REQ_DESTINATION_READ
+  description: The reg_dest output is a mux of all registers r0-r15, selected by the one-hot inst_dest
+    signal. The r0 register always reflects the current pc value.
+  rtl_lines:
+  - 58
+  - 196
+  coverpoints:
+    read_dest_r0: inst_dest == 16'h0001
+    read_dest_r2: inst_dest == 16'h0004
+    read_dest_r15: inst_dest == 16'h8000
+    read_dest_r1: inst_dest == 16'h0002
+    read_dest_r3: inst_dest == 16'h0008
+    read_dest_r4: inst_dest == 16'h0010
+    read_dest_r5: inst_dest == 16'h0020
+    read_dest_r6: inst_dest == 16'h0040
+    read_dest_r7: inst_dest == 16'h0080
+    read_dest_r8: inst_dest == 16'h0100
+    read_dest_r9: inst_dest == 16'h0200
+    read_dest_r10: inst_dest == 16'h0400
+    read_dest_r11: inst_dest == 16'h0800
+    read_dest_r12: inst_dest == 16'h1000
+    read_dest_r13: inst_dest == 16'h2000
+    read_dest_r14: inst_dest == 16'h4000
+- id: REQ_PC_SWITCH
+  description: The pc_sw output provides the modified destination value reg_dest_val_in for branch or
+    call operations. The pc_sw_wr output is asserted when the destination register is r0 (PC) with a write,
+    or when reg_pc_call is asserted for a CALL instruction.
+  rtl_lines:
+  - 59
+  - 60
+  coverpoints:
+    pc_write_active: inst_dest[0] == 1'b1 && reg_dest_wr == 1'b1
+    pc_call_active: reg_pc_call == 1'b1
+    pc_write_byte_mode: inst_dest[0] == 1'b1 && reg_dest_wr == 1'b1 && inst_bw == 1'b1
+    pc_write_word_mode: inst_dest[0] == 1'b1 && reg_dest_wr == 1'b1 && inst_bw == 1'b0
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:24:35.215769+00:00'
+  review_notes:
+  - Expanded coverage to all applicable register selections.
+  - Added byte-write truncation and stack alignment scenarios.
+  - Gated increments by higher-priority register writes.
+  - Added increment wraparound boundaries.
+  - Corrected status retention to require all ALU write enables clear.
+  - Added individual ALU flag values and write priority.
+  - Register selection scenarios assume legal one-hot selectors.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

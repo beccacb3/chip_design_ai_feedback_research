@@ -34,27 +34,36 @@ module dffr_async_tb;
   endtask
 
   initial begin
-    // Test 1: Asynchronous reset
-    rst = 1;
+    // Test 1: Asynchronous reset (clock low and normal mode)
+    rst = 1; se = 0; clk = 0;
     check_output(0);
+    // Reset while clock is high and in scan mode
+    clk = 1; se = 1; #5;
+    check_output(0);
+    clk = 0; se = 0;
 
-    // Test 2: Normal data capture
-    rst = 0;
-    din = 1;
+    // Test 2: Normal data capture (nonzero with distinct si)
+    rst = 0; se = 0; din = 1; si = 0;
     #5 clk = 1;
     check_output(1);
 
-    // Test 3: Scan mode
-    clk = 0;
-    se = 1;
-    si = 0;
+    // Test 2b: Normal data capture (zero with distinct si)
+    clk = 0; din = 0; si = 1;
     #5 clk = 1;
     check_output(0);
 
+    // Test 3: Scan mode (zero with distinct din)
+    clk = 0; se = 1; si = 0; din = 1;
+    #5 clk = 1;
+    check_output(0);
+
+    // Test 3b: Scan mode (nonzero with distinct din)
+    clk = 0; se = 1; si = 1; din = 0;
+    #5 clk = 1;
+    check_output(1);
+
     // Test 4: Return to normal mode
-    clk = 0;
-    se = 0;
-    din = 1;
+    clk = 0; se = 0; din = 1; si = 0;
     #5 clk = 1;
     check_output(1);
 

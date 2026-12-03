@@ -1,0 +1,4 @@
+# Icarus Verilog simulation with opt-in CWD isolation (writes dumps/VCDs inside binary folder).
+extends: configs/simulation/iverilog.yaml
+name: iverilog_isolated
+isolate_cwd: true

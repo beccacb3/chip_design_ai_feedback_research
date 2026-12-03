@@ -1,0 +1,46 @@
+{
+  "dffr_async": {
+    "name": "mutations",
+    "passed": true,
+    "summary": "Killed 2/2 mutants (100%).",
+    "details": {
+      "available": true,
+      "reason": null,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutants_survived": 0,
+      "mutants_invalid": 0,
+      "mutants_inconclusive": 0,
+      "mutation_score": 1.0,
+      "killed_list": [
+        "mutant_01_bad_reset.v",
+        "mutant_02_swapped_scan_mux.v"
+      ],
+      "survived_list": [],
+      "invalid_list": [],
+      "inconclusive_list": []
+    }
+  },
+  "alu_select": {
+    "name": "mutations",
+    "passed": true,
+    "summary": "Killed 2/2 mutants (100%).",
+    "details": {
+      "available": true,
+      "reason": null,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutants_survived": 0,
+      "mutants_invalid": 0,
+      "mutants_inconclusive": 0,
+      "mutation_score": 1.0,
+      "killed_list": [
+        "mutant_01_inverted_oe.v",
+        "mutant_02_swapped_op_sel.v"
+      ],
+      "survived_list": [],
+      "invalid_list": [],
+      "inconclusive_list": []
+    }
+  }
+}

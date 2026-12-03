@@ -1,0 +1,9 @@
+# Smoke test: E4 functional coverage with per-requirement standalone testbench files
+# and opt-in simulation CWD isolation on the example counter4 design.
+extends: configs/experiments/e4_functional_coverage_deepseek.yaml
+name: smoke_e4_per_req_deepseek
+max_iterations: 2
+seeds: [0]
+designs: configs/designs/examples.yaml
+simulation: configs/simulation/iverilog_isolated.yaml
+feedback: configs/feedback/e2_per_requirement_files.yaml

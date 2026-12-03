@@ -1,0 +1,4 @@
+extends: configs/experiments/e1_monolithic.yaml
+name: pilot_e1_monolithic
+model: configs/models/gemini_flash_lite.yaml
+designs: configs/designs/fixme_pilot.yaml

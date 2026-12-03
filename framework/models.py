@@ -34,6 +34,7 @@ class SimulationConfig:
     tool: str                      # "iverilog"
     args: list[str] = field(default_factory=list)
     timeout_s: int = 10
+    isolate_cwd: bool = False      # Opt-in: run vvp inside binary's temp/iter directory
 
 
 @dataclass
@@ -51,6 +52,7 @@ class FeedbackConfig:
     fix_prompt: str                # "prompts/fix_testbench.md"
     root_cause_prompt: str | None = None
     decompose_requirements: bool = False  # False in E1 (monolithic), True in E2-E4 (localized by requirement group)
+    per_requirement_files: bool = False   # Opt-in: generate/repair separate tb_<REQ_ID>.sv files, combine deterministically at end
     history: str = "full"          # "full" or "last_only"
     max_error_lines: int = 100
 
@@ -97,7 +99,8 @@ class Design:
     spec_path: str                 # designs/<group>/<name>/spec.md
     golden_rtl: list[str]          # designs/<group>/<name>/golden/rtl/*
     golden_tb: list[str] = field(default_factory=list)       # golden/tb/*
-    golden_mutants: list[str] = field(default_factory=list)  # golden/mutants/*
+    golden_mutants: list[str] = field(default_factory=list)  # golden/mutants/* (held-out §4.1.2 eval)
+    feedback_mutants: list[str] = field(default_factory=list)  # feedback_mutants/* (disjoint training/feedback pool)
     requirements: list[RequirementGroup] = field(default_factory=list)
 
 
@@ -169,17 +172,17 @@ class EvalResult:
     # 4.1.3 Golden RTL Acceptance
     compiles: bool
     golden_rtl_passed: bool
-    false_positive: bool
+    false_positive: bool | None
     # 4.1.2 Mutation Testing
     mutants_total: int
     mutants_killed: int
     mutation_score: float | None
     # 4.1.5 Code Coverage
-    code_coverage_score: float
+    code_coverage_score: float | None
     # 4.1.6 Requirement Group Coverage
-    req_group_coverage_score: float
+    req_group_coverage_score: float | None
     # 4.1.7 Functional Coverage
-    functional_coverage_score: float
+    functional_coverage_score: float | None
     # 4.1.1 FixMe Golden Testbench Comparison
     golden_tb_functional_coverage: float | None
     missed_scenarios_vs_golden: list[str] = field(default_factory=list)

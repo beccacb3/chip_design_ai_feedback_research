@@ -1,0 +1,3 @@
+extends: configs/experiments/e3_req_code_coverage.yaml
+name: e3_req_code_coverage_deepseek
+model: configs/models/deepseek_v4_flash.yaml

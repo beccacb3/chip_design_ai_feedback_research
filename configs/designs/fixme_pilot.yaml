@@ -1,0 +1,5 @@
+name: fixme_pilot
+paths:
+- designs/fixme/raminfr
+- designs/fixme/uart_rxsm
+- designs/fixme/async_fifo

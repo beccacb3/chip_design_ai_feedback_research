@@ -11,6 +11,7 @@ from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 import re
+import shutil
 from typing import Callable
 
 import yaml
@@ -116,6 +117,7 @@ def decompose_design_requirements(
     model: ModelConfig,
     out_path: Path | None = None,
     llm_fn: Callable = call_llm,
+    max_retries: int = 2,
 ) -> tuple[list[RequirementGroup], LLMCall]:
     """Use the LLM to decompose `spec.md` into RequirementGroups and save requirements.yaml."""
     template = (REPO_ROOT / "prompts/decompose_spec.md").read_text()
@@ -126,32 +128,54 @@ def decompose_design_requirements(
         numbered_rtl=_numbered_rtl(design),
     )
 
-    llm_call = llm_fn(model, prompt, seed=0)
-    matches = YAML_BLOCK_RE.findall(llm_call.response)
-    yaml_text = matches[-1] if matches else llm_call.response
-    parsed = yaml.safe_load(yaml_text)
+    messages: list[dict[str, str]] = [{"role": "user", "content": prompt}]
+    last_call: LLMCall | None = None
+    last_error: str | None = None
+    reqs: list[RequirementGroup] = []
 
-    if isinstance(parsed, dict):
-        raw_reqs = parsed.get("requirements")
-    elif isinstance(parsed, list):
-        raw_reqs = parsed
-    else:
-        raise ValueError("Invalid requirement decomposition format")
+    for attempt in range(max_retries + 1):
+        if attempt > 0:
+            retry_prompt = (
+                f"Your previous requirement decomposition had errors:\n{last_error}\n\n"
+                "Please fix these errors and output the complete corrected YAML block."
+            )
+            messages.append({"role": "user", "content": retry_prompt})
 
-    if not isinstance(raw_reqs, list) or not raw_reqs:
-        raise ValueError("Requirement decomposition is empty or invalid")
+        llm_call = llm_fn(model, list(messages), seed=0)
+        last_call = llm_call
+        messages.append({"role": "assistant", "content": llm_call.response})
 
-    reqs = [
-        RequirementGroup(
-            id=str(r["id"]).strip(),
-            description=str(r["description"]).strip(),
-            rtl_lines=[int(x) for x in r.get("rtl_lines", [])],
-            coverpoints={str(k): str(v) for k, v in (r.get("coverpoints") or {}).items()},
-        )
-        for r in raw_reqs
-    ]
+        matches = YAML_BLOCK_RE.findall(llm_call.response)
+        yaml_text = matches[-1] if matches else llm_call.response
+        try:
+            parsed = yaml.safe_load(yaml_text)
+            if isinstance(parsed, dict):
+                raw_reqs = parsed.get("requirements")
+            elif isinstance(parsed, list):
+                raw_reqs = parsed
+            else:
+                raise ValueError("Invalid requirement decomposition format; root must be a list or dict with 'requirements'")
 
-    validate_requirements(design, reqs)
+            if not isinstance(raw_reqs, list) or not raw_reqs:
+                raise ValueError("Requirement decomposition is empty or invalid")
+
+            reqs = [
+                RequirementGroup(
+                    id=str(r["id"]).strip(),
+                    description=str(r["description"]).strip(),
+                    rtl_lines=[int(x) for x in r.get("rtl_lines", [])],
+                    coverpoints={str(k): str(v) for k, v in (r.get("coverpoints") or {}).items()},
+                )
+                for r in raw_reqs
+            ]
+            validate_requirements(design, reqs)
+            break
+        except Exception as exc:
+            last_error = str(exc)
+            if attempt == max_retries:
+                raise ValueError(
+                    f"Requirement decomposition failed after {max_retries + 1} attempts:\n{last_error}"
+                ) from exc
 
     if out_path is None:
         out_path = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
@@ -163,24 +187,31 @@ def decompose_design_requirements(
     }
     Path(out_path).write_text(yaml.safe_dump(payload, sort_keys=False))
     design.requirements = reqs
-    return reqs, llm_call
+    return reqs, last_call
 
 
 def ensure_requirements(
     design: Design,
     model: ModelConfig,
+    out_path: Path | None = None,
     llm_fn: Callable = call_llm,
 ) -> LLMCall | None:
     """Ensure `design.requirements` is loaded from `requirements.yaml`, or decompose via LLM if missing."""
-    req_file = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
-    if design.requirements and req_file.is_file():
+    design_req_file = (REPO_ROOT / design.spec_path).parent / "requirements.yaml"
+    if design.requirements:
+        if out_path and not Path(out_path).is_file() and design_req_file.is_file():
+            shutil.copy2(design_req_file, out_path)
         return None
-    if req_file.is_file():
-        data = yaml.safe_load(req_file.read_text()) or {}
+    if design_req_file.is_file():
+        data = yaml.safe_load(design_req_file.read_text()) or {}
         design.requirements = [RequirementGroup(**r) for r in data.get("requirements", [])]
         if design.requirements:
+            if out_path and not Path(out_path).is_file():
+                shutil.copy2(design_req_file, out_path)
             return None
-    _, call_rec = decompose_design_requirements(design, model, out_path=req_file, llm_fn=llm_fn)
+
+    save_path = Path(out_path) if out_path is not None else design_req_file
+    _, call_rec = decompose_design_requirements(design, model, out_path=save_path, llm_fn=llm_fn)
     return call_rec
 
 
@@ -227,6 +258,13 @@ def is_requirement_passing(results: list[CheckResult], req_id: str) -> bool:
         if float(g.get("functional_coverage_score", 0.0)) < 1.0:
             return False
 
+    if "req_mutation_testing" in by_name:
+        details = by_name["req_mutation_testing"].details
+        if details.get("available"):
+            g = details.get("per_requirement_group", {}).get(req_id, {})
+            if g.get("mutants_total", 0) > 0 and g.get("mutants_survived", 0) > 0:
+                return False
+
     return True
 
 
@@ -269,6 +307,21 @@ def format_requirement_feedback(
             f"(hit scenarios: {g.get('hit_coverpoints', [])}, missed scenarios: {g.get('missed_coverpoints', [])})"
         )
 
+    if "req_mutation_testing" in by_name:
+        details = by_name["req_mutation_testing"].details
+        g = details.get("per_requirement_group", {}).get(req.id, {})
+        if details.get("available") and g.get("mutants_total", 0) > 0:
+            lines.append(
+                f"- Requirement mutation testing: {g.get('mutants_killed', 0)}/{g.get('mutants_total', 0)} "
+                f"faulty RTL variants caught ({g.get('mutation_score', 0.0):.0%})"
+                + (
+                    f" -- {g['mutants_survived']} faulty variant(s) affecting [{req.id}] survived; "
+                    f"strengthen output/state assertions and edge-case checks for [{req.id}]."
+                    if g.get("mutants_survived", 0) > 0
+                    else ""
+                )
+            )
+
     lines.append(
         f"\nUpdate the testbench to thoroughly test and verify `[{req.id}]` while keeping all other passing requirement groups intact."
     )
@@ -293,13 +346,169 @@ def format_requirement_groups(design: Design) -> str:
     return "\n".join(lines)
 
 
+
+def _dut_interface_context(design):
+    """Extract module interfaces without internal subroutine ports."""
+    declarations = []
+
+    for source in design.golden_rtl:
+        rtl = (REPO_ROOT / source).read_text()
+
+        rtl = re.sub(r"/\*.*?\*/", "", rtl, flags=re.S)
+        rtl = re.sub(r"//[^\n]*", "", rtl)
+
+        for module in re.finditer(
+            r"\bmodule\s+[^;]+;", rtl, flags=re.S
+        ):
+            header = module.group(0)
+            end = rtl.find("endmodule", module.end())
+            body = rtl[
+                module.end():end if end >= 0 else len(rtl)
+            ]
+
+            # Exclude internal function and task declarations.
+            body = re.sub(
+                r"\bfunction\b.*?\bendfunction\b",
+                "",
+                body,
+                flags=re.S,
+            )
+            body = re.sub(
+                r"\btask\b.*?\bendtask\b",
+                "",
+                body,
+                flags=re.S,
+            )
+
+            extra = re.findall(
+                r"(?m)^[ \t]*(?:input|output|inout|parameter)"
+                r"\b[^;]*;",
+                body,
+            )
+
+            declarations.append(
+                "\n".join([header] + extra)
+            )
+
+    if not declarations:
+        raise ValueError(
+            f"No DUT declarations found for {design.name}"
+        )
+
+    return (
+        "\n\n## Actual DUT interface\n"
+        "These declarations are extracted from the original RTL. "
+        "Use them only for interface compatibility. "
+        "The specification remains the source of expected behavior. "
+        "Do not redefine or include the DUT implementation.\n\n"
+        + "\n\n".join(declarations)
+    )
+
+
 def build_generate_prompt(design: Design, cfg: FeedbackConfig) -> str:
     """Fill `generate_prompt` with `{top_module}` and `{spec}` (plus requirement groups in E2-E4)."""
     template = (REPO_ROOT / cfg.generate_prompt).read_text()
     spec_text = (REPO_ROOT / design.spec_path).read_text().strip()
     if cfg.decompose_requirements:
         spec_text += format_requirement_groups(design)
-    return template.format(top_module=design.top_module, spec=spec_text)
+    return (template.format(top_module=design.top_module, spec=spec_text)) + _dut_interface_context(design)
+
+
+def build_requirement_generate_prompt(
+    design: Design,
+    req: RequirementGroup,
+    cfg: FeedbackConfig,
+) -> str:
+    """Build a focused generation prompt for a single standalone requirement testbench file."""
+    template = (REPO_ROOT / cfg.generate_prompt).read_text()
+    spec_text = (REPO_ROOT / design.spec_path).read_text().strip()
+    mod_name = f"tb_{re.sub(r'[^A-Za-z0-9_]', '_', req.id)}"
+    cps = ", ".join(req.coverpoints.keys())
+    focus = (
+        f"\n\n## Target Requirement Group (Standalone Testbench)\n"
+        f"Focus THIS testbench exclusively on verifying **`[{req.id}]`**:\n"
+        f"- Description: {req.description}\n"
+        f"- Scenarios to cover: {cps}\n"
+        f"- Name the testbench module `{mod_name}` (with no module ports).\n"
+        f"- Tag every `$fatal` failure message with `FAIL: [{req.id}]` (e.g. `$fatal(1, \"FAIL: [{req.id}] <reason>\");`).\n"
+        f"- End with `$display(\"PASS: [{req.id}]\"); $finish;` when all checks for `{req.id}` pass."
+    )
+    return (template.format(top_module=design.top_module, spec=spec_text + focus)) + _dut_interface_context(design)
+
+
+def combine_requirement_testbenches(
+    design: Design,
+    req_tbs: dict[str, str],
+) -> str:
+    """Deterministically combine per-requirement standalone testbenches into one testbench.sv.
+
+    - If there is only a single testbench, returns it unchanged.
+    - If there are multiple per-requirement testbenches, wraps each as an isolated sub-module
+      with its own DUT instance and appends a deterministic top-level runner module.
+    """
+    if not req_tbs:
+        return ""
+    if len(req_tbs) == 1:
+        return next(iter(req_tbs.values()))
+
+    submodules: list[str] = []
+    instances: list[tuple[str, str]] = []
+    mod_decl_re = re.compile(r"\bmodule\s+[A-Za-z_]\w*(?:\s*\(\s*\))?\s*;")
+    timescale_re = re.compile(r"(?m)^\s*`timescale\b[^\n]*\n?")
+    finish_re = re.compile(r"\$finish\s*(?:\([^)]*\))?\s*;")
+    fatal_re = re.compile(r"(\$fatal(?:\s*\([^;]*\))?\s*;)")
+
+    for req_id, raw_code in req_tbs.items():
+        safe_id = re.sub(r"[^A-Za-z0-9_]", "_", req_id)
+        mod_name = f"tb_{safe_id}"
+        inst_name = f"u_{safe_id}"
+
+        code = timescale_re.sub("", raw_code).strip()
+        if mod_decl_re.search(code):
+            code = mod_decl_re.sub(
+                f"module {mod_name};\n    reg __req_done = 1'b0;",
+                code,
+                count=1,
+            )
+        else:
+            # Fallback if a fragment lacked a module header
+            code = f"module {mod_name};\n    reg __req_done = 1'b0;\n{code}\nendmodule"
+
+        code = finish_re.sub("begin __req_done = 1'b1; wait (!__req_done); end", code)
+        code = fatal_re.sub(r"begin if (!__req_done) \1 end", code)
+
+        # Ensure sub-module signals completion even if the LLM omitted $finish
+        if "__req_done = 1'b1;" not in code:
+            code = re.sub(
+                r"\bendmodule\b",
+                "    initial begin #1; __req_done = 1'b1; end\nendmodule",
+                code,
+                count=1,
+            )
+
+        if "`default_nettype" in code:
+            code += "\n`default_nettype wire"
+
+        submodules.append(f"// ===== Requirement Group: {req_id} =====\n{code}")
+        instances.append((mod_name, inst_name))
+
+    top_tb_name = f"{re.sub(r'[^A-Za-z0-9_]', '_', design.name)}_combined_tb"
+    inst_lines = "\n".join(f"    {m} {u}();" for m, u in instances)
+    wait_cond = " && ".join(f"{u}.__req_done" for _, u in instances)
+
+    runner = (
+        f"// ===== Combined Top-Level Runner =====\n"
+        f"module {top_tb_name};\n"
+        f"{inst_lines}\n\n"
+        f"    initial begin\n"
+        f"        wait ({wait_cond});\n"
+        f"        $display(\"ALL TESTS PASSED\");\n"
+        f"        $finish;\n"
+        f"    end\n"
+        f"endmodule\n"
+    )
+
+    return "`timescale 1ns/1ps\n\n" + "\n\n".join(submodules) + "\n\n" + runner
 
 
 def build_repair_prompts(

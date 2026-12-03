@@ -1,0 +1,4 @@
+extends: configs/experiments/e3_req_code_coverage.yaml
+name: pilot_e3_req_code_coverage
+model: configs/models/gemini_flash_lite.yaml
+designs: configs/designs/fixme_pilot.yaml

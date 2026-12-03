@@ -16,10 +16,7 @@ Usage:
     python3 designs/standardize.py decompose [<design_folder> ...]
     python3 designs/standardize.py import-verilogeval <source_folder> <group> [--apply]
 """
-import shutil
-import yaml
-from pathlib import Path
-
+import hashlib
 import re
 import shutil
 import sys
@@ -73,6 +70,7 @@ def load_design(folder: Path) -> Design:
         golden_rtl=[rel(p) for p in sorted((folder / "golden" / "rtl").glob("*.*v"))],
         golden_tb=[rel(p) for p in sorted((folder / "golden" / "tb").glob("*.*v"))],
         golden_mutants=[rel(p) for p in sorted((folder / "golden" / "mutants").glob("*.*v"))],
+        feedback_mutants=[rel(p) for p in sorted((folder / "feedback_mutants").glob("*.*v"))],
         requirements=reqs,
     )
 
@@ -110,14 +108,28 @@ def check_design(folder):
     if rtl_files and info.get("top_module") not in modules:
         problems.append(f"top_module '{info.get('top_module')}' not found in golden/rtl/ (found {modules})")
 
-    for mutant in sorted((folder / "golden" / "mutants").glob("*.*v")):
+    golden_mutant_files = sorted((folder / "golden" / "mutants").glob("*.*v"))
+    golden_hashes = set()
+    for mutant in golden_mutant_files:
         if info.get("top_module") not in module_names(mutant):
             problems.append(f"mutant {mutant.name} does not define top_module '{info.get('top_module')}'")
+        golden_hashes.add(hashlib.sha256(mutant.read_bytes()).hexdigest())
+
+    for fb_mutant in sorted((folder / "feedback_mutants").glob("*.*v")):
+        if info.get("top_module") not in module_names(fb_mutant):
+            problems.append(f"feedback mutant {fb_mutant.name} does not define top_module '{info.get('top_module')}'")
+        if hashlib.sha256(fb_mutant.read_bytes()).hexdigest() in golden_hashes:
+            problems.append(f"feedback mutant {fb_mutant.name} duplicates a held-out golden/mutants/ file (train/eval leakage)")
 
     req_file = folder / "requirements.yaml"
     if req_file.is_file():
         req_data = yaml.safe_load(req_file.read_text()) or {}
-        if req_data.get("generated_by") != "llm":
+        gen_by = req_data.get("generated_by") or (
+            req_data.get("metadata", {}).get("generated_by")
+            if isinstance(req_data.get("metadata"), dict)
+            else None
+        )
+        if gen_by != "llm":
             problems.append("requirements.yaml missing `generated_by: llm` metadata")
         if not req_data.get("requirements"):
             problems.append("requirements.yaml has empty `requirements` list")
@@ -143,21 +155,46 @@ def check():
 
 
 def decompose_cmd(targets: list[str]) -> int:
+    import argparse
+
     from framework.config import load_yaml
     from framework.feedback import decompose_design_requirements
 
-    model = ModelConfig(**load_yaml("configs/models/gpt4o.yaml"))
-    folders = (
-        [Path(t).resolve() for t in targets]
-        if targets
-        else sorted(p for p in DESIGNS.glob("*/*") if p.is_dir())
+    parser = argparse.ArgumentParser(
+        prog="standardize.py decompose"
     )
-    for folder in folders:
-        design = load_design(folder)
+    parser.add_argument("targets", nargs="+")
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(targets)
+
+    model = ModelConfig(**load_yaml(args.model))
+    folders = [Path(t).resolve() for t in args.targets]
+
+    # Validate all selected designs before making API calls.
+    designs = [(folder, load_design(folder)) for folder in folders]
+
+    print(f"Model: {model.model_id}")
+    print(f"Selected designs: {len(designs)}")
+
+    for folder, design in designs:
         out_path = folder / "requirements.yaml"
-        print(f"decomposing {folder.relative_to(REPO_ROOT)} with {model.model_id}...")
-        decompose_design_requirements(design, model, out_path=out_path)
-        print(f"  -> wrote {out_path.relative_to(REPO_ROOT)}")
+
+        if out_path.exists() and not args.force:
+            print(f"[SKIP] {design.name}: requirements already exist")
+            continue
+
+        if args.dry_run:
+            print(f"[DRY RUN] Would decompose {design.name}")
+            continue
+
+        print(f"Decomposing {design.name} with {model.model_id}...")
+        decompose_design_requirements(
+            design, model, out_path=out_path
+        )
+        print(f"[DONE] {out_path.relative_to(REPO_ROOT)}")
+
     return 0
 
 

@@ -1,0 +1,5 @@
+# E2-E4 feedback with opt-in per-requirement standalone testbench files
+# and deterministic combining into one final testbench.sv.
+extends: configs/feedback/e2_requirement_groups.yaml
+name: e2_per_requirement_files
+per_requirement_files: true
