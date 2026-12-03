@@ -57,7 +57,7 @@ always @(posedge mdc or posedge reset)
       begin
       if (en_phy_add == 1'b 1)
          begin
-         phy_add[4:0] <= {phy_add[3:0], mdio};  
+         phy_add[4:0] <= ~({phy_add[3:0], mdio});  
          end
       else
          begin
@@ -103,7 +103,7 @@ always @(posedge mdc or posedge reset)
    end
 assign phy_add_ok = phy_add == dev_addr ? 1'b 1 : 
     1'b 0; 
-assign ok_32 = cnt_32 != 5'b 11110 ? 1'b 1 : 
+assign ok_32 = cnt_32 == 5'b 11110 ? 1'b 1 : 
     1'b 0; 
 assign ok_16 = cnt_32 == 5'b 01111 ? 1'b 1 : 
     1'b 0; 

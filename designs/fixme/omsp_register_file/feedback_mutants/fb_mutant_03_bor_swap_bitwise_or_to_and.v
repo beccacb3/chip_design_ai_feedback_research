@@ -83,7 +83,7 @@ always @(posedge mclk or posedge puc)
   else                 r2 <= {7'h00, r2_v, r2_nxt, r2_n, r2_z, r2_c};
 assign status = {r2[8], r2[2:0]};
 assign gie    =  r2[3];
-assign cpuoff =  r2[4] | (r2_nxt[4] | r2_wr);
+assign cpuoff =  r2[4] & (r2_nxt[4] & r2_wr);
 assign oscoff =  r2[5];
 assign scg1   =  r2[7];
 reg [15:0] r3;

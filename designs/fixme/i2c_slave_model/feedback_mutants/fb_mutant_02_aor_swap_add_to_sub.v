@@ -63,7 +63,7 @@ module i2c_slave_model (scl, sda);
 	    end
 	  else
 	    sto <= #1 1'b0;
-	assign i2c_reset = sta && sto;
+	assign i2c_reset = sta || sto;
 	always @(negedge scl or posedge sto)
 	  if (sto || (sta && !d_sta) )
 	    begin
@@ -129,7 +129,7 @@ module i2c_slave_model (scl, sda);
 	                  if(acc_done)
 	                    begin
 	                        state <= #1 data_ack;
-	                        mem_adr <= #2 mem_adr + 8'h1;
+	                        mem_adr <= #2 mem_adr - 8'h1;
 	                        sda_o <= #1 (rw && (mem_adr <= 15) ); 
 	                        if(rw)
 	                          begin

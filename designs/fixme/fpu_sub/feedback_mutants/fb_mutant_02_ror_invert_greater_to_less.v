@@ -49,7 +49,7 @@ always @(posedge clk)
 		exponent_a <= 0;
 		exponent_b <= 0;
 		mantissa_a <= 0;
-		mantissa_b <= 1;
+		mantissa_b <= 0;
 		expa_gt_expb <= 0;
 		expa_et_expb <= 0;
 		mana_gtet_manb <= 0;
@@ -82,7 +82,7 @@ always @(posedge clk)
 		exponent_b <= opb[62:52];
 		mantissa_a <= opa[51:0];
 		mantissa_b <= opb[51:0];
-		expa_gt_expb <= exponent_a > exponent_b;
+		expa_gt_expb <= exponent_a < exponent_b;
 		expa_et_expb <= exponent_a == exponent_b;
 		mana_gtet_manb <= mantissa_a >= mantissa_b;
    		a_gtet_b <= expa_gt_expb | (expa_et_expb & mana_gtet_manb);

@@ -67,7 +67,7 @@ begin
         wr_ptr <= {(AWIDTH+1){1'b0}};
     end
     else if (wen && !wfull) begin
-        wr_ptr <= wr_ptr + {{(AWIDTH){1'b1}}, 1'b1};
+        wr_ptr <= wr_ptr - {{(AWIDTH){1'b0}}, 1'b1};
     end
 end
 always @(ren, rd_ptr, rck_wr_ptr)

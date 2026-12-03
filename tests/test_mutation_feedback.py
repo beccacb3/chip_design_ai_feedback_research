@@ -193,6 +193,55 @@ class ComposableMutationFeedbackTests(unittest.TestCase):
             self.assertEqual(eval_res.mutation_score, 1.0)
             self.assertEqual(eval_res.mutants_killed, eval_res.mutants_total)
 
+    def test_report_exclude_omits_optional_e5_runs(self):
+        import json
+        from evaluation.report import build_report
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for exp in ("e4_functional_coverage_deepseek", "pilot_e5_mutation_feedback_deepseek", "ab_clean3_e5_deepseek"):
+                d = root / exp / "2026-12-03_000000_deadbee"
+                d.mkdir(parents=True)
+                (d / "summary.json").write_text(json.dumps({
+                    "experiment": exp,
+                    "model": "deepseek/deepseek-v4-flash-0731",
+                    "num_trials": 3,
+                    "golden_rtl_acceptance_rate": 1.0,
+                    "avg_turns": 1.0,
+                    "total_llm_calls": 3,
+                    "total_tokens": 1000,
+                    "total_cost_usd": 0.01,
+                    "total_sim_wall_time_s": 0.5,
+                }))
+
+            full_table = build_report(root)
+            self.assertIn("e4_functional_coverage_deepseek", full_table)
+            self.assertIn("pilot_e5_mutation_feedback_deepseek", full_table)
+            self.assertIn("ab_clean3_e5_deepseek", full_table)
+
+            e1_e4_only = build_report(root, exclude_substrings=["e5"])
+            self.assertIn("e4_functional_coverage_deepseek", e1_e4_only)
+            self.assertNotIn("pilot_e5_mutation_feedback_deepseek", e1_e4_only)
+            self.assertNotIn("ab_clean3_e5_deepseek", e1_e4_only)
+
+    def test_generate_mutants_avoids_nonblocking_ror_and_supports_air_ter(self):
+        from scripts.generate_mutants import generate_candidate_mutants
+
+        rtl = (
+            "module m(input clk, input sel, input a, input b, output reg q, output y);\n"
+            "  always @(posedge clk)\n"
+            "    q <= sel ? a : b;\n"
+            "  assign y = a;\n"
+            "endmodule\n"
+        )
+        cands = generate_candidate_mutants(rtl)
+        tags = {tag for _, _, tag, _ in cands}
+        # Must never turn non-blocking assignment `<=` into `<`
+        self.assertNotIn("ror_off_by_one_less_equal", tags)
+        self.assertIn("ter_swap_ternary_branches", tags)
+        self.assertIn("air_invert_assign_rhs", tags)
+        self.assertIn("air_invert_nb_assign_rhs", tags)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -56,7 +56,7 @@ assign RxShift  = (  (RxSM == pShift0)
                    | (RxSM == pShift6)
                    | (RxSM == pShift7) );
 assign RxParity = (RxSM == pChkParity);
-assign RxStop   = (RxSM == pChkStop1) & (RxSM == pChkStop2);
+assign RxStop   = (RxSM == pChkStop1) | (RxSM == pChkStop2);
 assign RxError  = (RxSM == pRcvError);
 assign Rst_BCnt = Rst | RxSM_Wait;
 always @(posedge Clk)
@@ -109,7 +109,7 @@ end
 always @(posedge Clk)
 begin
     if(Rst)
-         WE_RHR <= #1 1'b0;
+         WE_RHR <= #1 1'b1;
     else
          WE_RHR <= #1 CE_RD;
 end

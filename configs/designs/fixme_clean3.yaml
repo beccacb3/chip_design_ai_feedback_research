@@ -1,0 +1,5 @@
+name: fixme_clean3
+paths:
+- designs/fixme/dp_mux2es
+- designs/fixme/generic_fifo_ctrl
+- designs/fixme/bresenham_line

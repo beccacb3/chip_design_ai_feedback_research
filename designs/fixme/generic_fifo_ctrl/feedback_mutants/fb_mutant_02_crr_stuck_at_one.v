@@ -64,7 +64,7 @@ assign ralmost_empty = (rck_level <= empty_thresh);
 always @(posedge wclk or negedge wrst_n)
 begin
     if (!wrst_n) begin
-        wr_ptr <= {(AWIDTH- 1'b1){1'b0}};
+        wr_ptr <= {(AWIDTH+1){1'b1}};
     end
     else if (wen && !wfull) begin
         wr_ptr <= wr_ptr + {{(AWIDTH){1'b0}}, 1'b1};

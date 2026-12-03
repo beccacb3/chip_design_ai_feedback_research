@@ -414,7 +414,7 @@ module mt48lc8m16a2 (Dq, Addr, Ba, Clk, Cke, Cs_n, Ras_n, Cas_n, We_n, Dqm);
                 Auto_precharge[Ba] = 1'b1;
                 Count_precharge[Ba] = 0;
                 if (Read_enable == 1'b1) begin
-                    Read_precharge[Ba] = 1'b0;
+                    Read_precharge[Ba] = 1'b1;
                 end else if (Write_enable == 1'b1) begin
                     Write_precharge[Ba] = 1'b1;
                 end
@@ -513,7 +513,7 @@ module mt48lc8m16a2 (Dq, Addr, Ba, Clk, Cke, Cs_n, Ras_n, Cas_n, We_n, Dqm);
             end
             Burst_counter = 0;
             Data_in_enable = 1'b0;
-            Data_out_enable = 1'b1;
+            Data_out_enable = 1'b0;
         end else if (Command[0] == `WRITE || Command[0] == `WRITE_A) begin
             Bank = Bank_addr[0];
             Col = Col_addr[0];
