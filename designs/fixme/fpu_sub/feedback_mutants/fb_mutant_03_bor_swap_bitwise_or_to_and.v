@@ -50,7 +50,7 @@ always @(posedge clk)
 		exponent_b <= 0;
 		mantissa_a <= 0;
 		mantissa_b <= 0;
-		expa_gt_expb <= 1;
+		expa_gt_expb <= 0;
 		expa_et_expb <= 0;
 		mana_gtet_manb <= 0;
    		a_gtet_b <= 0;
@@ -85,7 +85,7 @@ always @(posedge clk)
 		expa_gt_expb <= exponent_a > exponent_b;
 		expa_et_expb <= exponent_a == exponent_b;
 		mana_gtet_manb <= mantissa_a >= mantissa_b;
-   		a_gtet_b <= expa_gt_expb | (expa_et_expb & mana_gtet_manb);
+   		a_gtet_b <= expa_gt_expb & (expa_et_expb & mana_gtet_manb);
    		sign <= a_gtet_b ? opa[63] :!opb[63] ^ (fpu_op == 3'b000);
    		exponent_small  <= a_gtet_b ? exponent_b : exponent_a;
    		exponent_large  <= a_gtet_b ? exponent_a : exponent_b;

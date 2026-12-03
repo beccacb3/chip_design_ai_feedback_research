@@ -14,12 +14,20 @@ def _fmt(value, spec):
     return "N/A" if value is None else format(value, spec)
 
 
-def build_report(runs_root: Path) -> str:
-    """Read summary.json from every run folder under runs_root and return a Markdown table."""
+def build_report(runs_root: Path, exclude_substrings: list[str] | None = None) -> str:
+    """Read summary.json from every run folder under runs_root and return a Markdown table.
+
+    Optional `exclude_substrings` omits experiments whose name contains any listed substring
+    (e.g. `["e5"]` to produce a baseline E1-E4 report without optional E5 experiments).
+    """
+    excludes = [s.lower() for s in (exclude_substrings or []) if s]
     summaries = []
     for p in sorted(Path(runs_root).glob("*/*/summary.json")):
         data = json.loads(p.read_text())
         if isinstance(data, dict) and "experiment" in data:
+            exp_name = str(data["experiment"]).lower()
+            if any(ex in exp_name for ex in excludes):
+                continue
             summaries.append(data)
     if not summaries:
         return "No runs found in runs/."
@@ -44,8 +52,20 @@ def build_report(runs_root: Path) -> str:
 
 
 def main():
-    runs_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("runs")
-    print(build_report(runs_dir))
+    args = sys.argv[1:]
+    runs_dir = Path("runs")
+    excludes: list[str] = []
+    i = 0
+    while i < len(args):
+        if args[i] == "--exclude" and i + 1 < len(args):
+            excludes.append(args[i + 1])
+            i += 2
+        elif not args[i].startswith("--"):
+            runs_dir = Path(args[i])
+            i += 1
+        else:
+            raise SystemExit(f"Unknown option: {args[i]}")
+    print(build_report(runs_dir, exclude_substrings=excludes))
     return 0
 
 

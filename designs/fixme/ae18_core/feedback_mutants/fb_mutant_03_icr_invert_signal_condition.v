@@ -159,7 +159,7 @@ module ae18_core (
      if (!xrst)
 	rPRNG <= 8'h0;
      else
-       rPRNG <= #1 {rPRNG[6:0], &{rPRNG[7],rPRNG[5:3]}};   
+       rPRNG <= #1 {rPRNG[6:0], ^{rPRNG[7],rPRNG[5:3]}};   
    reg [3:0] 	     rQCLK;
    reg [1:0] 	     rQCNT;
    reg [1:0] 	     rFSM, rNXT;
@@ -210,7 +210,7 @@ module ae18_core (
        FSM_ISRH: rNXT <= FSM_RUN;
        FSM_ISRL: rNXT <= FSM_RUN;
        FSM_SLEEP: begin
-	  if (inth) rNXT <= FSM_ISRH;
+	  if (!inth) rNXT <= FSM_ISRH;
 	  else if (intl) rNXT <= FSM_ISRL;
 	  else rNXT <= FSM_SLEEP;	  
        end

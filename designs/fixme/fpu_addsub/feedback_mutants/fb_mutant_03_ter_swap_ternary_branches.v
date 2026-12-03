@@ -91,7 +91,7 @@ always @(posedge clk)
 			mantissa_small_2 <= 0; mantissa_large_2 <= 0;
 			mantissa_small_3 <= 0; mantissa_large_3 <= 0;
 			exponent_diff <= 0; exponent_diff_2 <= 0; exponent_diff_3 <= 0;
-			bits_shifted_out <= 1;
+			bits_shifted_out <= 0;
 			bits_shifted_out_2 <= 0; bits_shifted <= 0;
 			large_add <= 0; large_add_2 <= 0;
 			large_add_3 <= 0; large_add_4 <= 0; large_add_5 <= 0; small_add <= 0;
@@ -147,7 +147,7 @@ always @(posedge clk)
 			expa_et_expb <= exponent_a == exponent_b;
 			mana_gtet_manb <= mantissa_a >= mantissa_b;
    			a_gtet_b <= expa_gt_expb | (expa_et_expb & mana_gtet_manb);
-   			sign <= a_gtet_b ? sign_a3 :!sign_b3 ^ (fpu_op_3 == 0);
+   			sign <= a_gtet_b ? !sign_b3 ^ (fpu_op_3 == 0) :sign_a3;
    			sign_2 <= sign; sign_3 <= sign_2; sign_4 <= sign_3; sign_5 <= sign_4;
    			sign_6 <= sign_5; sign_7 <= sign_6; sign_8 <= sign_7; sign_9 <= sign_8;
    			sign_10 <= sign_9; sign_11 <= sign_10; sign_12 <= sign_11;

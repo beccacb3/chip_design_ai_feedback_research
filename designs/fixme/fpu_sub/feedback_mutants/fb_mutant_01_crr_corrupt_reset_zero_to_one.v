@@ -48,13 +48,13 @@ always @(posedge clk)
 		if (rst) begin
 		exponent_a <= 0;
 		exponent_b <= 0;
-		mantissa_a <= 1;
+		mantissa_a <= 0;
 		mantissa_b <= 0;
 		expa_gt_expb <= 0;
 		expa_et_expb <= 0;
 		mana_gtet_manb <= 0;
    		a_gtet_b <= 0;
-   		sign <= 0;
+   		sign <= 1;
    		exponent_small  <= 0;
    		exponent_large  <= 0;
   		mantissa_small  <= 0;

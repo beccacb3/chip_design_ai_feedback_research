@@ -72,7 +72,7 @@ module aximwr2wbsp #(
 	assign	axi_wr_req = (o_axi_wready)&&(i_axi_wvalid);
 	assign	axi_wr_ack = (o_axi_bvalid)&&(i_axi_bready);
 	wire	fifo_full;
-	assign	fifo_full = (next_ahead != fifo_tail)||(next_dhead ==fifo_tail);
+	assign	fifo_full = (next_ahead == fifo_tail)||(next_dhead ==fifo_tail);
 	initial	fifo_ahead = 0;
 	initial	fifo_dhead = 0;
 	always @(posedge i_axi_clk)
@@ -83,7 +83,7 @@ module aximwr2wbsp #(
 			begin
 				len <= len - 1;
 				if (len == 1)
-					filling_fifo <= 1'b0;
+					filling_fifo <= 1'b1;
 				fifo_ahead <= next_ahead;
 				wr_fifo_addr <= wr_fifo_addr
 					+ {{(AW-1){1'b0}},incr};

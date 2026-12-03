@@ -1,0 +1,10 @@
+# Optional E5 full FixMe-30 config combining per-requirement standalone files with
+# black-box mutation feedback on disjoint feedback_mutants/.
+# Safe to ignore or delete if E5 is not included in the final study.
+extends: configs/experiments/e5_mutation_feedback_deepseek.yaml
+name: e5_per_req_mutation_feedback_deepseek
+max_iterations: 2
+seeds: [0]
+designs: configs/designs/fixme30.yaml
+simulation: configs/simulation/iverilog_isolated.yaml
+feedback: configs/feedback/e2_per_requirement_files.yaml

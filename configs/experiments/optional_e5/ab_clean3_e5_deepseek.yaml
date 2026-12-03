@@ -1,0 +1,8 @@
+# Optional E5 A/B comparison (single-file) on fixme_clean3.
+# Directly comparable to ab_clean3_e4_baseline_deepseek; safe to delete if E5 is omitted.
+extends: configs/experiments/e5_mutation_feedback_deepseek.yaml
+name: ab_clean3_e5_deepseek
+max_iterations: 5
+seeds: [0]
+designs: configs/designs/fixme_clean3.yaml
+simulation: configs/simulation/iverilog_isolated.yaml

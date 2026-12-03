@@ -64,9 +64,9 @@ begin
     if(Rst_BCnt)
          BCnt <= #1 4'b1000;
     else if(CE_16x)
-         BCnt <= #1 BCnt - 1'b1;
+         BCnt <= #1 BCnt + 1;
 end
-assign TC_BCnt = CE_16x & (BCnt == 4'b1111);
+assign TC_BCnt = CE_16x | (BCnt == 4'b1111);
 assign CE_RxSM = (RxSM_Wait ? CE_16x : TC_BCnt);
 always @(posedge Clk)
 begin
