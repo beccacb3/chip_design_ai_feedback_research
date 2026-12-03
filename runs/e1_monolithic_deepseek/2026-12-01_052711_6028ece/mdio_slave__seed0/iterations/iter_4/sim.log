@@ -1,0 +1,2 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/mdio_slave__seed0/iterations/iter_4/testbench.sv:211: FAIL: reg_write not asserted during write, expected 1, got 0
+       Time: 696000 Scope: tb_mdio_slave.check_write_during

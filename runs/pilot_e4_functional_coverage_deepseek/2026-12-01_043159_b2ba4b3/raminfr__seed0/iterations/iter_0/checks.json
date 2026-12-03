@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:35: warning: task definition for \"init_mem_model\" has an empty port declaration list!\n/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:211: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:212: warning: Static variable initialization requires explicit lifetime in this context."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:235: FAIL [REQ_READ_ADDRESS_CHANGE]: Read at address 0 expected 0, got 255\n       Time: 1606000 Scope: tb_raminfr.$ivl_for_loop6",
+    "details": {
+      "stdout": "FATAL: /work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:235: FAIL [REQ_READ_ADDRESS_CHANGE]: Read at address 0 expected 0, got 255\n       Time: 1606000 Scope: tb_raminfr.$ivl_for_loop6",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__COV__:raminfr.v:20\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_last_read_first\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\n__FCOV__:REQ_READ_OPERATION:read_last_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_zero_data\n__FCOV__:REQ_READ_OPERATION:read_zero_data\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_first_read_last\nFATAL: /work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:235: FAIL [REQ_READ_ADDRESS_CHANGE]: Read at address 0 expected 0, got 255\n       Time: 1606000 Scope: tb_raminfr.$ivl_for_loop6",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__COV__:raminfr.v:20\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_last_read_first\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\n__FCOV__:REQ_READ_OPERATION:read_last_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_zero_data\n__FCOV__:REQ_READ_OPERATION:read_zero_data\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_first_read_last\nFATAL: /work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:235: FAIL [REQ_READ_ADDRESS_CHANGE]: Read at address 0 expected 0, got 255\n       Time: 1606000 Scope: tb_raminfr.$ivl_for_loop6",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

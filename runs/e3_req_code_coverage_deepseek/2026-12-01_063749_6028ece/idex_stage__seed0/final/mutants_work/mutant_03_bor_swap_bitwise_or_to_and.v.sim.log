@@ -1,0 +1,14 @@
+Test 1: reset_active passed
+Test 2: reset_with_stall passed
+Test 3: reset_with_flush passed
+Test 4: normal_operation passed
+Test 5: normal_with_data passed
+Test 6: normal_with_control passed
+Test 7: ex_stall_active passed
+Test 8: ex_stall_with_id_stall passed
+Test 9: ex_stall_with_flush passed
+Test 10: stall_with_changed_operand passed
+Test 11: id_stall_active passed
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/idex_stage__seed0/final/testbench.sv:329: [REQ_ID_STALL_OR_FLUSH] EX_MemWrite not cleared
+       Time: 320000 Scope: tb_IDEX_Stage.check_id_stall_flush
+

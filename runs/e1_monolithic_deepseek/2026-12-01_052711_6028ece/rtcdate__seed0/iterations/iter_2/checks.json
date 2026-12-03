@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:117: warning: task definition for \"pulse_day\" has an empty port declaration list!\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:149: warning: task definition for \"advance_expected\" has an empty port declaration list!\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:166: warning: task definition for \"verify_date\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:110: FAIL: Date write/read mismatch. Expected 1/1/2000, Got 1/1/1792\n       Time: 90000 Scope: tb_rtcdate.set_date",
+    "details": {
+      "stdout": "FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:110: FAIL: Date write/read mismatch. Expected 1/1/2000, Got 1/1/1792\n       Time: 90000 Scope: tb_rtcdate.set_date",
+      "stderr": ""
+    }
+  }
+]

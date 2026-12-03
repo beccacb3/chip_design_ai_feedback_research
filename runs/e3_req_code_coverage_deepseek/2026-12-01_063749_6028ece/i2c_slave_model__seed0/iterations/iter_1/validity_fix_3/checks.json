@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/i2c_slave_model__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting I2C slave model testbench\nTesting start/stop detection [REQ_START_STOP_DETECTION]\nDEBUG i2c_slave; stop condition detected at                10000\nDEBUG i2c_slave; start condition detected at                12000\nDEBUG i2c_slave; stop condition detected at                19000\nDEBUG i2c_slave; start condition detected at                29000\nDEBUG i2c_slave; stop condition detected at                31000\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:168: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - false start/stop detected\n       Time: 43000 Scope: i2c_slave_model_tb.test_start_stop_detection",
+    "details": {
+      "stdout": "Starting I2C slave model testbench\nTesting start/stop detection [REQ_START_STOP_DETECTION]\nDEBUG i2c_slave; stop condition detected at                10000\nDEBUG i2c_slave; start condition detected at                12000\nDEBUG i2c_slave; stop condition detected at                19000\nDEBUG i2c_slave; start condition detected at                29000\nDEBUG i2c_slave; stop condition detected at                31000\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:168: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - false start/stop detected\n       Time: 43000 Scope: i2c_slave_model_tb.test_start_stop_detection",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting I2C slave model testbench\nTesting start/stop detection [REQ_START_STOP_DETECTION]\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                10000\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                12000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:34\nDEBUG i2c_slave; stop condition detected at                19000\nDEBUG i2c_slave; start condition detected at                29000\nDEBUG i2c_slave; stop condition detected at                31000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:168: FAIL [REQ_START_STOP_DETECTION]: low_clock_data_zero - false start/stop detected\n       Time: 43000 Scope: i2c_slave_model_tb.test_start_stop_detection",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,6 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Starting AE18 core testbench...
+Testing reset...
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_0/testbench.sv:85: FAIL: [REQ_RESET] reset_released: wb_rst_o should be low after reset
+       Time: 56000 Scope: tb_ae18_core.check_condition

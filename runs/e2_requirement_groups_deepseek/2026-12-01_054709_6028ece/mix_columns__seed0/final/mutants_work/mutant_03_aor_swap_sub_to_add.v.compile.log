@@ -1,0 +1,6 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/final/testbench.sv:124: warning: task definition for "test_gf_mult" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/final/testbench.sv:196: warning: task definition for "test_sum_p" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/final/testbench.sv:235: warning: task definition for "test_dec_intermediate" has an empty port declaration list!
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/final/testbench.sv:4: vvp.tgt error: uwire "mix_out_enc" must have a single driver, found (4).
+error: Code generation had 1 error(s).

@@ -1,0 +1,2 @@
+FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:53: FAIL: [REQ_RESET] eset_active_busy - busy_o not deasserted after reset, got 1
+       Time: 106000 Scope: tb_REQ_RESET.check_reset_state

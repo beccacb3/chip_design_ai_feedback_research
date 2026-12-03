@@ -1,0 +1,35 @@
+DEBUG i2c_slave; start condition detected at             15000000
+DEBUG i2c_slave; stop condition detected at            170000000
+DEBUG i2c_slave; start condition detected at            185000000
+DEBUG i2c_slave; command byte received (write) at            310002000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; data block write 3c to address 01
+DEBUG i2c_slave; data block write f0 to address 02
+DEBUG i2c_slave; data block write 55 to address 03
+DEBUG i2c_slave; stop condition detected at           1015000000
+DEBUG i2c_slave; start condition detected at           1030000000
+DEBUG i2c_slave; command byte received (write) at           1155002000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; start condition detected at           1320000000
+DEBUG i2c_slave; command byte received (read) at           1445002000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=3c, [2]=f0
+DEBUG i2c_slave; data block read 3c from address 01 (2)
+DEBUG i2c_slave; data block read f0 from address 02 (2)
+DEBUG i2c_slave; data block read 55 from address 03 (2)
+DEBUG i2c_slave; data block read xx from address 04 (2)
+DEBUG i2c_slave; stop condition detected at           2015000000
+DEBUG i2c_slave; start condition detected at           2030000000
+DEBUG i2c_slave; command byte received (write) at           2155002000
+DEBUG i2c_slave; address received. adr=08, ack=1
+DEBUG i2c_slave; stop condition detected at           2320000000
+DEBUG i2c_slave; start condition detected at           2335000000
+DEBUG i2c_slave; command byte received (write) at           2460002000
+DEBUG i2c_slave; address received. adr=10, ack=1
+DEBUG i2c_slave; start condition detected at           2625000000
+DEBUG i2c_slave; command byte received (read) at           2750002000
+DEBUG i2c_slave; data block read xx from address 10 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=3c, [2]=f0
+DEBUG i2c_slave; data block read xx from address 11 (2)
+PASS: i2c_slave_model reference testbench (17 checks)

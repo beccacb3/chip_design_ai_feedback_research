@@ -1,0 +1,4 @@
+Test: write_request_with_buffer_space
+Test: write_request_buffer_one_slot
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:115: [write_request_buffer_one_slot] FAIL: o_wdata mismatch. Expected aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa, got deadbeefcafef00d0123456789abcdef
+       Time: 87000 Scope: tb_a25_wishbone_buf.check_outputs

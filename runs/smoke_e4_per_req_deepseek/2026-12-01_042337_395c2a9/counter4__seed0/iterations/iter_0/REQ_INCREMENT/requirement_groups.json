@@ -1,0 +1,33 @@
+{
+  "available": true,
+  "total_groups": 4,
+  "exercised_groups": 4,
+  "passing_groups": 4,
+  "req_group_coverage_score": 1.0,
+  "groups": {
+    "REQ_RESET": {
+      "description": "Active-high synchronous reset sets q to 0 on posedge clk.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_INCREMENT": {
+      "description": "When reset is low and en is high, q increments by 1 on posedge clk.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_HOLD": {
+      "description": "When reset is low and en is low, q holds its value across clock edges.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_WRAP": {
+      "description": "Counter wraps around from 15 (4'hf) back to 0 when enabled.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

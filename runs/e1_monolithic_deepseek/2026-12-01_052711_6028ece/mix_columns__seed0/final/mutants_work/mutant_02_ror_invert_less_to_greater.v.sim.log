@@ -1,0 +1,3 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/mix_columns__seed0/final/testbench.sv:69: FAIL: Encryption mismatch for input 00000000: expected 00000000, got xxxxxxxx
+       Time: 2000 Scope: tb_mix_columns.check_enc
+

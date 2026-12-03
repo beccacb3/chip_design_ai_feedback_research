@@ -1,0 +1,9 @@
+Testing reset_clock_low scenario
+Testing reset_clock_high scenario
+Testing reset_normal_mode scenario
+Testing reset_scan_mode scenario
+Testing reset during clock edge
+Testing multiple resets
+Verifying normal operation after reset
+Verifying scan operation after reset
+PASS: [REQ_ASYNC_RESET]

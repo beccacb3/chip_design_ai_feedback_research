@@ -1,0 +1,12 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:56: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:77: warning: task definition for "ce_pulse" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:183: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:198: warning: task definition for "test_start_detection" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:220: warning: task definition for "test_data_7bit" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:235: warning: task definition for "test_data_8bit" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:250: warning: task definition for "test_parity" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:302: warning: task definition for "test_stop_bits" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:336: warning: task definition for "test_error_recovery" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:364: warning: task definition for "test_output_control" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:390: warning: task definition for "test_receive_timing" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:416: warning: task definition for "test_valid_outputs" has an empty port declaration list!

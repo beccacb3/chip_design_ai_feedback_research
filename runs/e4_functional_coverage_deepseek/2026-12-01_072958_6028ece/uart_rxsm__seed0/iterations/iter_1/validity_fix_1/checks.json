@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:56: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:211: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:224: warning: task definition for \"test_start_detection\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:251: warning: task definition for \"test_data_7bit\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:266: warning: task definition for \"test_data_8bit\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:281: warning: task definition for \"test_parity\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:333: warning: task definition for \"test_stop_bits\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:367: warning: task definition for \"test_error_recovery\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:395: warning: task definition for \"test_output_control\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:421: warning: task definition for \"test_receive_timing\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:447: warning: task definition for \"test_valid_outputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_RESET] PASS: Reset behavior verified\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:244: [REQ_START_DETECTION] FAIL: Start not detected\n       Time: 897000 Scope: tb_UART_RXSM.test_start_detection",
+    "details": {
+      "stdout": "[REQ_RESET] PASS: Reset behavior verified\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:244: [REQ_START_DETECTION] FAIL: Start not detected\n       Time: 897000 Scope: tb_UART_RXSM.test_start_detection",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:69\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\n[REQ_RESET] PASS: Reset behavior verified\n__FCOV__:REQ_ERROR_RECOVERY:waiting_state\n__FCOV__:REQ_START_DETECTION:idle_low\n__FCOV__:REQ_START_DETECTION:start_low\n__COV__:UART_RXSM.v:67\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__FCOV__:REQ_RECEIVE_TIMING:terminal_count\n__COV__:UART_RXSM.v:77\n__FCOV__:REQ_DATA_RECEPTION:length_zero\n__FCOV__:REQ_PARITY:parity_disabled\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:244: [REQ_START_DETECTION] FAIL: Start not detected\n       Time: 897000 Scope: tb_UART_RXSM.test_start_detection",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:69\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\n[REQ_RESET] PASS: Reset behavior verified\n__FCOV__:REQ_ERROR_RECOVERY:waiting_state\n__FCOV__:REQ_START_DETECTION:idle_low\n__FCOV__:REQ_START_DETECTION:start_low\n__COV__:UART_RXSM.v:67\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__FCOV__:REQ_RECEIVE_TIMING:terminal_count\n__COV__:UART_RXSM.v:77\n__FCOV__:REQ_DATA_RECEPTION:length_zero\n__FCOV__:REQ_PARITY:parity_disabled\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:244: [REQ_START_DETECTION] FAIL: Start not detected\n       Time: 897000 Scope: tb_UART_RXSM.test_start_detection",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,4 @@
+Running write operation tests...
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/raminfr__seed0/final/testbench.sv:97: FAIL [REQ_WRITE_OPERATION write_first_address]: Read mismatch at addr=0, expected=a5, got=0
+       Time: 31000 Scope: tb_raminfr.check_read
+

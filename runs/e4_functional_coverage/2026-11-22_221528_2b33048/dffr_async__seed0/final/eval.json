@@ -1,0 +1,201 @@
+{
+  "design": "dffr_async",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 2,
+  "mutants_killed": 2,
+  "mutation_score": 1.0,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 1.0,
+  "golden_tb_functional_coverage": 1.0,
+  "missed_scenarios_vs_golden": [],
+  "extra_scenarios_over_golden": [],
+  "turns": 1,
+  "num_llm_calls": 1,
+  "total_tokens": 2606,
+  "total_cost_usd": 0.00931,
+  "llm_wall_time_s": 4.1559,
+  "sim_wall_time_s": 0.0627,
+  "killed_list": [
+    "mutant_01_bad_reset.v",
+    "mutant_02_swapped_scan_mux.v"
+  ],
+  "survived_list": [],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": true,
+      "summary": "Killed 2/2 mutants (100%).",
+      "details": {
+        "mutants_total": 2,
+        "mutants_killed": 2,
+        "mutation_score": 1.0,
+        "killed_list": [
+          "mutant_01_bad_reset.v",
+          "mutant_02_swapped_scan_mux.v"
+        ],
+        "survived_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 2/2 (100%)\n  - [REQ_NORMAL_CAPTURE] code coverage: 2/2 (100%)\n  - [REQ_SCAN_CAPTURE] code coverage: 2/2 (100%)",
+      "details": {
+        "total_points": 2,
+        "covered_points": 2,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_ASYNC_RESET": {
+            "rtl_lines": [
+              17,
+              18
+            ],
+            "covered_lines": [
+              17,
+              18
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_NORMAL_CAPTURE": {
+            "rtl_lines": [
+              17,
+              18
+            ],
+            "covered_lines": [
+              17,
+              18
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_SCAN_CAPTURE": {
+            "rtl_lines": [
+              17,
+              18
+            ],
+            "covered_lines": [
+              17,
+              18
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+      "details": {
+        "total_groups": 3,
+        "exercised_groups": 3,
+        "passing_groups": 3,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_ASYNC_RESET": {
+            "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_NORMAL_CAPTURE": {
+            "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_SCAN_CAPTURE": {
+            "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": true,
+      "summary": "Specification functional coverage: 3/3 (100%, target 100%).\n  - [REQ_ASYNC_RESET] functional coverage: 1/1 (100%)\n  - [REQ_NORMAL_CAPTURE] functional coverage: 1/1 (100%)\n  - [REQ_SCAN_CAPTURE] functional coverage: 1/1 (100%)",
+      "details": {
+        "total_coverpoints": 3,
+        "hit_coverpoints_count": 3,
+        "functional_coverage_score": 1.0,
+        "hit_coverpoints": [
+          "REQ_ASYNC_RESET:async_rst_active",
+          "REQ_NORMAL_CAPTURE:normal_capture_data",
+          "REQ_SCAN_CAPTURE:scan_capture_data"
+        ],
+        "missed_coverpoints": [],
+        "per_requirement_group": {
+          "REQ_ASYNC_RESET": {
+            "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+            "hit_coverpoints": [
+              "async_rst_active"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_NORMAL_CAPTURE": {
+            "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+            "hit_coverpoints": [
+              "normal_capture_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_SCAN_CAPTURE": {
+            "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+            "hit_coverpoints": [
+              "scan_capture_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": true,
+      "summary": "vs. Golden TB: code_cov=100% (golden 100%), func_cov=100% (golden 100%), missed_vs_golden=[], extra_over_golden=[].",
+      "details": {
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 1.0,
+        "generated_functional_coverage": 1.0,
+        "missed_scenarios_vs_golden": [],
+        "extra_scenarios_over_golden": []
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL without false-positive failures.",
+      "details": {
+        "accepted": true,
+        "false_positive": false
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=1, LLM calls=1, tokens=2606, cost=$0.009310, llm_time=4.16s, sim_time=0.06s.",
+      "details": {
+        "turns": 1,
+        "num_llm_calls": 1,
+        "total_tokens": 2606,
+        "total_cost_usd": 0.00931,
+        "llm_wall_time_s": 4.1559,
+        "sim_wall_time_s": 0.0627
+      }
+    }
+  ]
+}

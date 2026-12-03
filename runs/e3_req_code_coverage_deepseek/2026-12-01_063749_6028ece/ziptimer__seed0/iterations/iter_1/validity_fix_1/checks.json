@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:46: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for \"wb_read\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Write detection asserted\nTest 2: Write detection deasserted\nTest 3: Start with non-zero\nTest 4: Start with zero\nTest 5: Stop on zero no reload\nTest 6: Reset asserted\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:102: FAIL [REQ_WB_READ_DATA]: Timer reset to zero - Expected value=0, got 2\n       Time: 396000 Scope: tb_ziptimer.check_value",
+    "details": {
+      "stdout": "Test 1: Write detection asserted\nTest 2: Write detection deasserted\nTest 3: Start with non-zero\nTest 4: Start with zero\nTest 5: Stop on zero no reload\nTest 6: Reset asserted\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:102: FAIL [REQ_WB_READ_DATA]: Timer reset to zero - Expected value=0, got 2\n       Time: 396000 Scope: tb_ziptimer.check_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\nTest 1: Write detection asserted\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:49\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\nTest 2: Write detection deasserted\nTest 3: Start with non-zero\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:51\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\nTest 4: Start with zero\n__FCOV__:REQ_RUNNING_CONTROL:start_with_zero\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_zero_value\n__COV__:ziptimer.v:35\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\nTest 5: Stop on zero no reload\n__COV__:ziptimer.v:35\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_asserted\n__FCOV__:REQ_RUNNING_CONTROL:stop_on_zero_no_reload\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_suspended_on_int\n__FCOV__:REQ_TIMER_RELOAD:no_reload_without_auto\n__COV__:ziptimer.v:26\nTest 6: Reset asserted\n__COV__:ziptimer.v:35\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:102: FAIL [REQ_WB_READ_DATA]: Timer reset to zero - Expected value=0, got 2\n       Time: 396000 Scope: tb_ziptimer.check_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

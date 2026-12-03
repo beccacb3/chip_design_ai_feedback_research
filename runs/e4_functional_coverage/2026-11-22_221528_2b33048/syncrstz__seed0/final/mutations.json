@@ -1,0 +1,11 @@
+{
+  "mutants_total": 2,
+  "mutants_killed": 1,
+  "mutation_score": 0.5,
+  "killed_list": [
+    "mutant_02_reversed_shift.v"
+  ],
+  "survived_list": [
+    "mutant_01_negedge_clk.v"
+  ]
+}

@@ -1,0 +1,9 @@
+Test 1: sel_low - basic selection
+Test 2: sel_low_distinct_data
+Test 3: sel_low_same_data
+Test 4: sel_low - boundary values
+Test 5: sel_low - random values
+Test 6: sel_low - in1 changes don't affect output
+Test 7: sel_low - in0 changes are reflected
+Test 8: sel_low - single-bit patterns
+PASS: [REQ_SEL_LOW]

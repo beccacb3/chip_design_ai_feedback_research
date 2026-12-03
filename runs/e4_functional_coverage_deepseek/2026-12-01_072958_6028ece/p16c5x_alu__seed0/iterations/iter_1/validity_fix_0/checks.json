@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:51: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:67: warning: task definition for \"wait_clk\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:112: warning: task definition for \"compute_expected\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:187: FAIL [REQ_ALU_OPERAND_SELECTION a_sel_data_input]: DO mismatch. Expected 00, got f0\n       Time: 26000 Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:187: FAIL [REQ_ALU_OPERAND_SELECTION a_sel_data_input]: DO mismatch. Expected 00, got f0\n       Time: 26000 Scope: tb_P16C5x_ALU.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:126\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:83\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_LOGICAL_OPERATIONS:not_operation\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_logical\n__COV__:P16C5x_ALU.v:87\n__COV__:P16C5x_ALU.v:98\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:187: FAIL [REQ_ALU_OPERAND_SELECTION a_sel_data_input]: DO mismatch. Expected 00, got f0\n       Time: 26000 Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:126\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:83\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_LOGICAL_OPERATIONS:not_operation\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_logical\n__COV__:P16C5x_ALU.v:87\n__COV__:P16C5x_ALU.v:98\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:187: FAIL [REQ_ALU_OPERAND_SELECTION a_sel_data_input]: DO mismatch. Expected 00, got f0\n       Time: 26000 Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

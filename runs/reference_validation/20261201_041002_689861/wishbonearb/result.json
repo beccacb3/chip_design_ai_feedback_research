@@ -1,0 +1,388 @@
+{
+  "design": "wishbonearb",
+  "compiles": true,
+  "golden_accept": true,
+  "code_coverage": 1.0,
+  "requirement_coverage": 1.0,
+  "functional_coverage": 1.0,
+  "checks": {
+    "compile": {
+      "name": "compile",
+      "passed": true,
+      "summary": "Compilation succeeded.",
+      "details": {
+        "binary": "runs/reference_validation/20261201_041002_689861/wishbonearb/sim.out",
+        "diagnostics": ""
+      }
+    },
+    "simulate": {
+      "name": "simulate",
+      "passed": true,
+      "summary": "Simulation passed on the reference RTL.",
+      "details": {
+        "stdout": "PASS: wishbonearb reference testbench (23 checks)",
+        "stderr": ""
+      }
+    },
+    "requirement_groups": {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_RESET] (When rst is asserted, the arbiter must deassert all grant signals, reset the mux selector to master 0, and enter the REQ_0 state.\n): PASS\n  - [REQ_REQUEST_STATE_TRANSITIONS] (In each request state, if the corresponding master's request is asserted, the arbiter transitions to that master's grant state; otherwise, it moves to the next request state in round-robin order (REQ_0 -> REQ_1 -> REQ_2 -> REQ_0).\n): PASS\n  - [REQ_GRANT_MASTER0] (When in GNT_0 state, the arbiter asserts gnt0, selects master 0's inputs via muxSel, and holds the grant while req0 remains asserted. When req0 deasserts, the arbiter deasserts gnt0 and transitions to REQ_1.\n): PASS\n  - [REQ_GRANT_MASTER1] (When in GNT_1 state, the arbiter asserts gnt1, selects master 1's inputs via muxSel, and holds the grant while req1 remains asserted. When req1 deasserts, the arbiter deasserts gnt1 and transitions to REQ_2.\n): PASS\n  - [REQ_GRANT_MASTER2] (When in GNT_2 state, the arbiter asserts gnt2, selects master 2's inputs via muxSel, and holds the grant while req2 remains asserted. When req2 deasserts, the arbiter deasserts gnt2 and transitions to REQ_0.\n): PASS\n  - [REQ_OUTPUT_MUX_MASTER0] (When muxSel selects master 0 (value 2'b00), the arbiter forwards master 0's address, data, strobe, and write-enable signals to the bus outputs.\n): PASS\n  - [REQ_OUTPUT_MUX_MASTER1] (When muxSel selects master 1 (value 2'b01), the arbiter forwards master 1's address, data, strobe, and write-enable signals to the bus outputs.\n): PASS\n  - [REQ_OUTPUT_MUX_MASTER2] (When muxSel selects master 2 (value 2'b10), the arbiter forwards master 2's address, data, strobe, and write-enable signals to the bus outputs.\n): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 8,
+        "exercised_groups": 8,
+        "passing_groups": 8,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_RESET": {
+            "description": "When rst is asserted, the arbiter must deassert all grant signals, reset the mux selector to master 0, and enter the REQ_0 state.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_REQUEST_STATE_TRANSITIONS": {
+            "description": "In each request state, if the corresponding master's request is asserted, the arbiter transitions to that master's grant state; otherwise, it moves to the next request state in round-robin order (REQ_0 -> REQ_1 -> REQ_2 -> REQ_0).\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_GRANT_MASTER0": {
+            "description": "When in GNT_0 state, the arbiter asserts gnt0, selects master 0's inputs via muxSel, and holds the grant while req0 remains asserted. When req0 deasserts, the arbiter deasserts gnt0 and transitions to REQ_1.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_GRANT_MASTER1": {
+            "description": "When in GNT_1 state, the arbiter asserts gnt1, selects master 1's inputs via muxSel, and holds the grant while req1 remains asserted. When req1 deasserts, the arbiter deasserts gnt1 and transitions to REQ_2.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_GRANT_MASTER2": {
+            "description": "When in GNT_2 state, the arbiter asserts gnt2, selects master 2's inputs via muxSel, and holds the grant while req2 remains asserted. When req2 deasserts, the arbiter deasserts gnt2 and transitions to REQ_0.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OUTPUT_MUX_MASTER0": {
+            "description": "When muxSel selects master 0 (value 2'b00), the arbiter forwards master 0's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OUTPUT_MUX_MASTER1": {
+            "description": "When muxSel selects master 1 (value 2'b01), the arbiter forwards master 1's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OUTPUT_MUX_MASTER2": {
+            "description": "When muxSel selects master 2 (value 2'b10), the arbiter forwards master 2's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    "req_code_coverage": {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 35/35 (100%, target 100%).\n  - [REQ_RESET] code coverage: 5/5 (100%)\n  - [REQ_REQUEST_STATE_TRANSITIONS] code coverage: 6/6 (100%)\n  - [REQ_GRANT_MASTER0] code coverage: 4/4 (100%)\n  - [REQ_GRANT_MASTER1] code coverage: 4/4 (100%)\n  - [REQ_GRANT_MASTER2] code coverage: 4/4 (100%)\n  - [REQ_OUTPUT_MUX_MASTER0] code coverage: 4/4 (100%)\n  - [REQ_OUTPUT_MUX_MASTER1] code coverage: 4/4 (100%)\n  - [REQ_OUTPUT_MUX_MASTER2] code coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 35,
+        "covered_points": 35,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "rtl_lines": [
+              69,
+              70,
+              71,
+              72,
+              73
+            ],
+            "covered_lines": [
+              69,
+              70,
+              71,
+              72,
+              73
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_REQUEST_STATE_TRANSITIONS": {
+            "rtl_lines": [
+              79,
+              81,
+              85,
+              87,
+              91,
+              93
+            ],
+            "covered_lines": [
+              79,
+              81,
+              85,
+              87,
+              91,
+              93
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER0": {
+            "rtl_lines": [
+              96,
+              97,
+              99,
+              100
+            ],
+            "covered_lines": [
+              96,
+              97,
+              99,
+              100
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER1": {
+            "rtl_lines": [
+              104,
+              105,
+              107,
+              108
+            ],
+            "covered_lines": [
+              104,
+              105,
+              107,
+              108
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER2": {
+            "rtl_lines": [
+              112,
+              113,
+              115,
+              116
+            ],
+            "covered_lines": [
+              112,
+              113,
+              115,
+              116
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER0": {
+            "rtl_lines": [
+              125,
+              126,
+              127,
+              128
+            ],
+            "covered_lines": [
+              125,
+              126,
+              127,
+              128
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER1": {
+            "rtl_lines": [
+              131,
+              132,
+              133,
+              134
+            ],
+            "covered_lines": [
+              131,
+              132,
+              133,
+              134
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER2": {
+            "rtl_lines": [
+              137,
+              138,
+              139,
+              140
+            ],
+            "covered_lines": [
+              137,
+              138,
+              139,
+              140
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    "req_functional_coverage": {
+      "name": "req_functional_coverage",
+      "passed": true,
+      "summary": "Specification functional coverage: 39/39 (100%, target 100%).\n  - [REQ_RESET] functional coverage: 4/4 (100%)\n  - [REQ_REQUEST_STATE_TRANSITIONS] functional coverage: 8/8 (100%)\n  - [REQ_GRANT_MASTER0] functional coverage: 5/5 (100%)\n  - [REQ_GRANT_MASTER1] functional coverage: 5/5 (100%)\n  - [REQ_GRANT_MASTER2] functional coverage: 5/5 (100%)\n  - [REQ_OUTPUT_MUX_MASTER0] functional coverage: 4/4 (100%)\n  - [REQ_OUTPUT_MUX_MASTER1] functional coverage: 4/4 (100%)\n  - [REQ_OUTPUT_MUX_MASTER2] functional coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 39,
+        "hit_coverpoints_count": 39,
+        "functional_coverage_score": 1.0,
+        "hit_coverpoints": [
+          "REQ_RESET:reset_active",
+          "REQ_RESET:reset_active_with_master0_request",
+          "REQ_RESET:reset_active_with_master1_request",
+          "REQ_RESET:reset_active_with_master2_request",
+          "REQ_REQUEST_STATE_TRANSITIONS:req0_active_in_req0",
+          "REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0",
+          "REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1",
+          "REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1",
+          "REQ_REQUEST_STATE_TRANSITIONS:req2_active_in_req2",
+          "REQ_REQUEST_STATE_TRANSITIONS:req2_inactive_in_req2",
+          "REQ_REQUEST_STATE_TRANSITIONS:all_masters_requesting",
+          "REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting",
+          "REQ_GRANT_MASTER0:master0_granted_with_request",
+          "REQ_GRANT_MASTER0:master0_granted_request_released",
+          "REQ_GRANT_MASTER0:grant_acquisition",
+          "REQ_GRANT_MASTER0:grant_retention_under_contention",
+          "REQ_GRANT_MASTER0:grant_release",
+          "REQ_GRANT_MASTER1:master1_granted_with_request",
+          "REQ_GRANT_MASTER1:master1_granted_request_released",
+          "REQ_GRANT_MASTER1:grant_acquisition",
+          "REQ_GRANT_MASTER1:grant_retention_under_contention",
+          "REQ_GRANT_MASTER1:grant_release",
+          "REQ_GRANT_MASTER2:master2_granted_with_request",
+          "REQ_GRANT_MASTER2:master2_granted_request_released",
+          "REQ_GRANT_MASTER2:grant_acquisition",
+          "REQ_GRANT_MASTER2:grant_retention_under_contention",
+          "REQ_GRANT_MASTER2:grant_release",
+          "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0",
+          "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0_with_strobe",
+          "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0_write",
+          "REQ_OUTPUT_MUX_MASTER0:distinct_master_data",
+          "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1",
+          "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1_with_strobe",
+          "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1_write",
+          "REQ_OUTPUT_MUX_MASTER1:distinct_master_data",
+          "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2",
+          "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2_with_strobe",
+          "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2_write",
+          "REQ_OUTPUT_MUX_MASTER2:distinct_master_data"
+        ],
+        "missed_coverpoints": [],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "description": "When rst is asserted, the arbiter must deassert all grant signals, reset the mux selector to master 0, and enter the REQ_0 state.\n",
+            "hit_coverpoints": [
+              "reset_active",
+              "reset_active_with_master0_request",
+              "reset_active_with_master1_request",
+              "reset_active_with_master2_request"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_REQUEST_STATE_TRANSITIONS": {
+            "description": "In each request state, if the corresponding master's request is asserted, the arbiter transitions to that master's grant state; otherwise, it moves to the next request state in round-robin order (REQ_0 -> REQ_1 -> REQ_2 -> REQ_0).\n",
+            "hit_coverpoints": [
+              "req0_active_in_req0",
+              "req0_inactive_in_req0",
+              "req1_active_in_req1",
+              "req1_inactive_in_req1",
+              "req2_active_in_req2",
+              "req2_inactive_in_req2",
+              "all_masters_requesting",
+              "no_master_requesting"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER0": {
+            "description": "When in GNT_0 state, the arbiter asserts gnt0, selects master 0's inputs via muxSel, and holds the grant while req0 remains asserted. When req0 deasserts, the arbiter deasserts gnt0 and transitions to REQ_1.\n",
+            "hit_coverpoints": [
+              "master0_granted_with_request",
+              "master0_granted_request_released",
+              "grant_acquisition",
+              "grant_retention_under_contention",
+              "grant_release"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER1": {
+            "description": "When in GNT_1 state, the arbiter asserts gnt1, selects master 1's inputs via muxSel, and holds the grant while req1 remains asserted. When req1 deasserts, the arbiter deasserts gnt1 and transitions to REQ_2.\n",
+            "hit_coverpoints": [
+              "master1_granted_with_request",
+              "master1_granted_request_released",
+              "grant_acquisition",
+              "grant_retention_under_contention",
+              "grant_release"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_GRANT_MASTER2": {
+            "description": "When in GNT_2 state, the arbiter asserts gnt2, selects master 2's inputs via muxSel, and holds the grant while req2 remains asserted. When req2 deasserts, the arbiter deasserts gnt2 and transitions to REQ_0.\n",
+            "hit_coverpoints": [
+              "master2_granted_with_request",
+              "master2_granted_request_released",
+              "grant_acquisition",
+              "grant_retention_under_contention",
+              "grant_release"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER0": {
+            "description": "When muxSel selects master 0 (value 2'b00), the arbiter forwards master 0's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "hit_coverpoints": [
+              "mux_selects_master0",
+              "mux_selects_master0_with_strobe",
+              "mux_selects_master0_write",
+              "distinct_master_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER1": {
+            "description": "When muxSel selects master 1 (value 2'b01), the arbiter forwards master 1's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "hit_coverpoints": [
+              "mux_selects_master1",
+              "mux_selects_master1_with_strobe",
+              "mux_selects_master1_write",
+              "distinct_master_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_MASTER2": {
+            "description": "When muxSel selects master 2 (value 2'b10), the arbiter forwards master 2's address, data, strobe, and write-enable signals to the bus outputs.\n",
+            "hit_coverpoints": [
+              "mux_selects_master2",
+              "mux_selects_master2_with_strobe",
+              "mux_selects_master2_write",
+              "distinct_master_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    }
+  }
+}

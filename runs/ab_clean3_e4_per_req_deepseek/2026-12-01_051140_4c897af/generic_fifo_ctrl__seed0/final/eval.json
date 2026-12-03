@@ -1,0 +1,473 @@
+{
+  "design": "generic_fifo_ctrl",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 3,
+  "mutation_score": 1.0,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 0.9444,
+  "golden_tb_functional_coverage": 1.0,
+  "missed_scenarios_vs_golden": [
+    "REQ_READ_CONTROL:read_pointer_wrap",
+    "REQ_WRITE_CONTROL:write_pointer_wrap"
+  ],
+  "extra_scenarios_over_golden": [],
+  "turns": 2,
+  "num_llm_calls": 27,
+  "total_tokens": 178808,
+  "total_cost_usd": 0.023571,
+  "llm_wall_time_s": 405.3177,
+  "sim_wall_time_s": 0.6908,
+  "killed_list": [
+    "mutant_01_ror_swap_equal_to_not_equal.v",
+    "mutant_02_aor_swap_sub_to_add.v",
+    "mutant_03_icr_remove_negation_condition.v"
+  ],
+  "survived_list": [],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": true,
+      "summary": "Killed 3/3 mutants (100%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutants_survived": 0,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 1.0,
+        "killed_list": [
+          "mutant_01_ror_swap_equal_to_not_equal.v",
+          "mutant_02_aor_swap_sub_to_add.v",
+          "mutant_03_icr_remove_negation_condition.v"
+        ],
+        "survived_list": [],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 34/34 (100%, target 100%).\n  - [REQ_WRITE_CONTROL] code coverage: 4/4 (100%)\n  - [REQ_READ_CONTROL] code coverage: 6/6 (100%)\n  - [REQ_GRAY_ENCODING] code coverage: 2/2 (100%)\n  - [REQ_GRAY_DECODING] code coverage: 4/4 (100%)\n  - [REQ_READ_DOMAIN_CDC] code coverage: 6/6 (100%)\n  - [REQ_WRITE_DOMAIN_CDC] code coverage: 6/6 (100%)\n  - [REQ_FIFO_LEVELS] code coverage: 2/2 (100%)\n  - [REQ_WRITE_STATUS] code coverage: 2/2 (100%)\n  - [REQ_READ_STATUS] code coverage: 2/2 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 34,
+        "covered_points": 34,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_WRITE_CONTROL": {
+            "rtl_lines": [
+              67,
+              70,
+              144,
+              145
+            ],
+            "covered_lines": [
+              67,
+              70,
+              144,
+              145
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_READ_CONTROL": {
+            "rtl_lines": [
+              75,
+              77,
+              83,
+              86,
+              152,
+              153
+            ],
+            "covered_lines": [
+              75,
+              77,
+              83,
+              86,
+              152,
+              153
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_GRAY_ENCODING": {
+            "rtl_lines": [
+              89,
+              90
+            ],
+            "covered_lines": [
+              89,
+              90
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_GRAY_DECODING": {
+            "rtl_lines": [
+              93,
+              95,
+              100,
+              102
+            ],
+            "covered_lines": [
+              93,
+              95,
+              100,
+              102
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_READ_DOMAIN_CDC": {
+            "rtl_lines": [
+              110,
+              111,
+              112,
+              115,
+              116,
+              117
+            ],
+            "covered_lines": [
+              110,
+              111,
+              112,
+              115,
+              116,
+              117
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_WRITE_DOMAIN_CDC": {
+            "rtl_lines": [
+              123,
+              124,
+              125,
+              128,
+              129,
+              130
+            ],
+            "covered_lines": [
+              123,
+              124,
+              125,
+              128,
+              129,
+              130
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_FIFO_LEVELS": {
+            "rtl_lines": [
+              142,
+              143
+            ],
+            "covered_lines": [
+              142,
+              143
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_WRITE_STATUS": {
+            "rtl_lines": [
+              60,
+              61
+            ],
+            "covered_lines": [
+              60,
+              61
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_READ_STATUS": {
+            "rtl_lines": [
+              62,
+              63
+            ],
+            "covered_lines": [
+              62,
+              63
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 9/9 (exercised: 9/9, 100%).\n  - [REQ_WRITE_CONTROL] (When the write reset is asserted (active low), the write pointer must be cleared to zero.\nThis ensures the FIFO write side starts from a known state. When write enable is asserted and the FIFO is not full, the write pointer must increment by one\non the rising edge of the write clock. This advances the write position for the next write operation. The memory write address must be driven by the current write pointer, providing the address\nwhere the next write operation will store data. The memory write enable must be asserted only when write enable is asserted and the FIFO\nis not full. This prevents writing to a full FIFO.): PASS\n  - [REQ_READ_CONTROL] (When the read reset is asserted (active low), the read pointer must be cleared to zero.\nThis ensures the FIFO read side starts from a known state. The read pointer must be updated to the next read pointer value on the rising edge of the read clock.\nThe next read pointer is determined combinationally based on read enable and FIFO non-empty condition. The next read pointer defaults to the current read pointer when read enable is not asserted\nor when the FIFO is empty. This prevents unintended read pointer advancement. When read enable is asserted and the FIFO is not empty, the next read pointer must be the current\nread pointer incremented by one. This advances the read position for the next read operation. When early read is disabled, the memory read address must be driven by the current read pointer,\nproviding the address for the current read operation. When early read is disabled, the memory read enable must be driven directly by the read enable\nsignal, controlling when reads occur.): PASS\n  - [REQ_GRAY_ENCODING] (The write pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one. The read pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one.): PASS\n  - [REQ_GRAY_DECODING] (The synchronized write Gray code must be converted back to binary for use in the read clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB. The synchronized read Gray code must be converted back to binary for use in the write clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB.): PASS\n  - [REQ_READ_DOMAIN_CDC] (When clock crossing is enabled and the read reset is asserted, the read domain synchronization\nregisters (rd_gray_reg, wr_gray_meta, wr_gray_sync) must be cleared to zero. When clock crossing is enabled, the read domain synchronization registers must be updated\non the read clock: rd_gray_reg captures the current read Gray code, and the write Gray code\nis passed through the two-stage synchronizer.): PASS\n  - [REQ_WRITE_DOMAIN_CDC] (When clock crossing is enabled and the write reset is asserted, the write domain synchronization\nregisters (wr_gray_reg, rd_gray_meta, rd_gray_sync) must be cleared to zero. When clock crossing is enabled, the write domain synchronization registers must be updated\non the write clock: wr_gray_reg captures the current write Gray code, and the read Gray code\nis passed through the two-stage synchronizer.): PASS\n  - [REQ_FIFO_LEVELS] (The write clock domain FIFO level must be calculated as the difference between the write pointer\nand the synchronized read pointer. This level is used for full and almost full status generation. The read clock domain FIFO level must be calculated as the difference between the synchronized\nwrite pointer and the read pointer. This level is used for empty and almost empty status generation.): PASS\n  - [REQ_WRITE_STATUS] (The full status must be asserted when the write clock domain FIFO level equals the FIFO depth.\nThis prevents further writes when the FIFO is completely full. The almost full status must be asserted when the write clock domain FIFO level is greater than\nor equal to the depth minus the almost full threshold. This provides an early warning of fullness.): PASS\n  - [REQ_READ_STATUS] (The empty status must be asserted when the read clock domain FIFO level equals zero.\nThis prevents further reads when the FIFO is completely empty. The almost empty status must be asserted when the read clock domain FIFO level is less than\nor equal to the almost empty threshold. This provides an early warning of emptiness.): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 9,
+        "exercised_groups": 9,
+        "passing_groups": 9,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_WRITE_CONTROL": {
+            "description": "When the write reset is asserted (active low), the write pointer must be cleared to zero.\nThis ensures the FIFO write side starts from a known state. When write enable is asserted and the FIFO is not full, the write pointer must increment by one\non the rising edge of the write clock. This advances the write position for the next write operation. The memory write address must be driven by the current write pointer, providing the address\nwhere the next write operation will store data. The memory write enable must be asserted only when write enable is asserted and the FIFO\nis not full. This prevents writing to a full FIFO.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_READ_CONTROL": {
+            "description": "When the read reset is asserted (active low), the read pointer must be cleared to zero.\nThis ensures the FIFO read side starts from a known state. The read pointer must be updated to the next read pointer value on the rising edge of the read clock.\nThe next read pointer is determined combinationally based on read enable and FIFO non-empty condition. The next read pointer defaults to the current read pointer when read enable is not asserted\nor when the FIFO is empty. This prevents unintended read pointer advancement. When read enable is asserted and the FIFO is not empty, the next read pointer must be the current\nread pointer incremented by one. This advances the read position for the next read operation. When early read is disabled, the memory read address must be driven by the current read pointer,\nproviding the address for the current read operation. When early read is disabled, the memory read enable must be driven directly by the read enable\nsignal, controlling when reads occur.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_GRAY_ENCODING": {
+            "description": "The write pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one. The read pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_GRAY_DECODING": {
+            "description": "The synchronized write Gray code must be converted back to binary for use in the read clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB. The synchronized read Gray code must be converted back to binary for use in the write clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_READ_DOMAIN_CDC": {
+            "description": "When clock crossing is enabled and the read reset is asserted, the read domain synchronization\nregisters (rd_gray_reg, wr_gray_meta, wr_gray_sync) must be cleared to zero. When clock crossing is enabled, the read domain synchronization registers must be updated\non the read clock: rd_gray_reg captures the current read Gray code, and the write Gray code\nis passed through the two-stage synchronizer.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_WRITE_DOMAIN_CDC": {
+            "description": "When clock crossing is enabled and the write reset is asserted, the write domain synchronization\nregisters (wr_gray_reg, rd_gray_meta, rd_gray_sync) must be cleared to zero. When clock crossing is enabled, the write domain synchronization registers must be updated\non the write clock: wr_gray_reg captures the current write Gray code, and the read Gray code\nis passed through the two-stage synchronizer.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_FIFO_LEVELS": {
+            "description": "The write clock domain FIFO level must be calculated as the difference between the write pointer\nand the synchronized read pointer. This level is used for full and almost full status generation. The read clock domain FIFO level must be calculated as the difference between the synchronized\nwrite pointer and the read pointer. This level is used for empty and almost empty status generation.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_WRITE_STATUS": {
+            "description": "The full status must be asserted when the write clock domain FIFO level equals the FIFO depth.\nThis prevents further writes when the FIFO is completely full. The almost full status must be asserted when the write clock domain FIFO level is greater than\nor equal to the depth minus the almost full threshold. This provides an early warning of fullness.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_READ_STATUS": {
+            "description": "The empty status must be asserted when the read clock domain FIFO level equals zero.\nThis prevents further reads when the FIFO is completely empty. The almost empty status must be asserted when the read clock domain FIFO level is less than\nor equal to the almost empty threshold. This provides an early warning of emptiness.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": false,
+      "summary": "Specification functional coverage: 34/36 (94%, target 100%).\n  - [REQ_WRITE_CONTROL] functional coverage: 4/5 (80%) -- missed scenarios: ['write_pointer_wrap']\n  - [REQ_READ_CONTROL] functional coverage: 4/5 (80%) -- missed scenarios: ['read_pointer_wrap']\n  - [REQ_GRAY_ENCODING] functional coverage: 4/4 (100%)\n  - [REQ_GRAY_DECODING] functional coverage: 4/4 (100%)\n  - [REQ_READ_DOMAIN_CDC] functional coverage: 3/3 (100%)\n  - [REQ_WRITE_DOMAIN_CDC] functional coverage: 3/3 (100%)\n  - [REQ_FIFO_LEVELS] functional coverage: 4/4 (100%)\n  - [REQ_WRITE_STATUS] functional coverage: 4/4 (100%)\n  - [REQ_READ_STATUS] functional coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 36,
+        "hit_coverpoints_count": 34,
+        "functional_coverage_score": 0.9444,
+        "hit_coverpoints": [
+          "REQ_WRITE_CONTROL:write_reset",
+          "REQ_WRITE_CONTROL:accepted_write",
+          "REQ_WRITE_CONTROL:blocked_full_write",
+          "REQ_WRITE_CONTROL:write_disabled",
+          "REQ_READ_CONTROL:read_reset",
+          "REQ_READ_CONTROL:accepted_read",
+          "REQ_READ_CONTROL:empty_read_request",
+          "REQ_READ_CONTROL:read_disabled",
+          "REQ_GRAY_ENCODING:write_pointer_zero",
+          "REQ_GRAY_ENCODING:write_pointer_nonzero",
+          "REQ_GRAY_ENCODING:read_pointer_zero",
+          "REQ_GRAY_ENCODING:read_pointer_nonzero",
+          "REQ_GRAY_DECODING:write_gray_zero",
+          "REQ_GRAY_DECODING:write_gray_nonzero",
+          "REQ_GRAY_DECODING:read_gray_zero",
+          "REQ_GRAY_DECODING:read_gray_nonzero",
+          "REQ_READ_DOMAIN_CDC:read_domain_reset",
+          "REQ_READ_DOMAIN_CDC:write_pointer_crossing",
+          "REQ_READ_DOMAIN_CDC:write_pointer_settled",
+          "REQ_WRITE_DOMAIN_CDC:write_domain_reset",
+          "REQ_WRITE_DOMAIN_CDC:read_pointer_crossing",
+          "REQ_WRITE_DOMAIN_CDC:read_pointer_settled",
+          "REQ_FIFO_LEVELS:write_level_zero",
+          "REQ_FIFO_LEVELS:write_level_nonzero",
+          "REQ_FIFO_LEVELS:read_level_zero",
+          "REQ_FIFO_LEVELS:read_level_nonzero",
+          "REQ_WRITE_STATUS:fifo_full",
+          "REQ_WRITE_STATUS:fifo_not_full",
+          "REQ_WRITE_STATUS:almost_full_boundary",
+          "REQ_WRITE_STATUS:below_almost_full",
+          "REQ_READ_STATUS:fifo_empty",
+          "REQ_READ_STATUS:fifo_not_empty",
+          "REQ_READ_STATUS:almost_empty_boundary",
+          "REQ_READ_STATUS:above_almost_empty"
+        ],
+        "missed_coverpoints": [
+          "REQ_WRITE_CONTROL:write_pointer_wrap",
+          "REQ_READ_CONTROL:read_pointer_wrap"
+        ],
+        "per_requirement_group": {
+          "REQ_WRITE_CONTROL": {
+            "description": "When the write reset is asserted (active low), the write pointer must be cleared to zero.\nThis ensures the FIFO write side starts from a known state. When write enable is asserted and the FIFO is not full, the write pointer must increment by one\non the rising edge of the write clock. This advances the write position for the next write operation. The memory write address must be driven by the current write pointer, providing the address\nwhere the next write operation will store data. The memory write enable must be asserted only when write enable is asserted and the FIFO\nis not full. This prevents writing to a full FIFO.",
+            "hit_coverpoints": [
+              "write_reset",
+              "accepted_write",
+              "blocked_full_write",
+              "write_disabled"
+            ],
+            "missed_coverpoints": [
+              "write_pointer_wrap"
+            ],
+            "functional_coverage_score": 0.8
+          },
+          "REQ_READ_CONTROL": {
+            "description": "When the read reset is asserted (active low), the read pointer must be cleared to zero.\nThis ensures the FIFO read side starts from a known state. The read pointer must be updated to the next read pointer value on the rising edge of the read clock.\nThe next read pointer is determined combinationally based on read enable and FIFO non-empty condition. The next read pointer defaults to the current read pointer when read enable is not asserted\nor when the FIFO is empty. This prevents unintended read pointer advancement. When read enable is asserted and the FIFO is not empty, the next read pointer must be the current\nread pointer incremented by one. This advances the read position for the next read operation. When early read is disabled, the memory read address must be driven by the current read pointer,\nproviding the address for the current read operation. When early read is disabled, the memory read enable must be driven directly by the read enable\nsignal, controlling when reads occur.",
+            "hit_coverpoints": [
+              "read_reset",
+              "accepted_read",
+              "empty_read_request",
+              "read_disabled"
+            ],
+            "missed_coverpoints": [
+              "read_pointer_wrap"
+            ],
+            "functional_coverage_score": 0.8
+          },
+          "REQ_GRAY_ENCODING": {
+            "description": "The write pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one. The read pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one.",
+            "hit_coverpoints": [
+              "write_pointer_zero",
+              "write_pointer_nonzero",
+              "read_pointer_zero",
+              "read_pointer_nonzero"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_GRAY_DECODING": {
+            "description": "The synchronized write Gray code must be converted back to binary for use in the read clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB. The synchronized read Gray code must be converted back to binary for use in the write clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB.",
+            "hit_coverpoints": [
+              "write_gray_zero",
+              "write_gray_nonzero",
+              "read_gray_zero",
+              "read_gray_nonzero"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_READ_DOMAIN_CDC": {
+            "description": "When clock crossing is enabled and the read reset is asserted, the read domain synchronization\nregisters (rd_gray_reg, wr_gray_meta, wr_gray_sync) must be cleared to zero. When clock crossing is enabled, the read domain synchronization registers must be updated\non the read clock: rd_gray_reg captures the current read Gray code, and the write Gray code\nis passed through the two-stage synchronizer.",
+            "hit_coverpoints": [
+              "read_domain_reset",
+              "write_pointer_crossing",
+              "write_pointer_settled"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_WRITE_DOMAIN_CDC": {
+            "description": "When clock crossing is enabled and the write reset is asserted, the write domain synchronization\nregisters (wr_gray_reg, rd_gray_meta, rd_gray_sync) must be cleared to zero. When clock crossing is enabled, the write domain synchronization registers must be updated\non the write clock: wr_gray_reg captures the current write Gray code, and the read Gray code\nis passed through the two-stage synchronizer.",
+            "hit_coverpoints": [
+              "write_domain_reset",
+              "read_pointer_crossing",
+              "read_pointer_settled"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_FIFO_LEVELS": {
+            "description": "The write clock domain FIFO level must be calculated as the difference between the write pointer\nand the synchronized read pointer. This level is used for full and almost full status generation. The read clock domain FIFO level must be calculated as the difference between the synchronized\nwrite pointer and the read pointer. This level is used for empty and almost empty status generation.",
+            "hit_coverpoints": [
+              "write_level_zero",
+              "write_level_nonzero",
+              "read_level_zero",
+              "read_level_nonzero"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_WRITE_STATUS": {
+            "description": "The full status must be asserted when the write clock domain FIFO level equals the FIFO depth.\nThis prevents further writes when the FIFO is completely full. The almost full status must be asserted when the write clock domain FIFO level is greater than\nor equal to the depth minus the almost full threshold. This provides an early warning of fullness.",
+            "hit_coverpoints": [
+              "fifo_full",
+              "fifo_not_full",
+              "almost_full_boundary",
+              "below_almost_full"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_READ_STATUS": {
+            "description": "The empty status must be asserted when the read clock domain FIFO level equals zero.\nThis prevents further reads when the FIFO is completely empty. The almost empty status must be asserted when the read clock domain FIFO level is less than\nor equal to the almost empty threshold. This provides an early warning of emptiness.",
+            "hit_coverpoints": [
+              "fifo_empty",
+              "fifo_not_empty",
+              "almost_empty_boundary",
+              "above_almost_empty"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": false,
+      "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=94%, reference=100%; missed scenarios=['REQ_READ_CONTROL:read_pointer_wrap', 'REQ_WRITE_CONTROL:write_pointer_wrap']; extra scenarios=[].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 1.0,
+        "generated_functional_coverage": 0.9444,
+        "missed_scenarios_vs_golden": [
+          "REQ_READ_CONTROL:read_pointer_wrap",
+          "REQ_WRITE_CONTROL:write_pointer_wrap"
+        ],
+        "extra_scenarios_over_golden": []
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=2, LLM calls=27, tokens=178808, cost=$0.023571, llm_time=405.32s, sim_time=0.69s.",
+      "details": {
+        "turns": 2,
+        "num_llm_calls": 27,
+        "total_tokens": 178808,
+        "total_cost_usd": 0.023571,
+        "llm_wall_time_s": 405.3177,
+        "sim_wall_time_s": 0.6908
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

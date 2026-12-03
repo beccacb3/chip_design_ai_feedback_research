@@ -1,0 +1,19 @@
+Test 1 passed: [REQ_RESET]     reset_active
+Test 0 passed: [REQ_RESET] reset_with_stall
+Test 1 passed: [REQ_RESET] reset_with_flush
+Test 4 passed: [REQ_NORMAL_PASS_THROUGH] normal_operation
+Test 5 passed: [REQ_NORMAL_PASS_THROUGH] normal_with_data
+Test 6 passed: [REQ_NORMAL_PASS_THROUGH] normal_with_control
+Test 7 passed: [REQ_EX_STALL] ex_stall_active
+Test 8 passed: [REQ_EX_STALL] ex_stall_with_id_stall
+Test 9 passed: [REQ_EX_STALL] ex_stall_with_flush
+Test 10 passed: [REQ_EX_STALL] stall_with_changed_operand
+Test 11 passed: [REQ_ID_STALL_OR_FLUSH] id_stall_active
+Test 12 passed: [REQ_ID_STALL_OR_FLUSH] id_flush_active
+Test 13 passed: [REQ_ID_STALL_OR_FLUSH] id_stall_with_aluop
+Test 14 passed: [REQ_ID_STALL_OR_FLUSH] id_flush_with_memread
+Test 15 passed: [REQ_ID_STALL_OR_FLUSH] stall_with_register_write
+Test 16 passed: [REQ_ID_STALL_OR_FLUSH] flush_with_memory_write
+Test 17 passed: [REQ_SIGN_EXTEND_IMMEDIATE] positive_immediate
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/final/testbench.sv:660: [REQ_SIGN_EXTEND_IMMEDIATE] Negative immediate sign extension failed
+       Time: 250000 Scope: tb_IDEX_Stage

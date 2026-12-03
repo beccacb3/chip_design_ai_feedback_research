@@ -1,0 +1,2 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/final/testbench.sv:51: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/final/testbench.sv:104: warning: task definition for "wb_read" has an empty port declaration list!

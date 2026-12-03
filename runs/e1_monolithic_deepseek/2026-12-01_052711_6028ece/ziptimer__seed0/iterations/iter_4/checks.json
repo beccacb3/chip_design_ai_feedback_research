@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1 PASSED: Reset state\nTest 2 PASSED: Write initial value\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/iterations/iter_4/testbench.sv:263: FAIL: Timer value should be 0 after countdown, got 2147483648\n       Time: 117000 Scope: tb_ziptimer\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/iterations/iter_4/testbench.sv:291: FAIL: Timer should reload to 2, got 2147483648\n       Time: 117000 Scope: tb_ziptimer",
+    "details": {
+      "stdout": "Test 1 PASSED: Reset state\nTest 2 PASSED: Write initial value\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/iterations/iter_4/testbench.sv:263: FAIL: Timer value should be 0 after countdown, got 2147483648\n       Time: 117000 Scope: tb_ziptimer\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/iterations/iter_4/testbench.sv:291: FAIL: Timer should reload to 2, got 2147483648\n       Time: 117000 Scope: tb_ziptimer",
+      "stderr": ""
+    }
+  }
+]

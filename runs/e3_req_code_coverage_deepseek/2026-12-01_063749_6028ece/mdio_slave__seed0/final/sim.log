@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/mdio_slave__seed0/final/testbench.sv:84: [REQ_READ_OPERATION] preamble_detection: reg_read not asserted during data phase
+       Time: 15051000 Scope: tb_mdio_slave.read_data_verify

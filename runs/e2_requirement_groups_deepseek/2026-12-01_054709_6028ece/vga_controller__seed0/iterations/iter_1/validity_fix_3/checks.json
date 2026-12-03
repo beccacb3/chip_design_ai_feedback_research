@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:88: warning: task definition for \"check_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:123: warning: task definition for \"check_clock_division\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:158: warning: task definition for \"check_horizontal_sync\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:204: warning: task definition for \"check_vertical_sync\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:252: warning: task definition for \"check_pixel_blanking\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:279: warning: task definition for \"check_pixel_visible\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:303: warning: task definition for \"check_read_addr\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:334: warning: task definition for \"check_visible_region\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:354: warning: task definition for \"check_led_status\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTIMEOUT: Testbench exceeded time limit\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:411: TIMEOUT: Testbench exceeded time limit\n       Time: 1000000000 Scope: tb_vga_controller",
+    "details": {
+      "stdout": "TIMEOUT: Testbench exceeded time limit\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:411: TIMEOUT: Testbench exceeded time limit\n       Time: 1000000000 Scope: tb_vga_controller",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

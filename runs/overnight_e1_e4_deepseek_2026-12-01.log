@@ -1,0 +1,376 @@
+=== OVERNIGHT SUITE STARTED 2026-12-01T05:27:11Z ===
+
+>>> STARTING configs/experiments/e1_monolithic_deepseek.yaml at 2026-12-01T05:27:11Z <<<
+[e1_monolithic_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e1_monolithic_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e1_monolithic_deepseek] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_monolithic_deepseek] running crc_7 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_monolithic_deepseek] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running ziptimer (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running a25_wishbone_buf (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_monolithic_deepseek] running rtcdate (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running idex_stage (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_monolithic_deepseek] running spixif (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 778, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 771, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 689, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 379, in run_design
+    call_rec = _call_with_truncation_retry(llm_fn, config.model, list(history), seed=seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 258, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: length
+>>> FINISHED configs/experiments/e1_monolithic_deepseek.yaml at 2026-12-01T05:47:09Z <<<
+
+>>> STARTING configs/experiments/e2_requirement_groups_deepseek.yaml at 2026-12-01T05:47:09Z <<<
+[e2_requirement_groups_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e2_requirement_groups_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e2_requirement_groups_deepseek] running dp_mux2es (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e2_requirement_groups_deepseek] running crc_7 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=93%, turns=2
+[e2_requirement_groups_deepseek] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running ziptimer (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running a25_wishbone_buf (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e2_requirement_groups_deepseek] running rtcdate (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running idex_stage (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running spixif (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running fpu_sub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running i2c_slave_model (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running ima_adpcm_dec (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running omsp_register_file (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running spi_master (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running bresenham_line (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running async_fifo (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running aximwr2wbsp (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running fpu_addsub (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e2_requirement_groups_deepseek] running mdio_slave (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 778, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 771, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 689, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 444, in run_design
+    current_tb_code, new_calls, history = _call_repair(
+                                          ^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 125, in _call_repair
+    fix_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 258, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: length
+>>> FINISHED configs/experiments/e2_requirement_groups_deepseek.yaml at 2026-12-01T06:37:49Z <<<
+
+>>> STARTING configs/experiments/e3_req_code_coverage_deepseek.yaml at 2026-12-01T06:37:49Z <<<
+[e3_req_code_coverage_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_req_code_coverage_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_req_code_coverage_deepseek] running dp_mux2es (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_req_code_coverage_deepseek] running crc_7 (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=71%, turns=2
+[e3_req_code_coverage_deepseek] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_req_code_coverage_deepseek] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running ziptimer (seed=0)...
+[WARN] OpenRouter network error (The read operation timed out); retrying in 15.0s (attempt 1/5)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running a25_wishbone_buf (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_req_code_coverage_deepseek] running rtcdate (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running idex_stage (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_req_code_coverage_deepseek] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running spixif (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running fpu_sub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running i2c_slave_model (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running ima_adpcm_dec (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running omsp_register_file (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running spi_master (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running bresenham_line (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running async_fifo (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running aximwr2wbsp (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running fpu_addsub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running mdio_slave (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_req_code_coverage_deepseek] running mt48lc8m16a2 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] running ae18_core (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e3_req_code_coverage_deepseek] finished -> runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece
+>>> FINISHED configs/experiments/e3_req_code_coverage_deepseek.yaml at 2026-12-01T07:29:58Z <<<
+
+>>> STARTING configs/experiments/e4_functional_coverage_deepseek.yaml at 2026-12-01T07:29:58Z <<<
+[e4_functional_coverage_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_functional_coverage_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_functional_coverage_deepseek] running dp_mux2es (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_functional_coverage_deepseek] running crc_7 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running mix_columns (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running ziptimer (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e4_functional_coverage_deepseek] running a25_wishbone_buf (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_functional_coverage_deepseek] running rtcdate (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running idex_stage (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running spixif (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running fpu_sub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running i2c_slave_model (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running ima_adpcm_dec (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running omsp_register_file (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running spi_master (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running bresenham_line (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running async_fifo (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running aximwr2wbsp (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running fpu_addsub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running mdio_slave (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] running mt48lc8m16a2 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_functional_coverage_deepseek] running ae18_core (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_functional_coverage_deepseek] finished -> runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece
+>>> FINISHED configs/experiments/e4_functional_coverage_deepseek.yaml at 2026-12-01T08:13:02Z <<<
+
+=== FINAL REPORT (2026-12-01T08:13:02Z) ===
+| Experiment | Model | Trials | Golden Accept (4.1.3) | False Positive (n) | Mutation Kill (4.1.2; n) | Code Cov (4.1.5) | Req Group Cov (4.1.6) | Func Cov (4.1.7) | Missed vs Golden (4.1.1; n) | Avg Turns | LLM Calls | Tokens | Cost ($) | Sim Time (s) |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| ab_clean3_e4_baseline_deepseek | deepseek/deepseek-v4-flash-0731 | 3 | 33% | 50% (n=2) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 0.00 (n=1) | 2.00 | 21 | 244806 | $0.0316 | 0.48 |
+| ab_clean3_e4_per_req_deepseek | deepseek/deepseek-v4-flash-0731 | 3 | 67% | 33% (n=3) | 100% (n=2) | 100% (n=2) | 100% (n=2) | 97% (n=2) | 1.00 (n=2) | 1.67 | 55 | 407302 | $0.0558 | 1.58 |
+| ab_pilot_e4_per_req_deepseek | deepseek/deepseek-v4-flash-0731 | 3 | 33% | 0% (n=1) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 94% (n=1) | 1.00 (n=1) | 2.00 | 61 | 412842 | $0.0480 | 41.29 |
+| e1_monolithic | openai/gpt-4o-2024-08-06 | 4 | 75% | 25% (n=?) | 75% (n=?) | 100% (n=?) | 92% (n=?) | 90% (n=?) | 0.50 (n=?) | 2.75 | 18 | 108292 | $0.3026 | 0.63 |
+| e1_monolithic_deepseek | deepseek/deepseek-v4-flash-0731 | 17 | 29% | 69% (n=16) | 100% (n=4) | 100% (n=5) | 100% (n=5) | 97% (n=5) | 0.40 (n=5) | 4.18 | 125 | 1162637 | $0.1535 | 0.91 |
+| e2_requirement_groups_deepseek | deepseek/deepseek-v4-flash-0731 | 27 | 19% | 79% (n=24) | 100% (n=4) | 100% (n=5) | 100% (n=5) | 99% (n=5) | 0.40 (n=5) | 1.93 | 211 | 2541743 | $0.3183 | 4.81 |
+| e3_req_code_coverage_deepseek | deepseek/deepseek-v4-flash-0731 | 30 | 23% | 71% (n=24) | 100% (n=5) | 100% (n=7) | 100% (n=7) | 96% (n=7) | 0.71 (n=7) | 1.90 | 222 | 3049331 | $0.3874 | 66.33 |
+| e4_functional_coverage | openai/gpt-4o-2024-08-06 | 4 | 100% | 0% (n=?) | 88% (n=?) | 100% (n=?) | 100% (n=?) | 100% (n=?) | 0.00 (n=?) | 1.50 | 8 | 30220 | $0.1072 | 0.37 |
+| e4_functional_coverage_deepseek | deepseek/deepseek-v4-flash-0731 | 30 | 17% | 80% (n=25) | 87% (n=5) | 100% (n=5) | 100% (n=5) | 100% (n=5) | 0.00 (n=5) | 1.90 | 236 | 2903746 | $0.3627 | 31.05 |
+| pilot_e4_functional_coverage_deepseek | deepseek/deepseek-v4-flash-0731 | 3 | 33% | 67% (n=3) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 0.00 (n=1) | 2.00 | 21 | 214781 | $0.0227 | 0.48 |
+| smoke_e4_per_req_deepseek | deepseek/deepseek-v4-flash-0731 | 1 | 100% | 0% (n=1) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 100% (n=1) | 0.00 (n=1) | 2.00 | 6 | 19462 | $0.0031 | 0.16 |
+=== OVERNIGHT SUITE COMPLETE 2026-12-01T08:13:02Z ===

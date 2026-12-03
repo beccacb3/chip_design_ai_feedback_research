@@ -1,0 +1,3 @@
+FAIL: Unexpected CRC change at time 160000
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/crc_7__seed0/final/testbench.sv:286: FAIL: Unexpected CRC change
+       Time: 160000 Scope: tb_CRC_7

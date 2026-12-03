@@ -1,0 +1,41 @@
+{
+  "total_coverpoints": 5,
+  "hit_coverpoints_count": 5,
+  "functional_coverage_score": 1.0,
+  "hit_coverpoints": [
+    "REQ_OUTPUT_ENABLES:oe_all_low",
+    "REQ_OUTPUT_ENABLES:oe_all_high",
+    "REQ_OPERAND_SELECTS:op1_bus_sel",
+    "REQ_OPERAND_SELECTS:op2_neg_high",
+    "REQ_CORE_FLAGS:core_flags_high"
+  ],
+  "missed_coverpoints": [],
+  "per_requirement_group": {
+    "REQ_OUTPUT_ENABLES": {
+      "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+      "hit_coverpoints": [
+        "oe_all_low",
+        "oe_all_high"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_OPERAND_SELECTS": {
+      "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+      "hit_coverpoints": [
+        "op1_bus_sel",
+        "op2_neg_high"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_CORE_FLAGS": {
+      "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+      "hit_coverpoints": [
+        "core_flags_high"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

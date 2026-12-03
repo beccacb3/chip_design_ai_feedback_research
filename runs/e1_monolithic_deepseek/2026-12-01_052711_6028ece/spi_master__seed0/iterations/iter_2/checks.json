@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/spi_master__seed0/iterations/iter_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset state\nTest 2: Basic write/read operation\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/spi_master__seed0/iterations/iter_2/testbench.sv:124: FAIL: buffempty mismatch. Expected 0, got 1\n       Time: 110000 Scope: tb_spi_master.check_buffempty",
+    "details": {
+      "stdout": "Test 1: Reset state\nTest 2: Basic write/read operation\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/spi_master__seed0/iterations/iter_2/testbench.sv:124: FAIL: buffempty mismatch. Expected 0, got 1\n       Time: 110000 Scope: tb_spi_master.check_buffempty",
+      "stderr": ""
+    }
+  }
+]

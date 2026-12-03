@@ -1,0 +1,63 @@
+{
+  "available": true,
+  "total_groups": 9,
+  "exercised_groups": 9,
+  "passing_groups": 9,
+  "req_group_coverage_score": 1.0,
+  "groups": {
+    "REQ_RESET": {
+      "description": "When the active-low reset is asserted, all internal state and output\ncontrol signals must be cleared to their reset values. This includes\nFIFO pointers, length counters, filling flag, Wishbone cycle/strobe,\nerror state, and error FIFO. The reset behavior takes precedence over\nany other concurrent operation.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_AXI_AW_CHANNEL": {
+      "description": "The module must accept AXI write address and control information when\nawready and awvalid are both asserted. The address, ID, and burst\nincrement flag are captured into the address FIFO. The burst length is\nloaded into the length counter, and the filling flag is set if the\nburst length is non-zero. The address FIFO write pointer advances on\neach accepted address. The address FIFO must not overflow.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_AXI_W_CHANNEL": {
+      "description": "The module must accept AXI write data when wready and wvalid are both\nasserted. The write data and strobes are captured into the data FIFO,\nand the data FIFO write pointer advances on each accepted beat. The\ndata FIFO must not overflow.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_FIFO_FILLING": {
+      "description": "When the filling flag is set, the module continues to capture address\nand data beats for the current burst. The length counter decrements on\neach accepted beat, and the address FIFO pointer advances. The filling\nflag is cleared when the last beat of the burst is accepted. The\naddress is incremented by the burst increment flag on each beat.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_WB_TRANSACTION_START": {
+      "description": "When both the address and data FIFOs have entries available (ahead and\ndhead differ from neck), the module must initiate a Wishbone write\ntransaction by asserting cyc and stb. The address, data, and byte\nselects presented on the Wishbone bus are taken from the FIFO entries\nat the neck pointer.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_WB_TRANSACTION_PROGRESS": {
+      "description": "While a Wishbone transaction is in progress (stb asserted), the module\nmust monitor the Wishbone slave response. On ack, the torso pointer\nadvances. On stall, the strobe is held. When the neck pointer catches\nup to the torso, the cycle is deasserted. The neck pointer advances\nwhen the slave accepts the transfer (no stall) and there is data\navailable.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_WB_ERROR_HANDLING": {
+      "description": "If the Wishbone slave asserts err during a transaction, the module must\nterminate the Wishbone cycle and strobe, set the error state, and\nrecord the error in the error FIFO. The error state is cleared once\nthe error response has been propagated through the FIFO. The module\nmust not start a new Wishbone transaction while in the error state.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_AXI_B_CHANNEL": {
+      "description": "The module must generate AXI write responses for completed transactions.\nThe response ID matches the stored transaction ID, the response code\nindicates success or error based on the error FIFO, and bvalid is\nasserted when there is a completed transaction available. The tail\npointer advances when the master accepts the response (bvalid and\nbready).\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_FIFO_FULL_BACKPRESSURE": {
+      "description": "The module must assert awready and wready only when the corresponding\nFIFO has space available. If either the address or data FIFO is full,\nthe module must not accept new address or data beats, preventing\noverflow.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

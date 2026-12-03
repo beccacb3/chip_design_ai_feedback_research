@@ -1,0 +1,3 @@
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/alu_select__seed0/final/testbench.sv:99: FAIL:                         alu_oe_0 - Expected 00001, got 10001
+       Time: 2000 Scope: tb_alu_select.check_outputs
+

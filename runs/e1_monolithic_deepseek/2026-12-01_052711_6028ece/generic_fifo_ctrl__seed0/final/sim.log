@@ -1,0 +1,5 @@
+Reset check passed
+Test 1: Write until almost full
+Test 2: Write to full
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/generic_fifo_ctrl__seed0/final/testbench.sv:163: FAIL: wfull not asserted when FIFO full
+       Time: 910000 Scope: tb_generic_fifo_ctrl.check_full

@@ -1,0 +1,18 @@
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:60: warning: task definition for "reset_inputs" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:123: warning: task definition for "accept_request" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:143: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:142: warning: task definition for "test_direct_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:175: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:174: warning: task definition for "test_direct_read" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:217: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:216: warning: task definition for "test_buffered_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:270: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:269: warning: task definition for "test_buffer_full" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:332: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:331: warning: task definition for "test_read_with_buffered_writes" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:397: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:396: warning: task definition for "test_back_to_back_writes" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:450: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:449: warning: task definition for "test_read_data_timing" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:495: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:494: warning: task definition for "test_write_byte_enables" has an empty port declaration list!

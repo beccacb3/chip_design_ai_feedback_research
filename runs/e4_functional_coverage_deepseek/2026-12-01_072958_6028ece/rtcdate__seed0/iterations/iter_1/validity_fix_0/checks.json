@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:40: warning: task definition for \"init_signals\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:69: warning: task definition for \"wb_read\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:84: warning: task definition for \"ppd_pulse\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:93: warning: task definition for \"check_date\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:108: warning: task definition for \"update_shadow_from_dut\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:115: warning: task definition for \"increment_expected\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:178: warning: task definition for \"test_day_increment\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:202: warning: task definition for \"test_month_increment\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:226: warning: task definition for \"test_year_increment\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:257: warning: task definition for \"test_last_day_of_month\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:309: warning: task definition for \"test_last_day_of_year\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:326: warning: task definition for \"test_leap_year\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:357: warning: task definition for \"test_day_validation\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:378: warning: task definition for \"test_month_validation\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:399: warning: task definition for \"test_year_validation\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:420: warning: task definition for \"test_wishbone_write\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:495: warning: task definition for \"test_wishbone_read\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:78: [REQ_WISHBONE_READ] Read data mismatch: expected 00010132, got 00010201\n       Time: 180000 Scope: tb_rtcdate.wb_read",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:78: [REQ_WISHBONE_READ] Read data mismatch: expected 00010132, got 00010201\n       Time: 180000 Scope: tb_rtcdate.wb_read",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:109\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:nonleap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\n__COV__:rtcdate.v:54\n__FCOV__:REQ_WISHBONE_READ:read_operation\n__FCOV__:REQ_DAY_INCREMENT:day_tens_increment\n__COV__:rtcdate.v:57\n__COV__:rtcdate.v:58\n__FCOV__:REQ_LAST_DAY_OF_MONTH:january_last_day\n__FCOV__:REQ_LAST_DAY_OF_YEAR:not_december\n__FCOV__:REQ_DAY_INCREMENT:last_day_reset\n__FCOV__:REQ_MONTH_INCREMENT:month_increment\n__COV__:rtcdate.v:52\n__COV__:rtcdate.v:71\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:78: [REQ_WISHBONE_READ] Read data mismatch: expected 00010132, got 00010201\n       Time: 180000 Scope: tb_rtcdate.wb_read",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:109\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:nonleap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\n__COV__:rtcdate.v:54\n__FCOV__:REQ_WISHBONE_READ:read_operation\n__FCOV__:REQ_DAY_INCREMENT:day_tens_increment\n__COV__:rtcdate.v:57\n__COV__:rtcdate.v:58\n__FCOV__:REQ_LAST_DAY_OF_MONTH:january_last_day\n__FCOV__:REQ_LAST_DAY_OF_YEAR:not_december\n__FCOV__:REQ_DAY_INCREMENT:last_day_reset\n__FCOV__:REQ_MONTH_INCREMENT:month_increment\n__COV__:rtcdate.v:52\n__COV__:rtcdate.v:71\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:78: [REQ_WISHBONE_READ] Read data mismatch: expected 00010132, got 00010201\n       Time: 180000 Scope: tb_rtcdate.wb_read",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

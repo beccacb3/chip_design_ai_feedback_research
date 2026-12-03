@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/alu_adder__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/alu_adder__seed0/iterations/iter_1/testbench.sv:51: warning: task definition for \"compute_expected\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/alu_adder__seed0/iterations/iter_1/testbench.sv:44: FAIL [REQ_ADDITION_WITH_XORSEL] carry_in_one: z = 00, expected 01\n       Time: 11000 Scope: tb_alu_adder.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/alu_adder__seed0/iterations/iter_1/testbench.sv:44: FAIL [REQ_ADDITION_WITH_XORSEL] carry_in_one: z = 00, expected 01\n       Time: 11000 Scope: tb_alu_adder.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:120: warning: Static variable initialization requires explicit lifetime in this context."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting AE18 core testbench...\nTesting reset...\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:82: FAIL: [REQ_RESET] reset_asserted: wb_rst_o should be high during reset\n       Time: 101000 Scope: tb_ae18_core.check_condition",
+    "details": {
+      "stdout": "Starting AE18 core testbench...\nTesting reset...\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:82: FAIL: [REQ_RESET] reset_asserted: wb_rst_o should be high during reset\n       Time: 101000 Scope: tb_ae18_core.check_condition",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting AE18 core testbench...\nTesting reset...\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:221\n__COV__:ae18_core.v:231\n__COV__:ae18_core.v:229\n__COV__:ae18_core.v:228\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:82: FAIL: [REQ_RESET] reset_asserted: wb_rst_o should be high during reset\n       Time: 101000 Scope: tb_ae18_core.check_condition",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nStarting AE18 core testbench...\nTesting reset...\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:221\n__COV__:ae18_core.v:231\n__COV__:ae18_core.v:229\n__COV__:ae18_core.v:228\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:82: FAIL: [REQ_RESET] reset_asserted: wb_rst_o should be high during reset\n       Time: 101000 Scope: tb_ae18_core.check_condition",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

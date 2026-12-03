@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/vga_controller__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting VGA controller testbench...\nReset check passed\nLEDR check passed\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/vga_controller__seed0/iterations/iter_4/testbench.sv:215: FAIL: HS period 189 clk_50 cycles out of expected range (1500-1700)\n       Time: 64970000 Scope: tb_vga_controller.check_horizontal_timing",
+    "details": {
+      "stdout": "Starting VGA controller testbench...\nReset check passed\nLEDR check passed\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/vga_controller__seed0/iterations/iter_4/testbench.sv:215: FAIL: HS period 189 clk_50 cycles out of expected range (1500-1700)\n       Time: 64970000 Scope: tb_vga_controller.check_horizontal_timing",
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,5 @@
+Starting VGA controller testbench...
+Reset check passed
+LEDR check passed
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/vga_controller__seed0/iterations/iter_4/testbench.sv:215: FAIL: HS period 189 clk_50 cycles out of expected range (1500-1700)
+       Time: 64970000 Scope: tb_vga_controller.check_horizontal_timing

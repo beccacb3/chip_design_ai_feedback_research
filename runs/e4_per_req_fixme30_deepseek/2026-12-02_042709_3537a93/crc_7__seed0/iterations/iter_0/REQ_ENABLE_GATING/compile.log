@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ENABLE_GATING.sv:28: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ENABLE_GATING.sv:75: warning: task definition for "test_disabled_with_bitval_zero" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ENABLE_GATING.sv:92: warning: task definition for "test_disabled_with_bitval_one" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ENABLE_GATING.sv:109: warning: task definition for "test_disabled_with_nonzero_crc" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ENABLE_GATING.sv:132: warning: task definition for "test_enable_resume" has an empty port declaration list!

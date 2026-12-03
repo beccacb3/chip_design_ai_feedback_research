@@ -1,0 +1,168 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage/2026-11-22_221528_2b33048/alu_select__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "ALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+    "details": {
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 17/17 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 8/8 (100%)\n  - [REQ_CORE_FLAGS] code coverage: 3/3 (100%)",
+    "details": {
+      "total_points": 17,
+      "covered_points": 17,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_OUTPUT_ENABLES": {
+          "rtl_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "covered_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_OPERAND_SELECTS": {
+          "rtl_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "covered_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_CORE_FLAGS": {
+          "rtl_lines": [
+            86,
+            87,
+            88
+          ],
+          "covered_lines": [
+            86,
+            87,
+            88
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": true,
+    "summary": "Specification functional coverage: 5/5 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] functional coverage: 2/2 (100%)\n  - [REQ_OPERAND_SELECTS] functional coverage: 2/2 (100%)\n  - [REQ_CORE_FLAGS] functional coverage: 1/1 (100%)",
+    "details": {
+      "total_coverpoints": 5,
+      "hit_coverpoints_count": 5,
+      "functional_coverage_score": 1.0,
+      "hit_coverpoints": [
+        "REQ_OUTPUT_ENABLES:oe_all_low",
+        "REQ_OUTPUT_ENABLES:oe_all_high",
+        "REQ_OPERAND_SELECTS:op1_bus_sel",
+        "REQ_OPERAND_SELECTS:op2_neg_high",
+        "REQ_CORE_FLAGS:core_flags_high"
+      ],
+      "missed_coverpoints": [],
+      "per_requirement_group": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "hit_coverpoints": [
+            "oe_all_low",
+            "oe_all_high"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "hit_coverpoints": [
+            "op1_bus_sel",
+            "op2_neg_high"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "hit_coverpoints": [
+            "core_flags_high"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

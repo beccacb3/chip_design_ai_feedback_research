@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mdio_slave__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1 passed: Reset active\nTest 2 passed: Reset with MDIO high\nTest 3 passed: Reset with MDIO low\nTest 4 passed: Preamble and start sequence\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mdio_slave__seed0/iterations/iter_1/testbench.sv:131: [REQ_READ_OPERATION] reg_read not asserted during data phase\n       Time: 1435000 Scope: tb_mdio_slave.check_read_during_data",
+    "details": {
+      "stdout": "Test 1 passed: Reset active\nTest 2 passed: Reset with MDIO high\nTest 3 passed: Reset with MDIO low\nTest 4 passed: Preamble and start sequence\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mdio_slave__seed0/iterations/iter_1/testbench.sv:131: [REQ_READ_OPERATION] reg_read not asserted during data phase\n       Time: 1435000 Scope: tb_mdio_slave.check_read_during_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

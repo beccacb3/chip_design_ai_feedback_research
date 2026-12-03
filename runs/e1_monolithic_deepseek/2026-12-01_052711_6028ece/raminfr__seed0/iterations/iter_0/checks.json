@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_0/testbench.sv:68: warning: task definition for \"init_memory\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Basic write/read operations\nTest 2: Simultaneous read/write at different addresses\nTest 3: Write and read same address\nFAIL: Test 3 - Expected old value 0, Got 52\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_0/testbench.sv:132: FAIL: Test 3 - Write/read same address\n       Time: 86000 Scope: tb_raminfr",
+    "details": {
+      "stdout": "Test 1: Basic write/read operations\nTest 2: Simultaneous read/write at different addresses\nTest 3: Write and read same address\nFAIL: Test 3 - Expected old value 0, Got 52\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_0/testbench.sv:132: FAIL: Test 3 - Write/read same address\n       Time: 86000 Scope: tb_raminfr",
+      "stderr": ""
+    }
+  }
+]

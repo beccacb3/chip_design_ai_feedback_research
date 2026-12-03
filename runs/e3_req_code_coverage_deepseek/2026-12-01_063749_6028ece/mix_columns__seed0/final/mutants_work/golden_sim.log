@@ -1,0 +1,898 @@
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in byte0_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in byte0_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 zero in byte0_distinct
+INFO [REQ_DEC_Y2]: y0_y1_distinct in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in byte3_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in byte3_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in byte3_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in byte3_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 zero in byte3_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in byte3_distinct
+INFO [REQ_DEC_Y2]: y0_y1_distinct in byte3_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in all_bytes_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in all_bytes_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in all_bytes_distinct
+INFO [REQ_DEC_Y2]: y0_y1_same in all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in operand_msb_set
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in operand_msb_set
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in operand_msb_set
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in operand_msb_set
+INFO [REQ_DEC_Y0_Y1]: y0 zero in operand_msb_set
+INFO [REQ_DEC_Y0_Y1]: y1 zero in operand_msb_set
+INFO [REQ_DEC_Y2]: y0_y1_same in operand_msb_set
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in operand_msb_clear
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in operand_msb_clear
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in operand_msb_clear
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in operand_msb_clear
+INFO [REQ_DEC_Y0_Y1]: y0 zero in operand_msb_clear
+INFO [REQ_DEC_Y0_Y1]: y1 zero in operand_msb_clear
+INFO [REQ_DEC_Y2]: y0_y1_same in operand_msb_clear
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y0_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in y0_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in y0_upper_bits_00
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y0_upper_bits_00
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y0_upper_bits_00
+INFO [REQ_DEC_Y2]: y0_y1_same in y0_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in y0_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y0_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y0_upper_bits_01
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in y0_upper_bits_01
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y0_upper_bits_01
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y0_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in y0_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y0_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y0_upper_bits_10
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in y0_upper_bits_10
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y0_upper_bits_10
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y0_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in y0_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y0_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y0_upper_bits_11
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in y0_upper_bits_11
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y0_upper_bits_11
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y0_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y1_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y1_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in y1_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in y1_upper_bits_00
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y1_upper_bits_00
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y1_upper_bits_00
+INFO [REQ_DEC_Y2]: y0_y1_same in y1_upper_bits_00
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in y1_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y1_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y1_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y1_upper_bits_01
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y1_upper_bits_01
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in y1_upper_bits_01
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y1_upper_bits_01
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in y1_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y1_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y1_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y1_upper_bits_10
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y1_upper_bits_10
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in y1_upper_bits_10
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y1_upper_bits_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in y1_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y1_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y1_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y1_upper_bits_11
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y1_upper_bits_11
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in y1_upper_bits_11
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y1_upper_bits_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in sum_p0_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in sum_p0_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in sum_p0_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in sum_p0_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in sum_p0_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in sum_p0_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in sum_p0_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in sum_p0_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in sum_p0_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in sum_p0_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in sum_p0_zero
+INFO [REQ_DEC_Y0_Y1]: y0 zero in sum_p0_zero
+INFO [REQ_DEC_Y0_Y1]: y1 zero in sum_p0_zero
+INFO [REQ_DEC_Y2]: y0_y1_same in sum_p0_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in sum_p3_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in sum_p3_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in sum_p3_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in sum_p3_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in sum_p3_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in sum_p3_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in sum_p3_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in sum_p3_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in sum_p3_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in sum_p3_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in sum_p3_zero
+INFO [REQ_DEC_Y0_Y1]: y0 zero in sum_p3_zero
+INFO [REQ_DEC_Y0_Y1]: y1 zero in sum_p3_zero
+INFO [REQ_DEC_Y2]: y0_y1_same in sum_p3_zero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in byte0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in byte0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in byte0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in byte0_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in byte0_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 zero in byte0_input_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in byte0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in byte3_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in byte3_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in byte3_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in byte3_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 zero in byte3_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in byte3_input_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in byte3_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in y0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y0_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y0_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in y0_input_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y0_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in y1_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in y1_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in y1_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in y1_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in y1_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y1_input_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in y1_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in both_inputs_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in both_inputs_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in both_inputs_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in both_inputs_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in both_inputs_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in both_inputs_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_same in both_inputs_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in y0_y1_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in y0_y1_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in y0_y1_distinct
+INFO [REQ_DEC_Y2]: y0_y1_same in y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in y0_y1_same
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in y0_y1_same
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in y0_y1_same
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in y0_y1_same
+INFO [REQ_DEC_Y0_Y1]: y0 zero in y0_y1_same
+INFO [REQ_DEC_Y0_Y1]: y1 zero in y0_y1_same
+INFO [REQ_DEC_Y2]: y0_y1_same in y0_y1_same
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in dec_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in dec_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in dec_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in dec_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in dec_input_nonzero
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in dec_input_nonzero
+INFO [REQ_DEC_Y2]: y0_y1_distinct in dec_input_nonzero
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in dec_all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in dec_all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in dec_all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in dec_all_bytes_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in dec_all_bytes_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in dec_all_bytes_distinct
+INFO [REQ_DEC_Y2]: y0_y1_same in dec_all_bytes_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in dec_y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in dec_y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in dec_y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in dec_y0_y1_distinct
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in dec_y0_y1_distinct
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in dec_y0_y1_distinct
+INFO [REQ_DEC_Y2]: y0_y1_distinct in dec_y0_y1_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in dec_zero_input
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 zero in dec_zero_input
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in dec_zero_input
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 zero in dec_zero_input
+INFO [REQ_DEC_Y0_Y1]: y0 zero in dec_zero_input
+INFO [REQ_DEC_Y0_Y1]: y1 zero in dec_zero_input
+INFO [REQ_DEC_Y2]: y0_y1_same in dec_zero_input
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_0
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_0
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_0
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_0
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_0
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_0
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_0
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_1
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_1
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_1
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_1
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_1
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_1
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_1
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_2
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_2
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_2
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_2
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_2
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_2
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_2
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_3
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_3
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_3
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_3
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_3
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_3
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_3
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_4
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_4
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_4
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_4
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_4
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_4
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_4
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in random_test_5
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_5
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_5
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_5
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_5
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_5
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_5
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_6
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_6
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_6
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_6
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_6
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_6
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_6
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_7
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_7
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_7
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_7
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_7
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_7
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_7
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_8
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_8
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_8
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_8
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_8
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_8
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_8
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_9
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_9
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_9
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_9
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_9
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_9
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_9
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_10
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_10
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_10
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_10
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_11
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_11
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_11
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_11
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_12
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_12
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_12
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_12
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_12
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_12
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_12
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_13
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_13
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_13
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_13
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_13
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_13
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_13
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_14
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_14
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_14
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_14
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_14
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_14
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_14
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_15
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_15
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_15
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_15
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_15
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_15
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_15
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_16
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_16
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_16
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_16
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_16
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_16
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_16
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_17
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_17
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_17
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_17
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_17
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_17
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_17
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_18
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_18
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_18
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_18
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_18
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_18
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_18
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_19
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_19
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_19
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_19
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_19
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_19
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_19
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_20
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_20
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_20
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_20
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_20
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_20
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_20
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_21
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_21
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_21
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_21
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_21
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_21
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_21
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_22
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_22
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_22
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_22
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_22
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_22
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_22
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_23
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_23
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_23
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_23
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_23
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_23
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_23
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_24
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_24
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_24
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_24
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_24
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_24
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_24
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_25
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_25
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_25
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_25
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_25
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_25
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_25
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_26
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_26
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_26
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_26
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_26
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_26
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_26
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_27
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_27
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_27
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_27
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_27
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_27
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_27
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_28
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_28
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_28
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_28
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_28
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_28
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_28
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_29
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_29
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_29
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_29
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_29
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_29
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_29
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_30
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_30
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_30
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_30
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_30
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_30
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_30
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_31
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_31
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_31
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_31
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_31
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_31
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_31
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_32
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_32
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_32
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_32
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_32
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_32
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_32
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_33
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_33
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_33
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_33
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_33
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_33
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_33
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_34
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_34
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_34
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_34
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_34
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_34
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_34
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_35
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_35
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_35
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_35
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_35
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_35
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_35
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_36
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_36
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_36
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_36
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_36
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_36
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_36
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_37
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_37
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_37
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_37
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_37
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_37
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_37
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_38
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_38
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_38
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_38
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_38
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_38
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_38
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_39
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_39
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_39
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_39
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_39
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_39
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_39
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_40
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_40
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_40
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_40
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_40
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_40
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_40
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_41
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_41
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_41
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_41
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_41
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_41
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_41
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_42
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_42
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_42
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_42
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_42
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_42
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_42
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_43
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_43
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_43
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_43
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_43
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_43
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_43
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_44
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_44
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_44
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_44
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_44
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_44
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_44
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_45
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_45
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_45
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_45
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_45
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_45
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_45
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_46
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_46
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_46
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_46
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_46
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_46
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_46
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_47
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_47
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_47
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_47
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_47
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_47
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_47
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_48
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_48
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_48
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_48
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_48
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_48
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_48
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_49
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_49
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_49
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_49
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_49
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_49
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_49
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_50
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_50
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_50
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_50
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_50
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_50
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_50
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_51
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_51
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_51
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_51
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_51
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_51
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_51
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_52
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_52
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_52
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_52
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_52
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_52
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_52
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_53
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_53
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 zero in random_test_53
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_53
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_53
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_53
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_53
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_54
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_54
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_54
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_54
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_54
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_54
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_54
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_55
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_55
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_55
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_55
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_55
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_55
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_55
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_56
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_56
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_56
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_56
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_56
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_56
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_56
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_57
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_57
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_57
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_57
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_57
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_57
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_57
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_58
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_58
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_58
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_58
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_58
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_58
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_58
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_59
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_59
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_59
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_59
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_59
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_59
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_59
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_60
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_60
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_60
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_60
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_60
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_60
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_60
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_61
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_61
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_61
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_61
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_61
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_61
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_61
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_62
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_62
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_62
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_62
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_62
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_62
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_62
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_63
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_63
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_63
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_63
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_63
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_63
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_63
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_64
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_64
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_64
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_64
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_64
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_64
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_64
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_65
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_65
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_65
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_65
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_65
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_65
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_65
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_66
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_66
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_66
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_66
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_66
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_66
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_66
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_67
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_67
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_67
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_67
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_67
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_67
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_67
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_68
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_68
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_68
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_68
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_68
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_68
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_68
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_69
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_69
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_69
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_69
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_69
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_69
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_69
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_70
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_70
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_70
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_70
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_70
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_70
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_70
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_71
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_71
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_71
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_71
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_71
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_71
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_71
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_72
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_72
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_72
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_72
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_72
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_72
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_72
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_73
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_73
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_73
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_73
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_73
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_73
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_73
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_74
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_74
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_74
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_74
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_74
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_74
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_74
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_75
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_75
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_75
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_75
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_75
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_75
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_75
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_76
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_76
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_76
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_76
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_76
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_76
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_76
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_77
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_77
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_77
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_77
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_77
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_77
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_77
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_78
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_78
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_78
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_78
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_78
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_78
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_78
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_79
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_79
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_79
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_79
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_79
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_79
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_79
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_80
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_80
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_80
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_80
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_80
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_80
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_80
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_81
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_81
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_81
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_81
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_81
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_81
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_81
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_82
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_82
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_82
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_82
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_82
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_82
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_82
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_83
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_83
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_83
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_83
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_83
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_83
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_83
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_84
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_84
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_84
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_84
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_84
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_84
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_84
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_85
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_85
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_85
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_85
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_85
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_85
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_85
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_86
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_86
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_86
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_86
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_86
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_86
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_86
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_87
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_87
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_87
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_87
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_87
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_87
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_87
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_88
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_88
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_88
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_88
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_88
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_88
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_88
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_89
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_89
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_89
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_89
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_89
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_89
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_89
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_90
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_90
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_90
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_90
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_90
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_90
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_90
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_91
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_91
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_91
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_91
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_91
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_91
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_91
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_92
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_92
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_92
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_92
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_92
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_92
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_92
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_93
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_93
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_93
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_93
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_93
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_93
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_93
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_94
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_94
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_94
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_94
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_94
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_94
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_94
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_95
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_95
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_95
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_95
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_95
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_95
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_95
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_96
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_96
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_96
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_96
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_96
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_96
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_96
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_97
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_97
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_97
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_97
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_97
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_97
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_97
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_98
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_98
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_98
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_98
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_98
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_98
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_98
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 nonzero in random_test_99
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in random_test_99
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in random_test_99
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in random_test_99
+INFO [REQ_DEC_Y0_Y1]: y0 nonzero in random_test_99
+INFO [REQ_DEC_Y0_Y1]: y1 nonzero in random_test_99
+INFO [REQ_DEC_Y2]: y0_y1_distinct in random_test_99
+ALL TESTS PASSED
+

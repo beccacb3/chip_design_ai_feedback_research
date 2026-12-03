@@ -1,0 +1,11 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:37: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:155: warning: task definition for "test_reset_init" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:169: warning: task definition for "test_config_capture" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:184: warning: task definition for "test_load_and_start" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:202: warning: task definition for "test_clock_divider" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:213: warning: task definition for "test_sck_generation" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:224: warning: task definition for "test_data_shift_out" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:235: warning: task definition for "test_data_shift_in" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:246: warning: task definition for "test_bit_counting" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:255: warning: task definition for "test_frame_completion" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/final/testbench.sv:271: warning: task definition for "test_fifo_write_enable" has an empty port declaration list!

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/testbench.sv:124: warning: task definition for \"test_gf_mult\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/testbench.sv:196: warning: task definition for \"test_sum_p\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/testbench.sv:235: warning: task definition for \"test_dec_intermediate\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/testbench.sv:206: FAIL [REQ_ENC_SUM_PARTIAL]: sum_p0_nonzero - expected 0x00, got 03\n       Time: 0 Scope: tb_mix_columns.test_sum_p",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mix_columns__seed0/iterations/iter_0/testbench.sv:206: FAIL [REQ_ENC_SUM_PARTIAL]: sum_p0_nonzero - expected 0x00, got 03\n       Time: 0 Scope: tb_mix_columns.test_sum_p",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

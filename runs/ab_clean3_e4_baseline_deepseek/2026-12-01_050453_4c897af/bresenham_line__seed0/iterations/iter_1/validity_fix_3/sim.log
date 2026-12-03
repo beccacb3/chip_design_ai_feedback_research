@@ -1,0 +1,6 @@
+Starting Bresenham Line Testbench
+Test 1: [REQ_RESET] Checking reset behavior
+Test 2: [REQ_WAIT_STATE] Checking wait state
+Test 3: [REQ_LINE_PREP] Checking line prep
+FATAL: /work/runs/ab_clean3_e4_baseline_deepseek/2026-12-01_050453_4c897af/bresenham_line__seed0/iterations/iter_1/testbench.sv:348: FAIL: Testbench timeout
+       Time: 100000000 Scope: tb_bresenham_line

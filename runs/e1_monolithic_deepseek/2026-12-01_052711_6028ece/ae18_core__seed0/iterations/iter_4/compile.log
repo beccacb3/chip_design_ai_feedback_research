@@ -1,0 +1,74 @@
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:83: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:118: warning: task definition for "fetch_instruction" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:137: warning: task definition for "data_read" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:156: warning: task definition for "data_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:193: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:205: warning: task definition for "test_instruction_fetch" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:217: warning: task definition for "test_pc_increment" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:234: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:234: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:230: warning: task definition for "test_data_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:247: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:247: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:241: warning: task definition for "test_data_read" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:252: warning: task definition for "test_interrupt" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:269: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:269: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:265: warning: task definition for "test_watchdog" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:280: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:280: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:284: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:284: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:277: warning: task definition for "test_arithmetic" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:292: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:292: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:296: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:296: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:289: warning: task definition for "test_logical" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:307: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:307: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:301: warning: task definition for "test_rotate" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:315: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:315: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:319: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:319: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:320: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:320: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:312: warning: task definition for "test_multiply" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:328: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:328: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:331: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:331: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:325: warning: task definition for "test_lfsr" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:339: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:339: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:342: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:342: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:336: warning: task definition for "test_daw" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:347: warning: task definition for "test_neg" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:364: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:364: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:358: warning: task definition for "test_swap" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:374: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:374: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:369: warning: task definition for "test_movlb" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:382: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:382: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:379: warning: task definition for "test_skip" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:395: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:395: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:398: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:398: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:390: warning: task definition for "test_call_return" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:406: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:406: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:407: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:407: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:411: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:411: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:403: warning: task definition for "test_fsr_indirect" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:419: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:419: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:423: warning: extra digits given for sized hex constant.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:423: warning: Numeric constant truncated to 12 bits.
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/iterations/iter_4/testbench.sv:416: warning: task definition for "test_status_flags" has an empty port declaration list!

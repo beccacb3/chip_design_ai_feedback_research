@@ -1,0 +1,4 @@
+Starting dp_mux2es testbench with SIZE=8
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/dp_mux2es__seed0/final/testbench.sv:33: FAIL [REQ_DEFAULT_EQUAL_INPUTS default_sel_equal_inputs]: Expected 5a, got xx (in0=5a, in1=5a, sel=x)
+       Time: 7000 Scope: tb_dp_mux2es.check_output
+

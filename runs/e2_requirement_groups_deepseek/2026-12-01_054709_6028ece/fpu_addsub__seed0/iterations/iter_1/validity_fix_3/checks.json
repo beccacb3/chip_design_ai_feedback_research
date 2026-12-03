@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset behavior [REQ_RESET]\nReset tests passed\nTesting operand decomposition [REQ_OPERAND_DECOMPOSITION]\nOperand decomposition tests passed\nTesting special case infinity [REQ_SPECIAL_CASE_INFINITY]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/testbench.sv:310: [REQ_SPECIAL_CASE_INFINITY] FAIL: opa_nan_encoding - expected NaN\n       Time: 5246000 Scope: tb_fpu_addsub.test_special_case_infinity",
+    "details": {
+      "stdout": "Testing reset behavior [REQ_RESET]\nReset tests passed\nTesting operand decomposition [REQ_OPERAND_DECOMPOSITION]\nOperand decomposition tests passed\nTesting special case infinity [REQ_SPECIAL_CASE_INFINITY]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/testbench.sv:310: [REQ_SPECIAL_CASE_INFINITY] FAIL: opa_nan_encoding - expected NaN\n       Time: 5246000 Scope: tb_fpu_addsub.test_special_case_infinity",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/mt48lc8m16a2__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Load Mode Register\nTest 2: Activate bank 0\nTest 3: Write data to bank 0\nTest 4: Read data from bank 0\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/mt48lc8m16a2__seed0/iterations/iter_4/testbench.sv:127: FAIL: Read mismatch. Bank=0 Col=0x000 Expected=0xa5a5 Got=0xzzzz\n       Time: 246000 Scope: tb_mt48lc8m16a2.read_verify",
+    "details": {
+      "stdout": "Test 1: Load Mode Register\nTest 2: Activate bank 0\nTest 3: Write data to bank 0\nTest 4: Read data from bank 0\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/mt48lc8m16a2__seed0/iterations/iter_4/testbench.sv:127: FAIL: Read mismatch. Bank=0 Col=0x000 Expected=0xa5a5 Got=0xzzzz\n       Time: 246000 Scope: tb_mt48lc8m16a2.read_verify",
+      "stderr": ""
+    }
+  }
+]

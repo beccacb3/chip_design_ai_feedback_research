@@ -1,0 +1,3 @@
+/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/final/testbench.sv:473: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/final/testbench.sv:490: warning: task definition for "do_increment" has an empty port declaration list!
+/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/final/testbench.sv:588: warning: task definition for "apply_reset" has an empty port declaration list!

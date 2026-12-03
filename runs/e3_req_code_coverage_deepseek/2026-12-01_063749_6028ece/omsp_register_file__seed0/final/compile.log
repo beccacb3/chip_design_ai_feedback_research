@@ -1,0 +1,16 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:70: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:92: warning: task definition for "wait_clk" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:144: warning: task definition for "clear_sr" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:152: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:220: warning: task definition for "test_dest_register_write" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:271: warning: task definition for "test_stack_pointer_write" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:322: warning: task definition for "test_register_increment" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:399: warning: task definition for "test_status_register_update" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:498: warning: task definition for "test_status_outputs" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:591: syntax error
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:591: error: malformed statement
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:549: warning: task definition for "test_source_read" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:635: syntax error
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:635: error: malformed statement
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:604: warning: task definition for "test_destination_read" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/omsp_register_file__seed0/final/testbench.sv:648: warning: task definition for "test_pc_switch" has an empty port declaration list!

@@ -1,0 +1,8 @@
+Running test: sel_high
+Running test: sel_high_distinct_data
+Running test: sel_high_same_data
+Running test: sel_high edge cases
+Running sanity check: sel=0
+Running test: default case with x/z
+Total tests executed: 24
+PASS: [REQ_SEL_HIGH]

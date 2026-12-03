@@ -1,0 +1,27 @@
+Test 1: reset_active passed
+Test 2: reset_with_stall passed
+Test 3: reset_with_flush passed
+Test 4: normal_operation passed
+Test 5: normal_with_data passed
+Test 6: normal_with_control passed
+Test 7: ex_stall_active passed
+Test 8: ex_stall_with_id_stall passed
+Test 9: ex_stall_with_flush passed
+Test 10: stall_with_changed_operand passed
+Test 11: id_stall_active passed
+Test 12: id_flush_active passed
+Test 13: id_stall_with_aluop passed
+Test 14: id_flush_with_memread passed
+Test 15: stall_with_register_write passed
+Test 16: flush_with_memory_write passed
+Test 17: positive_immediate passed
+Test 18: negative_immediate passed
+Test 19: zero_immediate passed
+Test 20: link_operation passed
+Test 21: rd_destination passed
+Test 22: rt_destination passed
+Test 23: rd_field_nonzero passed
+Test 24: shamt_field_nonzero passed
+Test 25: both_fields_zero passed
+ALL TESTS PASSED
+

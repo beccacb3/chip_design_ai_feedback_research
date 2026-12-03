@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/REQ_LINE_PREP/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:131: FAIL: [REQ_LINE_PREP] arge_coordinates: valid_o not asserted for first pixel\n       Time: 730000 Scope: tb_REQ_LINE_PREP.check_line_prep",
+    "details": {
+      "stdout": "FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:131: FAIL: [REQ_LINE_PREP] arge_coordinates: valid_o not asserted for first pixel\n       Time: 730000 Scope: tb_REQ_LINE_PREP.check_line_prep",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:bresenham_line.v:40\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:draw_started\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:107\n__COV__:bresenham_line.v:108\n__COV__:bresenham_line.v:109\n__COV__:bresenham_line.v:110\n__COV__:bresenham_line.v:111\n__COV__:bresenham_line.v:119\n__COV__:bresenham_line.v:120\n__COV__:bresenham_line.v:45\n__FCOV__:REQ_LINE_PREP:x_major_selected\n__COV__:bresenham_line.v:47\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:129\n__COV__:bresenham_line.v:130\n__FCOV__:REQ_LINE_STATE_INIT:x_major_init\n__FCOV__:REQ_LINE_STATE_INIT:left_inside\n__COV__:bresenham_line.v:143\n__COV__:bresenham_line.v:144\n__COV__:bresenham_line.v:145\n__COV__:bresenham_line.v:153\n__COV__:bresenham_line.v:154\n__COV__:bresenham_line.v:155\n__COV__:bresenham_line.v:156\n__COV__:bresenham_line.v:49\n__FCOV__:REQ_RASTER_VALIDITY:prev_inside\n__FCOV__:REQ_RASTER_VALIDITY:read_not_requested\n__FCOV__:REQ_RASTER_DONE:line_complete\n__FCOV__:REQ_RASTER_DONE:line_complete_no_read\n__COV__:bresenham_line.v:160\n__COV__:bresenham_line.v:161\n__FCOV__:REQ_RASTER_VALIDITY:read_inside\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_inc_minor\n__COV__:bresenham_line.v:210\n__COV__:bresenham_line.v:211\n__FCOV__:REQ_LINE_PREP:y_major_selected\n__COV__:bresenham_line.v:134\n__COV__:bresenham_line.v:135\n__COV__:bresenham_line.v:136\n__FCOV__:REQ_LINE_STATE_INIT:y_major_init\n__COV__:bresenham_line.v:149\n__COV__:bresenham_line.v:150\n__COV__:bresenham_line.v:151\n__FCOV__:REQ_LINE_PREP:equal_axis_deltas\n__FCOV__:REQ_WAIT_STATE:x_reversed\n__COV__:bresenham_line.v:89\n__COV__:bresenham_line.v:90\n__COV__:bresenham_line.v:91\n__COV__:bresenham_line.v:92\n__COV__:bresenham_line.v:93\n__COV__:bresenham_line.v:101\n__COV__:bresenham_line.v:102\n__FCOV__:REQ_WAIT_STATE:horizontal_line\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_no_inc_minor\n__FCOV__:REQ_WAIT_STATE:vertical_line\n__FCOV__:REQ_WAIT_STATE:single_point\n__FCOV__:REQ_LINE_STATE_INIT:left_outside\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_x_major\n__FCOV__:REQ_RASTER_VALIDITY:prev_outside\nFATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:131: FAIL: [REQ_LINE_PREP] arge_coordinates: valid_o not asserted for first pixel\n       Time: 730000 Scope: tb_REQ_LINE_PREP.check_line_prep",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:bresenham_line.v:40\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:draw_started\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:107\n__COV__:bresenham_line.v:108\n__COV__:bresenham_line.v:109\n__COV__:bresenham_line.v:110\n__COV__:bresenham_line.v:111\n__COV__:bresenham_line.v:119\n__COV__:bresenham_line.v:120\n__COV__:bresenham_line.v:45\n__FCOV__:REQ_LINE_PREP:x_major_selected\n__COV__:bresenham_line.v:47\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:129\n__COV__:bresenham_line.v:130\n__FCOV__:REQ_LINE_STATE_INIT:x_major_init\n__FCOV__:REQ_LINE_STATE_INIT:left_inside\n__COV__:bresenham_line.v:143\n__COV__:bresenham_line.v:144\n__COV__:bresenham_line.v:145\n__COV__:bresenham_line.v:153\n__COV__:bresenham_line.v:154\n__COV__:bresenham_line.v:155\n__COV__:bresenham_line.v:156\n__COV__:bresenham_line.v:49\n__FCOV__:REQ_RASTER_VALIDITY:prev_inside\n__FCOV__:REQ_RASTER_VALIDITY:read_not_requested\n__FCOV__:REQ_RASTER_DONE:line_complete\n__FCOV__:REQ_RASTER_DONE:line_complete_no_read\n__COV__:bresenham_line.v:160\n__COV__:bresenham_line.v:161\n__FCOV__:REQ_RASTER_VALIDITY:read_inside\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_inc_minor\n__COV__:bresenham_line.v:210\n__COV__:bresenham_line.v:211\n__FCOV__:REQ_LINE_PREP:y_major_selected\n__COV__:bresenham_line.v:134\n__COV__:bresenham_line.v:135\n__COV__:bresenham_line.v:136\n__FCOV__:REQ_LINE_STATE_INIT:y_major_init\n__COV__:bresenham_line.v:149\n__COV__:bresenham_line.v:150\n__COV__:bresenham_line.v:151\n__FCOV__:REQ_LINE_PREP:equal_axis_deltas\n__FCOV__:REQ_WAIT_STATE:x_reversed\n__COV__:bresenham_line.v:89\n__COV__:bresenham_line.v:90\n__COV__:bresenham_line.v:91\n__COV__:bresenham_line.v:92\n__COV__:bresenham_line.v:93\n__COV__:bresenham_line.v:101\n__COV__:bresenham_line.v:102\n__FCOV__:REQ_WAIT_STATE:horizontal_line\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_no_inc_minor\n__FCOV__:REQ_WAIT_STATE:vertical_line\n__FCOV__:REQ_WAIT_STATE:single_point\n__FCOV__:REQ_LINE_STATE_INIT:left_outside\n__FCOV__:REQ_RASTER_STEP_POS_SLOPE:pos_slope_x_major\n__FCOV__:REQ_RASTER_VALIDITY:prev_outside\nFATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:131: FAIL: [REQ_LINE_PREP] arge_coordinates: valid_o not asserted for first pixel\n       Time: 730000 Scope: tb_REQ_LINE_PREP.check_line_prep",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

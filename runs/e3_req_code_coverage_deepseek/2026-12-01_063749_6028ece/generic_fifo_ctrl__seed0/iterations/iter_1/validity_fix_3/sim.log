@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:152: [REQ_GRAY_ENCODING] FAIL: Write gray mismatch. Expected 1, got 0
+       Time: 56000 Scope: tb_generic_fifo_ctrl.update_expected

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:55: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:63: warning: task definition for \"apply_reset_and_check\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:81: warning: task definition for \"check_gnt0_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:97: warning: task definition for \"check_gnt1_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:113: warning: task definition for \"check_gnt2_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:129: warning: task definition for \"check_req_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:136: warning: task definition for \"wait_one_edge\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:142: warning: task definition for \"wait_for_grant\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:147: warning: task definition for \"wait_for_release\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_RESET] PASS: reset_active\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:84: [REQ_GRANT_MASTER0] FAIL: Incorrect grant signals in GNT_0 state\n       Time: 46000 Scope: tb_wishboneArb.check_gnt0_state",
+    "details": {
+      "stdout": "[REQ_RESET] PASS: reset_active\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:84: [REQ_GRANT_MASTER0] FAIL: Incorrect grant signals in GNT_0 state\n       Time: 46000 Scope: tb_wishboneArb.check_gnt0_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

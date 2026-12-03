@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/a25_wishbone_buf__seed0/final/testbench.sv:92: [write_request_buffer_one_slot] FAIL: o_wdata mismatch. Expected 123456789abcdef01122334455667788, got aaaabbbbccccddddeeeeffff00001111
+       Time: 96000 Scope: tb_a25_wishbone_buf.check_outputs

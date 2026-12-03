@@ -1,0 +1,3 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/final/testbench.sv:62: FAIL: [REQ_READ_OPERATION] Read mismatch at address 0: expected 165, got 0
+       Time: 31000 Scope: raminfr_combined_tb.u_REQ_READ_OPERATION.check_read
+

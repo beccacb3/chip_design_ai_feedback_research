@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:43: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:43: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration."
+    }
+  }
+]

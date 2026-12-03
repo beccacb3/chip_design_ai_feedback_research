@@ -1,0 +1,721 @@
+requirements:
+- id: REQ_RESET
+  description: 'The core must initialize all internal state on reset. This includes the watchdog timer,
+    PRNG, interrupt flags, FSM state, instruction fetch pipeline, data bus control, program counter, status
+    flags, working register, bank select register, FSRs, product registers, table pointer, table latch,
+    stack pointer, and stack-related registers. The reset output wb_rst_o is asserted (high) while the
+    internal reset is active.
+
+    '
+  rtl_lines:
+  - 151
+  - 160
+  - 175
+  - 176
+  - 187
+  - 188
+  - 196
+  - 204
+  - 238
+  - 260
+  - 274
+  - 275
+  - 276
+  - 287
+  - 297
+  - 305
+  - 622
+  - 627
+  - 628
+  - 629
+  - 630
+  - 631
+  - 632
+  - 633
+  - 634
+  - 635
+  - 636
+  - 637
+  - 638
+  - 658
+  - 679
+  - 685
+  - 686
+  - 717
+  - 738
+  - 759
+  - 760
+  - 761
+  - 762
+  - 772
+  - 773
+  - 780
+  - 807
+  - 828
+  - 836
+  - 878
+  - 911
+  - 925
+  - 932
+  - 938
+  - 939
+  - 940
+  - 968
+  - 969
+  - 970
+  - 1001
+  - 1002
+  - 1003
+  - 1012
+  - 1017
+  - 1018
+  - 1019
+  - 1020
+  - 1021
+  - 1039
+  - 1047
+  - 1060
+  - 1061
+  - 1062
+  - 1063
+  - 1064
+  - 1065
+  - 1105
+  - 1106
+  - 1116
+  - 1117
+  - 1118
+  - 1132
+  - 1141
+  - 1142
+  - 1153
+  - 1154
+  - 1155
+  - 1169
+  coverpoints:
+    reset_asserted: rst_i == 1'b0
+    internal_reset_asserted: rRESET == 1'b0
+    reset_released: rst_i == 1'b1 && rRESET == 1'b1
+- id: REQ_INSTRUCTION_FETCH
+  description: 'The core fetches instructions from instruction memory via the Wishbone bus. It drives
+    the instruction address, strobe, and byte selects during the fetch sequence. The fetched data is latched
+    into the instruction pipeline registers (rROMLAT, rIREG). The instruction fetch address is updated
+    based on the current program counter or interrupt vector.
+
+    '
+  rtl_lines:
+  - 227
+  - 228
+  - 229
+  - 231
+  - 243
+  - 244
+  - 245
+  - 249
+  - 279
+  - 280
+  - 290
+  - 308
+  - 309
+  coverpoints:
+    fetch_q3: rQCNT == 2'h3 && rFSM == 2'h0
+    fetch_q1: rQCNT == 2'h1 && rFSM == 2'h0
+    fetch_high_isr: rQCNT == 2'h3 && rINTF == 2'h1
+    fetch_low_isr: rQCNT == 2'h3 && rINTF == 2'h2
+    fetch_table_read: rQCNT == 2'h1 && rMXTBL != 4'h0
+- id: REQ_INSTRUCTION_DECODE
+  description: 'The core decodes the fetched instruction and generates control signals for operand selection,
+    ALU operation, destination, skip conditions, next PC selection, status flag updates, stack operations,
+    and table operations. The decoded control signals are latched into the rMX* registers during the appropriate
+    clock phase.
+
+    '
+  rtl_lines:
+  - 640
+  - 641
+  - 642
+  - 643
+  - 644
+  - 645
+  - 646
+  - 647
+  - 648
+  - 649
+  - 650
+  - 651
+  coverpoints:
+    decode_alu_add: rROMLAT[15:12] == 4'h2 && rROMLAT[11:8] == 4'h1
+    decode_alu_sub: rROMLAT[15:12] == 4'h5 && rROMLAT[11:8] == 4'h3
+    decode_alu_and: rROMLAT[15:12] == 4'h1 && rROMLAT[11:8] == 4'h1
+    decode_alu_xor: rROMLAT[15:12] == 4'h1 && rROMLAT[11:8] == 4'h2
+    decode_branch: rROMLAT[15:12] == 4'hE && rROMLAT[11:8] == 4'h0
+    decode_call: rROMLAT[15:12] == 4'hE && rROMLAT[11:8] == 4'h6
+    decode_movlw: rROMLAT[15:12] == 4'h0 && rROMLAT[11:8] == 4'hE
+    decode_table_op: rROMLAT[15:12] == 4'h0 && rROMLAT[11:8] == 4'h0 && rROMLAT[7:3] == 5'h01
+- id: REQ_OPERAND_FETCH
+  description: 'The core fetches operands for instruction execution. Operands can come from the working
+    register, file registers (via data memory), immediate values, or bit masks. The effective address
+    for file register access is computed based on the bank select register, sign extension, or literal
+    address. The data memory bus is driven with the appropriate address and strobe for file register reads.
+
+    '
+  rtl_lines:
+  - 661
+  - 662
+  - 663
+  - 689
+  - 690
+  - 691
+  - 692
+  - 695
+  - 696
+  - 697
+  - 698
+  - 812
+  - 813
+  - 814
+  - 815
+  - 816
+  - 817
+  - 818
+  - 819
+  - 820
+  - 821
+  - 823
+  - 840
+  coverpoints:
+    operand_from_wreg: rMXSRC == 2'h0 && rNSKP == 1'b1
+    operand_from_file: rMXSRC == 2'h1 && rNSKP == 1'b1
+    operand_from_literal: rMXSRC == 2'h3 && rNSKP == 1'b1
+    operand_from_mask: rMXSRC == 2'h2 && rNSKP == 1'b1
+    target_from_file: rMXTGT == 2'h1 && rNSKP == 1'b1
+    target_from_literal: rMXTGT == 2'h3 && rNSKP == 1'b1
+    target_from_wreg: rMXTGT == 2'h0 && rNSKP == 1'b1
+    effective_addr_bsr: rMXBSR == 2'o3 && rNSKP == 1'b1
+    effective_addr_bsa: rMXBSR == 2'o2 && rNSKP == 1'b1
+    effective_addr_lit: rMXBSR == 2'o1 && rNSKP == 1'b1
+    indirect_fsr0: rMXFSR == 4'h5 && rNSKP == 1'b1
+    indirect_fsr1: rMXFSR == 4'hA && rNSKP == 1'b1
+    indirect_fsr2: rMXFSR == 4'hF && rNSKP == 1'b1
+    preinc_fsr0: rMXFSR == 4'h2 && rNSKP == 1'b1
+    postinc_fsr1: rMXFSR == 4'h9 && rNSKP == 1'b1
+    postdec_fsr2: rMXFSR == 4'hD && rNSKP == 1'b1
+- id: REQ_ALU_EXECUTION
+  description: 'The core executes arithmetic and logical operations on the fetched operands. Supported
+    operations include add, add with carry, subtract, subtract with borrow, negate, rotate left/right
+    with/without carry, swap, AND, OR, XOR, and multiply. The result is stored in rRESULT and the carry
+    flag is computed for operations that affect it.
+
+    '
+  rtl_lines:
+  - 720
+  - 721
+  - 722
+  - 723
+  - 724
+  - 725
+  - 726
+  - 727
+  - 728
+  - 729
+  - 730
+  - 731
+  - 732
+  - 741
+  - 742
+  - 743
+  - 744
+  - 745
+  - 746
+  - 747
+  - 748
+  coverpoints:
+    alu_add: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_ADD
+    alu_addc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_ADDC
+    alu_sub: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_SUB
+    alu_subc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_SUBC
+    alu_neg: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_NEG
+    alu_rrc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_RRC
+    alu_rlc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_RLC
+    alu_rrnc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_RRNC
+    alu_rlnc: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_RLNC
+    alu_swap: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_SWAP
+    alu_and: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_AND
+    alu_ior: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_IOR
+    alu_xor: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_XOR
+    add_zero_operands: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_ADD && rSRC
+      == 0 && rTGT == 0
+    add_maximum_operands: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_ADD && rSRC
+      == 8'hff && rTGT == 8'hff
+    subtract_equal_operands: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_SUB &&
+      rSRC == rTGT
+    subtract_smaller_target: qrst == 1'b1 && rNSKP == 1'b1 && qena[2] == 1'b1 && rMXALU == MXALU_SUB &&
+      rTGT < rSRC
+- id: REQ_STATUS_FLAGS
+  description: 'The core updates the status flags (N, OV, Z, DC, C) based on the result of executed operations.
+    The flags are updated according to the instruction''s status mask. The flags can also be written directly
+    via the STATUS special function register or restored from the saved context on return from interrupt.
+
+    '
+  rtl_lines:
+  - 1024
+  - 1025
+  - 1027
+  - 1028
+  - 1029
+  - 1030
+  - 1031
+  - 1032
+  coverpoints:
+    status_all: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+    status_czn: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_CZN
+    status_zn: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ZN
+    status_z: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_Z
+    status_c: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_C
+    status_write: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm != FSM_Q0 && qfsm != FSM_Q2 &&
+      rDWBADR == aSTATUS && rDWBWE == 1'b1
+    status_restore: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q2 && rMXSHA == MXSHA_RET
+    all_flags_wn_0: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wN == 1'b0
+    all_flags_wn_1: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wN == 1'b1
+    all_flags_wov_0: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wOV == 1'b0
+    all_flags_wov_1: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wOV == 1'b1
+    all_flags_wz_0: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wZ == 1'b0
+    all_flags_wz_1: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wZ == 1'b1
+    all_flags_wdc_0: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wDC == 1'b0
+    all_flags_wdc_1: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wDC == 1'b1
+    all_flags_wc_0: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wC == 1'b0
+    all_flags_wc_1: qrst == 1'b1 && rNSKP == 1'b1 && qrun == 1'b1 && qfsm == FSM_Q0 && rMXSTAL == MXSTA_ALL
+      && wC == 1'b1
+- id: REQ_DATA_MEMORY_WRITE
+  description: 'The core writes results to data memory or special function registers via the data Wishbone
+    bus. The data bus address, strobe, and write enable are driven during the write phase. The result
+    is placed on the data output bus.
+
+    '
+  rtl_lines:
+  - 795
+  - 796
+  - 797
+  - 798
+  - 831
+  - 839
+  coverpoints:
+    write_to_file: rMXDST == 2'h3 && rNSKP == 1'b1 && rQCNT == 2'h2
+    write_to_wreg: rMXDST == 2'h2 && rNSKP == 1'b1
+    write_to_ext: rMXDST == 2'h1 && rNSKP == 1'b1
+    data_bus_active: rDWBSTB == 1'b1 && rDWBWE == 1'b1
+- id: REQ_PROGRAM_COUNTER
+  description: 'The core updates the program counter based on the instruction type. The next PC can be
+    incremented, set to a branch target, call target, return address, interrupt vector, or reset vector.
+    The PC is also writable via the PCL special function register.
+
+    '
+  rtl_lines:
+  - 263
+  - 264
+  - 265
+  - 266
+  - 267
+  - 268
+  - 269
+  coverpoints:
+    pc_increment: rMXNPC == 3'o0 && rNSKP == 1'b1
+    pc_return: rMXNPC == 3'o1 && rNSKP == 1'b1
+    pc_near_branch: rMXNPC == 3'o2 && rNSKP == 1'b1
+    pc_far_branch: rMXNPC == 3'o3 && rNSKP == 1'b1
+    pc_reset: rMXNPC == 3'o4 && rNSKP == 1'b1
+    pc_isrh: rMXNPC == 3'o5 && rNSKP == 1'b1
+    pc_isrl: rMXNPC == 3'o6 && rNSKP == 1'b1
+    pc_bcc: rMXNPC == 3'o7 && rNSKP == 1'b1
+    pc_write_pcl: rDWBADR == 16'hFFF9 && rDWBWE == 1'b1 && rNSKP == 1'b1
+- id: REQ_BRANCH_SKIP
+  description: 'The core evaluates branch conditions and skip conditions. Branch conditions are based
+    on the status flags. Skip conditions are based on the result of the operation (zero, non-zero, carry)
+    or the branch condition. The skip flag rNSKP controls whether the next instruction is executed or
+    skipped.
+
+    '
+  rtl_lines:
+  - 783
+  - 784
+  - 785
+  - 786
+  - 787
+  - 788
+  - 789
+  - 790
+  - 1171
+  coverpoints:
+    skip_if_zero: rMXSKP == 3'o1 && rNSKP == 1'b1
+    skip_if_not_zero: rMXSKP == 3'o2 && rNSKP == 1'b1
+    skip_if_not_carry: rMXSKP == 3'o3 && rNSKP == 1'b1
+    skip_unconditional: rMXSKP == 3'o4 && rNSKP == 1'b1
+    skip_if_bcc: rMXSKP == 3'o7 && rNSKP == 1'b1
+    bz_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BZ && rZ == 1'b1
+    bz_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BZ && rZ == 1'b0
+    bnz_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNZ && rZ == 1'b0
+    bnz_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNZ && rZ == 1'b1
+    bc_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BC && rC == 1'b1
+    bc_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BC && rC == 1'b0
+    bnc_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNC && rC == 1'b0
+    bnc_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNC && rC == 1'b1
+    bov_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BOV && rOV == 1'b1
+    bov_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BOV && rOV == 1'b0
+    bnov_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNOV && rOV == 1'b0
+    bnov_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNOV && rOV == 1'b1
+    bn_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BN && rN == 1'b1
+    bn_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BN && rN == 1'b0
+    bnn_condition_true: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNN && rN == 1'b0
+    bnn_condition_false: qrst == 1'b1 && qena[0] == 1'b1 && rMXBCC == MXBCC_BNN && rN == 1'b1
+- id: REQ_INTERRUPT_HANDLING
+  description: 'The core handles interrupts from two priority levels (high and low). Interrupt requests
+    are synchronized and filtered. When an interrupt is enabled and pending, the core transitions to the
+    interrupt service routine state, saves the current context, and jumps to the appropriate interrupt
+    vector. On return from interrupt, the context is restored.
+
+    '
+  rtl_lines:
+  - 178
+  - 179
+  - 210
+  - 211
+  - 213
+  - 214
+  - 215
+  - 218
+  - 219
+  - 220
+  - 221
+  - 1005
+  - 1006
+  - 1007
+  coverpoints:
+    high_interrupt_pending: rINTH == 3'o3 && inte_i[7] == 1'b1
+    low_interrupt_pending: rINTH != 3'o3 && rINTL == 3'o3 && inte_i[6] == 1'b1
+    high_interrupt_active: rFSM == 2'h2
+    low_interrupt_active: rFSM == 2'h1
+    interrupt_return: rMXSHA == 2'o1 && rNSKP == 1'b1
+    interrupt_call_save: rMXSHA == 2'o2 && rNSKP == 1'b1
+- id: REQ_STACK_OPERATIONS
+  description: 'The core supports stack push and pop operations for subroutine calls and returns. The
+    stack pointer is incremented on push and decremented on pop. The top of stack registers hold the return
+    address. The stack can also be written directly via the STKPTR and TOS registers. Stack overflow and
+    underflow flags are maintained.
+
+    '
+  rtl_lines:
+  - 850
+  - 934
+  - 942
+  - 943
+  - 946
+  - 951
+  - 954
+  - 974
+  - 975
+  - 976
+  - 981
+  - 984
+  coverpoints:
+    stack_push: rMXSTK == 2'o2 && rNSKP == 1'b1 && rQCNT == 2'h2
+    stack_pop: rMXSTK == 2'o1 && rNSKP == 1'b1 && rQCNT == 2'h2
+    stack_write_stkptr: rDWBADR == 16'hFFFC && rDWBWE == 1'b1 && rNSKP == 1'b1
+    stack_write_tos: rDWBADR == 16'hFFFD && rDWBWE == 1'b1 && rNSKP == 1'b1
+    stack_overflow: wSTKINC == 6'h20 && rNSKP == 1'b1
+    stack_underflow: wSTKDEC == 6'h3F && rNSKP == 1'b1
+- id: REQ_WATCHDOG_TIMER
+  description: 'The core implements a programmable watchdog timer. The timer increments when enabled and
+    is cleared by the CLRWDT instruction or when entering sleep mode. If the timer overflows, it triggers
+    a system reset. The watchdog timer enable bit can be written via the WDTCON special function register.
+
+    '
+  rtl_lines:
+  - 154
+  - 156
+  - 764
+  - 775
+  - 927
+  coverpoints:
+    wdt_cleared: rCLRWDT == 1'b1
+    wdt_enabled: rSWDTEN == 1'b1
+    wdt_disabled: rSWDTEN == 1'b0
+    wdt_overflow: rWDT[WSIZ] == 1'b1
+    wdt_write_enable: rDWBADR == 16'hFFD1 && rDWBWE == 1'b1 && rNSKP == 1'b1
+- id: REQ_SLEEP_MODE
+  description: 'The core can enter sleep mode via the SLEEP instruction. In sleep mode, the core stops
+    fetching instructions. The watchdog timer is cleared when entering sleep. The core wakes from sleep
+    on an interrupt request.
+
+    '
+  rtl_lines:
+  - 215
+  - 220
+  - 765
+  coverpoints:
+    sleep_entered: rSLEEP == 1'b1
+    sleep_state: rFSM == 2'h3
+    wake_from_sleep_high: rFSM == 2'h3 && rINTH == 3'o3
+    wake_from_sleep_low: rFSM == 2'h3 && rINTH != 3'o3 && rINTL == 3'o3
+- id: REQ_SPECIAL_FUNCTION_REGISTERS
+  description: 'The core provides access to special function registers (SFRs) through the data memory
+    address space. SFRs include STATUS, WREG, BSR, FSRs, PROD, PRNG, TABLAT, TBLPTR, PCL, PCLATH, PCLATU,
+    STKPTR, TOS, and WDTCON. Reads from SFRs return the current register values, and writes update the
+    corresponding registers.
+
+    '
+  rtl_lines:
+  - 881
+  - 882
+  - 883
+  - 884
+  - 885
+  - 886
+  - 887
+  - 888
+  - 889
+  - 890
+  - 891
+  - 892
+  - 893
+  - 894
+  - 895
+  - 896
+  - 897
+  - 898
+  - 899
+  - 900
+  - 901
+  - 902
+  - 903
+  - 904
+  - 919
+  coverpoints:
+    read_wdtcon: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aWDTCON
+    read_status: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aSTATUS
+    read_fsr2l: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR2L
+    read_fsr2h: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR2H
+    read_bsr: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aBSR
+    read_fsr1l: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR1L
+    read_fsr1h: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR1H
+    read_wreg: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aWREG
+    read_fsr0l: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR0L
+    read_fsr0h: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aFSR0H
+    read_prodl: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPRODL
+    read_prodh: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPRODH
+    read_prng: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPRNG
+    read_tablat: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTABLAT
+    read_tblptrl: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTBLPTRL
+    read_tblptrh: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTBLPTRH
+    read_tblptru: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTBLPTRU
+    read_pcl: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPCL
+    read_pclath: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPCLATH
+    read_pclatu: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPCLATU
+    read_stkptr: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aSTKPTR
+    read_tosu: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTOSU
+    read_tosh: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTOSH
+    read_tosl: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aTOSL
+    sfr_region_read: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR[15:6]
+      == 10'h3ff
+- id: REQ_TABLE_OPERATIONS
+  description: 'The core supports table read and write operations to instruction memory. Table operations
+    can read or write bytes, with optional increment or decrement of the table pointer. The table pointer
+    can be pre-incremented or post-incremented/decremented. The table latch holds the data being transferred.
+
+    '
+  rtl_lines:
+  - 230
+  - 281
+  - 291
+  - 300
+  - 1121
+  - 1136
+  - 1137
+  coverpoints:
+    table_read: rMXTBL == 4'h8 && rNSKP == 1'b1
+    table_read_inc: rMXTBL == 4'h9 && rNSKP == 1'b1
+    table_read_dec: rMXTBL == 4'hA && rNSKP == 1'b1
+    table_read_pre: rMXTBL == 4'hB && rNSKP == 1'b1
+    table_write: rMXTBL == 4'hC && rNSKP == 1'b1
+    table_write_inc: rMXTBL == 4'hD && rNSKP == 1'b1
+    table_write_dec: rMXTBL == 4'hE && rNSKP == 1'b1
+    table_write_pre: rMXTBL == 4'hF && rNSKP == 1'b1
+    table_pointer_inc: rMXTBL == 4'h9 && rNSKP == 1'b1 && rQCNT == 2'h2
+    table_pointer_dec: rMXTBL == 4'hA && rNSKP == 1'b1 && rQCNT == 2'h2
+- id: REQ_FSR_OPERATIONS
+  description: 'The core supports indirect addressing through FSR0, FSR1, and FSR2. The FSRs can be pre-incremented,
+    post-incremented, post-decremented, or used with an offset from the W register. The FSRs can also
+    be loaded via the LFSR instruction or written directly through their SFR addresses.
+
+    '
+  rtl_lines:
+  - 1069
+  - 1070
+  - 1071
+  - 1072
+  - 1073
+  - 1074
+  - 1078
+  - 1079
+  - 1080
+  - 1081
+  - 1082
+  - 1083
+  - 1089
+  - 1090
+  - 1091
+  - 1096
+  - 1097
+  - 1098
+  coverpoints:
+    fsr0_postinc: rMXFSR == 4'h4 && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr1_postinc: rMXFSR == 4'h9 && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr2_postinc: rMXFSR == 4'hE && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr0_postdec: rMXFSR == 4'h3 && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr1_postdec: rMXFSR == 4'h8 && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr2_postdec: rMXFSR == 4'hD && rNSKP == 1'b1 && rQCNT == 2'h2
+    fsr0_preinc: rMXFSR == 4'h2 && rNSKP == 1'b1 && rQCNT == 2'h0
+    fsr1_preinc: rMXFSR == 4'h7 && rNSKP == 1'b1 && rQCNT == 2'h0
+    fsr2_preinc: rMXFSR == 4'hC && rNSKP == 1'b1 && rQCNT == 2'h0
+    lfsr_fsr0: rMXALU == 4'hE && rMXDST == 2'h1 && rIREG[5:4] == 2'o0 && rNSKP == 1'b1
+    lfsr_fsr1: rMXALU == 4'hE && rMXDST == 2'h1 && rIREG[5:4] == 2'o1 && rNSKP == 1'b1
+    lfsr_fsr2: rMXALU == 4'hE && rMXDST == 2'h1 && rIREG[5:4] == 2'o2 && rNSKP == 1'b1
+    write_fsr0h: rDWBADR == 16'hFFEA && rDWBWE == 1'b1 && rNSKP == 1'b1
+    write_fsr1l: rDWBADR == 16'hFFE1 && rDWBWE == 1'b1 && rNSKP == 1'b1
+    write_fsr2h: rDWBADR == 16'hFFDA && rDWBWE == 1'b1 && rNSKP == 1'b1
+- id: REQ_MULTIPLY
+  description: 'The core supports 8x8 unsigned multiplication. The product is stored in the PRODH and
+    PRODL registers. The product registers can also be written directly through their SFR addresses.
+
+    '
+  rtl_lines:
+  - 1108
+  - 1109
+  coverpoints:
+    multiply_operation: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rMXALU == MXALU_MUL && rMXDST
+      == MXDST_EXT
+    write_prodh: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rDWBWE == 1'b1 && rDWBADR == aPRODH
+    write_prodl: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rDWBWE == 1'b1 && rDWBADR == aPRODL
+    multiply_zero_operand: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rMXALU == MXALU_MUL &&
+      rMXDST == MXDST_EXT && (rSRC == 0 || rTGT == 0)
+    multiply_nonzero_operands: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rMXALU == MXALU_MUL
+      && rMXDST == MXDST_EXT && rSRC != 0 && rTGT != 0
+    multiply_maximum_operands: qrst == 1'b1 && rNSKP == 1'b1 && qena[3] == 1'b1 && rMXALU == MXALU_MUL
+      && rMXDST == MXDST_EXT && rSRC == 8'hff && rTGT == 8'hff
+- id: REQ_PRNG
+  description: 'The core includes a pseudo-random number generator (PRNG) that shifts and XORs its bits
+    on each clock cycle. The PRNG value can be read via its SFR address.
+
+    '
+  rtl_lines:
+  - 162
+  coverpoints:
+    prng_reset_asserted: xrst == 1'b0
+    prng_operating_zero_state: xrst == 1'b1 && rPRNG == 8'h00
+    read_prng: qrst == 1'b1 && rNSKP == 1'b1 && rDWBSTB == 1'b1 && rDWBWE == 1'b0 && rDWBADR == aPRNG
+- id: REQ_CLOCK_QUARTERS
+  description: 'The core generates four clock quarters (Q0-Q3) for sequencing operations. The quarter
+    counter advances when the Wishbone buses are synchronized and the core is not in sleep mode. The quarter
+    clock is used to enable different pipeline stages.
+
+    '
+  rtl_lines:
+  - 190
+  - 191
+  coverpoints:
+    quarter_advance_enabled: qrst == 1'b1 && xrun == 1'b1 && qrun == 1'b1
+    quarter_bus_stall: qrst == 1'b1 && xrun == 1'b0 && qrun == 1'b1
+    quarter_sleep_stall: qrst == 1'b1 && qrun == 1'b0
+    quarter_q0: qrst == 1'b1 && xrun == 1'b1 && qrun == 1'b1 && rQCNT == 2'd0
+    quarter_q1: qrst == 1'b1 && xrun == 1'b1 && qrun == 1'b1 && rQCNT == 2'd1
+    quarter_q2: qrst == 1'b1 && xrun == 1'b1 && qrun == 1'b1 && rQCNT == 2'd2
+    quarter_q3: qrst == 1'b1 && xrun == 1'b1 && qrun == 1'b1 && rQCNT == 2'd3
+- id: REQ_WISHBONE_SYNC
+  description: 'The core synchronizes with the Wishbone buses. The core waits for the instruction and
+    data bus acknowledgments to match the strobe signals before advancing. The clock and reset outputs
+    are driven to external components.
+
+    '
+  rtl_lines:
+  - 146
+  - 147
+  coverpoints:
+    bus_synced: qrst == 1'b1 && xrun == 1'b1
+    instruction_bus_waiting: qrst == 1'b1 && iwb_stb_o == 1'b1 && iwb_ack_i == 1'b0
+    data_bus_waiting: qrst == 1'b1 && dwb_stb_o == 1'b1 && dwb_ack_i == 1'b0
+    both_buses_waiting: qrst == 1'b1 && iwb_stb_o == 1'b1 && iwb_ack_i == 1'b0 && dwb_stb_o == 1'b1 &&
+      dwb_ack_i == 1'b0
+    instruction_acknowledged: qrst == 1'b1 && iwb_stb_o == 1'b1 && iwb_ack_i == 1'b1
+    data_acknowledged: qrst == 1'b1 && dwb_stb_o == 1'b1 && dwb_ack_i == 1'b1
+    reset_output_asserted: wb_rst_o == 1'b1
+    reset_output_deasserted: wb_rst_o == 1'b0
+metadata:
+  generated_by: llm
+  model: deepseek/deepseek-v4-flash-0731
+  source_attempt_log: 685cb2cd907242f796b162b1f433f119
+  source_attempt_number: 1
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:34:15.827840+00:00'
+  excluded_unsupported_rtl_lines:
+    REQ_PROGRAM_COUNTER:
+    - 1157
+    - 1158
+    REQ_TABLE_OPERATIONS:
+    - 1122
+    - 1123
+  provisional_proxy_mappings: {}
+  review_notes:
+  - Recovered from saved generation response.
+  - Normalized RTL line numbers to integers.
+  - Preserved all generated requirement groups.
+  - Unsupported statements excluded from measured code coverage denominator.
+  - Proxy mappings do not directly measure all behaviors described by their requirements.
+  - Full semantic review required before freeze.
+  - Restored original supported RTL mappings after extending procedural concatenation and indexed case
+    label instrumentation. Removed provisional proxy mappings where direct mappings became available.
+    Remaining unsupported statements are explicitly documented.
+  - Qualified ALU operations by the execution phase.
+  - Used named RTL operation constants instead of numeric encodings.
+  - Added arithmetic operand boundary scenarios.
+  - Separated multiplication from ordinary ALU result selection.
+  - Qualified status updates by clock quarter and skip state.
+  - Added true and false branch-condition scenarios.
+  - Used complete SFR addresses and read qualification.
+  - Expanded SFR read coverage to all 24 decoded registers.
+  - Added multiplication operand boundaries.
+  - PRNG resets to zero and its XOR feedback preserves zero.
+  - No nonzero PRNG sequence is assumed reachable after reset.
+  - Separated instruction and data Wishbone waiting scenarios.
+  - Corrected external reset output polarity.
+  - Remaining unsupported PC and table-pointer assignments are excluded from mapped statement coverage.
+  - Existing direct RTL mappings preserved.
+  - Instruction sequencing and arithmetic correctness require independent temporal and functional checks.
+  - Runtime reachability has not been exhaustively established.
+  resolved_provisional_proxy_mappings:
+    REQ_STATUS_FLAGS:
+    - 1002
+    - 1007
+    REQ_SPECIAL_FUNCTION_REGISTERS:
+    - 689
+    - 696
+    - 878
+    - 908
+    - 911
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

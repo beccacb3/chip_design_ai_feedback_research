@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fifo4__seed0/final/testbench.sv:64: FAIL [set_asserted_pre]: dout mismatch. Expected 0, got 1
+       Time: 68000 Scope: tb_fifo4.check_state

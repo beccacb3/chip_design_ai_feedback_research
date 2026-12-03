@@ -1,0 +1,5 @@
+/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/final/testbench.sv:98: warning: task definition for "reset_write_domain" has an empty port declaration list!
+/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/final/testbench.sv:106: warning: task definition for "reset_read_domain" has an empty port declaration list!
+/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/final/testbench.sv:134: warning: task definition for "check_read_domain_reset" has an empty port declaration list!
+/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/final/testbench.sv:154: warning: task definition for "check_write_pointer_crossing" has an empty port declaration list!
+/work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/final/testbench.sv:180: warning: task definition for "check_write_pointer_settled" has an empty port declaration list!

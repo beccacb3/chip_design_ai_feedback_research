@@ -1,0 +1,2 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/omsp_register_file__seed0/final/testbench.sv:111: FAIL: Status write - status mismatch. Expected 1111, got 0111
+       Time: 260000 Scope: tb_omsp_register_file.check_outputs

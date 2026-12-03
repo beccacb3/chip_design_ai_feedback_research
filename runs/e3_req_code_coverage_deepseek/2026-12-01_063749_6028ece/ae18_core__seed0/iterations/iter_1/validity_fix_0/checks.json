@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ae18_core__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:92: FAIL: [REQ_RESET] reset_released: wb_rst_o should be low after reset (actual=1, expected=0)\n       Time: 156000 Scope: tb_ae18_core.check_bit",
+    "details": {
+      "stdout": "FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:92: FAIL: [REQ_RESET] reset_released: wb_rst_o should be low after reset (actual=1, expected=0)\n       Time: 156000 Scope: tb_ae18_core.check_bit",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:221\n__COV__:ae18_core.v:231\n__COV__:ae18_core.v:229\n__COV__:ae18_core.v:228\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:ae18_core.v:160\n__COV__:ae18_core.v:175\n__COV__:ae18_core.v:176\n__COV__:ae18_core.v:196\n__COV__:ae18_core.v:772\n__COV__:ae18_core.v:773\n__FCOV__:REQ_PRNG:prng_reset_asserted\n__COV__:ae18_core.v:1141\n__COV__:ae18_core.v:1142\n__COV__:ae18_core.v:1132\n__COV__:ae18_core.v:1116\n__COV__:ae18_core.v:1117\n__COV__:ae18_core.v:1118\n__COV__:ae18_core.v:1105\n__COV__:ae18_core.v:1106\n__COV__:ae18_core.v:1060\n__COV__:ae18_core.v:1061\n__COV__:ae18_core.v:1062\n__COV__:ae18_core.v:1063\n__COV__:ae18_core.v:1064\n__COV__:ae18_core.v:1065\n__COV__:ae18_core.v:1047\n__COV__:ae18_core.v:1039\n__COV__:ae18_core.v:1017\n__COV__:ae18_core.v:1018\n__COV__:ae18_core.v:1019\n__COV__:ae18_core.v:1020\n__COV__:ae18_core.v:1021\n__COV__:ae18_core.v:1001\n__COV__:ae18_core.v:1002\n__COV__:ae18_core.v:1003\n__COV__:ae18_core.v:968\n__COV__:ae18_core.v:969\n__COV__:ae18_core.v:970\n__COV__:ae18_core.v:938\n__COV__:ae18_core.v:939\n__COV__:ae18_core.v:940\n__COV__:ae18_core.v:932\n__COV__:ae18_core.v:925\n__COV__:ae18_core.v:911\n__COV__:ae18_core.v:878\n__COV__:ae18_core.v:151\n__COV__:ae18_core.v:187\n__COV__:ae18_core.v:188\n__COV__:ae18_core.v:204\n__COV__:ae18_core.v:238\n__COV__:ae18_core.v:260\n__COV__:ae18_core.v:274\n__COV__:ae18_core.v:275\n__COV__:ae18_core.v:276\n__COV__:ae18_core.v:287\n__COV__:ae18_core.v:297\n__COV__:ae18_core.v:305\n__COV__:ae18_core.v:622\n__COV__:ae18_core.v:627\n__COV__:ae18_core.v:628\n__COV__:ae18_core.v:629\n__COV__:ae18_core.v:630\n__COV__:ae18_core.v:631\n__COV__:ae18_core.v:632\n__COV__:ae18_core.v:633\n__COV__:ae18_core.v:634\n__COV__:ae18_core.v:635\n__COV__:ae18_core.v:636\n__COV__:ae18_core.v:637\n__COV__:ae18_core.v:638\n__COV__:ae18_core.v:658\n__COV__:ae18_core.v:679\n__COV__:ae18_core.v:685\n__COV__:ae18_core.v:686\n__COV__:ae18_core.v:717\n__COV__:ae18_core.v:738\n__COV__:ae18_core.v:759\n__COV__:ae18_core.v:760\n__COV__:ae18_core.v:761\n__COV__:ae18_core.v:762\n__COV__:ae18_core.v:780\n__COV__:ae18_core.v:807\n__COV__:ae18_core.v:828\n__COV__:ae18_core.v:836\n__COV__:ae18_core.v:1012\n__COV__:ae18_core.v:1153\n__COV__:ae18_core.v:1154\n__COV__:ae18_core.v:1155\n__COV__:ae18_core.v:1169\n__FCOV__:REQ_RESET:internal_reset_asserted\n__COV__:ae18_core.v:147\n__FCOV__:REQ_WISHBONE_SYNC:reset_output_asserted\n__COV__:ae18_core.v:230\n__FCOV__:REQ_STACK_OPERATIONS:stack_underflow\n__FCOV__:REQ_WATCHDOG_TIMER:wdt_enabled\n__FCOV__:REQ_INSTRUCTION_FETCH:fetch_q3\n__FCOV__:REQ_PROGRAM_COUNTER:pc_increment\n__FCOV__:REQ_OPERAND_FETCH:operand_from_wreg\n__FCOV__:REQ_OPERAND_FETCH:target_from_wreg\n__COV__:ae18_core.v:798\n__COV__:ae18_core.v:797\n__COV__:ae18_core.v:796\n__COV__:ae18_core.v:795\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:92: FAIL: [REQ_RESET] reset_released: wb_rst_o should be low after reset (actual=1, expected=0)\n       Time: 156000 Scope: tb_ae18_core.check_bit",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

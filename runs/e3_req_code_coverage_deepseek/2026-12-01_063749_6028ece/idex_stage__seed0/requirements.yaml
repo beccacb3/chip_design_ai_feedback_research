@@ -1,0 +1,235 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:09:54.356749+00:00'
+requirements:
+- id: REQ_RESET
+  description: 'When reset is asserted, all pipeline registers and outputs must be cleared to their
+
+    default zero values, regardless of stall or flush conditions. This ensures the
+
+    pipeline stage is in a known state after reset.
+
+    '
+  rtl_lines:
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  coverpoints:
+    reset_active: reset == 1'b1
+    reset_with_stall: reset == 1'b1 && EX_Stall == 1'b1
+    reset_with_flush: reset == 1'b1 && ID_Flush == 1'b1
+- id: REQ_EX_STALL
+  description: 'When EX_Stall is asserted (and reset is not asserted), all pipeline registers must
+
+    hold their current values, preserving the state of the instruction in the EX stage.
+
+    This prevents the pipeline from advancing when the EX stage is stalled.
+
+    '
+  rtl_lines:
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  coverpoints:
+    ex_stall_active: EX_Stall == 1'b1 && reset == 1'b0
+    ex_stall_with_id_stall: EX_Stall == 1'b1 && ID_Stall == 1'b1 && reset == 1'b0
+    ex_stall_with_flush: EX_Stall == 1'b1 && ID_Flush == 1'b1 && reset == 1'b0
+    stall_with_changed_operand: reset == 1'b0 && EX_Stall == 1'b1 && ID_ReadData1 != EX_ReadData1
+- id: REQ_NORMAL_PASS_THROUGH
+  description: 'When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline
+
+    registers must capture the corresponding ID stage inputs on the rising clock edge,
+
+    forwarding the instruction and its control/data signals to the EX stage.
+
+    '
+  rtl_lines:
+  - 84
+  - 85
+  - 86
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  coverpoints:
+    normal_operation: reset == 1'b0 && EX_Stall == 1'b0 && ID_Stall == 1'b0 && ID_Flush == 1'b0
+    normal_with_data: reset == 1'b0 && EX_Stall == 1'b0 && ID_Stall == 1'b0 && ID_Flush == 1'b0 && ID_ReadData1
+      != 32'h00000000
+    normal_with_control: reset == 1'b0 && EX_Stall == 1'b0 && ID_Stall == 1'b0 && ID_Flush == 1'b0 &&
+      ID_RegWrite == 1'b1
+- id: REQ_ID_STALL_OR_FLUSH
+  description: 'When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),
+
+    the pipeline registers for ALUOp, memory access, register write, trap, error,
+
+    and register-usage signals must be cleared to zero, while other signals still
+
+    capture the ID stage inputs. This handles pipeline hazards and control flow changes.
+
+    '
+  rtl_lines:
+  - 87
+  - 91
+  - 92
+  - 98
+  - 103
+  - 105
+  - 106
+  - 112
+  - 113
+  - 114
+  - 115
+  coverpoints:
+    id_stall_active: ID_Stall == 1'b1 && reset == 1'b0 && EX_Stall == 1'b0
+    id_flush_active: ID_Flush == 1'b1 && reset == 1'b0 && EX_Stall == 1'b0
+    id_stall_with_aluop: ID_Stall == 1'b1 && reset == 1'b0 && EX_Stall == 1'b0 && ID_ALUOp != 5'b00000
+    id_flush_with_memread: ID_Flush == 1'b1 && reset == 1'b0 && EX_Stall == 1'b0 && ID_MemRead == 1'b1
+    stall_with_register_write: reset == 1'b0 && EX_Stall == 1'b0 && ID_Stall == 1'b1 && ID_RegWrite ==
+      1'b1
+    flush_with_memory_write: reset == 1'b0 && EX_Stall == 1'b0 && ID_Flush == 1'b1 && ID_MemWrite == 1'b1
+- id: REQ_SIGN_EXTEND_IMMEDIATE
+  description: 'The 17-bit sign-extended immediate value must be extended to a 32-bit value based
+
+    on its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,
+
+    they are filled with 0s. This provides the correct sign-extended immediate for
+
+    the EX stage.
+
+    '
+  rtl_lines:
+  - 82
+  coverpoints:
+    positive_immediate: EX_SignExtImm_pre[16] == 1'b0 && EX_SignExtImm_pre != 17'h00000
+    negative_immediate: EX_SignExtImm_pre[16] == 1'b1
+    zero_immediate: EX_SignExtImm_pre == 17'h00000
+- id: REQ_LINK_REG_DST
+  description: 'The EX_LinkRegDst signal must be generated combinationally based on EX_Link and
+
+    EX_RegDst. It is 2''b10 for link operations, 2''b01 when the rd field specifies the
+
+    destination, and 2''b00 when the rt field specifies the destination.
+
+    '
+  rtl_lines:
+  - 79
+  coverpoints:
+    link_operation: EX_Link == 1'b1
+    rd_destination: EX_Link == 1'b0 && EX_RegDst == 1'b1
+    rt_destination: EX_Link == 1'b0 && EX_RegDst == 1'b0
+- id: REQ_EXTRACT_FIELDS
+  description: 'The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate
+
+    value. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.
+
+    '
+  rtl_lines:
+  - 80
+  - 81
+  coverpoints:
+    rd_field_nonzero: EX_SignExtImm[15:11] != 5'b00000
+    shamt_field_nonzero: EX_SignExtImm[10:6] != 5'b00000
+    both_fields_zero: EX_SignExtImm[15:6] == 10'b0000000000
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:21:48.357299+00:00'
+  review_notes:
+  - Added nontrivial stall and flush stimulus scenarios.
+  - Separated positive nonzero and zero immediates.
+  - Shared assignment-line mappings cannot distinguish reset, hold and capture branches of ternary expressions.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

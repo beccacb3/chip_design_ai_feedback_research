@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dffr_async__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dffr_async__seed0/iterations/iter_0/testbench.sv:46: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dffr_async__seed0/iterations/iter_0/testbench.sv:58: warning: task definition for \"apply_clock_edge\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dffr_async__seed0/iterations/iter_0/testbench.sv:37: FAIL [REQ_NORMAL_CAPTURE_no_corruption]: q mismatch. Expected a, got f\n       Time: 386000 Scope: tb_dffr_async.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dffr_async__seed0/iterations/iter_0/testbench.sv:37: FAIL [REQ_NORMAL_CAPTURE_no_corruption]: q mismatch. Expected a, got f\n       Time: 386000 Scope: tb_dffr_async.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

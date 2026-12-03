@@ -1,0 +1,13 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[4].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[5].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[6].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[7].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[8].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[9].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[10].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[11].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[12].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[13].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[14].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[15].
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:422: warning: ignoring out of bounds l-value array access mem[4].

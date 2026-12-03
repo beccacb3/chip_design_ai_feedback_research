@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/uart_rxsm__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:173: [REQ_RECEIVE_TIMING] sampling_enabled: Start not detected with CE_16x\n       Time: 406000 Scope: tb_UART_RXSM.check_timing",
+    "details": {
+      "stdout": "FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:173: [REQ_RECEIVE_TIMING] sampling_enabled: Start not detected with CE_16x\n       Time: 406000 Scope: tb_UART_RXSM.check_timing",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\n__FCOV__:REQ_ERROR_RECOVERY:waiting_state\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:173: [REQ_RECEIVE_TIMING] sampling_enabled: Start not detected with CE_16x\n       Time: 406000 Scope: tb_UART_RXSM.check_timing",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

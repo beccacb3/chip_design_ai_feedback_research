@@ -1,0 +1,4 @@
+Testing reset clock division [REQ_CLK_DIV_RESET]
+FAIL: [REQ_CLK_DIV_RESET] clk_25 should toggle to 1 after reset
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:64: FAIL: [REQ_CLK_DIV_RESET] clk_25 should toggle to 1 after reset
+       Time: 55000 Scope: tb_vga_controller.check

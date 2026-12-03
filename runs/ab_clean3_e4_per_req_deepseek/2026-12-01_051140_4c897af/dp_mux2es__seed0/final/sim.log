@@ -1,0 +1,26 @@
+Starting REQ_DEFAULT_EQUAL_INPUTS tests
+Time=0 sel=x in0=a5 in1=5a dout=xx
+Test 1: sel_high - Basic selection
+Time=1000 sel=z in0=a5 in1=5a dout=xx
+Test 2: sel_high_distinct_data - Different data values
+Time=2000 sel=0 in0=a5 in1=5a dout=a5
+Time=3000 sel=1 in0=a5 in1=5a dout=5a
+Time=4000 sel=x in0=ff in1=00 dout=xx
+Test 3: sel_high_same_data - Same data on both inputs
+Time=5000 sel=z in0=ff in1=00 dout=xx
+Time=6000 sel=x in0=aa in1=55 dout=xx
+Time=7000 sel=z in0=aa in1=55 dout=xx
+Test 4: Boundary values with sel=1
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+Test 5: Random values with sel=1
+PASS: [REQ_DEFAULT_EQUAL_INPUTS]
+PASS: [REQ_SEL_LOW]
+Test 6: Sanity check sel=0
+Test 7: X/Z handling
+Test 8: All bits verification with sel=1
+Test 9: Alternating patterns with sel=1
+Test 10: Output stability with sel=1
+Test 11: Different SIZE parameter check
+Total checks performed: 42
+PASS: [REQ_SEL_HIGH]
+ALL TESTS PASSED

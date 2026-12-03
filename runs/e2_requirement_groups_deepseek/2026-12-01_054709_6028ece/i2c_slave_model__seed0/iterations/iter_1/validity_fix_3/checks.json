@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:27: warning: task definition for \"i2c_start\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:41: warning: task definition for \"i2c_stop\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:128: warning: task definition for \"test_start_stop_detection\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:168: warning: task definition for \"test_reset_on_start_stop\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:195: warning: task definition for \"test_address_recognition\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:230: warning: task definition for \"test_read_data_preload\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:257: warning: task definition for \"test_slave_ack_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:285: warning: task definition for \"test_memory_address_reception\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:318: warning: task definition for \"test_gma_ack_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:336: warning: task definition for \"test_write_data_storage\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:393: warning: task definition for \"test_read_data_shift_out\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:445: warning: task definition for \"test_data_ack_state\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:488: warning: task definition for \"test_sda_output_control\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting start/stop detection [REQ_START_STOP_DETECTION]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:136: FAIL [REQ_START_STOP_DETECTION]: start_detected - sta not set\n       Time: 31000 Scope: tb_i2c_slave_model.test_start_stop_detection",
+    "details": {
+      "stdout": "Testing start/stop detection [REQ_START_STOP_DETECTION]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:136: FAIL [REQ_START_STOP_DETECTION]: start_detected - sta not set\n       Time: 31000 Scope: tb_i2c_slave_model.test_start_stop_detection",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

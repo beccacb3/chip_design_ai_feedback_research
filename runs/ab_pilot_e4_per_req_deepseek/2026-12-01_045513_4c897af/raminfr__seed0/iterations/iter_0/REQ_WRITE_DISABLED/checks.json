@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/REQ_WRITE_DISABLED/sim.out",
+      "diagnostics": "/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:42: warning: task definition for \"initialize_memory\" has an empty port declaration list!\n/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:70: warning: task definition for \"test_disabled_zero_data\" has an empty port declaration list!\n/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:106: warning: task definition for \"test_disabled_nonzero_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting write disabled with zero data...\nTesting write disabled with non-zero data...\nTesting write disabled at boundary addresses...\nVerifying all memory contents unchanged...\nFATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:195: FAIL: [REQ_WRITE_DISABLED] Testbench timeout\n       Time: 1000000 Scope: tb_REQ_WRITE_DISABLED",
+    "details": {
+      "stdout": "Testing write disabled with zero data...\nTesting write disabled with non-zero data...\nTesting write disabled at boundary addresses...\nVerifying all memory contents unchanged...\nFATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:195: FAIL: [REQ_WRITE_DISABLED] Testbench timeout\n       Time: 1000000 Scope: tb_REQ_WRITE_DISABLED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\nTesting write disabled with zero data...\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:20\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_last_read_first\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_READ_OPERATION:read_last_address\nTesting write disabled with non-zero data...\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_first_read_last\nTesting write disabled at boundary addresses...\nVerifying all memory contents unchanged...\nFATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:195: FAIL: [REQ_WRITE_DISABLED] Testbench timeout\n       Time: 1000000 Scope: tb_REQ_WRITE_DISABLED",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\nTesting write disabled with zero data...\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:20\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_last_read_first\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_READ_OPERATION:read_last_address\nTesting write disabled with non-zero data...\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_first_read_last\nTesting write disabled at boundary addresses...\nVerifying all memory contents unchanged...\nFATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:195: FAIL: [REQ_WRITE_DISABLED] Testbench timeout\n       Time: 1000000 Scope: tb_REQ_WRITE_DISABLED",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

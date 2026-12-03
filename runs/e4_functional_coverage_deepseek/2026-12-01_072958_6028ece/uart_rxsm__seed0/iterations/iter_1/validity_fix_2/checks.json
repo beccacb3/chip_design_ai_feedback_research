@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:56: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:77: warning: task definition for \"ce_pulse\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:183: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:196: warning: task definition for \"test_start_detection\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:218: warning: task definition for \"test_data_7bit\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:233: warning: task definition for \"test_data_8bit\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:248: warning: task definition for \"test_parity\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:300: warning: task definition for \"test_stop_bits\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:334: warning: task definition for \"test_error_recovery\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:362: warning: task definition for \"test_output_control\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:388: warning: task definition for \"test_receive_timing\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:414: warning: task definition for \"test_valid_outputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:189: [REQ_RESET] FAIL: Not idle after reset\n       Time: 237000 Scope: tb_UART_RXSM.test_reset",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:189: [REQ_RESET] FAIL: Not idle after reset\n       Time: 237000 Scope: tb_UART_RXSM.test_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:189: [REQ_RESET] FAIL: Not idle after reset\n       Time: 237000 Scope: tb_UART_RXSM.test_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:189: [REQ_RESET] FAIL: Not idle after reset\n       Time: 237000 Scope: tb_UART_RXSM.test_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

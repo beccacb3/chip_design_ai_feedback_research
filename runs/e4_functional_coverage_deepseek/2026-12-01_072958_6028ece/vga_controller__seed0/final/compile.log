@@ -1,0 +1,13 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:70: warning: task definition for "wait_clk_50" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:78: warning: task definition for "wait_clk_25" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:86: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:101: warning: task definition for "test_reset_clk_div" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:134: warning: task definition for "test_horizontal_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:149: warning: task definition for "test_horizontal_sync" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:198: warning: task definition for "test_vertical_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:212: warning: task definition for "test_vertical_sync" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:260: warning: task definition for "test_pixel_blanking" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:286: warning: task definition for "test_pixel_visible" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:308: warning: task definition for "test_read_addr" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:335: warning: task definition for "test_visible_region" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/vga_controller__seed0/final/testbench.sv:352: warning: task definition for "test_led_status" has an empty port declaration list!

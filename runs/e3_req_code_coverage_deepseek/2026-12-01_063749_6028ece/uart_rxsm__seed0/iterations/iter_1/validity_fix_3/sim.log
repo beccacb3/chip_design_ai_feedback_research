@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/uart_rxsm__seed0/iterations/iter_1/testbench.sv:191: [REQ_RECEIVE_TIMING] sampling_enabled: Start not detected with CE_16x
+       Time: 1026000 Scope: tb_UART_RXSM.check_timing

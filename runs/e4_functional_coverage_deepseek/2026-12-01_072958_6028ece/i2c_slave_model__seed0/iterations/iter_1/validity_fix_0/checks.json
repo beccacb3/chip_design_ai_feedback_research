@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[4].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[5].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[6].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[7].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[8].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[9].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[10].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[11].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[12].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[13].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[14].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[15].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:390: warning: ignoring out of bounds l-value array access mem[4]."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: start_detected\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:494: FAIL: Testbench timeout\n       Time: 100000000 Scope: tb_i2c_slave_model",
+    "details": {
+      "stdout": "Test: start_detected\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:494: FAIL: Testbench timeout\n       Time: 100000000 Scope: tb_i2c_slave_model",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTest: start_detected\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:494: FAIL: Testbench timeout\n       Time: 100000000 Scope: tb_i2c_slave_model",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTest: start_detected\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:494: FAIL: Testbench timeout\n       Time: 100000000 Scope: tb_i2c_slave_model",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_sub__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset behavior...\nTesting operand decomposition...\nTesting operand comparison...\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_sub__seed0/iterations/iter_1/testbench.sv:124: [REQ_SUBTRACTION] FAIL: diff_2 mismatch. Expected 80000000000000, got 40000000000000\n       Time: 816000 Scope: tb_fpu_sub.check_subtraction",
+    "details": {
+      "stdout": "Testing reset behavior...\nTesting operand decomposition...\nTesting operand comparison...\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_sub__seed0/iterations/iter_1/testbench.sv:124: [REQ_SUBTRACTION] FAIL: diff_2 mismatch. Expected 80000000000000, got 40000000000000\n       Time: 816000 Scope: tb_fpu_sub.check_subtraction",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

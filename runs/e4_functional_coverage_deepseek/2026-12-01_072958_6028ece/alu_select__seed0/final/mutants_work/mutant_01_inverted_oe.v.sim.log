@@ -1,0 +1,3 @@
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/alu_select__seed0/final/testbench.sv:100: FAIL: Test 1 - Output mismatch. Expected 00000000000000000, got 10000000000000000
+       Time: 1000 Scope: tb_alu_select.check_all
+

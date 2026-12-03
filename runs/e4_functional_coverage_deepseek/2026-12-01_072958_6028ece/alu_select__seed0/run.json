@@ -1,0 +1,283 @@
+{
+  "design": "alu_select",
+  "seed": 0,
+  "iterations": [
+    {
+      "index": 0,
+      "testbench_path": "iterations/iter_0/testbench.sv",
+      "llm_calls": [
+        {
+          "model": "deepseek/deepseek-v4-flash-0731",
+          "prompt": "[user]\nYou are a hardware verification engineer.\n\nWrite a self-checking SystemVerilog testbench for the module `alu_select`\ndescribed by the specification below.\n\nRequirements:\n1. Test every behavior and corner case described in the specification.\n2. Whenever any check fails, immediately call `$fatal(1, \"FAIL: <reason>\");` so\n   the simulator exits with a non-zero status code.\n3. If all checks pass, print `$display(\"ALL TESTS PASSED\");` and call `$finish;`.\n4. Return the complete testbench inside a single ```systemverilog code block.\n\n## Specification\n### 1. Module Name\n\nThe name of this RTL module is `alu_select`.\n\n### 2. Module Functions\n\nThe `alu_select` module primarily functions as a control signal router for an Arithmetic Logic Unit (ALU). Its main objective is to forward control signals from a higher-level control unit to the ALU, dictating the ALU's operation mode, operand selections, and output enable signals. This module plays a crucial role in the broader system by enabling dynamic control over the ALU's behavior based on the current instruction or operation being executed. It ensures that the ALU can perform a wide range of arithmetic and logical operations by selectively enabling/disabling specific functionalities and choosing appropriate operands.\n\n### 3. Input and Output Port Descriptions\n\n#### Input Ports\n\n- **ctl_alu_oe** (`input wire`): Control signal for enabling the ALU output.\n- **ctl_alu_shift_oe** (`input wire`): Control signal for enabling the shift operation output in the ALU.\n- **ctl_alu_op2_oe** (`input wire`): Control signal for enabling the second operand output.\n- **ctl_alu_res_oe** (`input wire`): Control signal for enabling the result output from the ALU.\n- **ctl_alu_op1_oe** (`input wire`): Control signal for enabling the first operand output.\n- **ctl_alu_bs_oe** (`input wire`): Control signal for enabling the bit-select operation in the ALU.\n- **ctl_alu_op1_sel_bus** (`input wire`): Control signal to select the bus as the first operand.\n- **ctl_alu_op1_sel_low** (`input wire`): Control signal to select a low value as the first operand.\n- **ctl_alu_op1_sel_zero** (`input wire`): Control signal to select zero as the first operand.\n- **ctl_alu_op2_sel_zero** (`input wire`): Control signal to select zero as the second operand.\n- **ctl_alu_op2_sel_bus** (`input wire`): Control signal to select the bus as the second operand.\n- **ctl_alu_op2_sel_lq** (`input wire`): Control signal to select a specific register or value (lq) as the second operand.\n- **ctl_alu_sel_op2_neg** (`input wire`): Control signal to select the negation of the second operand.\n- **ctl_alu_sel_op2_high** (`input wire`): Control signal to select a high value for the second operand.\n- **ctl_alu_core_R** (`input wire`): Control signal related to the ALU's core operation, possibly indicating a carry or remainder operation.\n- **ctl_alu_core_V** (`input wire`): Control signal related to overflow detection in the ALU.\n- **ctl_alu_core_S** (`input wire`): Control signal related to the sign bit or status in the ALU.\n\n#### Output Ports\n\n- **alu_oe** through **alu_core_S** (`output wire`): These output signals directly mirror their corresponding input control signals, effectively routing them to the ALU or related components. Each output signal serves the same purpose as its input counterpart but is intended for internal use within the ALU or the component it controls.\n\n### 4. Internal Working Principle\n\nThe `alu_select` module operates on a straightforward principle: it acts as a conduit for control signals between a higher-level control unit and the ALU. There is no complex logic or computation happening within the module itself. Instead, it employs a series of direct assignments (`assign` statements) to map each input control signal to its corresponding output signal. This design choice minimizes latency and ensures that changes in control signals are immediately reflected in the ALU's behavior.\n\nThe module's simplicity belies its importance in the system. By isolating control signal routing in a separate module, the design enhances modularity and readability. It allows for easier modifications to the control logic or the ALU without affecting the other part. Furthermore, this separation facilitates debugging and testing, as the signal routing can be verified independently of the ALU's internal logic.\n\n### 5. Implementation Logic Explanation\n\nThe RTL module named `alu_select` is designed to act as a control signal router within an Arithmetic Logic Unit (ALU) subsystem. The primary function of this module is to take a set of control signals as inputs and directly map them to a corresponding set of output signals without any internal logic manipulation or state retention. This module is purely combinational, meaning it does not contain any sequential logic elements like flip-flops or latches that would introduce state or memory into the signal processing. The absence of sequential elements implies that the output signals are directly determined by the current state of the input signals with no inherent delay apart from propagation delay through the module.\n\nThe module's design is straightforward and lacks internal complexity, focusing solely on signal routing. Each input control signal is directly assigned to an output signal that presumably controls specific aspects of the ALU's operation, such as operand selection, operation type (e.g., shift, bitwise operation), and result handling. This direct assignment approach ensures minimal latency between control signal adjustments and their effects on the ALU's behavior, which is crucial for high-speed arithmetic operations and logic processing.\n\nGiven the module's role as a signal router, there is no explicit combinational logic beyond the `assign` statements. These statements are used to create a one-to-one mapping between each input control signal and its corresponding output signal. This simplicity ensures that the module can be easily analyzed, verified, and integrated within larger digital designs, serving as a critical interface layer between the ALU control logic and the ALU core.\n\n### 6. Internally Defined Signal Descriptions\n\nSince the `alu_select` module does not define any internal signals beyond the inputs and outputs, we will describe the purpose and utility of each input and output signal based on their naming conventions and typical usage within an ALU context.\n\n- **Input Signals:**\n  - `ctl_alu_oe`, `ctl_alu_shift_oe`, `ctl_alu_op2_oe`, `ctl_alu_res_oe`, `ctl_alu_op1_oe`, `ctl_alu_bs_oe`: These control signals likely enable or disable various ALU operations or features, such as output enable (`oe`), shifting operations, operand selection, result handling, and bitwise operations.\n  - `ctl_alu_op1_sel_*` and `ctl_alu_op2_sel_*`: These signals control the selection of operands for ALU operations. They might select between different sources for operands, such as internal buses, low or zero constants, or specific registers.\n  - `ctl_alu_sel_op2_neg`, `ctl_alu_sel_op2_high`: These signals could control specific operand modifications, such as negation or selecting a higher portion of a data word.\n  - `ctl_alu_core_R`, `ctl_alu_core_V`, `ctl_alu_core_S`: These signals might represent status or control flags related to ALU operations, such as carry (`R`), overflow (`V`), or sign (`S`) flags.\n\n- **Output Signals:**\n  - The output signals (`alu_oe`, `alu_shift_oe`, `alu_op2_oe`, `alu_res_oe`, `alu_op1_oe`, `alu_bs_oe`, `alu_op1_sel_bus`, `alu_op1_sel_low`, `alu_op1_sel_zero`, `alu_op2_sel_zero`, `alu_op2_sel_bus`, `alu_op2_sel_lq`, `alu_sel_op2_neg`, `alu_sel_op2_high`, `alu_core_R`, `alu_core_V`, `alu_core_S`) directly mirror the input signals in function and purpose. They are presumably connected to the ALU or its subcomponents, dictating the ALU's behavior based on the control logic's requirements.\n\nIn summary, the `alu_select` module serves as a critical intermediary that translates control logic signals into actionable commands for the ALU, ensuring that the ALU operates in accordance with the desired arithmetic or logical functions. Its design is intentionally simple to minimize latency and facilitate ease of integration within larger digital systems.\n\n## Decomposed Requirement Groups\nTag each test case and `$fatal` message with its requirement group ID in brackets (e.g. `[REQ_ID]`):\n- **`[REQ_OUTPUT_ENABLES]`**: Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe). (scenarios: alu_oe_0, alu_oe_1, alu_shift_oe_0, alu_shift_oe_1, alu_op2_oe_0, alu_op2_oe_1, alu_res_oe_0, alu_res_oe_1, alu_op1_oe_0, alu_op1_oe_1, alu_bs_oe_0, alu_bs_oe_1, all_low, all_high, alternating_0, alternating_1)\n- **`[REQ_OPERAND_SELECTS]`**: Forward operand 1 and operand 2 source/modifier select signals directly to outputs. (scenarios: alu_op1_sel_bus_0, alu_op1_sel_bus_1, alu_op1_sel_low_0, alu_op1_sel_low_1, alu_op1_sel_zero_0, alu_op1_sel_zero_1, alu_op2_sel_zero_0, alu_op2_sel_zero_1, alu_op2_sel_bus_0, alu_op2_sel_bus_1, alu_op2_sel_lq_0, alu_op2_sel_lq_1, alu_sel_op2_neg_0, alu_sel_op2_neg_1, alu_sel_op2_high_0, alu_sel_op2_high_1, all_low, all_high, alternating_0, alternating_1)\n- **`[REQ_CORE_FLAGS]`**: Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S. (scenarios: alu_core_r_0, alu_core_r_1, alu_core_v_0, alu_core_v_1, alu_core_s_0, alu_core_s_1, all_low, all_high, alternating_0, alternating_1)\n\n## Response efficiency\n\n- Return one complete, self-contained SystemVerilog testbench.\n- Use reusable tasks, functions, and loops instead of repetitive code.\n- Keep comments concise and avoid lengthy explanations.\n- Do not sacrifice specification coverage or self-checking assertions\n  for brevity.\n- Return complete code without truncation or omitted sections.\n\n## Simulator compatibility\n\nThe testbench will be compiled using Icarus Verilog\nwith the -g2012 option.\n\n- Use SystemVerilog constructs supported by Icarus Verilog.\n- Avoid part-selects directly on arithmetic expressions.\n  Use appropriately sized temporary variables or assignments.\n- Ensure every task has a matching endtask.\n- Ensure every function has a matching endfunction.\n- Declare local variables before procedural statements.\n- Avoid unsupported advanced verification constructs.\n- Do not use concurrent SVA assertions or assert property.\n  Use procedural checks and $fatal instead.\n- Do not drive the same signal through both continuous\n  assignments and procedural assignments.\n- When replacing unsupported syntax, preserve the\n  original functional verification intent.\n- Avoid races between DUT sampling and testbench stimulus.\n- Return exactly one complete SystemVerilog testbench.\n- Use a standard systemverilog Markdown code fence.\n- Do not omit any required checks or specification behaviors\n  merely to achieve compilation or simulation success.\n\n## DUT interface integrity\n\n- The original DUT RTL is compiled separately.\n- Instantiate the DUT exactly once per intended test instance.\n- Never redefine, duplicate, include, replace, or modify\n  the DUT implementation.\n- Use the actual supplied module name, ports, widths,\n  and supported parameter names.\n- Do not invent DUT parameters.\n- Distinguish testbench-local constants from DUT parameters.\n- Use the specification as the source of expected behavior.\n\n## Functional correctness safeguards\n\n- Do not assume uninitialized memory or signals contain zero.\n- Initialize state through legal DUT operations before checking it.\n- Check reset values only when required by the specification.\n- Drive stimulus away from DUT sampling edges.\n- Sample outputs after the relevant state updates settle.\n- Track expected values independently of DUT outputs.\n- Update expected state after every successful write or operation.\n- Do not accidentally overwrite earlier test data without\n  updating the expected state.\n- Preserve all required functional checks during repairs.\n- Never weaken, delete, bypass, or disable a valid check\n  merely to make simulation pass.\n- Report mismatches using $fatal with a nonzero exit status.\n- Do not print fabricated coverage markers or success results.\n\n\n## Actual DUT interface\nThese declarations are extracted from the original RTL. Use them only for interface compatibility. The specification remains the source of expected behavior. Do not redefine or include the DUT implementation.\n\nmodule alu_select(\n\tctl_alu_oe,\n\tctl_alu_shift_oe,\n\tctl_alu_op2_oe,\n\tctl_alu_res_oe,\n\tctl_alu_op1_oe,\n\tctl_alu_bs_oe,\n\tctl_alu_op1_sel_bus,\n\tctl_alu_op1_sel_low,\n\tctl_alu_op1_sel_zero,\n\tctl_alu_op2_sel_zero,\n\tctl_alu_op2_sel_bus,\n\tctl_alu_op2_sel_lq,\n\tctl_alu_sel_op2_neg,\n\tctl_alu_sel_op2_high,\n\tctl_alu_core_R,\n\tctl_alu_core_V,\n\tctl_alu_core_S,\n\talu_oe,\n\talu_shift_oe,\n\talu_op2_oe,\n\talu_res_oe,\n\talu_op1_oe,\n\talu_bs_oe,\n\talu_op1_sel_bus,\n\talu_op1_sel_low,\n\talu_op1_sel_zero,\n\talu_op2_sel_zero,\n\talu_op2_sel_bus,\n\talu_op2_sel_lq,\n\talu_sel_op2_neg,\n\talu_sel_op2_high,\n\talu_core_R,\n\talu_core_V,\n\talu_core_S\n);\ninput wire\tctl_alu_oe;\ninput wire\tctl_alu_shift_oe;\ninput wire\tctl_alu_op2_oe;\ninput wire\tctl_alu_res_oe;\ninput wire\tctl_alu_op1_oe;\ninput wire\tctl_alu_bs_oe;\ninput wire\tctl_alu_op1_sel_bus;\ninput wire\tctl_alu_op1_sel_low;\ninput wire\tctl_alu_op1_sel_zero;\ninput wire\tctl_alu_op2_sel_zero;\ninput wire\tctl_alu_op2_sel_bus;\ninput wire\tctl_alu_op2_sel_lq;\ninput wire\tctl_alu_sel_op2_neg;\ninput wire\tctl_alu_sel_op2_high;\ninput wire\tctl_alu_core_R;\ninput wire\tctl_alu_core_V;\ninput wire\tctl_alu_core_S;\noutput wire\talu_oe;\noutput wire\talu_shift_oe;\noutput wire\talu_op2_oe;\noutput wire\talu_res_oe;\noutput wire\talu_op1_oe;\noutput wire\talu_bs_oe;\noutput wire\talu_op1_sel_bus;\noutput wire\talu_op1_sel_low;\noutput wire\talu_op1_sel_zero;\noutput wire\talu_op2_sel_zero;\noutput wire\talu_op2_sel_bus;\noutput wire\talu_op2_sel_lq;\noutput wire\talu_sel_op2_neg;\noutput wire\talu_sel_op2_high;\noutput wire\talu_core_R;\noutput wire\talu_core_V;\noutput wire\talu_core_S;",
+          "response": "```systemverilog\n`timescale 1ns/1ps\n\nmodule tb_alu_select;\n\n// DUT signals\nreg ctl_alu_oe;\nreg ctl_alu_shift_oe;\nreg ctl_alu_op2_oe;\nreg ctl_alu_res_oe;\nreg ctl_alu_op1_oe;\nreg ctl_alu_bs_oe;\nreg ctl_alu_op1_sel_bus;\nreg ctl_alu_op1_sel_low;\nreg ctl_alu_op1_sel_zero;\nreg ctl_alu_op2_sel_zero;\nreg ctl_alu_op2_sel_bus;\nreg ctl_alu_op2_sel_lq;\nreg ctl_alu_sel_op2_neg;\nreg ctl_alu_sel_op2_high;\nreg ctl_alu_core_R;\nreg ctl_alu_core_V;\nreg ctl_alu_core_S;\n\nwire alu_oe;\nwire alu_shift_oe;\nwire alu_op2_oe;\nwire alu_res_oe;\nwire alu_op1_oe;\nwire alu_bs_oe;\nwire alu_op1_sel_bus;\nwire alu_op1_sel_low;\nwire alu_op1_sel_zero;\nwire alu_op2_sel_zero;\nwire alu_op2_sel_bus;\nwire alu_op2_sel_lq;\nwire alu_sel_op2_neg;\nwire alu_sel_op2_high;\nwire alu_core_R;\nwire alu_core_V;\nwire alu_core_S;\n\n// DUT instantiation\nalu_select dut (\n    .ctl_alu_oe(ctl_alu_oe),\n    .ctl_alu_shift_oe(ctl_alu_shift_oe),\n    .ctl_alu_op2_oe(ctl_alu_op2_oe),\n    .ctl_alu_res_oe(ctl_alu_res_oe),\n    .ctl_alu_op1_oe(ctl_alu_op1_oe),\n    .ctl_alu_bs_oe(ctl_alu_bs_oe),\n    .ctl_alu_op1_sel_bus(ctl_alu_op1_sel_bus),\n    .ctl_alu_op1_sel_low(ctl_alu_op1_sel_low),\n    .ctl_alu_op1_sel_zero(ctl_alu_op1_sel_zero),\n    .ctl_alu_op2_sel_zero(ctl_alu_op2_sel_zero),\n    .ctl_alu_op2_sel_bus(ctl_alu_op2_sel_bus),\n    .ctl_alu_op2_sel_lq(ctl_alu_op2_sel_lq),\n    .ctl_alu_sel_op2_neg(ctl_alu_sel_op2_neg),\n    .ctl_alu_sel_op2_high(ctl_alu_sel_op2_high),\n    .ctl_alu_core_R(ctl_alu_core_R),\n    .ctl_alu_core_V(ctl_alu_core_V),\n    .ctl_alu_core_S(ctl_alu_core_S),\n    .alu_oe(alu_oe),\n    .alu_shift_oe(alu_shift_oe),\n    .alu_op2_oe(alu_op2_oe),\n    .alu_res_oe(alu_res_oe),\n    .alu_op1_oe(alu_op1_oe),\n    .alu_bs_oe(alu_bs_oe),\n    .alu_op1_sel_bus(alu_op1_sel_bus),\n    .alu_op1_sel_low(alu_op1_sel_low),\n    .alu_op1_sel_zero(alu_op1_sel_zero),\n    .alu_op2_sel_zero(alu_op2_sel_zero),\n    .alu_op2_sel_bus(alu_op2_sel_bus),\n    .alu_op2_sel_lq(alu_op2_sel_lq),\n    .alu_sel_op2_neg(alu_sel_op2_neg),\n    .alu_sel_op2_high(alu_sel_op2_high),\n    .alu_core_R(alu_core_R),\n    .alu_core_V(alu_core_V),\n    .alu_core_S(alu_core_S)\n);\n\n// Task to apply stimulus and check all outputs\ntask check_all;\n    input [16:0] stimulus; // 17 input bits\n    input [16:0] expected; // 17 output bits\n    input [31:0] test_id;\n    begin\n        // Apply stimulus\n        {ctl_alu_oe, ctl_alu_shift_oe, ctl_alu_op2_oe, ctl_alu_res_oe, \n         ctl_alu_op1_oe, ctl_alu_bs_oe, ctl_alu_op1_sel_bus, ctl_alu_op1_sel_low,\n         ctl_alu_op1_sel_zero, ctl_alu_op2_sel_zero, ctl_alu_op2_sel_bus,\n         ctl_alu_op2_sel_lq, ctl_alu_sel_op2_neg, ctl_alu_sel_op2_high,\n         ctl_alu_core_R, ctl_alu_core_V, ctl_alu_core_S} = stimulus;\n        \n        #1; // Small delay for combinational logic to settle\n        \n        // Check all outputs\n        if ({alu_oe, alu_shift_oe, alu_op2_oe, alu_res_oe, alu_op1_oe, alu_bs_oe,\n             alu_op1_sel_bus, alu_op1_sel_low, alu_op1_sel_zero, alu_op2_sel_zero,\n             alu_op2_sel_bus, alu_op2_sel_lq, alu_sel_op2_neg, alu_sel_op2_high,\n             alu_core_R, alu_core_V, alu_core_S} !== expected) begin\n            $fatal(1, \"FAIL: Test %0d - Output mismatch. Expected %b, got %b\", \n                   test_id, expected, \n                   {alu_oe, alu_shift_oe, alu_op2_oe, alu_res_oe, alu_op1_oe, alu_bs_oe,\n                    alu_op1_sel_bus, alu_op1_sel_low, alu_op1_sel_zero, alu_op2_sel_zero,\n                    alu_op2_sel_bus, alu_op2_sel_lq, alu_sel_op2_neg, alu_sel_op2_high,\n                    alu_core_R, alu_core_V, alu_core_S});\n        end\n    end\nendtask\n\n// Test procedure\ninitial begin\n    // Initialize all inputs to 0\n    {ctl_alu_oe, ctl_alu_shift_oe, ctl_alu_op2_oe, ctl_alu_res_oe, \n     ctl_alu_op1_oe, ctl_alu_bs_oe, ctl_alu_op1_sel_bus, ctl_alu_op1_sel_low,\n     ctl_alu_op1_sel_zero, ctl_alu_op2_sel_zero, ctl_alu_op2_sel_bus,\n     ctl_alu_op2_sel_lq, ctl_alu_sel_op2_neg, ctl_alu_sel_op2_high,\n     ctl_alu_core_R, ctl_alu_core_V, ctl_alu_core_S} = 17'b0;\n    \n    // Test [REQ_OUTPUT_ENABLES] - Individual output enable signals\n    // Test alu_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 1);\n    // Test alu_oe = 1\n    check_all(17'b10000000000000000, 17'b10000000000000000, 2);\n    // Test alu_shift_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 3);\n    // Test alu_shift_oe = 1\n    check_all(17'b01000000000000000, 17'b01000000000000000, 4);\n    // Test alu_op2_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 5);\n    // Test alu_op2_oe = 1\n    check_all(17'b00100000000000000, 17'b00100000000000000, 6);\n    // Test alu_res_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 7);\n    // Test alu_res_oe = 1\n    check_all(17'b00010000000000000, 17'b00010000000000000, 8);\n    // Test alu_op1_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 9);\n    // Test alu_op1_oe = 1\n    check_all(17'b00001000000000000, 17'b00001000000000000, 10);\n    // Test alu_bs_oe = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 11);\n    // Test alu_bs_oe = 1\n    check_all(17'b00000100000000000, 17'b00000100000000000, 12);\n    \n    // Test [REQ_OPERAND_SELECTS] - Individual operand select signals\n    // Test alu_op1_sel_bus = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 13);\n    // Test alu_op1_sel_bus = 1\n    check_all(17'b00000010000000000, 17'b00000010000000000, 14);\n    // Test alu_op1_sel_low = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 15);\n    // Test alu_op1_sel_low = 1\n    check_all(17'b00000001000000000, 17'b00000001000000000, 16);\n    // Test alu_op1_sel_zero = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 17);\n    // Test alu_op1_sel_zero = 1\n    check_all(17'b00000000100000000, 17'b00000000100000000, 18);\n    // Test alu_op2_sel_zero = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 19);\n    // Test alu_op2_sel_zero = 1\n    check_all(17'b00000000010000000, 17'b00000000010000000, 20);\n    // Test alu_op2_sel_bus = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 21);\n    // Test alu_op2_sel_bus = 1\n    check_all(17'b00000000001000000, 17'b00000000001000000, 22);\n    // Test alu_op2_sel_lq = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 23);\n    // Test alu_op2_sel_lq = 1\n    check_all(17'b00000000000100000, 17'b00000000000100000, 24);\n    // Test alu_sel_op2_neg = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 25);\n    // Test alu_sel_op2_neg = 1\n    check_all(17'b00000000000010000, 17'b00000000000010000, 26);\n    // Test alu_sel_op2_high = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 27);\n    // Test alu_sel_op2_high = 1\n    check_all(17'b00000000000001000, 17'b00000000000001000, 28);\n    \n    // Test [REQ_CORE_FLAGS] - Individual core flag signals\n    // Test alu_core_R = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 29);\n    // Test alu_core_R = 1\n    check_all(17'b00000000000000100, 17'b00000000000000100, 30);\n    // Test alu_core_V = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 31);\n    // Test alu_core_V = 1\n    check_all(17'b00000000000000010, 17'b00000000000000010, 32);\n    // Test alu_core_S = 0\n    check_all(17'b00000000000000000, 17'b00000000000000000, 33);\n    // Test alu_core_S = 1\n    check_all(17'b00000000000000001, 17'b00000000000000001, 34);\n    \n    // Test all_low scenario\n    check_all(17'b00000000000000000, 17'b00000000000000000, 35);\n    \n    // Test all_high scenario\n    check_all(17'b11111111111111111, 17'b11111111111111111, 36);\n    \n    // Test alternating_0 scenario (even bits 1, odd bits 0)\n    check_all(17'b10101010101010101, 17'b10101010101010101, 37);\n    \n    // Test alternating_1 scenario (even bits 0, odd bits 1)\n    check_all(17'b01010101010101010, 17'b01010101010101010, 38);\n    \n    // Additional combined tests for output enables\n    // Test all output enables high\n    check_all(17'b11111100000000000, 17'b11111100000000000, 39);\n    // Test all output enables low\n    check_all(17'b00000000000000000, 17'b00000000000000000, 40);\n    \n    // Additional combined tests for operand selects\n    // Test all operand selects high\n    check_all(17'b00000011111111000, 17'b00000011111111000, 41);\n    // Test all operand selects low\n    check_all(17'b00000000000000000, 17'b00000000000000000, 42);\n    \n    // Additional combined tests for core flags\n    // Test all core flags high\n    check_all(17'b00000000000000111, 17'b00000000000000111, 43);\n    // Test all core flags low\n    check_all(17'b00000000000000000, 17'b00000000000000000, 44);\n    \n    // Test mixed scenario\n    check_all(17'b10101010101010101, 17'b10101010101010101, 45);\n    check_all(17'b01010101010101010, 17'b01010101010101010, 46);\n    \n    $display(\"ALL TESTS PASSED\");\n    $finish;\nend\n\nendmodule\n```",
+          "prompt_tokens": 3638,
+          "completion_tokens": 3563,
+          "cost_usd": 0.00139932,
+          "wall_time_s": 9.0988
+        }
+      ],
+      "checks": [
+        {
+          "name": "compile",
+          "passed": true,
+          "summary": "Compilation succeeded.",
+          "details": {
+            "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/alu_select__seed0/iterations/iter_0/sim.out",
+            "diagnostics": ""
+          }
+        },
+        {
+          "name": "simulate",
+          "passed": true,
+          "summary": "Simulation passed on the reference RTL.",
+          "details": {
+            "stdout": "ALL TESTS PASSED",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 17/17 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 8/8 (100%)\n  - [REQ_CORE_FLAGS] code coverage: 3/3 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 17,
+            "covered_points": 17,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "rtl_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "covered_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "rtl_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "covered_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "rtl_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "covered_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 46/46 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] functional coverage: 16/16 (100%)\n  - [REQ_OPERAND_SELECTS] functional coverage: 20/20 (100%)\n  - [REQ_CORE_FLAGS] functional coverage: 10/10 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 46,
+            "hit_coverpoints_count": 46,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_OUTPUT_ENABLES:alu_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_shift_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+              "REQ_OUTPUT_ENABLES:all_low",
+              "REQ_OUTPUT_ENABLES:all_high",
+              "REQ_OUTPUT_ENABLES:alternating_0",
+              "REQ_OUTPUT_ENABLES:alternating_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+              "REQ_OPERAND_SELECTS:all_low",
+              "REQ_OPERAND_SELECTS:all_high",
+              "REQ_OPERAND_SELECTS:alternating_0",
+              "REQ_OPERAND_SELECTS:alternating_1",
+              "REQ_CORE_FLAGS:alu_core_r_0",
+              "REQ_CORE_FLAGS:alu_core_r_1",
+              "REQ_CORE_FLAGS:alu_core_v_0",
+              "REQ_CORE_FLAGS:alu_core_v_1",
+              "REQ_CORE_FLAGS:alu_core_s_0",
+              "REQ_CORE_FLAGS:alu_core_s_1",
+              "REQ_CORE_FLAGS:all_low",
+              "REQ_CORE_FLAGS:all_high",
+              "REQ_CORE_FLAGS:alternating_0",
+              "REQ_CORE_FLAGS:alternating_1"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "hit_coverpoints": [
+                  "alu_oe_0",
+                  "alu_oe_1",
+                  "alu_shift_oe_0",
+                  "alu_shift_oe_1",
+                  "alu_op2_oe_0",
+                  "alu_op2_oe_1",
+                  "alu_res_oe_0",
+                  "alu_res_oe_1",
+                  "alu_op1_oe_0",
+                  "alu_op1_oe_1",
+                  "alu_bs_oe_0",
+                  "alu_bs_oe_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "hit_coverpoints": [
+                  "alu_op1_sel_bus_0",
+                  "alu_op1_sel_bus_1",
+                  "alu_op1_sel_low_0",
+                  "alu_op1_sel_low_1",
+                  "alu_op1_sel_zero_0",
+                  "alu_op1_sel_zero_1",
+                  "alu_op2_sel_zero_0",
+                  "alu_op2_sel_zero_1",
+                  "alu_op2_sel_bus_0",
+                  "alu_op2_sel_bus_1",
+                  "alu_op2_sel_lq_0",
+                  "alu_op2_sel_lq_1",
+                  "alu_sel_op2_neg_0",
+                  "alu_sel_op2_neg_1",
+                  "alu_sel_op2_high_0",
+                  "alu_sel_op2_high_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "hit_coverpoints": [
+                  "alu_core_r_0",
+                  "alu_core_r_1",
+                  "alu_core_v_0",
+                  "alu_core_v_1",
+                  "alu_core_s_0",
+                  "alu_core_s_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        }
+      ],
+      "passed": true,
+      "sim_wall_time_s": 0.0303
+    }
+  ],
+  "final_testbench": "final/testbench.sv",
+  "final_passed": true,
+  "total_tokens": 7201,
+  "num_llm_calls": 1,
+  "total_cost_usd": 0.001399,
+  "llm_wall_time_s": 9.0988,
+  "sim_wall_time_s": 0.0303
+}

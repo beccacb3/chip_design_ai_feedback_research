@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[4].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[5].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[6].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[7].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[8].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[9].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[10].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[11].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[12].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[13].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[14].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:45: warning: returning 'bx for out of bounds array access mem[15].\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:422: warning: ignoring out of bounds l-value array access mem[4]."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: start_detected\nDEBUG i2c_slave; start condition detected at                12000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at                17000\nTest: low_clock_data_zero\nTest: low_clock_data_one\nTest: start_reset\nDEBUG i2c_slave; start condition detected at                24000\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:180: FAIL: [REQ_RESET_ON_START_STOP] start_reset bit_cnt - expected bit_cnt 0, got 7\n       Time: 27000 Scope: tb_i2c_slave_model.check_bit_cnt",
+    "details": {
+      "stdout": "Test: start_detected\nDEBUG i2c_slave; start condition detected at                12000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at                17000\nTest: low_clock_data_zero\nTest: low_clock_data_one\nTest: start_reset\nDEBUG i2c_slave; start condition detected at                24000\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:180: FAIL: [REQ_RESET_ON_START_STOP] start_reset bit_cnt - expected bit_cnt 0, got 7\n       Time: 27000 Scope: tb_i2c_slave_model.check_bit_cnt",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTest: start_detected\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                12000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\nTest: stop_detected\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                17000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nTest: low_clock_data_zero\n__COV__:i2c_slave_model.v:53\nTest: low_clock_data_one\n__COV__:i2c_slave_model.v:65\nTest: start_reset\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\nDEBUG i2c_slave; start condition detected at                24000\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:180: FAIL: [REQ_RESET_ON_START_STOP] start_reset bit_cnt - expected bit_cnt 0, got 7\n       Time: 27000 Scope: tb_i2c_slave_model.check_bit_cnt",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTest: start_detected\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                12000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\nTest: stop_detected\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                17000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nTest: low_clock_data_zero\n__COV__:i2c_slave_model.v:53\nTest: low_clock_data_one\n__COV__:i2c_slave_model.v:65\nTest: start_reset\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\nDEBUG i2c_slave; start condition detected at                24000\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:180: FAIL: [REQ_RESET_ON_START_STOP] start_reset bit_cnt - expected bit_cnt 0, got 7\n       Time: 27000 Scope: tb_i2c_slave_model.check_bit_cnt",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

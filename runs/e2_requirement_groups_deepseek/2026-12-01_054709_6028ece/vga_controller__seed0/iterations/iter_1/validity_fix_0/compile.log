@@ -1,0 +1,9 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:87: warning: task definition for "check_reset" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:120: warning: task definition for "check_clock_division" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:147: warning: task definition for "check_horizontal_sync" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:192: warning: task definition for "check_vertical_sync" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:239: warning: task definition for "check_pixel_blanking" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:266: warning: task definition for "check_pixel_visible" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:290: warning: task definition for "check_read_addr" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:321: warning: task definition for "check_visible_region" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/vga_controller__seed0/iterations/iter_1/testbench.sv:341: warning: task definition for "check_led_status" has an empty port declaration list!

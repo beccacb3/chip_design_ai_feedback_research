@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:481: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:481: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:482: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:482: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:483: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:483: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:481: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:481: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:482: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:482: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:483: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_0/testbench.sv:483: error: malformed statement"
+    }
+  }
+]

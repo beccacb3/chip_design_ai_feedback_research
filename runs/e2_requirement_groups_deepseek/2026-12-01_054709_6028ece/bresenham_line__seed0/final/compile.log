@@ -1,0 +1,13 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:52: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:87: warning: task definition for "read_next_pixel" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:99: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:97: warning: task definition for "wait_for_idle" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:114: warning: task definition for "check_reset_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:126: warning: task definition for "check_wait_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:142: warning: task definition for "check_line_prep" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:170: warning: task definition for "check_line_state_init" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:220: warning: task definition for "check_raster_validity" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:254: warning: task definition for "check_pos_slope_raster" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:296: warning: task definition for "check_neg_slope_raster" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:338: warning: task definition for "check_line_complete" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/bresenham_line__seed0/final/testbench.sv:394: warning: task definition for "check_reversed_coords" has an empty port declaration list!

@@ -1,0 +1,65 @@
+{
+  "available": true,
+  "total_coverpoints": 12,
+  "hit_coverpoints_count": 5,
+  "functional_coverage_score": 0.4167,
+  "hit_coverpoints": [
+    "REQ_SEL_HIGH:sel_high",
+    "REQ_SEL_HIGH:sel_high_same_data",
+    "REQ_DEFAULT_EQUAL_INPUTS:default_sel_equal_inputs",
+    "REQ_DEFAULT_EQUAL_INPUTS:default_sel_x_equal_inputs",
+    "REQ_DEFAULT_EQUAL_INPUTS:default_sel_z_equal_inputs"
+  ],
+  "missed_coverpoints": [
+    "REQ_SEL_HIGH:sel_high_distinct_data",
+    "REQ_SEL_LOW:sel_low",
+    "REQ_SEL_LOW:sel_low_distinct_data",
+    "REQ_SEL_LOW:sel_low_same_data",
+    "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_unequal_inputs",
+    "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_x_unequal_inputs",
+    "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_z_unequal_inputs"
+  ],
+  "per_requirement_group": {
+    "REQ_SEL_HIGH": {
+      "description": "When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.",
+      "hit_coverpoints": [
+        "sel_high",
+        "sel_high_same_data"
+      ],
+      "missed_coverpoints": [
+        "sel_high_distinct_data"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_SEL_LOW": {
+      "description": "When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "sel_low",
+        "sel_low_distinct_data",
+        "sel_low_same_data"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_DEFAULT_EQUAL_INPUTS": {
+      "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.",
+      "hit_coverpoints": [
+        "default_sel_equal_inputs",
+        "default_sel_x_equal_inputs",
+        "default_sel_z_equal_inputs"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DEFAULT_UNEQUAL_INPUTS": {
+      "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "default_sel_unequal_inputs",
+        "default_sel_x_unequal_inputs",
+        "default_sel_z_unequal_inputs"
+      ],
+      "functional_coverage_score": 0.0
+    }
+  }
+}
