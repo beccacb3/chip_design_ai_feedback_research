@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fifo4__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fifo4__seed0/iterations/iter_2/testbench.sv:37: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fifo4__seed0/iterations/iter_2/testbench.sv:49: warning: task definition for \"apply_clear\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFAIL: Read data mismatch - expected a5, got xx\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fifo4__seed0/iterations/iter_2/testbench.sv:126: FAIL: Read data mismatch\n       Time: 70000 Scope: tb_fifo4.$unm_blk_5",
+    "details": {
+      "stdout": "FAIL: Read data mismatch - expected a5, got xx\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fifo4__seed0/iterations/iter_2/testbench.sv:126: FAIL: Read data mismatch\n       Time: 70000 Scope: tb_fifo4.$unm_blk_5",
+      "stderr": ""
+    }
+  }
+]

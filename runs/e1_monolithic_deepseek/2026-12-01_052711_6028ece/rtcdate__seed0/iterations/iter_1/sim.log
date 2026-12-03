@@ -1,0 +1,2 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:106: FAIL: Date write/read mismatch. Expected 1/1/2000, Got 1/1/1792
+       Time: 75000 Scope: tb_rtcdate.set_date

@@ -1,0 +1,352 @@
+`timescale 1ns/1ps
+
+module tb_mt48lc8m16a2;
+
+    // Parameters
+    parameter addr_bits = 12;
+    parameter data_bits = 16;
+    parameter col_bits  = 9;
+    parameter mem_sizes = 2097151;
+    
+    // DUT signals
+    wire [data_bits-1:0] Dq;
+    reg  [addr_bits-1:0] Addr;
+    reg  [1:0] Ba;
+    reg  Clk;
+    reg  Cke;
+    reg  Cs_n;
+    reg  Ras_n;
+    reg  Cas_n;
+    reg  We_n;
+    reg  [1:0] Dqm;
+    
+    // Testbench control
+    integer test_count = 0;
+    integer error_count = 0;
+    
+    // Expected memory model
+    reg [data_bits-1:0] mem [0:3][0:mem_sizes];
+    reg [addr_bits-1:0] active_row [0:3];
+    reg [3:0] bank_active;
+    reg [3:0] bank_precharged;
+    reg [addr_bits-1:0] mode_reg;
+    
+    // Clock generation
+    initial Clk = 0;
+    always #5 Clk = ~Clk;
+    
+    // DUT instantiation
+    mt48lc8m16a2 dut (
+        .Dq(Dq),
+        .Addr(Addr),
+        .Ba(Ba),
+        .Clk(Clk),
+        .Cke(Cke),
+        .Cs_n(Cs_n),
+        .Ras_n(Ras_n),
+        .Cas_n(Cas_n),
+        .We_n(We_n),
+        .Dqm(Dqm)
+    );
+    
+    // Task to issue commands
+    task issue_command;
+        input [3:0] cmd;
+        input [addr_bits-1:0] addr;
+        input [1:0] bank;
+        input [1:0] dqm;
+        begin
+            @(negedge Clk);
+            Cs_n = cmd[3];
+            Ras_n = cmd[2];
+            Cas_n = cmd[1];
+            We_n = cmd[0];
+            Addr = addr;
+            Ba = bank;
+            Dqm = dqm;
+            @(posedge Clk);
+            #1;
+        end
+    endtask
+    
+    // Command definitions
+    localparam CMD_LOAD_MODE = 4'b0000;
+    localparam CMD_ACTIVE    = 4'b0011;
+    localparam CMD_READ      = 4'b0101;
+    localparam CMD_WRITE     = 4'b0100;
+    localparam CMD_PRECHARGE = 4'b0010;
+    localparam CMD_REFRESH   = 4'b0001;
+    localparam CMD_NOP       = 4'b0111;
+    
+    // Initialize testbench
+    initial begin
+        // Initialize signals
+        Cke = 1;
+        Cs_n = 1;
+        Ras_n = 1;
+        Cas_n = 1;
+        We_n = 1;
+        Addr = 0;
+        Ba = 0;
+        Dqm = 2'b00;
+        
+        // Initialize expected memory
+        for (int b = 0; b < 4; b++) begin
+            bank_active[b] = 0;
+            bank_precharged[b] = 1;
+            active_row[b] = 0;
+            for (int i = 0; i < mem_sizes; i++) begin
+                mem[b][i] = 0;
+            end
+        end
+        
+        // Wait for reset
+        #20;
+        
+        // Test 1: Load Mode Register
+        $display("Test 1: Load Mode Register");
+        issue_command(CMD_LOAD_MODE, 12'h020, 2'b00, 2'b00);
+        mode_reg = 12'h020;
+        test_count++;
+        
+        // Test 2: Activate bank 0
+        $display("Test 2: Activate bank 0");
+        issue_command(CMD_ACTIVE, 12'h000, 2'b00, 2'b00);
+        bank_active[0] = 1;
+        bank_precharged[0] = 0;
+        active_row[0] = 12'h000;
+        test_count++;
+        
+        // Test 3: Write data to bank 0
+        $display("Test 3: Write data to bank 0");
+        issue_command(CMD_WRITE, 12'h000, 2'b00, 2'b00);
+        @(negedge Clk);
+        Dq = 16'hA5A5;
+        @(posedge Clk);
+        #1;
+        mem[0][0] = 16'hA5A5;
+        Dq = 16'hZ;
+        test_count++;
+        
+        // Test 4: Read data from bank 0
+        $display("Test 4: Read data from bank 0");
+        issue_command(CMD_READ, 12'h000, 2'b00, 2'b00);
+        #20; // Wait for CAS latency
+        if (Dq !== 16'hA5A5) begin
+            $fatal(1, "FAIL: Read data mismatch. Expected 0xA5A5, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 5: Write with DQM masking
+        $display("Test 5: Write with DQM masking");
+        issue_command(CMD_WRITE, 12'h001, 2'b00, 2'b01);
+        @(negedge Clk);
+        Dq = 16'hFFFF;
+        @(posedge Clk);
+        #1;
+        mem[0][1] = 16'h00FF; // Only lower byte written
+        Dq = 16'hZ;
+        test_count++;
+        
+        // Test 6: Read with DQM masking
+        $display("Test 6: Read with DQM masking");
+        issue_command(CMD_READ, 12'h001, 2'b00, 2'b01);
+        #20;
+        if (Dq !== 16'h00FF) begin
+            $fatal(1, "FAIL: DQM read mismatch. Expected 0x00FF, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 7: Precharge bank 0
+        $display("Test 7: Precharge bank 0");
+        issue_command(CMD_PRECHARGE, 12'h400, 2'b00, 2'b00);
+        bank_active[0] = 0;
+        bank_precharged[0] = 1;
+        test_count++;
+        
+        // Test 8: Auto refresh
+        $display("Test 8: Auto refresh");
+        issue_command(CMD_REFRESH, 12'h000, 2'b00, 2'b00);
+        test_count++;
+        
+        // Test 9: Multiple banks operation
+        $display("Test 9: Multiple banks operation");
+        // Activate bank 1
+        issue_command(CMD_ACTIVE, 12'h100, 2'b01, 2'b00);
+        bank_active[1] = 1;
+        bank_precharged[1] = 0;
+        active_row[1] = 12'h100;
+        
+        // Write to bank 1
+        issue_command(CMD_WRITE, 12'h000, 2'b01, 2'b00);
+        @(negedge Clk);
+        Dq = 16'h1234;
+        @(posedge Clk);
+        #1;
+        mem[1][0] = 16'h1234;
+        Dq = 16'hZ;
+        
+        // Read from bank 1
+        issue_command(CMD_READ, 12'h000, 2'b01, 2'b00);
+        #20;
+        if (Dq !== 16'h1234) begin
+            $fatal(1, "FAIL: Bank 1 read mismatch. Expected 0x1234, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 10: Burst read (assuming burst length 1 from mode register)
+        $display("Test 10: Burst read");
+        issue_command(CMD_READ, 12'h000, 2'b00, 2'b00);
+        #20;
+        if (Dq !== 16'hA5A5) begin
+            $fatal(1, "FAIL: Burst read mismatch. Expected 0xA5A5, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 11: CKE low (clock suspend)
+        $display("Test 11: CKE low");
+        Cke = 0;
+        #20;
+        Cke = 1;
+        test_count++;
+        
+        // Test 12: Precharge all banks
+        $display("Test 12: Precharge all banks");
+        issue_command(CMD_PRECHARGE, 12'h400, 2'b00, 2'b00);
+        bank_active[0] = 0;
+        bank_precharged[0] = 1;
+        bank_active[1] = 0;
+        bank_precharged[1] = 1;
+        test_count++;
+        
+        // Test 13: Write to all banks
+        $display("Test 13: Write to all banks");
+        for (int b = 0; b < 4; b++) begin
+            issue_command(CMD_ACTIVE, 12'h200, b, 2'b00);
+            bank_active[b] = 1;
+            bank_precharged[b] = 0;
+            active_row[b] = 12'h200;
+            
+            issue_command(CMD_WRITE, 12'h002, b, 2'b00);
+            @(negedge Clk);
+            Dq = 16'hDEAD;
+            @(posedge Clk);
+            #1;
+            mem[b][2] = 16'hDEAD;
+            Dq = 16'hZ;
+        end
+        test_count++;
+        
+        // Test 14: Read from all banks
+        $display("Test 14: Read from all banks");
+        for (int b = 0; b < 4; b++) begin
+            issue_command(CMD_READ, 12'h002, b, 2'b00);
+            #20;
+            if (Dq !== 16'hDEAD) begin
+                $fatal(1, "FAIL: Bank %0d read mismatch. Expected 0xDEAD, got 0x%h", b, Dq);
+            end
+        end
+        test_count++;
+        
+        // Test 15: Edge cases - address boundaries
+        $display("Test 15: Address boundaries");
+        // Write to last address
+        issue_command(CMD_ACTIVE, 12'hFFF, 2'b00, 2'b00);
+        bank_active[0] = 1;
+        bank_precharged[0] = 0;
+        active_row[0] = 12'hFFF;
+        
+        issue_command(CMD_WRITE, 12'h1FF, 2'b00, 2'b00);
+        @(negedge Clk);
+        Dq = 16'hBEEF;
+        @(posedge Clk);
+        #1;
+        mem[0][12'hFFF * 512 + 12'h1FF] = 16'hBEEF;
+        Dq = 16'hZ;
+        
+        // Read from last address
+        issue_command(CMD_READ, 12'h1FF, 2'b00, 2'b00);
+        #20;
+        if (Dq !== 16'hBEEF) begin
+            $fatal(1, "FAIL: Boundary read mismatch. Expected 0xBEEF, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 16: Data integrity after multiple operations
+        $display("Test 16: Data integrity");
+        // Verify all written data
+        if (mem[0][0] !== 16'hA5A5) begin
+            $fatal(1, "FAIL: Data integrity check 1");
+        end
+        if (mem[0][1] !== 16'h00FF) begin
+            $fatal(1, "FAIL: Data integrity check 2");
+        end
+        if (mem[1][0] !== 16'h1234) begin
+            $fatal(1, "FAIL: Data integrity check 3");
+        end
+        test_count++;
+        
+        // Test 17: NOP operation
+        $display("Test 17: NOP operation");
+        issue_command(CMD_NOP, 12'h000, 2'b00, 2'b00);
+        test_count++;
+        
+        // Test 18: Invalid command (should not crash)
+        $display("Test 18: Invalid command");
+        issue_command(4'b0110, 12'h000, 2'b00, 2'b00);
+        test_count++;
+        
+        // Test 19: Back-to-back operations
+        $display("Test 19: Back-to-back operations");
+        issue_command(CMD_ACTIVE, 12'h300, 2'b10, 2'b00);
+        bank_active[2] = 1;
+        bank_precharged[2] = 0;
+        active_row[2] = 12'h300;
+        
+        issue_command(CMD_WRITE, 12'h003, 2'b10, 2'b00);
+        @(negedge Clk);
+        Dq = 16'hCAFE;
+        @(posedge Clk);
+        #1;
+        mem[2][3] = 16'hCAFE;
+        Dq = 16'hZ;
+        
+        issue_command(CMD_READ, 12'h003, 2'b10, 2'b00);
+        #20;
+        if (Dq !== 16'hCAFE) begin
+            $fatal(1, "FAIL: Back-to-back read mismatch. Expected 0xCAFE, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Test 20: DQM both bits masked
+        $display("Test 20: DQM both bits masked");
+        issue_command(CMD_WRITE, 12'h004, 2'b10, 2'b11);
+        @(negedge Clk);
+        Dq = 16'hFFFF;
+        @(posedge Clk);
+        #1;
+        mem[2][4] = 16'h0000; // Both bytes masked
+        Dq = 16'hZ;
+        
+        issue_command(CMD_READ, 12'h004, 2'b10, 2'b00);
+        #20;
+        if (Dq !== 16'h0000) begin
+            $fatal(1, "FAIL: DQM both bits read mismatch. Expected 0x0000, got 0x%h", Dq);
+        end
+        test_count++;
+        
+        // Summary
+        $display("ALL TESTS PASSED");
+        $display("Total tests executed: %0d", test_count);
+        $finish;
+    end
+    
+    // Monitor for unexpected DQ activity
+    always @(posedge Clk) begin
+        if (Cs_n === 0 && Ras_n === 1 && Cas_n === 0 && We_n === 1) begin
+            // Read command - check DQ after CAS latency
+            // This is handled in the main test sequence
+        end
+    end
+    
+endmodule

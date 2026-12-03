@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_4/testbench.sv:212: FAIL: RxIdle mismatch. Expected 1, got 0\n       Time: 16000 Scope: tb_UART_RXSM.check_state",
+    "details": {
+      "stdout": "FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_4/testbench.sv:212: FAIL: RxIdle mismatch. Expected 1, got 0\n       Time: 16000 Scope: tb_UART_RXSM.check_state",
+      "stderr": ""
+    }
+  }
+]

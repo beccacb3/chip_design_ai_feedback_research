@@ -1,0 +1,1 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/raminfr__seed0/iterations/iter_0/testbench.sv:207: warning: Static variable initialization requires explicit lifetime in this context.

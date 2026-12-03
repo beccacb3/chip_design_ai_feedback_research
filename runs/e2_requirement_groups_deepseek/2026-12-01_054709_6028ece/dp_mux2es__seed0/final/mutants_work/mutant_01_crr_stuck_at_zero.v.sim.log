@@ -1,0 +1,3 @@
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/dp_mux2es__seed0/final/testbench.sv:31: [REQ_SEL_HIGH] FAIL: sel_high_basic - Expected ff, got xx
+       Time: 2000 Scope: tb_dp_mux2es.check_output
+

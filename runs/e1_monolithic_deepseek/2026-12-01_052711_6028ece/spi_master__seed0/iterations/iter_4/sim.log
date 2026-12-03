@@ -1,0 +1,4 @@
+Test 1: Reset state
+Test 2: Basic write/read operation
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/spi_master__seed0/iterations/iter_4/testbench.sv:140: FAIL: buffempty mismatch. Expected 0, got 1
+       Time: 135000 Scope: tb_spi_master.check_buffempty

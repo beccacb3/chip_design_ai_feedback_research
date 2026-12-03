@@ -1,0 +1,13 @@
+Test 1: Reset with clock low
+Test 2: Reset with clock high
+Test 3: Reset in normal mode
+Test 4: Reset in scan mode
+Test 5: Normal capture zero
+Test 6: Normal capture nonzero
+Test 7: Normal capture distinct inputs
+Test 8: Scan capture zero
+Test 9: Scan capture nonzero
+Test 10: Scan capture distinct inputs
+Test 11: Normal mode after scan
+Test 12: Final reset check
+ALL TESTS PASSED

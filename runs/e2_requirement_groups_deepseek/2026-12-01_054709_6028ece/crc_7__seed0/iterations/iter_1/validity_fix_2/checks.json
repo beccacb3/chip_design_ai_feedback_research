@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/crc_7__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/crc_7__seed0/iterations/iter_1/testbench.sv:34: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/crc_7__seed0/iterations/iter_1/testbench.sv:84: warning: task definition for \"set_msb_one\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting [REQ_ASYNC_RESET]...\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/crc_7__seed0/iterations/iter_1/testbench.sv:63: [REQ_ASYNC_RESET] setup FAIL: Expected 0001001, got 0011011\n       Time: 61000 Scope: tb_CRC_7.check_crc",
+    "details": {
+      "stdout": "Testing [REQ_ASYNC_RESET]...\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/crc_7__seed0/iterations/iter_1/testbench.sv:63: [REQ_ASYNC_RESET] setup FAIL: Expected 0001001, got 0011011\n       Time: 61000 Scope: tb_CRC_7.check_crc",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

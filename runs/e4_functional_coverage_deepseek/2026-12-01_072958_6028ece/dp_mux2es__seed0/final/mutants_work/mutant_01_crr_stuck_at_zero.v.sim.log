@@ -1,0 +1,4 @@
+Starting dp_mux2es testbench with SIZE=8
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/dp_mux2es__seed0/final/testbench.sv:33: FAIL [REQ_SEL_HIGH sel_high]: Expected ff, got xx (in0=00, in1=ff, sel=1)
+       Time: 1000 Scope: tb_dp_mux2es.check_output
+

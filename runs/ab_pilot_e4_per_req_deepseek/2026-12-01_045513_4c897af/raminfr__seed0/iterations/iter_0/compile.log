@@ -1,0 +1,9 @@
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:41: warning: task definition for "initialize_memory" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:87: warning: task definition for "test_write_first_address" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:95: warning: task definition for "test_write_last_address" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:103: warning: task definition for "test_write_zero_data" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:111: warning: task definition for "test_write_nonzero_data" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:119: warning: task definition for "test_write_disabled" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:144: warning: task definition for "test_multiple_writes" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:154: warning: task definition for "test_overwrite_same_address" has an empty port declaration list!
+/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/iterations/iter_0/testbench.sv:164: warning: task definition for "test_write_all_addresses" has an empty port declaration list!

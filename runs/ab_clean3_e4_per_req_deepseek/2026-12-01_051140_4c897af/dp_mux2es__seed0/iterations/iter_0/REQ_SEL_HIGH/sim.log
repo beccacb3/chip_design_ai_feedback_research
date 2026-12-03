@@ -1,0 +1,13 @@
+Test 1: sel_high - Basic selection
+Test 2: sel_high_distinct_data - Different data values
+Test 3: sel_high_same_data - Same data on both inputs
+Test 4: Boundary values with sel=1
+Test 5: Random values with sel=1
+Test 6: Sanity check sel=0
+Test 7: X/Z handling
+Test 8: All bits verification with sel=1
+Test 9: Alternating patterns with sel=1
+Test 10: Output stability with sel=1
+Test 11: Different SIZE parameter check
+Total checks performed: 42
+PASS: [REQ_SEL_HIGH]

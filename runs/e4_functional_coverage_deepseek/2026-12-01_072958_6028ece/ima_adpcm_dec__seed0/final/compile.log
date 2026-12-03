@@ -1,0 +1,15 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:41: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:87: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:85: warning: task definition for "wait_for_output" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:102: warning: task definition for "check_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:120: warning: task definition for "check_state_load" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:172: warning: task definition for "check_predictor_update" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:207: warning: task definition for "check_predictor_invalid" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:219: warning: task definition for "check_dequantization" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:239: warning: task definition for "check_prediction_correction" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:264: warning: task definition for "check_input_ready" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:284: warning: task definition for "check_output_generation" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:309: warning: task definition for "check_output_invalid" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:321: warning: task definition for "check_step_delta" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:340: warning: task definition for "check_step_index_update" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/final/testbench.sv:375: warning: task definition for "check_step_size_lookup" has an empty port declaration list!

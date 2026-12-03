@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:125: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:140: warning: task definition for \"set_id_inputs\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:220: warning: task definition for \"set_id_inputs_nonzero\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:300: warning: task definition for \"apply_and_capture\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nREQ_RESET tests passed\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:575: FAIL [REQ_LINK_REG_DST] link_operation: EX_LinkRegDst = 00\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:549: FAIL [REQ_SIGN_EXTEND_IMMEDIATE] positive_immediate: EX_SignExtImm = 0000a800\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:471: FAIL [REQ_ID_STALL_OR_FLUSH] id_stall_active: EX_Link not passed\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:261: FAIL [REQ_NORMAL_PASS_THROUGH normal_operation]: EX_Link mismatch\n       Time: 141000 Scope: tb_IDEX_Stage.check_all_nonzero",
+    "details": {
+      "stdout": "REQ_RESET tests passed\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:575: FAIL [REQ_LINK_REG_DST] link_operation: EX_LinkRegDst = 00\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:549: FAIL [REQ_SIGN_EXTEND_IMMEDIATE] positive_immediate: EX_SignExtImm = 0000a800\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:471: FAIL [REQ_ID_STALL_OR_FLUSH] id_stall_active: EX_Link not passed\n       Time: 141000 Scope: tb_IDEX_Stage\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:261: FAIL [REQ_NORMAL_PASS_THROUGH normal_operation]: EX_Link mismatch\n       Time: 141000 Scope: tb_IDEX_Stage.check_all_nonzero",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

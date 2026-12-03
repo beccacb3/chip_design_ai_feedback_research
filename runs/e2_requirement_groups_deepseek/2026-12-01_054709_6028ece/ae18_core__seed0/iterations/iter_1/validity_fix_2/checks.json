@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:63: warning: task definition for \"handle_bus_acks_during_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:94: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:155: warning: task definition for \"check_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:165: warning: task definition for \"check_instruction_fetch\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:181: warning: task definition for \"check_alu_add\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:198: warning: task definition for \"check_status_flags\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:210: warning: task definition for \"check_data_memory_write\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:230: warning: task definition for \"check_program_counter\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:245: warning: task definition for \"check_branch_skip\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:261: warning: task definition for \"check_interrupt\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:275: warning: task definition for \"check_stack\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:287: warning: task definition for \"check_watchdog\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:296: warning: task definition for \"check_sleep\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:307: warning: task definition for \"check_sfr_reads\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:315: warning: task definition for \"check_table_ops\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:323: warning: task definition for \"check_fsr_ops\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:332: warning: task definition for \"check_multiply\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:347: warning: task definition for \"check_prng\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:355: warning: task definition for \"check_clock_quarters\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:365: warning: task definition for \"check_wishbone_sync\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting AE18 Core Testbench\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:88: [REQ_RESET] FAIL: wb_rst_o did not deassert within timeout\n       Time: 2095000 Scope: tb_ae18_core.handle_bus_acks_during_reset",
+    "details": {
+      "stdout": "Starting AE18 Core Testbench\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ae18_core__seed0/iterations/iter_1/testbench.sv:88: [REQ_RESET] FAIL: wb_rst_o did not deassert within timeout\n       Time: 2095000 Scope: tb_ae18_core.handle_bus_acks_during_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

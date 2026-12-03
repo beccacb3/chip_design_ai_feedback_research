@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/iterations/iter_1/req_tbs/tb_REQ_WRAP.sv:37: syntax error\n/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/iterations/iter_1/req_tbs/tb_REQ_WRAP.sv:47: syntax error",
+    "details": {
+      "binary": "/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/iterations/iter_1/REQ_WRAP/sim.out",
+      "diagnostics": "/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/iterations/iter_1/req_tbs/tb_REQ_WRAP.sv:37: syntax error\n/work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/iterations/iter_1/req_tbs/tb_REQ_WRAP.sv:47: syntax error"
+    }
+  }
+]

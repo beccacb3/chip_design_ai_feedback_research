@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:373: error: Unable to bind wire/reg/memory `EX_RegDst' in `tb_IDEX_Stage.check_linkregdst'\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:373: error: Unable to elaborate condition expression.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:373: error: Unable to bind wire/reg/memory `EX_RegDst' in `tb_IDEX_Stage.check_linkregdst'\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/idex_stage__seed0/iterations/iter_1/testbench.sv:373: error: Unable to elaborate condition expression.\n2 error(s) during elaboration."
+    }
+  }
+]

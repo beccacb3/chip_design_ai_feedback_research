@@ -1,0 +1,3 @@
+[REQ_RESET] PASS: reset_active
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/final/testbench.sv:84: [REQ_GRANT_MASTER0] FAIL: Incorrect grant signals in GNT_0 state
+       Time: 46000 Scope: tb_wishboneArb.check_gnt0_state

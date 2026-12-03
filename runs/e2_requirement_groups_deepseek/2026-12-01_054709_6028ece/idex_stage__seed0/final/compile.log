@@ -1,0 +1,4 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/final/testbench.sv:122: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/final/testbench.sv:137: warning: task definition for "set_id_inputs" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/final/testbench.sv:176: warning: task definition for "set_id_inputs_nonzero" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/idex_stage__seed0/final/testbench.sv:297: warning: task definition for "apply_and_capture" has an empty port declaration list!

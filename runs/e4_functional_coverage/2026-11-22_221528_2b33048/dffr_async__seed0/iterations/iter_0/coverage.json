@@ -1,0 +1,44 @@
+{
+  "total_points": 2,
+  "covered_points": 2,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_ASYNC_RESET": {
+      "rtl_lines": [
+        17,
+        18
+      ],
+      "covered_lines": [
+        17,
+        18
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_NORMAL_CAPTURE": {
+      "rtl_lines": [
+        17,
+        18
+      ],
+      "covered_lines": [
+        17,
+        18
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SCAN_CAPTURE": {
+      "rtl_lines": [
+        17,
+        18
+      ],
+      "covered_lines": [
+        17,
+        18
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

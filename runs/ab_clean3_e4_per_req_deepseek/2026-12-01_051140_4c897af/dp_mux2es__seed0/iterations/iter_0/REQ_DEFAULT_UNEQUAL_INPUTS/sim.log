@@ -1,0 +1,9 @@
+Time=0 sel=x in0=a5 in1=5a dout=xx
+Time=1000 sel=z in0=a5 in1=5a dout=xx
+Time=2000 sel=0 in0=a5 in1=5a dout=a5
+Time=3000 sel=1 in0=a5 in1=5a dout=5a
+Time=4000 sel=x in0=ff in1=00 dout=xx
+Time=5000 sel=z in0=ff in1=00 dout=xx
+Time=6000 sel=x in0=aa in1=55 dout=xx
+Time=7000 sel=z in0=aa in1=55 dout=xx
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]

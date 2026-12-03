@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:37: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:145: warning: task definition for \"test_reset_init\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:159: warning: task definition for \"test_config_capture\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:174: warning: task definition for \"test_load_and_start\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:192: warning: task definition for \"test_clock_divider\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:203: warning: task definition for \"test_sck_generation\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:214: warning: task definition for \"test_data_shift_out\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:225: warning: task definition for \"test_data_shift_in\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:236: warning: task definition for \"test_bit_counting\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:245: warning: task definition for \"test_frame_completion\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:261: warning: task definition for \"test_fifo_write_enable\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:69: FAIL [REQ_RESET_INIT]: SS expected 1, got 0\n       Time: 146000 Scope: tb_SPIxIF.check_signal",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:69: FAIL [REQ_RESET_INIT]: SS expected 1, got 0\n       Time: 146000 Scope: tb_SPIxIF.check_signal",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

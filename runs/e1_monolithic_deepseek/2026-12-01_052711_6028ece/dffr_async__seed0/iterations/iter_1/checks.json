@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/iterations/iter_1/testbench.sv:48: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/iterations/iter_1/testbench.sv:60: warning: task definition for \"apply_clock\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Initial reset\nTest 2: Normal data load\nTest 3: Another data load\nTest 4: Scan mode data load\nTest 5: Scan mode with different data\nTest 6: Back to normal mode\nTest 7: Asynchronous reset during normal operation\nTest 8: Asynchronous reset during scan mode\nTest 9: Reset with no clock edge\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/iterations/iter_1/testbench.sv:39: FAIL: Data before reset - q mismatch. Expected 2, got f\n       Time: 87000 Scope: tb_dffr_async.check_outputs",
+    "details": {
+      "stdout": "Test 1: Initial reset\nTest 2: Normal data load\nTest 3: Another data load\nTest 4: Scan mode data load\nTest 5: Scan mode with different data\nTest 6: Back to normal mode\nTest 7: Asynchronous reset during normal operation\nTest 8: Asynchronous reset during scan mode\nTest 9: Reset with no clock edge\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/iterations/iter_1/testbench.sv:39: FAIL: Data before reset - q mismatch. Expected 2, got f\n       Time: 87000 Scope: tb_dffr_async.check_outputs",
+      "stderr": ""
+    }
+  }
+]

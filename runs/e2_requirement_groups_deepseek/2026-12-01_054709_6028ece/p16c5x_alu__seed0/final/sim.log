@@ -1,0 +1,3 @@
+Reset test passed
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/p16c5x_alu__seed0/final/testbench.sv:222: FAIL: [REQ_ALU_OPERAND_SELECTION a_sel_immediate] DO mismatch: expected xx, got 00
+       Time: 36000 Scope: tb_P16C5x_ALU.check_outputs

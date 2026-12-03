@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:86: warning: task definition for \"test_gf_mult_02\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:100: warning: task definition for \"test_gf_mult_04\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:104: FAIL: [REQ_GF_MULT_04] aes_mult_04(0x40) expected 0x80, got 1b\n       Time: 0 Scope: tb_mix_columns.test_gf_mult_04",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:104: FAIL: [REQ_GF_MULT_04] aes_mult_04(0x40) expected 0x80, got 1b\n       Time: 0 Scope: tb_mix_columns.test_gf_mult_04",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:104: FAIL: [REQ_GF_MULT_04] aes_mult_04(0x40) expected 0x80, got 1b\n       Time: 0 Scope: tb_mix_columns.test_gf_mult_04\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:104: FAIL: [REQ_GF_MULT_04] aes_mult_04(0x40) expected 0x80, got 1b\n       Time: 0 Scope: tb_mix_columns.test_gf_mult_04\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

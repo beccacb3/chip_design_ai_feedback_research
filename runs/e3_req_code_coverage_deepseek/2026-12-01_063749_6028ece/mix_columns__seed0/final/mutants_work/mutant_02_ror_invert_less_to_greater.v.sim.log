@@ -1,0 +1,7 @@
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p0 zero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p1 nonzero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p2 nonzero in byte0_distinct
+INFO [REQ_ENC_SUM_PARTIAL]: sum_p3 nonzero in byte0_distinct
+FATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/mix_columns__seed0/final/testbench.sv:145: FAIL [REQ_ENC_MIXCOLUMNS]: encryption mismatch in byte0_distinct: got xxxxxxxx expected 01010302
+       Time: 1000 Scope: tb_mix_columns.check_vectors
+

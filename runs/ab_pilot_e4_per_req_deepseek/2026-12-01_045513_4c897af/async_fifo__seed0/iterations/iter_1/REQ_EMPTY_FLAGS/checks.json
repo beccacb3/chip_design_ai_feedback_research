@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:97: syntax error\n/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:108: syntax error",
+    "details": {
+      "binary": "/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/REQ_EMPTY_FLAGS/sim.out",
+      "diagnostics": "/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:97: syntax error\n/work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:108: syntax error"
+    }
+  }
+]

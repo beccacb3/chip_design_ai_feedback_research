@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_3/testbench.sv:78: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_3/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/uart_rxsm__seed0/iterations/iter_3/testbench.sv:78: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration."
+    }
+  }
+]

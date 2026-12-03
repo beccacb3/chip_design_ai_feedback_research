@@ -1,0 +1,8 @@
+Starting REQ_FIFO_LEVELS tests...
+  write_level_zero: PASS
+  write_level_nonzero: PASS
+  read_level_zero: PASS
+  read_level_nonzero: PASS
+  write_level_full: PASS
+FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_LEVELS.sv:152: FAIL: [REQ_FIFO_LEVELS] read_level_after_drain: Expected empty, got rempty=0
+       Time: 932000 Scope: tb_REQ_FIFO_LEVELS.check_read_level

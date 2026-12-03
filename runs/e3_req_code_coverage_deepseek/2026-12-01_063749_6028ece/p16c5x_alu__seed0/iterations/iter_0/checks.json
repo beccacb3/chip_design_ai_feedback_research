@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:42: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:58: warning: task definition for \"wait_and_sample\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:104: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:119: warning: task definition for \"test_operand_selection\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:197: warning: task definition for \"test_addition\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:292: warning: task definition for \"test_logical\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:373: warning: task definition for \"test_shift_rotate\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:446: warning: task definition for \"test_bit_manipulation\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:547: warning: task definition for \"test_bit_test\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:578: warning: task definition for \"test_output_selection\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:624: warning: task definition for \"test_w_register\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:661: warning: task definition for \"test_zero_flag\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:716: warning: task definition for \"test_digit_carry\" has an empty port declaration list!\n/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:771: warning: task definition for \"test_carry_flag\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting P16C5x_ALU testbench\nTest reset passed\nTime=71000 DO mismatch: expected=12 actual=00\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:70: FAIL: [REQ_ALU_OPERAND_SELECTION b_sel_w_register] DO mismatch\n       Time: 71000 Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "stdout": "Starting P16C5x_ALU testbench\nTest reset passed\nTime=71000 DO mismatch: expected=12 actual=00\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:70: FAIL: [REQ_ALU_OPERAND_SELECTION b_sel_w_register] DO mismatch\n       Time: 71000 Scope: tb_P16C5x_ALU.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting P16C5x_ALU testbench\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:126\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:83\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:86\nTest reset passed\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__COV__:P16C5x_ALU.v:98\nTime=71000 DO mismatch: expected=12 actual=00\nFATAL: /work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:70: FAIL: [REQ_ALU_OPERAND_SELECTION b_sel_w_register] DO mismatch\n       Time: 71000 Scope: tb_P16C5x_ALU.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

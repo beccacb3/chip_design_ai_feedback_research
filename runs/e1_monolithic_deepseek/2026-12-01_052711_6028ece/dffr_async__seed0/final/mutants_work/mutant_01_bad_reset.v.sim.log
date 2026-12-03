@@ -1,0 +1,4 @@
+Test 1: Initial reset
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/final/testbench.sv:39: FAIL: Reset - q mismatch. Expected 0, got f
+       Time: 20000 Scope: tb_dffr_async.check_outputs
+

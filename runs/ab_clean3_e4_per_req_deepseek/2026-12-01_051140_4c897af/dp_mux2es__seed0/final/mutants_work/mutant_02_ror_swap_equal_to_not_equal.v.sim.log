@@ -1,0 +1,6 @@
+Starting REQ_DEFAULT_EQUAL_INPUTS tests
+Time=0 sel=x in0=a5 in1=5a dout=a5
+Test 1: sel_high - Basic selection
+FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/dp_mux2es__seed0/final/testbench.sv:470: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_x_unequal_inputs: dout = a5, expected = xx
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.check_output
+

@@ -1,0 +1,2 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/mdio_slave__seed0/iterations/iter_0/testbench.sv:46: warning: task definition for "release_mdio" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/mdio_slave__seed0/iterations/iter_0/testbench.sv:57: warning: task definition for "send_preamble" has an empty port declaration list!

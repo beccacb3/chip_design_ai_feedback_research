@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:87: FAIL: [REQ_FEEDBACK_COMPUTATION] CRC mismatch: expected 1001000, got 0001001 (BITVAL=1, Enable=1)
+       Time: 46000 Scope: tb_REQ_FEEDBACK_COMPUTATION.check_crc_update

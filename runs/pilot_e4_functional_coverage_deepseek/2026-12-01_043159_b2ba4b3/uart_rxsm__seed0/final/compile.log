@@ -1,0 +1,10 @@
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:41: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:180: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:204: warning: task definition for "test_start_detection" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:243: warning: task definition for "test_data_7bit" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:282: warning: task definition for "test_data_8bit" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:319: warning: task definition for "test_parity" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:426: warning: task definition for "test_stop_bits" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:484: warning: task definition for "test_error_recovery" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:530: warning: task definition for "test_output" has an empty port declaration list!
+/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/final/testbench.sv:578: warning: task definition for "test_timing" has an empty port declaration list!

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/iterations/iter_2/REQ_READ_WRITE_INDEPENDENCE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting write_first_read_last scenario...\nTesting write_last_read_first scenario...\nTesting simultaneous read/write at different addresses...\nTesting read independence from write enable...\nTesting read independence from clock...\nTesting multiple simultaneous operations...\nTesting boundary addresses...\nTesting data width boundaries...\nTesting rapid consecutive operations...\nFinal verification of all written data...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:66: FAIL: [REQ_READ_WRITE_INDEPENDENCE]                    final_check_0 - Read at addr 0 = 0, expected 1\n       Time: 268000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read",
+    "details": {
+      "stdout": "Testing write_first_read_last scenario...\nTesting write_last_read_first scenario...\nTesting simultaneous read/write at different addresses...\nTesting read independence from write enable...\nTesting read independence from clock...\nTesting multiple simultaneous operations...\nTesting boundary addresses...\nTesting data width boundaries...\nTesting rapid consecutive operations...\nFinal verification of all written data...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:66: FAIL: [REQ_READ_WRITE_INDEPENDENCE]                    final_check_0 - Read at addr 0 = 0, expected 1\n       Time: 268000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\nTesting write_first_read_last scenario...\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:20\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\nTesting write_last_read_first scenario...\nTesting simultaneous read/write at different addresses...\nTesting read independence from write enable...\nTesting read independence from clock...\nTesting multiple simultaneous operations...\nTesting boundary addresses...\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_OPERATION:read_last_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\nTesting data width boundaries...\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_zero_data\n__FCOV__:REQ_READ_OPERATION:read_zero_data\nTesting rapid consecutive operations...\nFinal verification of all written data...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:66: FAIL: [REQ_READ_WRITE_INDEPENDENCE]                    final_check_0 - Read at addr 0 = 0, expected 1\n       Time: 268000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_DISABLED:disabled_zero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\nTesting write_first_read_last scenario...\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__COV__:raminfr.v:20\n__COV__:raminfr.v:22\n__FCOV__:REQ_READ_OPERATION:read_nonzero_data\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\nTesting write_last_read_first scenario...\nTesting simultaneous read/write at different addresses...\nTesting read independence from write enable...\nTesting read independence from clock...\nTesting multiple simultaneous operations...\nTesting boundary addresses...\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_OPERATION:read_last_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_high\nTesting data width boundaries...\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_last_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_zero_data\n__FCOV__:REQ_READ_OPERATION:read_zero_data\nTesting rapid consecutive operations...\nFinal verification of all written data...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:66: FAIL: [REQ_READ_WRITE_INDEPENDENCE]                    final_check_0 - Read at addr 0 = 0, expected 1\n       Time: 268000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

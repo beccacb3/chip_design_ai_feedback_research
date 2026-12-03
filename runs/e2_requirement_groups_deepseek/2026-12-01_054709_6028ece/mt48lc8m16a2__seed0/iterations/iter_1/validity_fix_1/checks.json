@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mt48lc8m16a2__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting command decoding [REQ_CMD_DECODE]\nat time        25 ns ERROR: Bank 0 is not Precharged.\nat time        25 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:202: FAIL [REQ_CMD_DECODE]: Activate command not decoded correctly\n       Time: 27000 Scope: tb_mt48lc8m16a2.test_command_decode",
+    "details": {
+      "stdout": "Testing command decoding [REQ_CMD_DECODE]\nat time        25 ns ERROR: Bank 0 is not Precharged.\nat time        25 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:202: FAIL [REQ_CMD_DECODE]: Activate command not decoded correctly\n       Time: 27000 Scope: tb_mt48lc8m16a2.test_command_decode",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

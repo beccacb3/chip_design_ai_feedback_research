@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset behavior [REQ_RESET]\nReset tests passed\nTesting operand decomposition [REQ_OPERAND_DECOMPOSITION]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/testbench.sv:100: FAIL: wait_for_ready_deassert timeout - ready never deasserted\n       Time: 1366000 Scope: tb_fpu_addsub.wait_for_ready_deassert",
+    "details": {
+      "stdout": "Testing reset behavior [REQ_RESET]\nReset tests passed\nTesting operand decomposition [REQ_OPERAND_DECOMPOSITION]\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/fpu_addsub__seed0/iterations/iter_1/testbench.sv:100: FAIL: wait_for_ready_deassert timeout - ready never deasserted\n       Time: 1366000 Scope: tb_fpu_addsub.wait_for_ready_deassert",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

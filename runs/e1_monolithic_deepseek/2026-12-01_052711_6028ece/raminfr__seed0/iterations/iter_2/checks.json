@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/raminfr__seed0/iterations/iter_2/testbench.sv:68: warning: task definition for \"init_memory\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1: Basic write/read operations\nTest 2: Simultaneous read/write at different addresses\nTest 3: Write and read same address\nTest 5: Write all addresses\nTest 6: Overwrite existing data\nTest 7: Write enable low\nTest 8: Boundary addresses\nTest 9: Random data patterns\nTest 10: Continuous read operation\nTest 11: Data width boundary values\nTest 12: Data integrity after multiple operations\nTest 13: Back-to-back writes\nTest 14: Read during write to different address\nTest 15: Final state verification\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  }
+]

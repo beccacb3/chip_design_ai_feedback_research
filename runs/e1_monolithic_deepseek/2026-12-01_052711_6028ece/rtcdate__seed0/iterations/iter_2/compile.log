@@ -1,0 +1,3 @@
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:117: warning: task definition for "pulse_day" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:149: warning: task definition for "advance_expected" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/rtcdate__seed0/iterations/iter_2/testbench.sv:166: warning: task definition for "verify_date" has an empty port declaration list!

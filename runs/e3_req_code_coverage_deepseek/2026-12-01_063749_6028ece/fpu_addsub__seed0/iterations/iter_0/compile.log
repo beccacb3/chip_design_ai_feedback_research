@@ -1,0 +1,19 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:54: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:103: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:102: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:149: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:148: warning: task definition for "test_operand_decomposition" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:239: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:238: warning: task definition for "test_special_case_infinity" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:286: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:285: warning: task definition for "test_operand_alignment" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:328: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:327: warning: task definition for "test_addition_subtraction" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:383: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:382: warning: task definition for "test_rounding_modes" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:443: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:442: warning: task definition for "test_normalization" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:485: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:484: warning: task definition for "test_output_generation" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:512: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fpu_addsub__seed0/iterations/iter_0/testbench.sv:511: warning: task definition for "test_pipeline_control" has an empty port declaration list!

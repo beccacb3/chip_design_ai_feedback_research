@@ -1,0 +1,17 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:40: warning: task definition for "init_signals" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:69: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:84: warning: task definition for "ppd_pulse" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:93: warning: task definition for "sync_shadow" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:119: warning: task definition for "check_date" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:124: warning: task definition for "increment_expected" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:202: warning: task definition for "test_day_increment" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:229: warning: task definition for "test_month_increment" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:256: warning: task definition for "test_year_increment" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:291: warning: task definition for "test_last_day_of_month" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:350: warning: task definition for "test_last_day_of_year" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:369: warning: task definition for "test_leap_year" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:404: warning: task definition for "test_day_validation" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:425: warning: task definition for "test_month_validation" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:446: warning: task definition for "test_year_validation" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:467: warning: task definition for "test_wishbone_write" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:505: warning: task definition for "test_wishbone_read" has an empty port declaration list!

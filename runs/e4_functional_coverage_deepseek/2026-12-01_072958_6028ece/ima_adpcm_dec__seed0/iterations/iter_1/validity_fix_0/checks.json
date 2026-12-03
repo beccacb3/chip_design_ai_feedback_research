@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:41: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:84: warning: task definition for \"check_reset\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:102: warning: task definition for \"check_state_load\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:154: warning: task definition for \"check_predictor_update\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:189: warning: task definition for \"check_predictor_invalid\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:201: warning: task definition for \"check_dequantization\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:221: warning: task definition for \"check_prediction_correction\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:246: warning: task definition for \"check_input_ready\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:266: warning: task definition for \"check_output_generation\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:291: warning: task definition for \"check_output_invalid\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:303: warning: task definition for \"check_step_delta\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:322: warning: task definition for \"check_step_index_update\" has an empty port declaration list!\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:357: warning: task definition for \"check_step_size_lookup\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:172: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 500000 Scope: tb_ima_adpcm_dec.check_predictor_update",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:172: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 500000 Scope: tb_ima_adpcm_dec.check_predictor_update",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__COV__:ima_adpcm_dec.v:87\n__COV__:ima_adpcm_dec.v:82\n__COV__:ima_adpcm_dec.v:54\n__COV__:ima_adpcm_dec.v:206\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__FCOV__:REQ_RESET_INIT:reset_asserted\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__COV__:ima_adpcm_dec.v:60\n__COV__:ima_adpcm_dec.v:117\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__FCOV__:REQ_STATE_LOAD:load_positive_predictor\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__COV__:ima_adpcm_dec.v:103\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\n__FCOV__:REQ_STATE_LOAD:load_negative_predictor\n__FCOV__:REQ_STATE_LOAD:load_zero_predictor\n__FCOV__:REQ_STATE_LOAD:load_priority_over_valid\n__COV__:ima_adpcm_dec.v:94\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_normal\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_0\n__FCOV__:REQ_PREDICTION_CORRECTION:add_difference\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_0\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_normal\n__COV__:ima_adpcm_dec.v:50\n__COV__:ima_adpcm_dec.v:51\n__COV__:ima_adpcm_dec.v:111\n__FCOV__:REQ_INPUT_READY:not_ready_when_predictor_valid\n__FCOV__:REQ_OUTPUT_GENERATION:output_normal\n__COV__:ima_adpcm_dec.v:78\n__COV__:ima_adpcm_dec.v:79\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_max\n__COV__:ima_adpcm_dec.v:205\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_positive_overflow\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_7\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_7\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_negative_overflow\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_overflow\n__COV__:ima_adpcm_dec.v:46\n__COV__:ima_adpcm_dec.v:109\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:172: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 500000 Scope: tb_ima_adpcm_dec.check_predictor_update",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__COV__:ima_adpcm_dec.v:87\n__COV__:ima_adpcm_dec.v:82\n__COV__:ima_adpcm_dec.v:54\n__COV__:ima_adpcm_dec.v:206\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__FCOV__:REQ_RESET_INIT:reset_asserted\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__COV__:ima_adpcm_dec.v:60\n__COV__:ima_adpcm_dec.v:117\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__FCOV__:REQ_STATE_LOAD:load_positive_predictor\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__COV__:ima_adpcm_dec.v:103\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\n__FCOV__:REQ_STATE_LOAD:load_negative_predictor\n__FCOV__:REQ_STATE_LOAD:load_zero_predictor\n__FCOV__:REQ_STATE_LOAD:load_priority_over_valid\n__COV__:ima_adpcm_dec.v:94\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_normal\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_0\n__FCOV__:REQ_PREDICTION_CORRECTION:add_difference\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_0\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_normal\n__COV__:ima_adpcm_dec.v:50\n__COV__:ima_adpcm_dec.v:51\n__COV__:ima_adpcm_dec.v:111\n__FCOV__:REQ_INPUT_READY:not_ready_when_predictor_valid\n__FCOV__:REQ_OUTPUT_GENERATION:output_normal\n__COV__:ima_adpcm_dec.v:78\n__COV__:ima_adpcm_dec.v:79\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_max\n__COV__:ima_adpcm_dec.v:205\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_positive_overflow\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_7\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_7\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_negative_overflow\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_overflow\n__COV__:ima_adpcm_dec.v:46\n__COV__:ima_adpcm_dec.v:109\nFATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:172: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 500000 Scope: tb_ima_adpcm_dec.check_predictor_update",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

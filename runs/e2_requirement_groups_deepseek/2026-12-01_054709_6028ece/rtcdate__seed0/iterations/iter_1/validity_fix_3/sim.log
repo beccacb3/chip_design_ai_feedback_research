@@ -1,0 +1,18 @@
+PASS: normal_day_increment
+PASS: day_tens_increment
+PASS: last_day_reset
+PASS: month_increment
+PASS: month_tens_increment
+PASS: year_end_reset
+PASS: year_ones_increment
+PASS: year_tens_increment
+PASS: year_hundreds_increment
+PASS: year_thousands_increment
+PASS: year_wraparound
+PASS: january_last_day
+PASS: february_leap_last_day
+PASS: february_nonleap_last_day
+PASS: april_last_day
+PASS: december_last_day
+FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:103: [REQ_LAST_DAY_OF_MONTH invalid_month] Day mismatch: expected 1, got 21
+       Time: 1375000 Scope: tb_rtcdate.check_date

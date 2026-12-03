@@ -1,0 +1,21 @@
+Reset test passed
+[REQ_WB_WRITE_DETECTION] Write detection test passed
+[REQ_TIMER_VALUE_LOAD] Timer value load test passed
+[REQ_TIMER_COUNTDOWN] Countdown active test passed
+[REQ_INTERRUPT_GENERATION] Interrupt asserted test passed
+[REQ_TIMER_COUNTDOWN] Countdown paused test passed
+[REQ_AUTO_RELOAD_CONFIG] Reload enabled write test passed
+[REQ_TIMER_RELOAD] Reload on zero test passed
+[REQ_INTERRUPT_GENERATION] Interrupt cleared reset test passed
+[REQ_INTERRUPT_GENERATION] Interrupt cleared no CE test passed
+[REQ_WB_READ_DATA] Read zero timer test passed
+[REQ_WB_READ_DATA] Read non-zero timer test passed
+[REQ_WB_READ_DATA] Read auto-reload enabled test passed
+[REQ_WB_READ_DATA] Read auto-reload disabled test passed
+[REQ_WB_STALL] Stall deasserted test passed
+[REQ_WB_ACKNOWLEDGE] No ack no strobe test passed
+[REQ_RUNNING_CONTROL] Start with zero test passed
+[REQ_TIMER_COUNTDOWN] Countdown suspended on int test passed
+[REQ_TIMER_RELOAD] No reload without auto test passed
+[REQ_RUNNING_CONTROL] Stop on zero no reload test passed
+ALL TESTS PASSED

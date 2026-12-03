@@ -1,0 +1,18 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:40: warning: task definition for "init_dut" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:71: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:87: warning: task definition for "ppd_pulse" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:97: warning: task definition for "check_date" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:115: warning: task definition for "inc_exp_date" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:184: warning: task definition for "test_day_increment" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:211: warning: task definition for "test_month_increment" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:238: warning: task definition for "test_year_increment" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:272: warning: task definition for "test_last_day_of_month" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:327: warning: task definition for "test_last_day_of_year" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:347: warning: task definition for "test_leap_year" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:381: warning: task definition for "test_day_validation" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:411: warning: task definition for "test_month_validation" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:462: warning: Numeric constant truncated to 14 bits.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:463: warning: Numeric constant truncated to 14 bits.
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:441: warning: task definition for "test_year_validation" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:471: warning: task definition for "test_wishbone_write" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/rtcdate__seed0/iterations/iter_1/testbench.sv:512: warning: task definition for "test_wishbone_read" has an empty port declaration list!

@@ -1,0 +1,2 @@
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/omsp_register_file__seed0/iterations/iter_1/testbench.sv:72: warning: task definition for "init_signals" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/omsp_register_file__seed0/iterations/iter_1/testbench.sv:91: warning: task definition for "reset_dut" has an empty port declaration list!

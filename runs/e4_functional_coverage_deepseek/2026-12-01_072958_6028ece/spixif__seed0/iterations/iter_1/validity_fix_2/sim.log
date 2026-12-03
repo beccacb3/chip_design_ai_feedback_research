@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spixif__seed0/iterations/iter_1/testbench.sv:68: [REQ_RESET_INIT] FAIL: SS not reset to 1
+       Time: 146000 Scope: tb_SPIxIF.check_reset_values

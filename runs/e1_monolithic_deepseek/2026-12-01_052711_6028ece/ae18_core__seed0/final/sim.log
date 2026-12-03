@@ -1,0 +1,2 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ae18_core__seed0/final/testbench.sv:101: FAIL: Reset timeout
+       Time: 1016000 Scope: tb_ae18_core.reset_dut

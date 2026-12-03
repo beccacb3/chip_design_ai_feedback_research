@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:400: syntax error\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:400: error: Malformed conditional expression.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/aximwr2wbsp__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:400: syntax error\n/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:400: error: Malformed conditional expression."
+    }
+  }
+]

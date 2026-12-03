@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:51: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:104: warning: task definition for \"wb_read\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:148: FAIL: [REQ_TIMER_VALUE_LOAD] load_timer_value: Timer value should be 0x29\n       Time: 107000 Scope: tb_ziptimer.check",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ziptimer__seed0/iterations/iter_1/testbench.sv:148: FAIL: [REQ_TIMER_VALUE_LOAD] load_timer_value: Timer value should be 0x29\n       Time: 107000 Scope: tb_ziptimer.check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,9 @@
+Testing [REQ_ASYNC_RESET]...
+  Reset with no enable: PASSED
+  Reset with enable high: PASSED
+  Reset with bitval high: PASSED
+Testing [REQ_ENABLE_GATING]...
+  Disabled with bitval zero: PASSED
+  Disabled with bitval one: PASSED
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/crc_7__seed0/iterations/iter_1/testbench.sv:60: [REQ_ENABLE_GATING] Setup nonzero CRC FAIL: Expected CRC = 1001000, Actual CRC = 0001001
+       Time: 121000 Scope: tb_CRC_7.check_crc

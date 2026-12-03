@@ -1,0 +1,2 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:91: warning: task definition for "test_gf_mult_02" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/mix_columns__seed0/iterations/iter_1/testbench.sv:105: warning: task definition for "test_gf_mult_04" has an empty port declaration list!

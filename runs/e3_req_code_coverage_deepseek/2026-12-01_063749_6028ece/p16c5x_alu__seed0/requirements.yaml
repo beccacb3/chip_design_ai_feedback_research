@@ -1,0 +1,252 @@
+requirements:
+- id: REQ_ALU_OPERAND_SELECTION
+  description: 'The ALU selects operand A between KI and DI based on A_Sel, and operand B between W and
+    0 based on B_Sel.
+
+    Operand B is optionally inverted based on B_Inv. This selection occurs combinationally and feeds all
+    subsequent
+
+    arithmetic and logical operations.
+
+    '
+  rtl_lines:
+  - 34
+  - 35
+  - 36
+  coverpoints:
+    a_sel_immediate: A_Sel == 1'b1
+    a_sel_data_input: A_Sel == 1'b0
+    b_sel_w_register: B_Sel == 1'b1
+    b_sel_zero: B_Sel == 1'b0
+    b_inverted: B_Inv == 1'b1
+    b_not_inverted: B_Inv == 1'b0
+- id: REQ_ALU_ADDITION
+  description: 'The ALU performs addition of A, Y (B or inverted B), and carry-in C_In. The addition is
+    split into lower nibble
+
+    (bits 3:0) and upper nibble (bits 7:4). The lower nibble produces digit carry C3, and the upper nibble
+    produces
+
+    carry C7. The full 8-bit sum is available in X.
+
+    '
+  rtl_lines:
+  - 30
+  - 34
+  - 36
+  - 86
+  coverpoints:
+    lower_nibble_add: Rst == 1'b0 && D_Sel == 2'b00 && (A[3:0] == 4'h5 && Y[3:0] == 4'h3 && C_In == 1'b0)
+    lower_nibble_carry: Rst == 1'b0 && D_Sel == 2'b00 && (A[3:0] == 4'hF && Y[3:0] == 4'h1 && C_In ==
+      1'b0)
+    upper_nibble_add: Rst == 1'b0 && D_Sel == 2'b00 && (A[7:4] == 4'h2 && Y[7:4] == 4'h4 && C3 == 1'b0)
+    upper_nibble_carry: Rst == 1'b0 && D_Sel == 2'b00 && (A[7:4] == 4'hF && Y[7:4] == 4'h1 && C3 == 1'b0)
+    carry_in_set: Rst == 1'b0 && D_Sel == 2'b00 && (C_In == 1'b1)
+- id: REQ_ALU_LOGICAL_OPERATIONS
+  description: 'The ALU performs bitwise logical operations based on LU_Op (ALU_Op[1:0]): NOT A (00),
+    A OR B (01),
+
+    A AND B (10), and A XOR B (11). The result is stored in V.
+
+    '
+  rtl_lines:
+  - 43
+  - 44
+  - 45
+  - 46
+  coverpoints:
+    not_operation: Rst == 1'b0 && D_Sel == 2'b01 && (LU_Op == 2'b00)
+    or_operation: Rst == 1'b0 && D_Sel == 2'b01 && (LU_Op == 2'b01)
+    and_operation: Rst == 1'b0 && D_Sel == 2'b01 && (LU_Op == 2'b10)
+    xor_operation: Rst == 1'b0 && D_Sel == 2'b01 && (LU_Op == 2'b11)
+- id: REQ_ALU_SHIFT_ROTATE
+  description: 'The ALU performs operand manipulation based on S_Sel (ALU_Op[1:0]): pass B (00), swap
+    nibbles of A (01),
+
+    shift right with carry (10), and shift left with carry (11). The result is stored in S.
+
+    '
+  rtl_lines:
+  - 53
+  - 54
+  - 55
+  - 56
+  coverpoints:
+    pass_b: Rst == 1'b0 && D_Sel == 2'b10 && (S_Sel == 2'b00)
+    swap_nibbles: Rst == 1'b0 && D_Sel == 2'b10 && (S_Sel == 2'b01)
+    shift_right: Rst == 1'b0 && D_Sel == 2'b10 && (S_Sel == 2'b10)
+    shift_left: Rst == 1'b0 && D_Sel == 2'b10 && (S_Sel == 2'b11)
+- id: REQ_ALU_BIT_MANIPULATION
+  description: 'The ALU generates a bit mask Msk based on Bit (ALU_Op[2:0]). The mask is used to set or
+    clear a specific bit
+
+    in DI based on Set (ALU_Op[3]). The result is stored in U. The masked bit is also available in T.
+
+    '
+  rtl_lines:
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 75
+  - 76
+  coverpoints:
+    bit0_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b000)
+    bit1_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b001)
+    bit2_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b010)
+    bit3_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b011)
+    bit4_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b100)
+    bit5_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b101)
+    bit6_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b110)
+    bit7_mask: Rst == 1'b0 && D_Sel == 2'b11 && (Bit == 3'b111)
+    set_bit: Rst == 1'b0 && D_Sel == 2'b11 && (Set == 1'b1)
+    clear_bit: Rst == 1'b0 && D_Sel == 2'b11 && (Set == 1'b0)
+- id: REQ_ALU_BIT_TEST
+  description: 'The ALU tests a specific bit of DI using the mask Msk. When Tst (ALU_Op[8]) is set, the
+    output g indicates
+
+    whether the tested bit is set (if Set is high) or clear (if Set is low). When Tst is low, g is zero.
+
+    '
+  rtl_lines:
+  - 77
+  coverpoints:
+    test_set_bit_present: Tst == 1'b1 && Set == 1'b1 && T != 8'h00
+    test_set_bit_absent: Tst == 1'b1 && Set == 1'b1 && T == 8'h00
+    test_clear_bit_present: Tst == 1'b1 && Set == 1'b0 && T == 8'h00
+    test_clear_bit_absent: Tst == 1'b1 && Set == 1'b0 && T != 8'h00
+    no_test: Tst == 1'b0
+- id: REQ_ALU_OUTPUT_SELECTION
+  description: 'The ALU output DO is updated on the rising clock edge. On reset, DO is cleared. Otherwise,
+    DO selects from
+
+    X (addition result), V (logical result), S (shift/rotate result), or U (bit manipulation result) based
+    on
+
+    D_Sel (ALU_Op[7:6]).
+
+    '
+  rtl_lines:
+  - 83
+  - 86
+  - 87
+  - 88
+  - 89
+  coverpoints:
+    reset_active: Rst == 1'b1
+    output_addition: Rst == 1'b0 && (D_Sel == 2'b00)
+    output_logical: Rst == 1'b0 && (D_Sel == 2'b01)
+    output_shift: Rst == 1'b0 && (D_Sel == 2'b10)
+    output_bit_manip: Rst == 1'b0 && (D_Sel == 2'b11)
+- id: REQ_ALU_W_REGISTER_UPDATE
+  description: 'The W register is updated on the rising clock edge. On reset, W is cleared. When CE is
+    high, W is updated
+
+    to DO if WE_W (ALU_Op[9]) is set; otherwise W retains its value. When CE is low, W retains its value.
+
+    '
+  rtl_lines:
+  - 96
+  - 98
+  coverpoints:
+    reset_active: Rst == 1'b1
+    write_enabled: Rst == 1'b0 && (CE == 1'b1 && WE_W == 1'b1)
+    write_disabled: Rst == 1'b0 && (CE == 1'b1 && WE_W == 1'b0)
+    clock_disabled: Rst == 1'b0 && (CE == 1'b0)
+- id: REQ_ALU_ZERO_FLAG
+  description: 'The zero flag Z is updated on the rising clock edge. On reset, Z is cleared. When CE is
+    high, if Z_Sel
+
+    (ALU_Op[5]) is set, Z is set to Z_Tst (whether DO is zero). Otherwise, if WE_PSW is set, Z is set
+    to DO[2];
+
+    otherwise Z retains its value. When CE is low, Z retains its value.
+
+    '
+  rtl_lines:
+  - 100
+  - 101
+  - 105
+  coverpoints:
+    reset_active: Rst == 1'b1
+    psw_write_enabled: Rst == 1'b0 && (CE == 1'b1 && Z_Sel == 1'b0 && WE_PSW == 1'b1)
+    psw_write_disabled: Rst == 1'b0 && (CE == 1'b1 && Z_Sel == 1'b0 && WE_PSW == 1'b0)
+    clock_disabled: Rst == 1'b0 && (CE == 1'b0)
+    zero_test_zero_result: Rst == 1'b0 && CE == 1'b1 && Z_Sel == 1'b1 && DO == 8'h00
+    zero_test_nonzero_result: Rst == 1'b0 && CE == 1'b1 && Z_Sel == 1'b1 && DO != 8'h00
+- id: REQ_ALU_DIGIT_CARRY_FLAG
+  description: 'The digit carry flag DC is updated on the rising clock edge. On reset, DC is cleared.
+    When CE is high, if
+
+    DC_Sel (ALU_Op[5] & ALU_Op[4]) is set, DC is set to C3 (carry from lower nibble addition). Otherwise,
+    if
+
+    WE_PSW is set, DC is set to DO[1]; otherwise DC retains its value. When CE is low, DC retains its
+    value.
+
+    '
+  rtl_lines:
+  - 110
+  - 114
+  coverpoints:
+    reset_active: Rst == 1'b1
+    digit_carry_selected: Rst == 1'b0 && (CE == 1'b1 && DC_Sel == 1'b1)
+    psw_write_enabled: Rst == 1'b0 && (CE == 1'b1 && DC_Sel == 1'b0 && WE_PSW == 1'b1)
+    psw_write_disabled: Rst == 1'b0 && (CE == 1'b1 && DC_Sel == 1'b0 && WE_PSW == 1'b0)
+    clock_disabled: Rst == 1'b0 && (CE == 1'b0)
+- id: REQ_ALU_CARRY_FLAG
+  description: On a rising clock edge, reset clears C. Otherwise, when CE is high and C_Sel is set, C
+    receives C7 for addition or the selected operand bit for other output modes. S_Dir selects A[7] when
+    high and A[0] when low. For shift operations these correspond to left and right shifts respectively.
+    When C_Sel is low, WE_PSW enables loading DO[0]; otherwise C holds. C also holds when CE is low.
+  rtl_lines:
+  - 119
+  - 120
+  - 121
+  - 126
+  coverpoints:
+    reset_active: Rst == 1'b1
+    carry_from_addition: Rst == 1'b0 && (CE == 1'b1 && C_Sel == 1'b1 && ALU_Op[7:6] == 2'b00)
+    psw_write_enabled: Rst == 1'b0 && (CE == 1'b1 && C_Sel == 1'b0 && WE_PSW == 1'b1)
+    psw_write_disabled: Rst == 1'b0 && (CE == 1'b1 && C_Sel == 1'b0 && WE_PSW == 1'b0)
+    clock_disabled: Rst == 1'b0 && (CE == 1'b0)
+    carry_from_shift_right: Rst == 1'b0 && (CE == 1'b1 && C_Sel == 1'b1 && D_Sel == 2'b10 && S_Sel ==
+      2'b10)
+    carry_from_shift_left: Rst == 1'b0 && (CE == 1'b1 && C_Sel == 1'b1 && D_Sel == 2'b10 && S_Sel == 2'b11)
+metadata:
+  generated_by: llm
+  model: deepseek/deepseek-v4-flash-0731
+  source_attempt_log: 184ba0fed9e94c23b3e007fe922bcf02
+  source_attempt_number: 1
+  manually_refined: true
+  semantic_review_complete: false
+  review_notes:
+  - Recovered from an unsuccessful generation attempt.
+  - Normalized RTL mappings to supported integer lines.
+  - Unsupported direct mappings are excluded from the measurable code coverage denominator.
+  - Mapped statements are coverage proxies, not proof of requirement correctness.
+  - Further semantic review is required before freeze.
+  - Distinguished bit-test success and failure scenarios.
+  - Separated zero and nonzero result scenarios.
+  - W and zero flag updates use the previously registered DO.
+  - Procedural concatenated assignments are now supported, but continuous concatenated assignments at
+    lines 37 and 38 remain unsupported. Addition coverage therefore uses indirect operand-selection and
+    result-routing mappings.
+  manual_review_timestamp: '2026-11-30T04:21:48.372057+00:00'
+  excluded_unsupported_rtl_lines:
+    REQ_ALU_ADDITION:
+    - 37
+    - 38
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

@@ -1,0 +1,492 @@
+`timescale 1ns/1ps
+
+module tb_rtcdate;
+
+// DUT signals
+logic i_clk;
+logic i_ppd;
+logic i_wb_cyc, i_wb_stb, i_wb_we;
+logic [31:0] i_wb_data;
+logic o_wb_ack;
+logic o_wb_stall;
+logic [31:0] o_wb_data;
+
+// Testbench control
+logic [5:0] r_day;
+logic [4:0] r_mon;
+logic [13:0] r_year;
+logic [31:0] expected_data;
+
+// Clock generation
+initial begin
+    i_clk = 0;
+    forever #5 i_clk = ~i_clk;
+end
+
+// DUT instantiation
+rtcdate dut (
+    .i_clk(i_clk),
+    .i_ppd(i_ppd),
+    .i_wb_cyc(i_wb_cyc),
+    .i_wb_stb(i_wb_stb),
+    .i_wb_we(i_wb_we),
+    .i_wb_data(i_wb_data),
+    .o_wb_ack(o_wb_ack),
+    .o_wb_stall(o_wb_stall),
+    .o_wb_data(o_wb_data)
+);
+
+// Task: Initialize signals
+task init_signals();
+    i_ppd = 0;
+    i_wb_cyc = 0;
+    i_wb_stb = 0;
+    i_wb_we = 0;
+    i_wb_data = 32'h0;
+    r_day = 6'h01;
+    r_mon = 5'h01;
+    r_year = 14'h0001;
+    expected_data = 32'h0;
+endtask
+
+// Task: Perform Wishbone write
+task wb_write(input [31:0] data);
+    @(negedge i_clk);
+    i_wb_cyc = 1;
+    i_wb_stb = 1;
+    i_wb_we = 1;
+    i_wb_data = data;
+    @(posedge i_clk);
+    @(negedge i_clk);
+    if (o_wb_ack !== 1) $fatal(1, "[REQ_WISHBONE_WRITE] Write ack not asserted");
+    i_wb_cyc = 0;
+    i_wb_stb = 0;
+    i_wb_we = 0;
+    i_wb_data = 32'h0;
+endtask
+
+// Task: Perform Wishbone read
+task wb_read();
+    @(negedge i_clk);
+    i_wb_cyc = 1;
+    i_wb_stb = 1;
+    i_wb_we = 0;
+    @(posedge i_clk);
+    @(negedge i_clk);
+    if (o_wb_ack !== 1) $fatal(1, "[REQ_WISHBONE_READ] Read ack not asserted");
+    expected_data = {2'h0, r_year, 3'h0, r_mon, 2'h0, r_day};
+    if (o_wb_data !== expected_data) $fatal(1, "[REQ_WISHBONE_READ] Read data mismatch: expected %h, got %h", expected_data, o_wb_data);
+    i_wb_cyc = 0;
+    i_wb_stb = 0;
+endtask
+
+// Task: Apply PPD pulse
+task ppd_pulse();
+    @(negedge i_clk);
+    i_ppd = 1;
+    @(posedge i_clk);
+    @(negedge i_clk);
+    i_ppd = 0;
+endtask
+
+// Task: Check current date via read
+task check_date();
+    wb_read();
+endtask
+
+// Task: Set date via write
+task set_date(input [5:0] day, input [4:0] mon, input [13:0] year);
+    logic [31:0] wdata;
+    wdata = {2'h0, year, 3'h0, mon, 2'h0, day};
+    wb_write(wdata);
+    r_day = day;
+    r_mon = mon;
+    r_year = year;
+endtask
+
+// Task: Increment expected date
+task increment_expected();
+    logic [5:0] new_day;
+    logic [4:0] new_mon;
+    logic [13:0] new_year;
+    logic is_leap;
+    logic [4:0] last_day;
+    
+    // Calculate leap year
+    is_leap = ((r_year % 4 == 0) && (r_year % 100 != 0)) || (r_year % 400 == 0);
+    
+    // Determine last day of month
+    case (r_mon)
+        5'h01, 5'h03, 5'h05, 5'h07, 5'h08, 5'h0A, 5'h0C: last_day = 5'd31;
+        5'h04, 5'h06, 5'h09, 5'h0B: last_day = 5'd30;
+        5'h02: last_day = is_leap ? 5'd29 : 5'd28;
+        default: last_day = 5'd31;
+    endcase
+    
+    // Increment day
+    if (r_day[3:0] == 4'h9) begin
+        new_day = {r_day[5:4] + 1'b1, 4'h0};
+    end else begin
+        new_day = r_day + 1'b1;
+    end
+    
+    // Check if last day of month
+    if (r_day == last_day) begin
+        new_day = 6'h01;
+        if (r_mon == 5'h0C) begin
+            new_mon = 5'h01;
+            // Increment year
+            if (r_year[3:0] == 4'h9) begin
+                if (r_year[7:4] == 4'h9) begin
+                    if (r_year[11:8] == 4'h9) begin
+                        new_year = {r_year[13:12] + 1'b1, 12'h0};
+                    end else begin
+                        new_year = {r_year[13:12], r_year[11:8] + 1'b1, 8'h0};
+                    end
+                end else begin
+                    new_year = {r_year[13:8], r_year[7:4] + 1'b1, 4'h0};
+                end
+            end else begin
+                new_year = {r_year[13:4], r_year[3:0] + 1'b1};
+            end
+        end else begin
+            if (r_mon[3:0] == 4'h9) begin
+                new_mon = {r_mon[4] + 1'b1, 4'h0};
+            end else begin
+                new_mon = r_mon + 1'b1;
+            end
+            new_year = r_year;
+        end
+    end else begin
+        new_mon = r_mon;
+        new_year = r_year;
+    end
+    
+    r_day = new_day;
+    r_mon = new_mon;
+    r_year = new_year;
+endtask
+
+// Test: REQ_DAY_INCREMENT
+task test_day_increment();
+    // Normal day increment
+    set_date(6'h01, 5'h01, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h02) $fatal(1, "[REQ_DAY_INCREMENT] normal_day_increment failed");
+    
+    // Day tens increment
+    set_date(6'h09, 5'h01, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h10) $fatal(1, "[REQ_DAY_INCREMENT] day_tens_increment failed");
+    
+    // Last day reset
+    set_date(6'h31, 5'h01, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01) $fatal(1, "[REQ_DAY_INCREMENT] last_day_reset failed");
+endtask
+
+// Test: REQ_MONTH_INCREMENT
+task test_month_increment();
+    // Month increment
+    set_date(6'h31, 5'h01, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_mon !== 5'h02) $fatal(1, "[REQ_MONTH_INCREMENT] month_increment failed");
+    
+    // Month tens increment
+    set_date(6'h30, 5'h09, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_mon !== 5'h10) $fatal(1, "[REQ_MONTH_INCREMENT] month_tens_increment failed");
+    
+    // Year end reset
+    set_date(6'h31, 5'h0C, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_mon !== 5'h01) $fatal(1, "[REQ_MONTH_INCREMENT] year_end_reset failed");
+endtask
+
+// Test: REQ_YEAR_INCREMENT
+task test_year_increment();
+    // Year ones increment
+    set_date(6'h31, 5'h0C, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h0002) $fatal(1, "[REQ_YEAR_INCREMENT] year_ones_increment failed");
+    
+    // Year tens increment
+    set_date(6'h31, 5'h0C, 14'h0009);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h0010) $fatal(1, "[REQ_YEAR_INCREMENT] year_tens_increment failed");
+    
+    // Year hundreds increment
+    set_date(6'h31, 5'h0C, 14'h0099);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h0100) $fatal(1, "[REQ_YEAR_INCREMENT] year_hundreds_increment failed");
+    
+    // Year thousands increment
+    set_date(6'h31, 5'h0C, 14'h0999);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h1000) $fatal(1, "[REQ_YEAR_INCREMENT] year_thousands_increment failed");
+endtask
+
+// Test: REQ_LAST_DAY_OF_MONTH
+task test_last_day_of_month();
+    // January last day
+    set_date(6'h31, 5'h01, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h02) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] january_last_day failed");
+    
+    // February leap last day
+    set_date(6'h29, 5'h02, 14'h0004);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h03) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] february_leap_last_day failed");
+    
+    // February non-leap last day
+    set_date(6'h28, 5'h02, 14'h0003);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h03) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] february_nonleap_last_day failed");
+    
+    // April last day
+    set_date(6'h30, 5'h04, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h05) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] april_last_day failed");
+    
+    // December last day
+    set_date(6'h31, 5'h0C, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h01) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] december_last_day failed");
+    
+    // February leap not last day
+    set_date(6'h28, 5'h02, 14'h0004);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h29) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] february_leap_not_last_day failed");
+    
+    // Ordinary non-last day
+    set_date(6'h15, 5'h06, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h16) $fatal(1, "[REQ_LAST_DAY_OF_MONTH] ordinary_non_last_day failed");
+endtask
+
+// Test: REQ_LAST_DAY_OF_YEAR
+task test_last_day_of_year();
+    // December last day
+    set_date(6'h31, 5'h0C, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h0002) $fatal(1, "[REQ_LAST_DAY_OF_YEAR] december_last_day failed");
+    
+    // Not December
+    set_date(6'h30, 5'h11, 14'h0001);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_year !== 14'h0001) $fatal(1, "[REQ_LAST_DAY_OF_YEAR] not_december failed");
+endtask
+
+// Test: REQ_LEAP_YEAR_CALCULATION
+task test_leap_year();
+    // Leap year
+    set_date(6'h28, 5'h02, 14'h0004);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h29) $fatal(1, "[REQ_LEAP_YEAR_CALCULATION] leap_year failed");
+    
+    // Century leap year
+    set_date(6'h28, 5'h02, 14'h0400);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h29) $fatal(1, "[REQ_LEAP_YEAR_CALCULATION] century_leap_year failed");
+    
+    // Century non-leap year
+    set_date(6'h28, 5'h02, 14'h0100);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h03) $fatal(1, "[REQ_LEAP_YEAR_CALCULATION] century_nonleap_year failed");
+    
+    // Non-leap year
+    set_date(6'h28, 5'h02, 14'h0003);
+    ppd_pulse();
+    increment_expected();
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h03) $fatal(1, "[REQ_LEAP_YEAR_CALCULATION] nonleap_year failed");
+endtask
+
+// Test: REQ_DAY_VALIDATION
+task test_day_validation();
+    // Day zero
+    set_date(6'h00, 5'h01, 14'h0001);
+    #10;
+    check_date();
+    if (r_day !== 6'h01) $fatal(1, "[REQ_DAY_VALIDATION] day_zero failed");
+    
+    // Day overflow
+    set_date(6'h20, 5'h01, 14'h0001);
+    #10;
+    check_date();
+    if (r_day !== 6'h01) $fatal(1, "[REQ_DAY_VALIDATION] day_overflow failed");
+    
+    // Day BCD invalid
+    set_date(6'h0A, 5'h01, 14'h0001);
+    #10;
+    check_date();
+    if (r_day !== 6'h01) $fatal(1, "[REQ_DAY_VALIDATION] day_bcd_invalid failed");
+endtask
+
+// Test: REQ_MONTH_VALIDATION
+task test_month_validation();
+    // Month zero
+    set_date(6'h01, 5'h00, 14'h0001);
+    #10;
+    check_date();
+    if (r_mon !== 5'h01) $fatal(1, "[REQ_MONTH_VALIDATION] month_zero failed");
+    
+    // Month overflow
+    set_date(6'h01, 5'h0D, 14'h0001);
+    #10;
+    check_date();
+    if (r_mon !== 5'h01) $fatal(1, "[REQ_MONTH_VALIDATION] month_overflow failed");
+    
+    // Month BCD invalid
+    set_date(6'h01, 5'h0A, 14'h0001);
+    #10;
+    check_date();
+    if (r_mon !== 5'h01) $fatal(1, "[REQ_MONTH_VALIDATION] month_bcd_invalid failed");
+endtask
+
+// Test: REQ_YEAR_BCD_VALIDATION
+task test_year_validation();
+    // Year ones invalid
+    set_date(6'h01, 5'h01, 14'h000A);
+    #10;
+    check_date();
+    if (r_year[3:0] !== 4'h0) $fatal(1, "[REQ_YEAR_BCD_VALIDATION] year_ones_invalid failed");
+    
+    // Year tens invalid
+    set_date(6'h01, 5'h01, 14'h00A0);
+    #10;
+    check_date();
+    if (r_year[7:4] !== 4'h0) $fatal(1, "[REQ_YEAR_BCD_VALIDATION] year_tens_invalid failed");
+    
+    // Year hundreds invalid
+    set_date(6'h01, 5'h01, 14'h0A00);
+    #10;
+    check_date();
+    if (r_year[11:8] !== 4'h0) $fatal(1, "[REQ_YEAR_BCD_VALIDATION] year_hundreds_invalid failed");
+endtask
+
+// Test: REQ_WISHBONE_WRITE
+task test_wishbone_write();
+    // Write day
+    set_date(6'h15, 5'h03, 14'h0010);
+    check_date();
+    if (r_day !== 6'h15) $fatal(1, "[REQ_WISHBONE_WRITE] write_day failed");
+    
+    // Write month
+    set_date(6'h01, 5'h07, 14'h0001);
+    check_date();
+    if (r_mon !== 5'h07) $fatal(1, "[REQ_WISHBONE_WRITE] write_month failed");
+    
+    // Write year
+    set_date(6'h01, 5'h01, 14'h1234);
+    check_date();
+    if (r_year !== 14'h1234) $fatal(1, "[REQ_WISHBONE_WRITE] write_year failed");
+    
+    // Write day disabled
+    wb_write(32'h00FF0000);
+    check_date();
+    if (r_day !== 6'h01) $fatal(1, "[REQ_WISHBONE_WRITE] write_day_disabled failed");
+    
+    // Write month disabled
+    wb_write(32'h0000FF00);
+    check_date();
+    if (r_mon !== 5'h01) $fatal(1, "[REQ_WISHBONE_WRITE] write_month_disabled failed");
+    
+    // Write year disabled
+    wb_write(32'h000000FF);
+    check_date();
+    if (r_year !== 14'h1234) $fatal(1, "[REQ_WISHBONE_WRITE] write_year_disabled failed");
+    
+    // Write all disabled
+    wb_write(32'hFFFFFFFF);
+    check_date();
+    if (r_day !== 6'h01 || r_mon !== 5'h01 || r_year !== 14'h1234) $fatal(1, "[REQ_WISHBONE_WRITE] write_all_disabled failed");
+endtask
+
+// Test: REQ_WISHBONE_READ
+task test_wishbone_read();
+    // Read operation
+    set_date(6'h15, 5'h03, 14'h0010);
+    wb_read();
+    
+    // Ack asserted
+    @(negedge i_clk);
+    i_wb_cyc = 1;
+    i_wb_stb = 1;
+    i_wb_we = 0;
+    @(posedge i_clk);
+    @(negedge i_clk);
+    if (o_wb_ack !== 1) $fatal(1, "[REQ_WISHBONE_READ] ack_asserted failed");
+    i_wb_cyc = 0;
+    i_wb_stb = 0;
+    
+    // No stall
+    if (o_wb_stall !== 0) $fatal(1, "[REQ_WISHBONE_READ] no_stall failed");
+endtask
+
+// Main test sequence
+initial begin
+    init_signals();
+    #10;
+    
+    test_day_increment();
+    test_month_increment();
+    test_year_increment();
+    test_last_day_of_month();
+    test_last_day_of_year();
+    test_leap_year();
+    test_day_validation();
+    test_month_validation();
+    test_year_validation();
+    test_wishbone_write();
+    test_wishbone_read();
+    
+    $display("ALL TESTS PASSED");
+    $finish;
+end
+
+endmodule

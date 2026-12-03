@@ -1,0 +1,9 @@
+{
+  "mutants_total": 1,
+  "mutants_killed": 1,
+  "mutation_score": 1.0,
+  "killed_list": [
+    "mutant_01_inverted_mux1_out.sv"
+  ],
+  "survived_list": []
+}

@@ -1,0 +1,12 @@
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:22: warning: task definition for "i2c_start" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:34: warning: task definition for "i2c_stop" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:118: warning: task definition for "test_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:146: warning: task definition for "test_read" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:171: warning: task definition for "test_address_mismatch" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:205: warning: task definition for "test_start_stop" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:235: warning: task definition for "test_multiple_writes" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:258: warning: task definition for "test_read_after_write" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:281: warning: task definition for "test_boundary_address" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:306: warning: task definition for "test_nack_read" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:322: warning: task definition for "test_consecutive_ops" has an empty port declaration list!
+/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/i2c_slave_model__seed0/iterations/iter_4/testbench.sv:357: warning: task definition for "test_reset" has an empty port declaration list!

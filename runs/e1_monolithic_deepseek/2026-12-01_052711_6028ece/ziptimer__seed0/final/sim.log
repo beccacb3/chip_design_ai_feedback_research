@@ -1,0 +1,6 @@
+Test 1 PASSED: Reset state
+Test 2 PASSED: Write initial value
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/final/testbench.sv:263: FAIL: Timer value should be 0 after countdown, got 2147483648
+       Time: 117000 Scope: tb_ziptimer
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/ziptimer__seed0/final/testbench.sv:291: FAIL: Timer should reload to 2, got 2147483648
+       Time: 117000 Scope: tb_ziptimer

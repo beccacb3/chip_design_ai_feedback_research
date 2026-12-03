@@ -1,0 +1,5 @@
+Test 1: Initial reset
+Test 2: Normal data load
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dffr_async__seed0/final/testbench.sv:39: FAIL: Normal data load - q mismatch. Expected a, got 0
+       Time: 41000 Scope: tb_dffr_async.check_outputs
+

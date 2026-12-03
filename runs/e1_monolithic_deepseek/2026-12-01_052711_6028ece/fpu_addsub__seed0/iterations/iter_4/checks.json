@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fpu_addsub__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFAIL: 1 + 2 = 3 - Expected 4008000000000000, got 0000000000000000\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fpu_addsub__seed0/iterations/iter_4/testbench.sv:74: FAIL: 1 + 2 = 3\n       Time: 380000 Scope: tb_fpu_addsub.check_result",
+    "details": {
+      "stdout": "FAIL: 1 + 2 = 3 - Expected 4008000000000000, got 0000000000000000\nFATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/fpu_addsub__seed0/iterations/iter_4/testbench.sv:74: FAIL: 1 + 2 = 3\n       Time: 380000 Scope: tb_fpu_addsub.check_result",
+      "stderr": ""
+    }
+  }
+]

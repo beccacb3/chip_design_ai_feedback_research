@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:168: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 206000 Scope: tb_ima_adpcm_dec.test_predictor_update",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:168: [REQ_PREDICTOR_UPDATE] FAIL: positive overflow not saturated\n       Time: 206000 Scope: tb_ima_adpcm_dec.test_predictor_update",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

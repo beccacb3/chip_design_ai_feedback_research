@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e1_monolithic/2026-11-22_221338_2b33048/syncrstz__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e1_monolithic/2026-11-22_221338_2b33048/syncrstz__seed0/iterations/iter_1/testbench.sv:43: FAIL: srstz should be 1 when rstz is inactive\n       Time: 30 Scope: syncrstz_tb",
+    "details": {
+      "stdout": "FATAL: /work/runs/e1_monolithic/2026-11-22_221338_2b33048/syncrstz__seed0/iterations/iter_1/testbench.sv:43: FAIL: srstz should be 1 when rstz is inactive\n       Time: 30 Scope: syncrstz_tb",
+      "stderr": ""
+    }
+  }
+]

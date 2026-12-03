@@ -1,0 +1,6 @@
+Reset test passed
+[REQ_WB_WRITE_DETECTION] Write detection test passed
+[REQ_TIMER_VALUE_LOAD] Timer value load test passed
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ziptimer__seed0/final/testbench.sv:134: [REQ_TIMER_COUNTDOWN] FAIL: Timer value mismatch. Expected 2, got 3
+       Time: 156000 Scope: tb_ziptimer.check_value
+

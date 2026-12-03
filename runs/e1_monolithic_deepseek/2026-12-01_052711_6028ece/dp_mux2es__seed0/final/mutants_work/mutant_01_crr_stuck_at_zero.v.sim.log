@@ -1,0 +1,5 @@
+Starting dp_mux2es testbench (SIZE=8)
+FAIL: sel=0 basic - Expected: aa, Got: 55 (sel=0, in0=aa, in1=55)
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/dp_mux2es__seed0/final/testbench.sv:63: FAIL: sel=0 basic
+       Time: 1000 Scope: tb_dp_mux2es.check_output
+

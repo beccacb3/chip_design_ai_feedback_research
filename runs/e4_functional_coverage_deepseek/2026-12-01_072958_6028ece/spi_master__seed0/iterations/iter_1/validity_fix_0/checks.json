@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:277: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:277: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:280: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:280: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:277: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:277: error: malformed statement\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:280: syntax error\n/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/spi_master__seed0/iterations/iter_1/testbench.sv:280: error: malformed statement"
+    }
+  }
+]

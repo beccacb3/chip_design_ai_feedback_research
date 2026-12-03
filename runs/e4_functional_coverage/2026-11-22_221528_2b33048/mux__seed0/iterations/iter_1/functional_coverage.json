@@ -1,0 +1,43 @@
+{
+  "total_coverpoints": 6,
+  "hit_coverpoints_count": 6,
+  "functional_coverage_score": 1.0,
+  "hit_coverpoints": [
+    "REQ_STAGE1_MUX:s0_low_path",
+    "REQ_STAGE1_MUX:s0_high_path",
+    "REQ_SEL_00_01:sel_00",
+    "REQ_SEL_00_01:sel_01",
+    "REQ_SEL_10_11:sel_10",
+    "REQ_SEL_10_11:sel_11"
+  ],
+  "missed_coverpoints": [],
+  "per_requirement_group": {
+    "REQ_STAGE1_MUX": {
+      "description": "Internal 2:1 muxes select mux1_out (d0/d1 by s0) and mux2_out (d2/d3 by s0).",
+      "hit_coverpoints": [
+        "s0_low_path",
+        "s0_high_path"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_SEL_00_01": {
+      "description": "When s1=0, output y selects mux1_out (y=d0 when s0=0, y=d1 when s0=1).",
+      "hit_coverpoints": [
+        "sel_00",
+        "sel_01"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_SEL_10_11": {
+      "description": "When s1=1, output y selects mux2_out (y=d2 when s0=0, y=d3 when s0=1).",
+      "hit_coverpoints": [
+        "sel_10",
+        "sel_11"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

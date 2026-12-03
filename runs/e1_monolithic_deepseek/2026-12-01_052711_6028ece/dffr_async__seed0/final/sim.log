@@ -1,0 +1,17 @@
+Test 1: Initial reset
+Test 2: Normal data load
+Test 3: Another data load
+Test 4: Scan mode data load
+Test 5: Scan mode with different data
+Test 6: Back to normal mode
+Test 7: Asynchronous reset during normal operation
+Test 8: Asynchronous reset during scan mode
+Test 9: Reset with no clock edge
+Test 10: Multiple clock cycles with same data
+Test 11: All zeros
+Test 12: All ones
+Test 13: Reset at clock edge (priority check)
+Test 14: Scan enable with reset deasserted
+Test 15: Reset during scan mode with clock
+Test 16: Final reset
+ALL TESTS PASSED

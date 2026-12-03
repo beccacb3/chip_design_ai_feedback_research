@@ -1,0 +1,516 @@
+{
+  "experiment": "ab_pilot_e4_per_req_deepseek",
+  "model": "deepseek/deepseek-v4-flash-0731",
+  "run_folder": "runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af",
+  "num_trials": 3,
+  "compile_pass_rate": 0.3333,
+  "golden_rtl_acceptance_rate": 0.3333,
+  "false_positive_rate": 0.0,
+  "false_positive_trials": 1,
+  "avg_mutation_score": 1.0,
+  "mutation_trials": 1,
+  "avg_code_coverage": 1.0,
+  "code_coverage_trials": 1,
+  "avg_req_group_coverage": 1.0,
+  "req_group_coverage_trials": 1,
+  "avg_functional_coverage": 0.9375,
+  "functional_coverage_trials": 1,
+  "avg_missed_scenarios_vs_golden": 1.0,
+  "reference_comparison_trials": 1,
+  "avg_turns": 2.0,
+  "total_llm_calls": 61,
+  "total_tokens": 412842,
+  "total_cost_usd": 0.048045,
+  "total_llm_wall_time_s": 407.6,
+  "total_sim_wall_time_s": 41.29,
+  "per_trial": [
+    {
+      "design": "raminfr",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 0.9375,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [
+        "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+      ],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 13,
+      "total_tokens": 71163,
+      "total_cost_usd": 0.007521,
+      "llm_wall_time_s": 78.3897,
+      "sim_wall_time_s": 0.3198,
+      "killed_list": [
+        "mutant_01_icr_invert_signal_condition.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 1/1 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 1,
+            "mutants_killed": 1,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_icr_invert_signal_condition.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_WRITE_OPERATION] code coverage: 1/1 (100%)\n  - [REQ_READ_OPERATION] code coverage: 1/1 (100%)\n  - [REQ_READ_WRITE_INDEPENDENCE] code coverage: 2/2 (100%)\n  - [REQ_WRITE_DISABLED] code coverage: 1/1 (100%)\n  - [REQ_READ_ADDRESS_CHANGE] code coverage: 1/1 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 2,
+            "covered_points": 2,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_WRITE_OPERATION": {
+                "rtl_lines": [
+                  20
+                ],
+                "covered_lines": [
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_OPERATION": {
+                "rtl_lines": [
+                  22
+                ],
+                "covered_lines": [
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "rtl_lines": [
+                  20,
+                  22
+                ],
+                "covered_lines": [
+                  20,
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_WRITE_DISABLED": {
+                "rtl_lines": [
+                  20
+                ],
+                "covered_lines": [
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "rtl_lines": [
+                  22
+                ],
+                "covered_lines": [
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 5/5 (exercised: 5/5, 100%).\n  - [REQ_WRITE_OPERATION] (When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.): PASS\n  - [REQ_READ_OPERATION] (Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.): PASS\n  - [REQ_READ_WRITE_INDEPENDENCE] (Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.): PASS\n  - [REQ_WRITE_DISABLED] (When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.): PASS\n  - [REQ_READ_ADDRESS_CHANGE] (Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 5,
+            "exercised_groups": 5,
+            "passing_groups": 5,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_WRITE_OPERATION": {
+                "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_OPERATION": {
+                "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_WRITE_DISABLED": {
+                "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": false,
+          "summary": "Specification functional coverage: 15/16 (94%, target 100%).\n  - [REQ_WRITE_OPERATION] functional coverage: 4/4 (100%)\n  - [REQ_READ_OPERATION] functional coverage: 4/4 (100%)\n  - [REQ_READ_WRITE_INDEPENDENCE] functional coverage: 1/2 (50%) -- missed scenarios: ['write_first_read_last']\n  - [REQ_WRITE_DISABLED] functional coverage: 2/2 (100%)\n  - [REQ_READ_ADDRESS_CHANGE] functional coverage: 4/4 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 16,
+            "hit_coverpoints_count": 15,
+            "functional_coverage_score": 0.9375,
+            "hit_coverpoints": [
+              "REQ_WRITE_OPERATION:write_first_address",
+              "REQ_WRITE_OPERATION:write_last_address",
+              "REQ_WRITE_OPERATION:write_zero_data",
+              "REQ_WRITE_OPERATION:write_nonzero_data",
+              "REQ_READ_OPERATION:read_first_address",
+              "REQ_READ_OPERATION:read_last_address",
+              "REQ_READ_OPERATION:read_zero_data",
+              "REQ_READ_OPERATION:read_nonzero_data",
+              "REQ_READ_WRITE_INDEPENDENCE:write_last_read_first",
+              "REQ_WRITE_DISABLED:disabled_zero_data",
+              "REQ_WRITE_DISABLED:disabled_nonzero_data",
+              "REQ_READ_ADDRESS_CHANGE:read_first_clock_low",
+              "REQ_READ_ADDRESS_CHANGE:read_last_clock_low",
+              "REQ_READ_ADDRESS_CHANGE:read_first_clock_high",
+              "REQ_READ_ADDRESS_CHANGE:read_last_clock_high"
+            ],
+            "missed_coverpoints": [
+              "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+            ],
+            "per_requirement_group": {
+              "REQ_WRITE_OPERATION": {
+                "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+                "hit_coverpoints": [
+                  "write_first_address",
+                  "write_last_address",
+                  "write_zero_data",
+                  "write_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_OPERATION": {
+                "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+                "hit_coverpoints": [
+                  "read_first_address",
+                  "read_last_address",
+                  "read_zero_data",
+                  "read_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+                "hit_coverpoints": [
+                  "write_last_read_first"
+                ],
+                "missed_coverpoints": [
+                  "write_first_read_last"
+                ],
+                "functional_coverage_score": 0.5
+              },
+              "REQ_WRITE_DISABLED": {
+                "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+                "hit_coverpoints": [
+                  "disabled_zero_data",
+                  "disabled_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+                "hit_coverpoints": [
+                  "read_first_clock_low",
+                  "read_last_clock_low",
+                  "read_first_clock_high",
+                  "read_last_clock_high"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=94%, reference=100%; missed scenarios=['REQ_READ_WRITE_INDEPENDENCE:write_first_read_last']; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 0.9375,
+            "missed_scenarios_vs_golden": [
+              "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+            ],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=13, tokens=71163, cost=$0.007521, llm_time=78.39s, sim_time=0.32s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 13,
+            "total_tokens": 71163,
+            "total_cost_usd": 0.007521,
+            "llm_wall_time_s": 78.3897,
+            "sim_wall_time_s": 0.3198
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "uart_rxsm",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 24,
+      "total_tokens": 175299,
+      "total_cost_usd": 0.021066,
+      "llm_wall_time_s": 205.0851,
+      "sim_wall_time_s": 40.4596,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=24, tokens=175299, cost=$0.021066, llm_time=205.09s, sim_time=40.46s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 24,
+            "total_tokens": 175299,
+            "total_cost_usd": 0.021066,
+            "llm_wall_time_s": 205.0851,
+            "sim_wall_time_s": 40.4596
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "async_fifo",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 24,
+      "total_tokens": 166380,
+      "total_cost_usd": 0.019458,
+      "llm_wall_time_s": 124.1217,
+      "sim_wall_time_s": 0.5155,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=24, tokens=166380, cost=$0.019458, llm_time=124.12s, sim_time=0.52s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 24,
+            "total_tokens": 166380,
+            "total_cost_usd": 0.019458,
+            "llm_wall_time_s": 124.1217,
+            "sim_wall_time_s": 0.5155
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    }
+  ]
+}

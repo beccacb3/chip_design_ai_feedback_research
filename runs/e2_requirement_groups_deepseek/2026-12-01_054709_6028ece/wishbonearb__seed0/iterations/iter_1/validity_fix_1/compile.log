@@ -1,0 +1,7 @@
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:55: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:72: warning: task definition for "check_reset_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:82: warning: task definition for "check_gnt0_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:98: warning: task definition for "check_gnt1_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:114: warning: task definition for "check_gnt2_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:130: warning: task definition for "check_req_state" has an empty port declaration list!
+/work/runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece/wishbonearb__seed0/iterations/iter_1/testbench.sv:147: warning: task definition for "wait_for_release" has an empty port declaration list!

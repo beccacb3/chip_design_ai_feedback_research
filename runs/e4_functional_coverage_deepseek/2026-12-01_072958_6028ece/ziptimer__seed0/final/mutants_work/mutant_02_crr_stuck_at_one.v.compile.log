@@ -1,0 +1,2 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ziptimer__seed0/final/testbench.sv:46: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/ziptimer__seed0/final/testbench.sv:93: warning: task definition for "wb_read" has an empty port declaration list!

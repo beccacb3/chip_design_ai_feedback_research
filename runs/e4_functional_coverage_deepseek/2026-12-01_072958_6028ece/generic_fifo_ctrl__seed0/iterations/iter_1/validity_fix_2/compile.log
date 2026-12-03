@@ -1,0 +1,4 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:58: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:90: warning: task definition for "wait_cdc_sync" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:96: warning: task definition for "check_write_reset" has an empty port declaration list!
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:104: warning: task definition for "check_read_reset" has an empty port declaration list!

@@ -1,0 +1,2 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fifo4__seed0/final/testbench.sv:29: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/fifo4__seed0/final/testbench.sv:43: warning: task definition for "apply_clear" has an empty port declaration list!

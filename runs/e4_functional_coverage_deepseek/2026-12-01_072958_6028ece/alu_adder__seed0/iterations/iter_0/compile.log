@@ -1,0 +1,1 @@
+/work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/alu_adder__seed0/iterations/iter_0/testbench.sv:58: warning: task definition for "compute_expected" has an empty port declaration list!

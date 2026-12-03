@@ -1,0 +1,884 @@
+{
+  "experiment": "e1_monolithic",
+  "model": "openai/gpt-4o-2024-08-06",
+  "run_folder": "runs/e1_monolithic/2026-11-22_221338_2b33048",
+  "num_trials": 4,
+  "compile_pass_rate": 1.0,
+  "golden_rtl_acceptance_rate": 0.75,
+  "false_positive_rate": 0.25,
+  "avg_mutation_score": 0.75,
+  "avg_code_coverage": 1.0,
+  "avg_req_group_coverage": 0.9167,
+  "avg_functional_coverage": 0.9,
+  "avg_missed_scenarios_vs_golden": 0.5,
+  "avg_turns": 2.75,
+  "total_llm_calls": 18,
+  "total_tokens": 108292,
+  "total_cost_usd": 0.302595,
+  "total_llm_wall_time_s": 91.2,
+  "total_sim_wall_time_s": 0.63,
+  "per_trial": [
+    {
+      "design": "alu_select",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 3,
+      "total_tokens": 21805,
+      "total_cost_usd": 0.079375,
+      "llm_wall_time_s": 23.9037,
+      "sim_wall_time_s": 0.4659,
+      "killed_list": [
+        "mutant_01_inverted_oe.v",
+        "mutant_02_swapped_op_sel.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 2/2 mutants (100%).",
+          "details": {
+            "mutants_total": 2,
+            "mutants_killed": 2,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_inverted_oe.v",
+              "mutant_02_swapped_op_sel.v"
+            ],
+            "survived_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 17/17 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 8/8 (100%)\n  - [REQ_CORE_FLAGS] code coverage: 3/3 (100%)",
+          "details": {
+            "total_points": 17,
+            "covered_points": 17,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "rtl_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "covered_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "rtl_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "covered_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "rtl_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "covered_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+          "details": {
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 5/5 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] functional coverage: 2/2 (100%)\n  - [REQ_OPERAND_SELECTS] functional coverage: 2/2 (100%)\n  - [REQ_CORE_FLAGS] functional coverage: 1/1 (100%)",
+          "details": {
+            "total_coverpoints": 5,
+            "hit_coverpoints_count": 5,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_OUTPUT_ENABLES:oe_all_low",
+              "REQ_OUTPUT_ENABLES:oe_all_high",
+              "REQ_OPERAND_SELECTS:op1_bus_sel",
+              "REQ_OPERAND_SELECTS:op2_neg_high",
+              "REQ_CORE_FLAGS:core_flags_high"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "hit_coverpoints": [
+                  "oe_all_low",
+                  "oe_all_high"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "hit_coverpoints": [
+                  "op1_bus_sel",
+                  "op2_neg_high"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "hit_coverpoints": [
+                  "core_flags_high"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "vs. Golden TB: code_cov=100% (golden 100%), func_cov=100% (golden 100%), missed_vs_golden=[], extra_over_golden=[].",
+          "details": {
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL without false-positive failures.",
+          "details": {
+            "accepted": true,
+            "false_positive": false
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=3, tokens=21805, cost=$0.079375, llm_time=23.90s, sim_time=0.47s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 3,
+            "total_tokens": 21805,
+            "total_cost_usd": 0.079375,
+            "llm_wall_time_s": 23.9037,
+            "sim_wall_time_s": 0.4659
+          }
+        }
+      ]
+    },
+    {
+      "design": "dffr_async",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 3,
+      "total_tokens": 11469,
+      "total_cost_usd": 0.04131,
+      "llm_wall_time_s": 14.583,
+      "sim_wall_time_s": 0.0364,
+      "killed_list": [
+        "mutant_01_bad_reset.v",
+        "mutant_02_swapped_scan_mux.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 2/2 mutants (100%).",
+          "details": {
+            "mutants_total": 2,
+            "mutants_killed": 2,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_bad_reset.v",
+              "mutant_02_swapped_scan_mux.v"
+            ],
+            "survived_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 2/2 (100%)\n  - [REQ_NORMAL_CAPTURE] code coverage: 2/2 (100%)\n  - [REQ_SCAN_CAPTURE] code coverage: 2/2 (100%)",
+          "details": {
+            "total_points": 2,
+            "covered_points": 2,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_ASYNC_RESET": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SCAN_CAPTURE": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+          "details": {
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_ASYNC_RESET": {
+                "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SCAN_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 3/3 (100%, target 100%).\n  - [REQ_ASYNC_RESET] functional coverage: 1/1 (100%)\n  - [REQ_NORMAL_CAPTURE] functional coverage: 1/1 (100%)\n  - [REQ_SCAN_CAPTURE] functional coverage: 1/1 (100%)",
+          "details": {
+            "total_coverpoints": 3,
+            "hit_coverpoints_count": 3,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_ASYNC_RESET:async_rst_active",
+              "REQ_NORMAL_CAPTURE:normal_capture_data",
+              "REQ_SCAN_CAPTURE:scan_capture_data"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_ASYNC_RESET": {
+                "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+                "hit_coverpoints": [
+                  "async_rst_active"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+                "hit_coverpoints": [
+                  "normal_capture_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SCAN_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+                "hit_coverpoints": [
+                  "scan_capture_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "vs. Golden TB: code_cov=100% (golden 100%), func_cov=100% (golden 100%), missed_vs_golden=[], extra_over_golden=[].",
+          "details": {
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL without false-positive failures.",
+          "details": {
+            "accepted": true,
+            "false_positive": false
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=3, tokens=11469, cost=$0.041310, llm_time=14.58s, sim_time=0.04s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 3,
+            "total_tokens": 11469,
+            "total_cost_usd": 0.04131,
+            "llm_wall_time_s": 14.583,
+            "sim_wall_time_s": 0.0364
+          }
+        }
+      ]
+    },
+    {
+      "design": "mux",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 0.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [
+        "REQ_SEL_00_01:sel_00",
+        "REQ_SEL_00_01:sel_01",
+        "REQ_SEL_10_11:sel_10",
+        "REQ_SEL_10_11:sel_11",
+        "REQ_STAGE1_MUX:s0_high_path",
+        "REQ_STAGE1_MUX:s0_low_path"
+      ],
+      "turns": 2,
+      "num_llm_calls": 3,
+      "total_tokens": 8021,
+      "total_cost_usd": 0.032285,
+      "llm_wall_time_s": 10.7974,
+      "sim_wall_time_s": 0.0373,
+      "killed_list": [
+        "mutant_01_inverted_mux1_out.sv"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 1/1 mutants (100%).",
+          "details": {
+            "mutants_total": 1,
+            "mutants_killed": 1,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_inverted_mux1_out.sv"
+            ],
+            "survived_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 3/3 (100%, target 100%).\n  - [REQ_STAGE1_MUX] code coverage: 2/2 (100%)\n  - [REQ_SEL_00_01] code coverage: 2/2 (100%)\n  - [REQ_SEL_10_11] code coverage: 2/2 (100%)",
+          "details": {
+            "total_points": 3,
+            "covered_points": 3,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_STAGE1_MUX": {
+                "rtl_lines": [
+                  13,
+                  14
+                ],
+                "covered_lines": [
+                  13,
+                  14
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SEL_00_01": {
+                "rtl_lines": [
+                  13,
+                  16
+                ],
+                "covered_lines": [
+                  13,
+                  16
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SEL_10_11": {
+                "rtl_lines": [
+                  14,
+                  16
+                ],
+                "covered_lines": [
+                  14,
+                  16
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_STAGE1_MUX] (Internal 2:1 muxes select mux1_out (d0/d1 by s0) and mux2_out (d2/d3 by s0).): PASS\n  - [REQ_SEL_00_01] (When s1=0, output y selects mux1_out (y=d0 when s0=0, y=d1 when s0=1).): PASS\n  - [REQ_SEL_10_11] (When s1=1, output y selects mux2_out (y=d2 when s0=0, y=d3 when s0=1).): PASS",
+          "details": {
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_STAGE1_MUX": {
+                "description": "Internal 2:1 muxes select mux1_out (d0/d1 by s0) and mux2_out (d2/d3 by s0).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SEL_00_01": {
+                "description": "When s1=0, output y selects mux1_out (y=d0 when s0=0, y=d1 when s0=1).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SEL_10_11": {
+                "description": "When s1=1, output y selects mux2_out (y=d2 when s0=0, y=d3 when s0=1).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 6/6 (100%, target 100%).\n  - [REQ_STAGE1_MUX] functional coverage: 2/2 (100%)\n  - [REQ_SEL_00_01] functional coverage: 2/2 (100%)\n  - [REQ_SEL_10_11] functional coverage: 2/2 (100%)",
+          "details": {
+            "total_coverpoints": 6,
+            "hit_coverpoints_count": 6,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_STAGE1_MUX:s0_low_path",
+              "REQ_STAGE1_MUX:s0_high_path",
+              "REQ_SEL_00_01:sel_00",
+              "REQ_SEL_00_01:sel_01",
+              "REQ_SEL_10_11:sel_10",
+              "REQ_SEL_10_11:sel_11"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_STAGE1_MUX": {
+                "description": "Internal 2:1 muxes select mux1_out (d0/d1 by s0) and mux2_out (d2/d3 by s0).",
+                "hit_coverpoints": [
+                  "s0_low_path",
+                  "s0_high_path"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SEL_00_01": {
+                "description": "When s1=0, output y selects mux1_out (y=d0 when s0=0, y=d1 when s0=1).",
+                "hit_coverpoints": [
+                  "sel_00",
+                  "sel_01"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SEL_10_11": {
+                "description": "When s1=1, output y selects mux2_out (y=d2 when s0=0, y=d3 when s0=1).",
+                "hit_coverpoints": [
+                  "sel_10",
+                  "sel_11"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "vs. Golden TB: code_cov=100% (golden 0%), func_cov=100% (golden 0%), missed_vs_golden=[], extra_over_golden=['REQ_SEL_00_01:sel_00', 'REQ_SEL_00_01:sel_01', 'REQ_SEL_10_11:sel_10', 'REQ_SEL_10_11:sel_11', 'REQ_STAGE1_MUX:s0_high_path', 'REQ_STAGE1_MUX:s0_low_path'].",
+          "details": {
+            "golden_code_coverage": 0.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 0.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": [
+              "REQ_SEL_00_01:sel_00",
+              "REQ_SEL_00_01:sel_01",
+              "REQ_SEL_10_11:sel_10",
+              "REQ_SEL_10_11:sel_11",
+              "REQ_STAGE1_MUX:s0_high_path",
+              "REQ_STAGE1_MUX:s0_low_path"
+            ]
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL without false-positive failures.",
+          "details": {
+            "accepted": true,
+            "false_positive": false
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=3, tokens=8021, cost=$0.032285, llm_time=10.80s, sim_time=0.04s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 3,
+            "total_tokens": 8021,
+            "total_cost_usd": 0.032285,
+            "llm_wall_time_s": 10.7974,
+            "sim_wall_time_s": 0.0373
+          }
+        }
+      ]
+    },
+    {
+      "design": "syncrstz",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 2,
+      "mutants_killed": 0,
+      "mutation_score": 0.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 0.6667,
+      "functional_coverage_score": 0.6,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [
+        "REQ_SCAN_BYPASS:scan_bypass_high",
+        "REQ_SCAN_BYPASS:scan_bypass_low"
+      ],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 66997,
+      "total_cost_usd": 0.149625,
+      "llm_wall_time_s": 41.9157,
+      "sim_wall_time_s": 0.0914,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 2/2 mutants (100%).",
+          "details": {
+            "mutants_total": 2,
+            "mutants_killed": 2,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_negedge_clk.v",
+              "mutant_02_reversed_shift.v"
+            ],
+            "survived_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 6/6 (100%, target 100%).\n  - [REQ_ASYNC_ASSERT] code coverage: 4/4 (100%)\n  - [REQ_SYNC_RELEASE] code coverage: 3/3 (100%)\n  - [REQ_SCAN_BYPASS] code coverage: 2/2 (100%)",
+          "details": {
+            "total_points": 6,
+            "covered_points": 6,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_ASYNC_ASSERT": {
+                "rtl_lines": [
+                  11,
+                  14,
+                  20,
+                  21
+                ],
+                "covered_lines": [
+                  11,
+                  14,
+                  20,
+                  21
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SYNC_RELEASE": {
+                "rtl_lines": [
+                  16,
+                  18,
+                  20
+                ],
+                "covered_lines": [
+                  16,
+                  18,
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SCAN_BYPASS": {
+                "rtl_lines": [
+                  11,
+                  21
+                ],
+                "covered_lines": [
+                  11,
+                  21
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": false,
+          "summary": "Requirement groups passing: 2/3 (exercised: 2/3, 67%).\n  - [REQ_ASYNC_ASSERT] (Active-low reset (rstz=0 in normal mode) asynchronously clears regrstz[0] and drives srstz=0.): PASS\n  - [REQ_SYNC_RELEASE] (After rstz releases high, regrstz shifts 1s on posedge clk and releases srstz=1 after RSYNCDEPTH+1 edges.): PASS\n  - [REQ_SCAN_BYPASS] (When iscanmode=1, wscanrstz and srstz directly follow iscanrstz, bypassing synchronization.): NOT EXERCISED",
+          "details": {
+            "total_groups": 3,
+            "exercised_groups": 2,
+            "passing_groups": 2,
+            "req_group_coverage_score": 0.6667,
+            "groups": {
+              "REQ_ASYNC_ASSERT": {
+                "description": "Active-low reset (rstz=0 in normal mode) asynchronously clears regrstz[0] and drives srstz=0.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SYNC_RELEASE": {
+                "description": "After rstz releases high, regrstz shifts 1s on posedge clk and releases srstz=1 after RSYNCDEPTH+1 edges.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SCAN_BYPASS": {
+                "description": "When iscanmode=1, wscanrstz and srstz directly follow iscanrstz, bypassing synchronization.",
+                "exercised": false,
+                "passed": false,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": false,
+          "summary": "Specification functional coverage: 3/5 (60%, target 100%).\n  - [REQ_ASYNC_ASSERT] functional coverage: 1/1 (100%)\n  - [REQ_SYNC_RELEASE] functional coverage: 2/2 (100%)\n  - [REQ_SCAN_BYPASS] functional coverage: 0/2 (0%) -- missed scenarios: ['scan_bypass_low', 'scan_bypass_high']",
+          "details": {
+            "total_coverpoints": 5,
+            "hit_coverpoints_count": 3,
+            "functional_coverage_score": 0.6,
+            "hit_coverpoints": [
+              "REQ_ASYNC_ASSERT:async_reset_low",
+              "REQ_SYNC_RELEASE:shift_stage_partial",
+              "REQ_SYNC_RELEASE:sync_reset_released"
+            ],
+            "missed_coverpoints": [
+              "REQ_SCAN_BYPASS:scan_bypass_low",
+              "REQ_SCAN_BYPASS:scan_bypass_high"
+            ],
+            "per_requirement_group": {
+              "REQ_ASYNC_ASSERT": {
+                "description": "Active-low reset (rstz=0 in normal mode) asynchronously clears regrstz[0] and drives srstz=0.",
+                "hit_coverpoints": [
+                  "async_reset_low"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SYNC_RELEASE": {
+                "description": "After rstz releases high, regrstz shifts 1s on posedge clk and releases srstz=1 after RSYNCDEPTH+1 edges.",
+                "hit_coverpoints": [
+                  "shift_stage_partial",
+                  "sync_reset_released"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SCAN_BYPASS": {
+                "description": "When iscanmode=1, wscanrstz and srstz directly follow iscanrstz, bypassing synchronization.",
+                "hit_coverpoints": [],
+                "missed_coverpoints": [
+                  "scan_bypass_low",
+                  "scan_bypass_high"
+                ],
+                "functional_coverage_score": 0.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "vs. Golden TB: code_cov=100% (golden 100%), func_cov=60% (golden 100%), missed_vs_golden=['REQ_SCAN_BYPASS:scan_bypass_high', 'REQ_SCAN_BYPASS:scan_bypass_low'], extra_over_golden=[].",
+          "details": {
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 0.6,
+            "missed_scenarios_vs_golden": [
+              "REQ_SCAN_BYPASS:scan_bypass_high",
+              "REQ_SCAN_BYPASS:scan_bypass_low"
+            ],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "False positive: compiled testbench rejected the valid golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=66997, cost=$0.149625, llm_time=41.92s, sim_time=0.09s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 66997,
+            "total_cost_usd": 0.149625,
+            "llm_wall_time_s": 41.9157,
+            "sim_wall_time_s": 0.0914
+          }
+        }
+      ]
+    }
+  ]
+}

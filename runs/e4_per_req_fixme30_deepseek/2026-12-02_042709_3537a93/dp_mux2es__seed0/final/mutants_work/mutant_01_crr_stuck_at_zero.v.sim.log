@@ -1,0 +1,12 @@
+Test 1: sel_low - basic selection
+Time=0 sel=x in0=aa in1=55 dout=xx
+Time=2000 sel=z in0=f0 in1=0f dout=xx
+Time=4000 sel=x in0=00 in1=ff dout=xx
+Time=6000 sel=z in0=ff in1=00 dout=xx
+PASS: [REQ_DEFAULT_EQUAL_INPUTS]
+Time=8000 sel=x in0=12 in1=34 dout=xx
+Running test: sel_high
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/dp_mux2es__seed0/final/testbench.sv:187: FAIL: [REQ_SEL_LOW] sel_low basic mismatch: expected a5, got 5a (sel=0, in0=a5, in1=5a)
+       Time: 10000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW.check_output
+Time=10000 sel=z in0=56 in1=78 dout=xx
+

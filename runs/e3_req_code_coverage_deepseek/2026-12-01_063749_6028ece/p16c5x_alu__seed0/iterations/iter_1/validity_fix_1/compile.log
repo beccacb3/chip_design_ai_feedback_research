@@ -1,0 +1,14 @@
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:42: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:58: warning: task definition for "wait_and_sample" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:104: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:119: warning: task definition for "test_operand_selection" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:210: warning: task definition for "test_addition" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:311: warning: task definition for "test_logical" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:397: warning: task definition for "test_shift_rotate" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:474: warning: task definition for "test_bit_manipulation" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:521: warning: task definition for "test_bit_test" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:553: warning: task definition for "test_output_selection" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:603: warning: task definition for "test_w_register" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:643: warning: task definition for "test_zero_flag" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:703: warning: task definition for "test_digit_carry" has an empty port declaration list!
+/work/runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:762: warning: task definition for "test_carry_flag" has an empty port declaration list!

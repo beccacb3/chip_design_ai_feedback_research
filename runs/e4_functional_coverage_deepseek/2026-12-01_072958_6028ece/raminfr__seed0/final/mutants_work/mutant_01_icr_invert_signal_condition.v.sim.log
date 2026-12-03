@@ -1,0 +1,4 @@
+Testing write operations...
+FATAL: /work/runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece/raminfr__seed0/final/testbench.sv:62: FAIL [REQ_WRITE_OPERATION]: Read at address 0 expected a5, got 0
+       Time: 17000 Scope: tb_raminfr.check_read
+

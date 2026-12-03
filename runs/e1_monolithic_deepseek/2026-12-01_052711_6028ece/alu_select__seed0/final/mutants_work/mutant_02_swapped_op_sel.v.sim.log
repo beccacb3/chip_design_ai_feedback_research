@@ -1,0 +1,3 @@
+FATAL: /work/runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece/alu_select__seed0/final/testbench.sv:103: FAIL: Output mismatch for input 00040, expected 00040, got 00440
+       Time: 9000 Scope: tb_alu_select.check_alu_select
+

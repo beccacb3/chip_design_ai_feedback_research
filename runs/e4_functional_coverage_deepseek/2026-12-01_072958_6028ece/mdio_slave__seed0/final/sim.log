@@ -1,0 +1,1 @@
+vvp: vthread.cc:6569: bool of_WAIT(vthread_t, vvp_code_t): Assertion `! thr->i_am_in_function' failed.
