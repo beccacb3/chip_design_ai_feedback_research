@@ -1,0 +1,9 @@
+# Optional E5 targeted smoke/case-study config on ziptimer (where E4 achieved 100%
+# code + functional coverage yet only 33% held-out mutation kill).
+# Safe to ignore or delete if E5 is omitted.
+extends: configs/experiments/e5_mutation_feedback_deepseek.yaml
+name: case_study_ziptimer_e5_deepseek
+max_iterations: 5
+seeds: [0]
+designs: configs/designs/optional_e5_ziptimer.yaml
+simulation: configs/simulation/iverilog_isolated.yaml

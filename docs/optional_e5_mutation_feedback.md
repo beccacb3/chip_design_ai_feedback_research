@@ -16,6 +16,19 @@
   - [`configs/experiments/optional_e5/ab_clean3_e5_deepseek.yaml`](../configs/experiments/optional_e5/ab_clean3_e5_deepseek.yaml)
   - [`configs/experiments/optional_e5/ab_clean3_e5_per_req_deepseek.yaml`](../configs/experiments/optional_e5/ab_clean3_e5_per_req_deepseek.yaml)
   - [`configs/experiments/optional_e5/e5_per_req_mutation_feedback_deepseek.yaml`](../configs/experiments/optional_e5/e5_per_req_mutation_feedback_deepseek.yaml)
+  - [`configs/experiments/optional_e5/case_study_ziptimer_e5_deepseek.yaml`](../configs/experiments/optional_e5/case_study_ziptimer_e5_deepseek.yaml)
+
+## Initial Validation & Pilot Results (2026-12-03)
+
+- **Test Suite**: 82/82 tests pass inside `spec-fidelity` Docker (`unittest discover -s tests`), including `tests/test_mutation_feedback.py` and `designs/standardize.py check` (33/33 designs, 0 problems).
+- **Pilot (`pilot_e5_mutation_feedback_deepseek`)**:
+  - `raminfr`: golden accepted, **2/2 feedback mutants killed**, **100% held-out golden mutation kill**, 100% code/req/func coverage on turn 1 (`$0.0215` total across all 3 pilot designs).
+  - `uart_rxsm` and `async_fifo`: exhausted the 4-repair budget on golden validity due to documented FixMe-30 spec–RTL mismatches (matching `pilot_e4_functional_coverage_deepseek`).
+- **Diagnostic Check on E4's `ziptimer` Final Testbench**:
+  - In `e4_functional_coverage_deepseek`, `ziptimer` achieved **100% code + 100% functional coverage** yet only **33% (1/3) held-out golden mutation kill**.
+  - Evaluating that exact E4 testbench with `check_req_mutation_testing` (disjoint `feedback_mutants/` only) immediately caught the assertion gap (`2/3` caught, `67%`) and localized it black-box to `[REQ_RUNNING_CONTROL]` without touching held-out `golden/mutants/`.
+- **Observed DeepSeek V4 Flash Blocker (Not E5-Specific)**:
+  - On `dp_mux2es` (during `ab_clean3_e5*`, mirroring the earlier `crc_7` crash in `e4_per_req_fixme30`), `deepseek/deepseek-v4-flash-0731` hit `finish_reason: length` (16,384 completion tokens with `reasoning_tokens: 0`) twice in a row under identical `temperature=0.0, seed=0` retry settings.
 
 ## How to Omit / Exclude E5 Completely
 
