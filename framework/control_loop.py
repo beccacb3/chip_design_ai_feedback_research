@@ -96,6 +96,49 @@ def _call_with_truncation_retry(llm_fn, model, messages, *, seed):
             )
 
 
+_TRUNCATION_CONCISE_NUDGE = (
+    "\n\nIMPORTANT: Your previous response hit the token limit and was truncated. "
+    "Write a concise, compact SystemVerilog testbench (target under 250 lines) "
+    "using loops or tasks instead of repetitive inline code or verbose comments."
+)
+
+
+def _call_per_req_with_truncation_guard(
+    llm_fn: Callable,
+    model,
+    messages: list[dict[str, str]],
+    *,
+    seed: int,
+    req_id: str,
+) -> LLMCall | None:
+    """Call LLM via standard truncation retry; on repeated length truncation,
+    attempt one conciseness-nudged retry, returning None if still truncated.
+    """
+    try:
+        return _call_with_truncation_retry(llm_fn, model, list(messages), seed=seed)
+    except RuntimeError as exc:
+        if str(exc) != "Incomplete model response: length":
+            raise
+
+    print(
+        f"[API] Repeated length truncation on [{req_id}]; retrying once with conciseness constraint.",
+        flush=True,
+    )
+    nudged = [dict(m) for m in messages]
+    if nudged:
+        nudged[-1]["content"] = nudged[-1]["content"] + _TRUNCATION_CONCISE_NUDGE
+    try:
+        return llm_fn(model, nudged, seed=seed)
+    except RuntimeError as exc:
+        if str(exc) != "Incomplete model response: length":
+            raise
+        print(
+            f"[WARN] Requirement [{req_id}] still truncated after conciseness retry; marking attempt failed.",
+            flush=True,
+        )
+        return None
+
+
 def _call_repair(
     config: ExperimentConfig,
     current_tb_code: str,
@@ -200,7 +243,27 @@ def _run_design_per_requirement_files(
             for req in design.requirements:
                 gen_prompt = build_requirement_generate_prompt(design, req, config.feedback)
                 hist = [{"role": "user", "content": gen_prompt}]
-                call_rec = _call_with_truncation_retry(llm_fn, config.model, list(hist), seed=seed)
+                call_rec = _call_per_req_with_truncation_guard(
+                    llm_fn, config.model, list(hist), seed=seed, req_id=req.id
+                )
+                req_tb_path = req_tbs_dir / f"tb_{req.id}.sv"
+                req_work = iter_dir / req.id
+                if call_rec is None:
+                    tb_code = f"// LLM response truncated (finish_reason: length) for [{req.id}]\n"
+                    req_tbs[req.id] = tb_code
+                    req_histories[req.id] = hist
+                    req_tb_path.write_text(tb_code)
+                    req_work.mkdir(parents=True, exist_ok=True)
+                    req_checks[req.id] = [
+                        CheckResult(
+                            "compile",
+                            False,
+                            f"Generation for [{req.id}] truncated (finish_reason: length).",
+                        )
+                    ]
+                    req_passed[req.id] = False
+                    continue
+
                 llm_calls.append(call_rec)
                 hist.append({"role": "assistant", "content": call_rec.response})
 
@@ -208,10 +271,8 @@ def _run_design_per_requirement_files(
                 req_tbs[req.id] = tb_code
                 req_histories[req.id] = hist
 
-                req_tb_path = req_tbs_dir / f"tb_{req.id}.sv"
                 req_tb_path.write_text(tb_code)
 
-                req_work = iter_dir / req.id
                 sim_start = time.monotonic()
                 checks_r = run_iteration_checks(
                     design, req_tb_path, req_work, config.simulation, config.testing
@@ -251,9 +312,38 @@ def _run_design_per_requirement_files(
                         prev_r_checks, req, config.feedback, req_dir=req_work
                     )
 
-                new_code, new_calls, new_hist = _call_repair(
-                    config, req_tbs[req.id], req_fb, req_histories[req.id], seed, llm_fn
-                )
+                try:
+                    new_code, new_calls, new_hist = _call_repair(
+                        config, req_tbs[req.id], req_fb, req_histories[req.id], seed, llm_fn
+                    )
+                except RuntimeError as exc:
+                    if str(exc) != "Incomplete model response: length":
+                        raise
+                    print(
+                        f"[API] Repeated length truncation repairing [{req.id}]; "
+                        "retrying once with conciseness constraint.",
+                        flush=True,
+                    )
+                    try:
+                        new_code, new_calls, new_hist = _call_repair(
+                            config,
+                            req_tbs[req.id],
+                            req_fb + _TRUNCATION_CONCISE_NUDGE,
+                            req_histories[req.id],
+                            seed,
+                            llm_fn,
+                        )
+                    except RuntimeError as exc2:
+                        if str(exc2) != "Incomplete model response: length":
+                            raise
+                        print(
+                            f"[WARN] Repair for [{req.id}] still truncated; "
+                            "keeping previous file and continuing.",
+                            flush=True,
+                        )
+                        repairs_used += 1
+                        req_tb_path.write_text(req_tbs[req.id])
+                        continue
                 llm_calls.extend(new_calls)
                 repairs_used += 1
 

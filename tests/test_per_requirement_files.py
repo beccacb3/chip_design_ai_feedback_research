@@ -453,6 +453,81 @@ endmodule
         selected = _select_combinable_tbs(req_tbs, req_checks)
         self.assertEqual(list(selected.keys()), ["REQ_A"])
 
+    def test_per_req_truncation_recovers_with_conciseness_nudge(self):
+        design = load_design(Path("designs/examples/counter4"))
+        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config.max_iterations = 1
+
+        req_attempts = {"REQ_RESET": 0}
+
+        def fake_llm(model, messages, seed=None):
+            prompt = "\n".join(m["content"] for m in messages)
+            if "REQ_RESET" in prompt:
+                req_attempts["REQ_RESET"] += 1
+                if req_attempts["REQ_RESET"] <= 2:
+                    raise RuntimeError("Incomplete model response: length")
+                self.assertIn("concise, compact SystemVerilog testbench", prompt)
+                resp = f"```systemverilog\n{TB_REQ_RESET}\n```"
+            elif "REQ_INCREMENT" in prompt:
+                resp = f"```systemverilog\n{TB_REQ_INCREMENT_GOOD}\n```"
+            elif "REQ_HOLD" in prompt:
+                resp = f"```systemverilog\n{TB_REQ_HOLD_GOOD}\n```"
+            else:
+                resp = f"```systemverilog\n{TB_REQ_WRAP_GOOD}\n```"
+            return LLMCall(
+                model=model.model_id,
+                prompt=prompt[:200],
+                response=resp,
+                prompt_tokens=50,
+                completion_tokens=40,
+                cost_usd=0.0001,
+                wall_time_s=0.05,
+            )
+
+        with TemporaryDirectory() as tmp:
+            trial_dir = Path(tmp) / "counter4__seed0"
+            design_run, eval_res = run_design(
+                config, design, seed=0, design_run_dir=trial_dir, llm_fn=fake_llm
+            )
+            self.assertEqual(req_attempts["REQ_RESET"], 3)
+            self.assertTrue(eval_res.golden_rtl_passed)
+            self.assertTrue(design_run.final_passed)
+
+    def test_per_req_persistent_truncation_does_not_abort_design(self):
+        design = load_design(Path("designs/examples/counter4"))
+        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config.max_iterations = 2
+
+        def fake_llm(model, messages, seed=None):
+            prompt = "\n".join(m["content"] for m in messages)
+            if "REQ_WRAP" in prompt:
+                raise RuntimeError("Incomplete model response: length")
+            if "REQ_RESET" in prompt:
+                resp = f"```systemverilog\n{TB_REQ_RESET}\n```"
+            elif "REQ_INCREMENT" in prompt:
+                resp = f"```systemverilog\n{TB_REQ_INCREMENT_GOOD}\n```"
+            else:
+                resp = f"```systemverilog\n{TB_REQ_HOLD_GOOD}\n```"
+            return LLMCall(
+                model=model.model_id,
+                prompt=prompt[:200],
+                response=resp,
+                prompt_tokens=50,
+                completion_tokens=40,
+                cost_usd=0.0001,
+                wall_time_s=0.05,
+            )
+
+        with TemporaryDirectory() as tmp:
+            trial_dir = Path(tmp) / "counter4__seed0"
+            design_run, eval_res = run_design(
+                config, design, seed=0, design_run_dir=trial_dir, llm_fn=fake_llm
+            )
+            # Design finishes cleanly instead of crashing the experiment loop.
+            self.assertTrue(eval_res.compiles)
+            self.assertTrue((trial_dir / "final/testbench.sv").is_file())
+            self.assertFalse(design_run.final_passed)
+
 
 if __name__ == "__main__":
     unittest.main()
