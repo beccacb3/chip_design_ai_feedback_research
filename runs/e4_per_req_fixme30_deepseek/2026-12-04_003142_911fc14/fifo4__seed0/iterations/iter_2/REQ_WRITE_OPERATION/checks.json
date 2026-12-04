@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/REQ_WRITE_OPERATION/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:35: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:53: warning: task definition for \"clear_dut\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:84: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:114: warning: task definition for \"verify_fifo_contents\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: write_when_empty\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:134: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected a5, got xx\n       Time: 60000 Scope: tb_REQ_WRITE_OPERATION.verify_fifo_contents",
+    "details": {
+      "stdout": "Test: write_when_empty\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:134: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected a5, got xx\n       Time: 60000 Scope: tb_REQ_WRITE_OPERATION.verify_fifo_contents",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest: write_when_empty\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\n__FCOV__:REQ_READ_OPERATION:read_when_not_empty\n__FCOV__:REQ_READ_OPERATION:read_from_first_slot\n__COV__:fifo4.v:32\n__COV__:fifo4.v:46\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:134: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected a5, got xx\n       Time: 60000 Scope: tb_REQ_WRITE_OPERATION.verify_fifo_contents",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nTest: write_when_empty\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\n__FCOV__:REQ_READ_OPERATION:read_when_not_empty\n__FCOV__:REQ_READ_OPERATION:read_from_first_slot\n__COV__:fifo4.v:32\n__COV__:fifo4.v:46\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:134: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected a5, got xx\n       Time: 60000 Scope: tb_REQ_WRITE_OPERATION.verify_fifo_contents",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

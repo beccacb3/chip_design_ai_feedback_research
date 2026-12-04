@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:48: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:78: warning: task definition for \"assert_res_senderr\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27: error: reg data; cannot be driven by primitives or continuous assignment.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27: error: Inout port expression must support continuous assignment.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27:      : Port 3 (data) of spi_master is connected to data\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/REQ_03/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:48: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:78: warning: task definition for \"assert_res_senderr\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27: error: reg data; cannot be driven by primitives or continuous assignment.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27: error: Inout port expression must support continuous assignment.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:27:      : Port 3 (data) of spi_master is connected to data\n2 error(s) during elaboration."
+    }
+  }
+]

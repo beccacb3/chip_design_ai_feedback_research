@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/REQ_TIMER_VALUE_LOAD/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:98: warning: task definition for \"test_load_timer_value\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:108: warning: task definition for \"test_load_zero_value\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:118: warning: task definition for \"test_load_with_auto_reload\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:128: warning: task definition for \"test_load_without_auto_reload\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:138: warning: task definition for \"test_multiple_loads\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:155: warning: task definition for \"test_load_while_running\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:185: warning: task definition for \"test_load_max_value\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:195: warning: task definition for \"test_load_min_value\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:205: warning: task definition for \"test_load_random_values\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:218: warning: task definition for \"test_load_all_but_msb\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:228: warning: task definition for \"test_load_only_msb\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:238: warning: task definition for \"test_load_alternating\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:177: FAIL: [REQ_TIMER_VALUE_LOAD] load_while_running - Expected 0x20, got 0x1f\n       Time: 435000 Scope: tb_REQ_TIMER_VALUE_LOAD.test_load_while_running",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:177: FAIL: [REQ_TIMER_VALUE_LOAD] load_while_running - Expected 0x20, got 0x1f\n       Time: 435000 Scope: tb_REQ_TIMER_VALUE_LOAD.test_load_while_running",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_enabled_write\n__COV__:ziptimer.v:16\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:40\n__COV__:ziptimer.v:43\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_enabled\n__FCOV__:REQ_RUNNING_CONTROL:start_with_zero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_zero_value\n__COV__:ziptimer.v:35\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:51\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:35\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:177: FAIL: [REQ_TIMER_VALUE_LOAD] load_while_running - Expected 0x20, got 0x1f\n       Time: 435000 Scope: tb_REQ_TIMER_VALUE_LOAD.test_load_while_running",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_enabled_write\n__COV__:ziptimer.v:16\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:40\n__COV__:ziptimer.v:43\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_enabled\n__FCOV__:REQ_RUNNING_CONTROL:start_with_zero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_zero_value\n__COV__:ziptimer.v:35\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:39\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:51\n__COV__:ziptimer.v:59\n__COV__:ziptimer.v:35\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:177: FAIL: [REQ_TIMER_VALUE_LOAD] load_while_running - Expected 0x20, got 0x1f\n       Time: 435000 Scope: tb_REQ_TIMER_VALUE_LOAD.test_load_while_running",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

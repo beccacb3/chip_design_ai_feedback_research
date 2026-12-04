@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_ENC_SUM_PARTIAL.sv:63: FAIL: [REQ_ENC_SUM_PARTIAL] scenario 1: output byte 0 mismatch. Expected 3c, got 93 (input=a53c7f12)
+       Time: 1000 Scope: tb_REQ_ENC_SUM_PARTIAL.check_enc

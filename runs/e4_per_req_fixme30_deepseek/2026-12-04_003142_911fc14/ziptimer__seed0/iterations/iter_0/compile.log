@@ -1,0 +1,4 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_0/testbench.sv:117: warning: task definition for "test_reload_enabled_write" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_0/testbench.sv:154: warning: task definition for "test_reload_disabled_write" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_0/testbench.sv:174: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_0/testbench.sv:286: warning: task definition for "wait_for_interrupt" has an empty port declaration list!

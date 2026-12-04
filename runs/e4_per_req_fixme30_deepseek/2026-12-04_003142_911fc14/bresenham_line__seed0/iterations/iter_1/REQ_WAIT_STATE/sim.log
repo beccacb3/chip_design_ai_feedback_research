@@ -1,0 +1,3 @@
+Running test: draw_started
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_WAIT_STATE.sv:175: FAIL: [REQ_WAIT_STATE] valid_o should be 1 in raster_state
+       Time: 66000 Scope: tb_REQ_WAIT_STATE.run_test

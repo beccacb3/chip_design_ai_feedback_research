@@ -1,0 +1,11 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:396: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:509: warning: task definition for "test_new_data_available" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:519: warning: task definition for "test_load_with_read_bit" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:529: warning: task definition for "test_load_with_write_bit" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:539: warning: task definition for "test_idle_without_data" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2080: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2161: warning: task definition for "test_fifo_write_ready" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2222: warning: task definition for "test_fifo_write_not_ready" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2271: warning: task definition for "test_fwe_timing" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2311: warning: task definition for "test_continuous_transactions" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/testbench.sv:2352: warning: task definition for "test_partial_transmission" has an empty port declaration list!

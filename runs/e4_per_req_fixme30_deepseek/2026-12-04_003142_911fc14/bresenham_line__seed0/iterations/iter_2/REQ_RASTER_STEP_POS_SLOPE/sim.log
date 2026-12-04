@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:170: FAIL: [REQ_RASTER_STEP_POS_SLOPE] Pixel 1 mismatch: got (0,0), expected (1,0)
+       Time: 56000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.check_pos_slope_x_major_inc_minor

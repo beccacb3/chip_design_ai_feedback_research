@@ -1,0 +1,3 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:64: warning: task definition for "initialize_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:83: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:92: warning: task definition for "check_reset_state" has an empty port declaration list!

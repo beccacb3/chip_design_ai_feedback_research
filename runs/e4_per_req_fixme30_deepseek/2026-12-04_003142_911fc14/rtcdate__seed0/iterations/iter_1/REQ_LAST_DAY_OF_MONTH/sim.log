@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:114: FAIL: [REQ_LAST_DAY_OF_MONTH] january_last_day: day mismatch, expected 1 got 2
+       Time: 110000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day

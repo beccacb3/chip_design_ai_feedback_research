@@ -1,0 +1,4 @@
+Checking busy_reading_set scenario...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/final/testbench.sv:69: FAIL: [REQ_READ_DATA_FORWARDING] valid_zero_read_data - o_addr mismatch
+       Time: 26000 Scope: a25_wishbone_buf_combined_tb.u_REQ_READ_DATA_FORWARDING.do_read
+

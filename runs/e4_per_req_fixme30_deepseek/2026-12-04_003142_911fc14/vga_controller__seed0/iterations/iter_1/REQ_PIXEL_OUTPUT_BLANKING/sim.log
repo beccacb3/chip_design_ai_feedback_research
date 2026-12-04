@@ -1,0 +1,3 @@
+Waiting for frame synchronization...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_PIXEL_OUTPUT_BLANKING.sv:298: FAIL: [REQ_PIXEL_OUTPUT_BLANKING] RGB outputs not zero during blanking at time 12810000 (hc=640 vc=0)
+       Time: 12810000 Scope: tb_REQ_PIXEL_OUTPUT_BLANKING

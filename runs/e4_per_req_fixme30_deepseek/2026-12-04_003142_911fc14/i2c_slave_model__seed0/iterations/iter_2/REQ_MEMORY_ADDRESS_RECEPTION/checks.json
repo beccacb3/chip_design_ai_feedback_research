@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/REQ_MEMORY_ADDRESS_RECEPTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting implemented memory address (0-15)...\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; command byte received (write) at               292000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:89: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 330000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.test_implemented_memory_address",
+    "details": {
+      "stdout": "Testing implemented memory address (0-15)...\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; command byte received (write) at               292000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:89: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 330000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.test_implemented_memory_address",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTesting implemented memory address (0-15)...\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                40000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at               292000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:89: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 330000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.test_implemented_memory_address",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nTesting implemented memory address (0-15)...\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                40000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at               292000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:89: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 330000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.test_implemented_memory_address",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

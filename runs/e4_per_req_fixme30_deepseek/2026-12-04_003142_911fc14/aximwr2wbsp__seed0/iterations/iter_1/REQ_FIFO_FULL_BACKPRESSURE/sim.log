@@ -1,0 +1,7 @@
+Starting test: aw_ready_when_space
+Test aw_ready_when_space passed
+Starting test: w_ready_when_space
+Test w_ready_when_space passed
+Starting test: aw_fifo_full
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:359: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] Test timeout
+       Time: 100000000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE

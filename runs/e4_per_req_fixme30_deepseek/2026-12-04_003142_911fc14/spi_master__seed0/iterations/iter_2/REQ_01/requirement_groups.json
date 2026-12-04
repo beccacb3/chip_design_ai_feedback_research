@@ -1,0 +1,87 @@
+{
+  "available": true,
+  "total_groups": 13,
+  "exercised_groups": 10,
+  "passing_groups": 10,
+  "req_group_coverage_score": 0.7692,
+  "groups": {
+    "REQ_01": {
+      "description": "Reset initializes all internal state, including buffer flags, SPI control signals, shift registers, counters, and output signals.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_02": {
+      "description": "When a write is requested and the input buffer is empty, the data is captured into the input buffer and the buffer-full flag is toggled, along with storing the prescaler value.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_03": {
+      "description": "A send error is asserted when a write is attempted while the input buffer is not empty, and is cleared on reset or when res_senderr is asserted.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_04": {
+      "description": "The prescaler demultiplexer maps values 0 through 7 to terminal counts 1, 3, 7, 15, 31, 63, 127 and 255. The counter advances from zero to the terminal count before advancing the SPI clock counter. The fallback terminal count is one.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_05": {
+      "description": "When the module is idle and the input buffer contains data, the module transitions to busy, asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the shift register, also setting the first MOSI bit based on mode and bit order.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_06": {
+      "description": "During busy state, the prescaler counter increments until it reaches the demultiplexed prescaler value, then resets and increments the SPI clock counter.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_07": {
+      "description": "During busy state, on the appropriate SPI clock phase, data is shifted in from MISO and shifted out through the shift register, with the bit order determining the direction of shifting.",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_08": {
+      "description": "During busy state, on the opposite SPI clock phase, the next MOSI bit is driven from the shift register, and when the word length is complete, the received data is captured, slave select is deasserted if no more data, and the module returns to idle.",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_09": {
+      "description": "On word completion, the producer flag toggles only if no previous character is pending. A read event acknowledges a pending character by toggling the consumer flag.",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_10": {
+      "description": "The data output port drives the output buffer when read is asserted, otherwise it is high-impedance.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_11": {
+      "description": "The SPI clock output is generated from the internal clock counter, inverted when the clock polarity bit of the mode is set.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_12": {
+      "description": "The MOSI output is driven high when slave select is deasserted, otherwise it reflects the internal MOSI signal.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_13": {
+      "description": "The character received output is the XOR of the two character received flags, indicating a pending received character.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

@@ -1,0 +1,18 @@
+Starting test_line_complete
+test_line_complete passed
+Starting test_line_complete_no_read
+test_line_complete_no_read passed
+Starting test_diagonal_line
+test_diagonal_line passed
+Starting test_negative_slope
+test_negative_slope passed
+Starting test_single_pixel
+test_single_pixel passed
+Starting test_single_pixel_no_read
+test_single_pixel_no_read passed
+Starting test_long_line
+test_long_line passed
+Starting test_long_line_no_read
+test_long_line_no_read passed
+PASS: [REQ_RASTER_DONE]
+

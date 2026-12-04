@@ -1,0 +1,17 @@
+Starting REQ_SLAVE_ACK_STATE tests...
+Testing SDA driven low for ACK...
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; start condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+Testing start condition reset...
+Test 1: Address match with write
+Testing implemented memory address (0-15)...
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; start condition detected at                11000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; start condition detected at                20000
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:331: FAIL: [REQ_RESET_ON_START_STOP] SDA not released after start condition
+       Time: 46000 Scope: i2c_slave_model_combined_tb.u_REQ_RESET_ON_START_STOP.check_start_reset

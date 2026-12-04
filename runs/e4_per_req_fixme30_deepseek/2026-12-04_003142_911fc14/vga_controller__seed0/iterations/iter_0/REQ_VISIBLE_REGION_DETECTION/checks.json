@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/REQ_VISIBLE_REGION_DETECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:185: FAIL: [REQ_VISIBLE_REGION_DETECTION] hc=639 should be visible region\n       Time: 16825690000 Scope: tb_REQ_VISIBLE_REGION_DETECTION",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:185: FAIL: [REQ_VISIBLE_REGION_DETECTION] hc=639 should be visible region\n       Time: 16825690000 Scope: tb_REQ_VISIBLE_REGION_DETECTION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:vga_controller.v:26\n__COV__:vga_controller.v:68\n__COV__:vga_controller.v:69\n__COV__:vga_controller.v:35\n__COV__:vga_controller.v:36\n__COV__:vga_controller.v:37\n__FCOV__:REQ_CLK_DIV_RESET:reset_active\n__FCOV__:REQ_HORIZONTAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_VERTICAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_LED_STATUS_OUTPUT:switch_status\n__COV__:vga_controller.v:22\n__COV__:vga_controller.v:21\n__COV__:vga_controller.v:125\n__COV__:vga_controller.v:126\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_active\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:visible_region\n__COV__:vga_controller.v:133\n__FCOV__:REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area\n__FCOV__:REQ_CLK_DIV_RESET:clock_toggle\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:visible_region\n__FCOV__:REQ_LED_STATUS_OUTPUT:reset_status\n__COV__:vga_controller.v:29\n__COV__:vga_controller.v:40\n__COV__:vga_controller.v:42\n__COV__:vga_controller.v:76\n__COV__:vga_controller.v:94\n__COV__:vga_controller.v:95\n__COV__:vga_controller.v:96\n__COV__:vga_controller.v:97\n__COV__:vga_controller.v:98\n__COV__:vga_controller.v:99\n__COV__:vga_controller.v:100\n__COV__:vga_controller.v:101\n__COV__:vga_controller.v:102\n__COV__:vga_controller.v:103\n__COV__:vga_controller.v:104\n__COV__:vga_controller.v:105\n__COV__:vga_controller.v:108\n__COV__:vga_controller.v:109\n__COV__:vga_controller.v:110\n__COV__:vga_controller.v:111\n__COV__:vga_controller.v:112\n__COV__:vga_controller.v:113\n__COV__:vga_controller.v:114\n__COV__:vga_controller.v:115\n__COV__:vga_controller.v:116\n__COV__:vga_controller.v:117\n__COV__:vga_controller.v:118\n__COV__:vga_controller.v:119\n__COV__:vga_controller.v:129\n__COV__:vga_controller.v:130\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_inactive\n__FCOV__:REQ_PIXEL_OUTPUT_BLANKING:visible_outside_pattern\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:front_porch\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:non_visible_region\n__FCOV__:REQ_PIXEL_OUTPUT_BLANKING:blanking_period\n__COV__:vga_controller.v:45\n__COV__:vga_controller.v:46\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:sync_pulse\n__COV__:vga_controller.v:50\n__COV__:vga_controller.v:51\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:back_porch\n__COV__:vga_controller.v:55\n__COV__:vga_controller.v:56\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:last_back_porch_count\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:line_end\n__COV__:vga_controller.v:60\n__COV__:vga_controller.v:61\n__COV__:vga_controller.v:62\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:visible_region\n__COV__:vga_controller.v:73\n__COV__:vga_controller.v:79\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:front_porch\n__COV__:vga_controller.v:82\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:sync_pulse\n__COV__:vga_controller.v:85\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:back_porch\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:last_back_porch_count\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:frame_end\n__COV__:vga_controller.v:88\n__COV__:vga_controller.v:89\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:185: FAIL: [REQ_VISIBLE_REGION_DETECTION] hc=639 should be visible region\n       Time: 16825690000 Scope: tb_REQ_VISIBLE_REGION_DETECTION",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:vga_controller.v:26\n__COV__:vga_controller.v:68\n__COV__:vga_controller.v:69\n__COV__:vga_controller.v:35\n__COV__:vga_controller.v:36\n__COV__:vga_controller.v:37\n__FCOV__:REQ_CLK_DIV_RESET:reset_active\n__FCOV__:REQ_HORIZONTAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_VERTICAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_LED_STATUS_OUTPUT:switch_status\n__COV__:vga_controller.v:22\n__COV__:vga_controller.v:21\n__COV__:vga_controller.v:125\n__COV__:vga_controller.v:126\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_active\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:visible_region\n__COV__:vga_controller.v:133\n__FCOV__:REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area\n__FCOV__:REQ_CLK_DIV_RESET:clock_toggle\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:visible_region\n__FCOV__:REQ_LED_STATUS_OUTPUT:reset_status\n__COV__:vga_controller.v:29\n__COV__:vga_controller.v:40\n__COV__:vga_controller.v:42\n__COV__:vga_controller.v:76\n__COV__:vga_controller.v:94\n__COV__:vga_controller.v:95\n__COV__:vga_controller.v:96\n__COV__:vga_controller.v:97\n__COV__:vga_controller.v:98\n__COV__:vga_controller.v:99\n__COV__:vga_controller.v:100\n__COV__:vga_controller.v:101\n__COV__:vga_controller.v:102\n__COV__:vga_controller.v:103\n__COV__:vga_controller.v:104\n__COV__:vga_controller.v:105\n__COV__:vga_controller.v:108\n__COV__:vga_controller.v:109\n__COV__:vga_controller.v:110\n__COV__:vga_controller.v:111\n__COV__:vga_controller.v:112\n__COV__:vga_controller.v:113\n__COV__:vga_controller.v:114\n__COV__:vga_controller.v:115\n__COV__:vga_controller.v:116\n__COV__:vga_controller.v:117\n__COV__:vga_controller.v:118\n__COV__:vga_controller.v:119\n__COV__:vga_controller.v:129\n__COV__:vga_controller.v:130\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_inactive\n__FCOV__:REQ_PIXEL_OUTPUT_BLANKING:visible_outside_pattern\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:front_porch\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:non_visible_region\n__FCOV__:REQ_PIXEL_OUTPUT_BLANKING:blanking_period\n__COV__:vga_controller.v:45\n__COV__:vga_controller.v:46\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:sync_pulse\n__COV__:vga_controller.v:50\n__COV__:vga_controller.v:51\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:back_porch\n__COV__:vga_controller.v:55\n__COV__:vga_controller.v:56\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:last_back_porch_count\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:line_end\n__COV__:vga_controller.v:60\n__COV__:vga_controller.v:61\n__COV__:vga_controller.v:62\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:visible_region\n__COV__:vga_controller.v:73\n__COV__:vga_controller.v:79\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:front_porch\n__COV__:vga_controller.v:82\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:sync_pulse\n__COV__:vga_controller.v:85\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:back_porch\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:last_back_porch_count\n__FCOV__:REQ_VERTICAL_SYNC_TIMING:frame_end\n__COV__:vga_controller.v:88\n__COV__:vga_controller.v:89\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:185: FAIL: [REQ_VISIBLE_REGION_DETECTION] hc=639 should be visible region\n       Time: 16825690000 Scope: tb_REQ_VISIBLE_REGION_DETECTION",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

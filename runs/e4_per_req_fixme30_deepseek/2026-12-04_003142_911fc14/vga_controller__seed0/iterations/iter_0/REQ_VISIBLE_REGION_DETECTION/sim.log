@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:185: FAIL: [REQ_VISIBLE_REGION_DETECTION] hc=639 should be visible region
+       Time: 16825690000 Scope: tb_REQ_VISIBLE_REGION_DETECTION

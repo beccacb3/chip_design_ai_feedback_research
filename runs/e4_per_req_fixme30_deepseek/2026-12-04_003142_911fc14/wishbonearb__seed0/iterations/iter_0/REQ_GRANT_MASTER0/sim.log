@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER0.sv:121: FAIL: [REQ_GRANT_MASTER0] Grant acquisition - gnt0 not asserted
+       Time: 26000 Scope: tb_REQ_GRANT_MASTER0.test_grant_acquisition

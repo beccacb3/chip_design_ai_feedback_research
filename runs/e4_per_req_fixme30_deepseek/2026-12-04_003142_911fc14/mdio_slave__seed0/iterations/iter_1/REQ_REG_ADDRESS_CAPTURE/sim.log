@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_REG_ADDRESS_CAPTURE.sv:90: FAIL: [REQ_REG_ADDRESS_CAPTURE] non_matching_phy: reg_addr mismatch. Expected 0, got 1
+       Time: 7106000 Scope: tb_REQ_REG_ADDRESS_CAPTURE.send_mdio_frame

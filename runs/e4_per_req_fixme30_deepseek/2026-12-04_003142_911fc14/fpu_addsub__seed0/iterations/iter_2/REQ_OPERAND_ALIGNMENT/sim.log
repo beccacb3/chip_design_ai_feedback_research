@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_ALIGNMENT.sv:72: FAIL: [REQ_OPERAND_ALIGNMENT] Timeout waiting for ready deassert
+       Time: 1305000 Scope: tb_REQ_OPERAND_ALIGNMENT.apply_and_wait

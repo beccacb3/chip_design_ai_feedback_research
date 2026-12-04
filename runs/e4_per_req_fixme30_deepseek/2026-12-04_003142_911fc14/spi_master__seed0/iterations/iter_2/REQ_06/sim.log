@@ -1,0 +1,6 @@
+Testing prescaler = 0 (divide by 1)
+Testing prescaler = 1 (divide by 2)
+Testing prescaler = 2 (divide by 4)
+Testing prescaler = 3 (divide by 8)
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:193: FAIL: [REQ_06] sck not toggling during busy state for prescaler 3
+       Time: 2791000 Scope: tb_REQ_06.check_sck_toggling

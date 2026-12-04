@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_DECODE.sv:88: FAIL: [REQ_INSTRUCTION_DECODE] Instruction fetch strobe not asserted
+       Time: 260000 Scope: tb_REQ_INSTRUCTION_DECODE.wait_for_fetch_strobe

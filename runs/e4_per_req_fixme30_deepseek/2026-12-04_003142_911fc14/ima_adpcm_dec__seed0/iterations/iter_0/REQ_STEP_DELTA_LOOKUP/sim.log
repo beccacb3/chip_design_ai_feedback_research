@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:226: FAIL: [REQ_STEP_DELTA_LOOKUP] outValid not asserted for code 0
+       Time: 110000 Scope: tb_REQ_STEP_DELTA_LOOKUP.check_step_delta

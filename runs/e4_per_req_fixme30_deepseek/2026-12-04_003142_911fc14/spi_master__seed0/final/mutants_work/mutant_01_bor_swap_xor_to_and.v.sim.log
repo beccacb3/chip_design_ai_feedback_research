@@ -1,0 +1,10 @@
+Starting REQ_12 tests: MOSI output behavior
+  Test: MOSI high after reset
+  PASS: MOSI high after reset
+  Test: SS high - MOSI should be high
+  PASS: SS high - MOSI is high
+  Test: SS low - MOSI reflects internal signal
+PASS: [REQ_01]
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/final/testbench.sv:563: FAIL: [REQ_12] Testbench timeout
+       Time: 100000000 Scope: spi_master_combined_tb.u_REQ_12
+

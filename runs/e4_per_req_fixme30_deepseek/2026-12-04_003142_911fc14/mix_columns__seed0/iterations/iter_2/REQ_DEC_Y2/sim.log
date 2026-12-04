@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y2.sv:102: FAIL: [REQ_DEC_Y2] y0_y1_distinct scenario decryption mismatch: input=04030201, expected_dec=2b3c2132, actual_dec=362d3827
+       Time: 1000 Scope: tb_REQ_DEC_Y2.check_y2

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:61: sorry: break statements not supported.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_2/REQ_EXPONENT_ALIGNMENT/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:61: sorry: break statements not supported."
+    }
+  }
+]

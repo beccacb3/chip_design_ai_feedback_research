@@ -1,0 +1,4 @@
+Starting REQ_STACK_POINTER_WRITE tests...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/final/testbench.sv:116: FAIL: [REQ_DEST_REGISTER_WRITE] r1 mismatch: expected 1234, got fffe
+       Time: 36000 Scope: omsp_register_file_combined_tb.u_REQ_DEST_REGISTER_WRITE.check_register
+

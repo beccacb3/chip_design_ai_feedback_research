@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:116: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:120: error: Syntax error in task/function port declaration.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:121: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:125: error: malformed statement\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:129: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:129: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/REQ_FULL_FLAGS/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:116: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:120: error: Syntax error in task/function port declaration.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:121: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:125: error: malformed statement\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:129: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAGS.sv:129: error: malformed statement"
+    }
+  }
+]

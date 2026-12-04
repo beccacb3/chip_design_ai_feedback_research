@@ -1,0 +1,494 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/idex_stage__seed0/iterations/iter_1/REQ_SIGN_EXTEND_IMMEDIATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_SIGN_EXTEND_IMMEDIATE]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 6/7 (exercised: 6/7, 86%).\n  - [REQ_RESET] (When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n): PASS\n  - [REQ_EX_STALL] (When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n): PASS\n  - [REQ_NORMAL_PASS_THROUGH] (When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n): PASS\n  - [REQ_ID_STALL_OR_FLUSH] (When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n): NOT EXERCISED\n  - [REQ_SIGN_EXTEND_IMMEDIATE] (The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n): PASS\n  - [REQ_LINK_REG_DST] (The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n): PASS\n  - [REQ_EXTRACT_FIELDS] (The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 7,
+      "exercised_groups": 6,
+      "passing_groups": 6,
+      "req_group_coverage_score": 0.8571,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EX_STALL": {
+          "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LINK_REG_DST": {
+          "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 37/37 (100%, target 100%).\n  - [REQ_RESET] code coverage: 33/33 (100%)\n  - [REQ_EX_STALL] code coverage: 33/33 (100%)\n  - [REQ_NORMAL_PASS_THROUGH] code coverage: 33/33 (100%)\n  - [REQ_ID_STALL_OR_FLUSH] code coverage: 11/11 (100%)\n  - [REQ_SIGN_EXTEND_IMMEDIATE] code coverage: 1/1 (100%)\n  - [REQ_LINK_REG_DST] code coverage: 1/1 (100%)\n  - [REQ_EXTRACT_FIELDS] code coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 37,
+      "covered_points": 37,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_EX_STALL": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "rtl_lines": [
+            87,
+            91,
+            92,
+            98,
+            103,
+            105,
+            106,
+            112,
+            113,
+            114,
+            115
+          ],
+          "covered_lines": [
+            87,
+            91,
+            92,
+            98,
+            103,
+            105,
+            106,
+            112,
+            113,
+            114,
+            115
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "rtl_lines": [
+            82
+          ],
+          "covered_lines": [
+            82
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_LINK_REG_DST": {
+          "rtl_lines": [
+            79
+          ],
+          "covered_lines": [
+            79
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "rtl_lines": [
+            80,
+            81
+          ],
+          "covered_lines": [
+            80,
+            81
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 10/25 (40%, target 100%).\n  - [REQ_RESET] functional coverage: 1/3 (33%) -- missed scenarios: ['reset_with_stall', 'reset_with_flush']\n  - [REQ_EX_STALL] functional coverage: 1/4 (25%) -- missed scenarios: ['ex_stall_with_id_stall', 'ex_stall_with_flush', 'stall_with_changed_operand']\n  - [REQ_NORMAL_PASS_THROUGH] functional coverage: 1/3 (33%) -- missed scenarios: ['normal_with_data', 'normal_with_control']\n  - [REQ_ID_STALL_OR_FLUSH] functional coverage: 0/6 (0%) -- missed scenarios: ['id_stall_active', 'id_flush_active', 'id_stall_with_aluop', 'id_flush_with_memread', 'stall_with_register_write', 'flush_with_memory_write']\n  - [REQ_SIGN_EXTEND_IMMEDIATE] functional coverage: 3/3 (100%)\n  - [REQ_LINK_REG_DST] functional coverage: 1/3 (33%) -- missed scenarios: ['link_operation', 'rd_destination']\n  - [REQ_EXTRACT_FIELDS] functional coverage: 3/3 (100%)",
+    "details": {
+      "available": true,
+      "total_coverpoints": 25,
+      "hit_coverpoints_count": 10,
+      "functional_coverage_score": 0.4,
+      "hit_coverpoints": [
+        "REQ_RESET:reset_active",
+        "REQ_EX_STALL:ex_stall_active",
+        "REQ_NORMAL_PASS_THROUGH:normal_operation",
+        "REQ_SIGN_EXTEND_IMMEDIATE:positive_immediate",
+        "REQ_SIGN_EXTEND_IMMEDIATE:negative_immediate",
+        "REQ_SIGN_EXTEND_IMMEDIATE:zero_immediate",
+        "REQ_LINK_REG_DST:rt_destination",
+        "REQ_EXTRACT_FIELDS:rd_field_nonzero",
+        "REQ_EXTRACT_FIELDS:shamt_field_nonzero",
+        "REQ_EXTRACT_FIELDS:both_fields_zero"
+      ],
+      "missed_coverpoints": [
+        "REQ_RESET:reset_with_stall",
+        "REQ_RESET:reset_with_flush",
+        "REQ_EX_STALL:ex_stall_with_id_stall",
+        "REQ_EX_STALL:ex_stall_with_flush",
+        "REQ_EX_STALL:stall_with_changed_operand",
+        "REQ_NORMAL_PASS_THROUGH:normal_with_data",
+        "REQ_NORMAL_PASS_THROUGH:normal_with_control",
+        "REQ_ID_STALL_OR_FLUSH:id_stall_active",
+        "REQ_ID_STALL_OR_FLUSH:id_flush_active",
+        "REQ_ID_STALL_OR_FLUSH:id_stall_with_aluop",
+        "REQ_ID_STALL_OR_FLUSH:id_flush_with_memread",
+        "REQ_ID_STALL_OR_FLUSH:stall_with_register_write",
+        "REQ_ID_STALL_OR_FLUSH:flush_with_memory_write",
+        "REQ_LINK_REG_DST:link_operation",
+        "REQ_LINK_REG_DST:rd_destination"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+          "hit_coverpoints": [
+            "reset_active"
+          ],
+          "missed_coverpoints": [
+            "reset_with_stall",
+            "reset_with_flush"
+          ],
+          "functional_coverage_score": 0.3333
+        },
+        "REQ_EX_STALL": {
+          "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+          "hit_coverpoints": [
+            "ex_stall_active"
+          ],
+          "missed_coverpoints": [
+            "ex_stall_with_id_stall",
+            "ex_stall_with_flush",
+            "stall_with_changed_operand"
+          ],
+          "functional_coverage_score": 0.25
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+          "hit_coverpoints": [
+            "normal_operation"
+          ],
+          "missed_coverpoints": [
+            "normal_with_data",
+            "normal_with_control"
+          ],
+          "functional_coverage_score": 0.3333
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "id_stall_active",
+            "id_flush_active",
+            "id_stall_with_aluop",
+            "id_flush_with_memread",
+            "stall_with_register_write",
+            "flush_with_memory_write"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+          "hit_coverpoints": [
+            "positive_immediate",
+            "negative_immediate",
+            "zero_immediate"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_LINK_REG_DST": {
+          "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+          "hit_coverpoints": [
+            "rt_destination"
+          ],
+          "missed_coverpoints": [
+            "link_operation",
+            "rd_destination"
+          ],
+          "functional_coverage_score": 0.3333
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+          "hit_coverpoints": [
+            "rd_field_nonzero",
+            "shamt_field_nonzero",
+            "both_fields_zero"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

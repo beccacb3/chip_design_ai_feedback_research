@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/REQ_WATCHDOG_TIMER/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:127: warning: task definition for \"wait_clk\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:189: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:189: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:182: warning: task definition for \"test_wdt_cleared\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:221: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:221: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:224: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:224: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:214: warning: task definition for \"test_wdt_enabled\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:247: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:247: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:250: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:250: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:240: warning: task definition for \"test_wdt_disabled\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:274: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:274: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:266: warning: task definition for \"test_wdt_overflow\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:302: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:302: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:305: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:305: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:312: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:312: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:315: warning: extra digits given for sized hex constant.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:315: warning: Numeric constant truncated to 12 bits.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:295: warning: task definition for \"test_wdt_write_enable\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

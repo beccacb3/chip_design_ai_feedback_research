@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/REQ_WISHBONE_SYNC/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:194: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:221: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:237: warning: Static variable initialization requires explicit lifetime in this context."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:268: FAIL: [REQ_WISHBONE_SYNC] wb_rst_o mismatch at posedge\n       Time: 6000 Scope: tb_REQ_WISHBONE_SYNC",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:268: FAIL: [REQ_WISHBONE_SYNC] wb_rst_o mismatch at posedge\n       Time: 6000 Scope: tb_REQ_WISHBONE_SYNC",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:268: FAIL: [REQ_WISHBONE_SYNC] wb_rst_o mismatch at posedge\n       Time: 6000 Scope: tb_REQ_WISHBONE_SYNC",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:268: FAIL: [REQ_WISHBONE_SYNC] wb_rst_o mismatch at posedge\n       Time: 6000 Scope: tb_REQ_WISHBONE_SYNC",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

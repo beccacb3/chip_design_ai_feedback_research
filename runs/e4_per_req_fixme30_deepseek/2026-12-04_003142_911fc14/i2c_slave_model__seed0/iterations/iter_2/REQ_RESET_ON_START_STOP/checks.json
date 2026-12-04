@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/REQ_RESET_ON_START_STOP/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting start condition reset...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:106: FAIL: [REQ_RESET_ON_START_STOP] DUT did not ACK address after start reset\n       Time: 196000 Scope: tb_REQ_RESET_ON_START_STOP.check_start_reset",
+    "details": {
+      "stdout": "Testing start condition reset...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:106: FAIL: [REQ_RESET_ON_START_STOP] DUT did not ACK address after start reset\n       Time: 196000 Scope: tb_REQ_RESET_ON_START_STOP.check_start_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:35\nTesting start condition reset...\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:66\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:106: FAIL: [REQ_RESET_ON_START_STOP] DUT did not ACK address after start reset\n       Time: 196000 Scope: tb_REQ_RESET_ON_START_STOP.check_start_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:35\nTesting start condition reset...\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:66\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:106: FAIL: [REQ_RESET_ON_START_STOP] DUT did not ACK address after start reset\n       Time: 196000 Scope: tb_REQ_RESET_ON_START_STOP.check_start_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

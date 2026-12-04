@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:117: FAIL: [REQ_VALID_OUTPUT_CONTROL] o_valid not suppressed while waiting for read data
+       Time: 46000 Scope: tb_REQ_VALID_OUTPUT_CONTROL

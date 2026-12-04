@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_03.sv:134: FAIL: [REQ_03] buffempty after first write - buffempty = 1, expected 0
+       Time: 76000 Scope: tb_REQ_03.check_buffempty

@@ -1,0 +1,14 @@
+INFO: [REQ_MODE_REGISTER_CONFIG] load_mode_register_all_banks_precharged passed
+INFO: [REQ_MODE_REGISTER_CONFIG] burst_length_1_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] burst_length_2_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] burst_length_4_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] burst_length_8_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] cas_latency_2_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] cas_latency_3_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] write_burst_mode_single_location passed
+INFO: [REQ_MODE_REGISTER_CONFIG] sequential_burst_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] interleaved_burst_configured passed
+INFO: [REQ_MODE_REGISTER_CONFIG] write_burst_mode_programmed_length passed
+at time       865 ns ERROR: all banks must be Precharge before Load Mode Register
+INFO: [REQ_MODE_REGISTER_CONFIG] mode_register_not_loaded_when_bank_active passed
+PASS: [REQ_MODE_REGISTER_CONFIG]

@@ -1,0 +1,3 @@
+Running test: pop_buffered_request
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUFFER_POP_FORWARDING.sv:97: FAIL: [REQ_BUFFER_POP_FORWARDING] Timeout waiting for ack
+       Time: 265000 Scope: tb_REQ_BUFFER_POP_FORWARDING.wait_for_ack

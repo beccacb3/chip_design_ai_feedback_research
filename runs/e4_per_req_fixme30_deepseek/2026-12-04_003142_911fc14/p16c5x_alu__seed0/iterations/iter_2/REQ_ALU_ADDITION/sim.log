@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_ADDITION.sv:65: FAIL: [REQ_ALU_ADDITION] write_W: expected W=0x03, got 0x00
+       Time: 26000 Scope: tb_REQ_ALU_ADDITION.write_W

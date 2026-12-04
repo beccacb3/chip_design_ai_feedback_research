@@ -1,0 +1,32 @@
+Testing enabled_operation scenario...
+Test 1: exponent_a_greater
+Testing enabled_with_nonzero_operands scenario...
+Test 2: exponent_a_equal
+Testing enabled_with_denormal_operand scenario...
+Test 3: exponent_a_less
+Testing enabled_with_zero_operand scenario...
+Test 4: equal_exponent_mantissa_a_greater
+Testing pipeline_disabled scenario...
+Test 5: equal_exponent_mantissa_a_equal
+Testing reset behavior...
+PASS: [REQ_DENORMAL_DETECTION]
+Test 6: equal_exponent_mantissa_a_less
+PASS: [REQ_OPERAND_DECOMPOSITION]
+Test 7: Zero operands
+Test 8: Denormalized numbers
+Test 9: Infinity and NaN
+Test 10: Different signs
+Test 11: Large exponent difference
+Test 12: fpu_op variations
+Test 13: Reset behavior
+Test 14: Enable deassertion
+Test 15: Negative result sign
+Test 16: Equal operands produce zero
+Test 17: Denormalized vs normal
+Test 18: Both denormalized
+Test 19: NaN operands
+Test 20: Infinity operands
+PASS: [REQ_OPERAND_COMPARISON]
+PASS: [REQ_RESET]
+ALL TESTS PASSED
+

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_PIXEL_OUTPUT_BLANKING.sv:251: FAIL: [REQ_PIXEL_OUTPUT_BLANKING] Test timeout - simulation did not complete
+       Time: 1000000000 Scope: tb_REQ_PIXEL_OUTPUT_BLANKING

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:101: FAIL: [REQ_STATUS_REGISTER_UPDATE] alu_flag_3_write_1: r2 mismatch. Expected 0008, got 0100
+       Time: 441000 Scope: tb_REQ_STATUS_REGISTER_UPDATE.check_status

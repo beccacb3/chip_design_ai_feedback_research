@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:178: FAIL: [REQ_DATA_RECEPTION] Data mismatch: expected 7f, got ff
+       Time: 3117000 Scope: tb_REQ_DATA_RECEPTION.send_frame

@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:36: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:143: warning: task definition for "test_new_data_available" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:153: warning: task definition for "test_load_with_read_bit" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:163: warning: task definition for "test_load_with_write_bit" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:173: warning: task definition for "test_idle_without_data" has an empty port declaration list!

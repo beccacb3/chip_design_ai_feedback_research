@@ -1,0 +1,1 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDITION_WITH_XORSEL.sv:61: warning: task definition for "compute_expected" has an empty port declaration list!

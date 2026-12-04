@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:174: FAIL: [REQ_STEP_DELTA_LOOKUP] DUT not ready after reset
+       Time: 140000 Scope: tb_REQ_STEP_DELTA_LOOKUP.check_step_delta

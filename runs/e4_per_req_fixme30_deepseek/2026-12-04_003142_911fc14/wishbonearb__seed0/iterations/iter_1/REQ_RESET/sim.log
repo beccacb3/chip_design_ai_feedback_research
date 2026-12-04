@@ -1,0 +1,5 @@
+PASS: [REQ_RESET] reset_active
+PASS: [REQ_RESET] reset_active_with_master0_request
+PASS: [REQ_RESET] reset_active_with_master1_request
+PASS: [REQ_RESET] reset_active_with_master2_request
+PASS: [REQ_RESET]

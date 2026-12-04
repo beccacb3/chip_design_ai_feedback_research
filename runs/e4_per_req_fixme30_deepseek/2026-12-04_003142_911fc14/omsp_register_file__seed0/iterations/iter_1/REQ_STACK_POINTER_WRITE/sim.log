@@ -1,0 +1,6 @@
+Starting REQ_STACK_POINTER_WRITE tests...
+  sp_write_active: PASS
+  sp_write_odd_value: PASS
+  sp_write_with_increment: PASS
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_POINTER_WRITE.sv:113: FAIL: [REQ_STACK_POINTER_WRITE] destination_write_priority: SP mismatch. Expected abcd, got abcc
+       Time: 261000 Scope: tb_REQ_STACK_POINTER_WRITE.check_sp

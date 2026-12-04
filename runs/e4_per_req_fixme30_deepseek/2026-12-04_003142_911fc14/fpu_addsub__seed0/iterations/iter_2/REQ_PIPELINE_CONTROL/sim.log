@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:79: FAIL: [REQ_PIPELINE_CONTROL] ready should be asserted after pipeline completes
+       Time: 526000 Scope: tb_REQ_PIPELINE_CONTROL.start_and_wait_complete

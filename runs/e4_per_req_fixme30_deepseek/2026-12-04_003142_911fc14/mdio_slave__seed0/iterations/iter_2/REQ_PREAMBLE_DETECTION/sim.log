@@ -1,0 +1,3 @@
+Test: preamble_start
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:121: FAIL: [REQ_PREAMBLE_DETECTION] reg_read not asserted after valid read frame
+       Time: 680000 Scope: tb_REQ_PREAMBLE_DETECTION.check_read_after_frame

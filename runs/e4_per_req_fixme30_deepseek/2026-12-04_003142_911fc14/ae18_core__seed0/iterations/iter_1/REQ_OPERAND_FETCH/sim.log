@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_FETCH.sv:97: FAIL: [REQ_OPERAND_FETCH] Timeout waiting for instruction fetch strobe
+       Time: 1100000 Scope: tb_REQ_OPERAND_FETCH.wait_for_ifetch

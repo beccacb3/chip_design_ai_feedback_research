@@ -1,0 +1,6 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:40: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:128: warning: task definition for "test_fifo_write_ready" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:189: warning: task definition for "test_fifo_write_not_ready" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:239: warning: task definition for "test_fwe_timing" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:279: warning: task definition for "test_continuous_transactions" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:325: warning: task definition for "test_partial_transmission" has an empty port declaration list!

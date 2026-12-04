@@ -1,0 +1,4 @@
+Test 1: read_disabled
+Test 2: read_enabled
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_READ.sv:115: FAIL: [REQ_READ] Read data mismatch: expected a5, got xx
+       Time: 764000 Scope: tb_REQ_READ.read_fifo

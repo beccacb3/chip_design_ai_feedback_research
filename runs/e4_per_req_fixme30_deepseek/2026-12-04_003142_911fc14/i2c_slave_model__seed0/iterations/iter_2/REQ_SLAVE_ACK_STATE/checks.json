@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/REQ_SLAVE_ACK_STATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_SLAVE_ACK_STATE tests...\n  Test: read_after_ack\nDEBUG i2c_slave; start condition detected at               107000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:137: FAIL: [REQ_SLAVE_ACK_STATE] Address ACK - Expected ACK (SDA=0), got SDA=z\n       Time: 217000 Scope: tb_REQ_SLAVE_ACK_STATE.check_ack",
+    "details": {
+      "stdout": "Starting REQ_SLAVE_ACK_STATE tests...\n  Test: read_after_ack\nDEBUG i2c_slave; start condition detected at               107000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:137: FAIL: [REQ_SLAVE_ACK_STATE] Address ACK - Expected ACK (SDA=0), got SDA=z\n       Time: 217000 Scope: tb_REQ_SLAVE_ACK_STATE.check_ack",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting REQ_SLAVE_ACK_STATE tests...\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n  Test: read_after_ack\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at               107000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:137: FAIL: [REQ_SLAVE_ACK_STATE] Address ACK - Expected ACK (SDA=0), got SDA=z\n       Time: 217000 Scope: tb_REQ_SLAVE_ACK_STATE.check_ack",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nStarting REQ_SLAVE_ACK_STATE tests...\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n  Test: read_after_ack\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at               107000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:137: FAIL: [REQ_SLAVE_ACK_STATE] Address ACK - Expected ACK (SDA=0), got SDA=z\n       Time: 217000 Scope: tb_REQ_SLAVE_ACK_STATE.check_ack",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

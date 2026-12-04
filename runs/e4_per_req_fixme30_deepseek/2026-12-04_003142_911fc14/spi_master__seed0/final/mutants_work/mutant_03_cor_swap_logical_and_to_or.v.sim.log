@@ -1,0 +1,15 @@
+Starting REQ_12 tests: MOSI output behavior
+  Test: MOSI high after reset
+  PASS: MOSI high after reset
+  Test: SS high - MOSI should be high
+  PASS: SS high - MOSI is high
+  Test: SS low - MOSI reflects internal signal
+PASS: [REQ_01]
+  PASS: SS low - MOSI reflects internal signal
+  Test: MOSI data pattern during transmission
+  PASS: MOSI data pattern during transmission
+  Test: MOSI behavior across SPI modes
+  PASS: MOSI behavior across SPI modes
+PASS: [REQ_12]
+ALL TESTS PASSED
+

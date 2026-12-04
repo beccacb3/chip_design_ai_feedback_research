@@ -1,0 +1,5 @@
+Starting REQ_SLAVE_ACK_STATE tests...
+  Test: read_after_ack
+DEBUG i2c_slave; start condition detected at               107000
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:137: FAIL: [REQ_SLAVE_ACK_STATE] Address ACK - Expected ACK (SDA=0), got SDA=z
+       Time: 217000 Scope: tb_REQ_SLAVE_ACK_STATE.check_ack

@@ -1,0 +1,5 @@
+Starting REQ_GRANT_MASTER2 tests
+  Running master2_granted_with_request
+  Running master2_granted_request_released
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER2.sv:160: FAIL: [REQ_GRANT_MASTER2] did not transition to REQ_0 after grant release
+       Time: 156000 Scope: tb_REQ_GRANT_MASTER2.test_master2_granted_request_released

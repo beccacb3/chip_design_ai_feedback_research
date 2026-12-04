@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/REQ_AXI_AW_CHANNEL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting AW handshake...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:226: FAIL: [REQ_AXI_AW_CHANNEL] No write response generated\n       Time: 1106000 Scope: tb_REQ_AXI_AW_CHANNEL.check_and_accept_response",
+    "details": {
+      "stdout": "Testing AW handshake...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:226: FAIL: [REQ_AXI_AW_CHANNEL] No write response generated\n       Time: 1106000 Scope: tb_REQ_AXI_AW_CHANNEL.check_and_accept_response",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTesting AW handshake...\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__FCOV__:REQ_RESET:reset_release\n__COV__:aximwr2wbsp.v:177\n__COV__:aximwr2wbsp.v:184\n__COV__:aximwr2wbsp.v:183\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_burst_len_nonzero\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_handshake\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_fifo_not_full\n__COV__:aximwr2wbsp.v:97\n__COV__:aximwr2wbsp.v:98\n__COV__:aximwr2wbsp.v:99\n__FCOV__:REQ_FIFO_FILLING:filling_increment\n__FCOV__:REQ_FIFO_FILLING:filling_active\n__FCOV__:REQ_FIFO_FILLING:filling_not_full\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180\n__FCOV__:REQ_AXI_W_CHANNEL:w_handshake\n__FCOV__:REQ_AXI_W_CHANNEL:w_data_nonzero\n__FCOV__:REQ_AXI_W_CHANNEL:w_fifo_not_full\n__COV__:aximwr2wbsp.v:84\n__COV__:aximwr2wbsp.v:87\n__COV__:aximwr2wbsp.v:116\n__FCOV__:REQ_WB_TRANSACTION_START:wb_start_condition\n__COV__:aximwr2wbsp.v:168\n__COV__:aximwr2wbsp.v:169\n__FCOV__:REQ_WB_TRANSACTION_START:wb_cyc_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_no_stall\n__FCOV__:REQ_WB_TRANSACTION_START:wb_stb_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_neck_advance\n__FCOV__:REQ_FIFO_FILLING:filling_last_beat\n__FCOV__:REQ_WB_TRANSACTION_START:wb_data_nonzero\n__COV__:aximwr2wbsp.v:86\n__COV__:aximwr2wbsp.v:145\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_cycle_end\n__FCOV__:REQ_WB_ERROR_HANDLING:err_state_clear\n__COV__:aximwr2wbsp.v:149\n__FCOV__:REQ_WB_TRANSACTION_START:wb_addr_nonzero\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:226: FAIL: [REQ_AXI_AW_CHANNEL] No write response generated\n       Time: 1106000 Scope: tb_REQ_AXI_AW_CHANNEL.check_and_accept_response",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nTesting AW handshake...\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__FCOV__:REQ_RESET:reset_release\n__COV__:aximwr2wbsp.v:177\n__COV__:aximwr2wbsp.v:184\n__COV__:aximwr2wbsp.v:183\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_burst_len_nonzero\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_handshake\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_fifo_not_full\n__COV__:aximwr2wbsp.v:97\n__COV__:aximwr2wbsp.v:98\n__COV__:aximwr2wbsp.v:99\n__FCOV__:REQ_FIFO_FILLING:filling_increment\n__FCOV__:REQ_FIFO_FILLING:filling_active\n__FCOV__:REQ_FIFO_FILLING:filling_not_full\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180\n__FCOV__:REQ_AXI_W_CHANNEL:w_handshake\n__FCOV__:REQ_AXI_W_CHANNEL:w_data_nonzero\n__FCOV__:REQ_AXI_W_CHANNEL:w_fifo_not_full\n__COV__:aximwr2wbsp.v:84\n__COV__:aximwr2wbsp.v:87\n__COV__:aximwr2wbsp.v:116\n__FCOV__:REQ_WB_TRANSACTION_START:wb_start_condition\n__COV__:aximwr2wbsp.v:168\n__COV__:aximwr2wbsp.v:169\n__FCOV__:REQ_WB_TRANSACTION_START:wb_cyc_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_no_stall\n__FCOV__:REQ_WB_TRANSACTION_START:wb_stb_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_neck_advance\n__FCOV__:REQ_FIFO_FILLING:filling_last_beat\n__FCOV__:REQ_WB_TRANSACTION_START:wb_data_nonzero\n__COV__:aximwr2wbsp.v:86\n__COV__:aximwr2wbsp.v:145\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_cycle_end\n__FCOV__:REQ_WB_ERROR_HANDLING:err_state_clear\n__COV__:aximwr2wbsp.v:149\n__FCOV__:REQ_WB_TRANSACTION_START:wb_addr_nonzero\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:226: FAIL: [REQ_AXI_AW_CHANNEL] No write response generated\n       Time: 1106000 Scope: tb_REQ_AXI_AW_CHANNEL.check_and_accept_response",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

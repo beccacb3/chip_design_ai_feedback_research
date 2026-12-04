@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:97: error: 'read_data' has already been declared in this scope.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:19:      : It was declared here as a variable.

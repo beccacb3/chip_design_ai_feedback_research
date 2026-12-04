@@ -1,0 +1,3 @@
+Running test: draw_started
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_WAIT_STATE.sv:137: FAIL: [REQ_WAIT_STATE] x_major_o mismatch: expected 1, got 0
+       Time: 36000 Scope: tb_REQ_WAIT_STATE.check_line_prep

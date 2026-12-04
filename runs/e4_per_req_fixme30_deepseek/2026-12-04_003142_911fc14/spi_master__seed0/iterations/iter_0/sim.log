@@ -1,0 +1,3 @@
+Testing MSB first MOSI phase...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/testbench.sv:120: FAIL: [REQ_05] MOSI not MSB for mode 0, lsbfirst=0
+       Time: 70000 Scope: spi_master_combined_tb.u_REQ_05.check_idle_to_busy

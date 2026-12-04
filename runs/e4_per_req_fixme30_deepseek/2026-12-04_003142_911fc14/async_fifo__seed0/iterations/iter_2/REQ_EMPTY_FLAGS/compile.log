@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAGS.sv:92: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAGS.sv:108: warning: task definition for "wait_sync" has an empty port declaration list!

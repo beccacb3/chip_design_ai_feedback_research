@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:63: FAIL: [REQ_OUTPUT_GENERATION] Timeout waiting for ready signal
+       Time: 1026000 Scope: tb_REQ_OUTPUT_GENERATION.wait_for_ready

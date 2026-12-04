@@ -1,0 +1,4 @@
+Starting REQ_BIT_COUNTING tests...
+  [TEST] bit_counter_reset
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_BIT_COUNTING.sv:89: FAIL: [REQ_BIT_COUNTING] FRE not asserted after transfer completion
+       Time: 255000 Scope: tb_REQ_BIT_COUNTING.test_bit_counter_reset

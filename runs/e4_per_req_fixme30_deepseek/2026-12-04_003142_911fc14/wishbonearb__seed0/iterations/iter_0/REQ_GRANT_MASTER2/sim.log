@@ -1,0 +1,4 @@
+Starting REQ_GRANT_MASTER2 tests
+  Running master2_granted_with_request
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER2.sv:70: FAIL: [REQ_GRANT_MASTER2] gnt2 not asserted in GNT_2 state
+       Time: 27000 Scope: tb_REQ_GRANT_MASTER2.check_gnt2_state

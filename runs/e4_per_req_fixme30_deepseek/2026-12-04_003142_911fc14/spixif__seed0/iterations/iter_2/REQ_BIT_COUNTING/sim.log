@@ -1,0 +1,4 @@
+Starting REQ_BIT_COUNTING tests...
+  [TEST] bit_counter_reset
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:79: FAIL: [REQ_BIT_COUNTING] Transfer timeout waiting for SS high
+       Time: 2065000 Scope: tb_REQ_BIT_COUNTING.wait_transfer_complete

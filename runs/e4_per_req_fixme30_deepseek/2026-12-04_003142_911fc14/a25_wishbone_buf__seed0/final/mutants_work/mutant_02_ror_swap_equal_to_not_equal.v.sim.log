@@ -1,0 +1,10 @@
+Checking busy_reading_set scenario...
+  busy_reading_set check passed
+Checking busy_reading_clear scenario...
+  busy_reading_clear check passed
+Checking module ready for new transaction...
+PASS: [REQ_READ_DATA_FORWARDING]
+  ready_for_new_transaction check passed
+PASS: [REQ_BUSY_READING_STATE]
+ALL TESTS PASSED
+

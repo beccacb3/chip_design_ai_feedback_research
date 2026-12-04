@@ -1,0 +1,3 @@
+PASS: [REQ_RESET] reset_active
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:124: FAIL: [REQ_RESET] reset_active_with_master0_request: gnt0 not asserted after reset
+       Time: 56000 Scope: tb_REQ_RESET

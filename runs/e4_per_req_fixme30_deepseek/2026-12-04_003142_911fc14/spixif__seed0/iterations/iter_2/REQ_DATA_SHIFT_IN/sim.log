@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:92: FAIL: [REQ_DATA_SHIFT_IN] Timeout waiting for FWE
+       Time: 5045000 Scope: tb_REQ_DATA_SHIFT_IN.run_transaction

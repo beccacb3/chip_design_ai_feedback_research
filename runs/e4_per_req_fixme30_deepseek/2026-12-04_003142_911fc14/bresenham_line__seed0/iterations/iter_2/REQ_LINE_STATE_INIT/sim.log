@@ -1,0 +1,3 @@
+Running Test 1: x_major_init with left_inside
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_STATE_INIT.sv:67: FAIL: [REQ_LINE_STATE_INIT] Test 1: major_o mismatch. Expected 2, got 0
+       Time: 57000 Scope: tb_REQ_LINE_STATE_INIT.check_line_state

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/REQ_SPECIAL_CASE_INFINITY/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:327: FAIL: [REQ_SPECIAL_CASE_INFINITY] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_SPECIAL_CASE_INFINITY",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:327: FAIL: [REQ_SPECIAL_CASE_INFINITY] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_SPECIAL_CASE_INFINITY",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RESET:reset_without_enable\n__COV__:fpu_addsub.v:314\n__COV__:fpu_addsub.v:307\n__COV__:fpu_addsub.v:294\n__COV__:fpu_addsub.v:295\n__COV__:fpu_addsub.v:296\n__COV__:fpu_addsub.v:94\n__COV__:fpu_addsub.v:101\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_disabled\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:327: FAIL: [REQ_SPECIAL_CASE_INFINITY] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_SPECIAL_CASE_INFINITY",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RESET:reset_without_enable\n__COV__:fpu_addsub.v:314\n__COV__:fpu_addsub.v:307\n__COV__:fpu_addsub.v:294\n__COV__:fpu_addsub.v:295\n__COV__:fpu_addsub.v:296\n__COV__:fpu_addsub.v:94\n__COV__:fpu_addsub.v:101\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_disabled\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:327: FAIL: [REQ_SPECIAL_CASE_INFINITY] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_SPECIAL_CASE_INFINITY",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]
