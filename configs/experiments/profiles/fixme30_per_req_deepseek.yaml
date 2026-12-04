@@ -1,0 +1,9 @@
+# Shared execution profile for FixMe-30 per-requirement-files experiments on DeepSeek V4 Flash.
+# Compose via `extends:` after an experiment level (e2, e3, e4) so all levels share identical
+# model, benchmark set, isolated simulation, iteration budget, and per-requirement file mode.
+model: configs/models/deepseek_v4_flash.yaml
+designs: configs/designs/fixme30.yaml
+simulation: configs/simulation/iverilog_isolated.yaml
+feedback: configs/feedback/e2_per_requirement_files.yaml
+max_iterations: 3
+seeds: [0]
