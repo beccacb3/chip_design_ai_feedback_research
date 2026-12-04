@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:90: FAIL: [REQ_TIMER_VALUE_LOAD] load_with_auto_reload - Expected 0xff, got 0x800000ff
+       Time: 145000 Scope: tb_REQ_TIMER_VALUE_LOAD.check_timer_value

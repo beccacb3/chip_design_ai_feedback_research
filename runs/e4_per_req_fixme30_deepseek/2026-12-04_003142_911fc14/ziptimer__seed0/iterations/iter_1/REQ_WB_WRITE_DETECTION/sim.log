@@ -1,0 +1,3 @@
+PASS: [REQ_WB_WRITE_DETECTION] wb_write_asserted scenario
+PASS: [REQ_WB_WRITE_DETECTION] wb_write_deasserted scenario
+PASS: [REQ_WB_WRITE_DETECTION]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/REQ_LAST_DAY_OF_MONTH/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:108: warning: task definition for \"check_invalid_month\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:93: FAIL: [REQ_LAST_DAY_OF_MONTH] january_last_day: day mismatch, expected 1 got 2\n       Time: 70000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:93: FAIL: [REQ_LAST_DAY_OF_MONTH] january_last_day: day mismatch, expected 1 got 2\n       Time: 70000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:109\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:50\n__COV__:rtcdate.v:86\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:leap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\n__COV__:rtcdate.v:54\n__FCOV__:REQ_WISHBONE_READ:read_operation\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:93: FAIL: [REQ_LAST_DAY_OF_MONTH] january_last_day: day mismatch, expected 1 got 2\n       Time: 70000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:109\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:50\n__COV__:rtcdate.v:86\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:leap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\n__COV__:rtcdate.v:54\n__FCOV__:REQ_WISHBONE_READ:read_operation\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:93: FAIL: [REQ_LAST_DAY_OF_MONTH] january_last_day: day mismatch, expected 1 got 2\n       Time: 70000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

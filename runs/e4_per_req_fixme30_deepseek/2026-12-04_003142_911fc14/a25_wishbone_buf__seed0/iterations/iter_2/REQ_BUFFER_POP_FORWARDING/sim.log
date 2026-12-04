@@ -1,0 +1,5 @@
+Running test: pop_buffered_request
+Test pop_buffered_request passed
+Running test: pop_with_multiple_buffered
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUFFER_POP_FORWARDING.sv:291: FAIL: [REQ_BUFFER_POP_FORWARDING] Testbench timeout
+       Time: 10000000 Scope: tb_REQ_BUFFER_POP_FORWARDING

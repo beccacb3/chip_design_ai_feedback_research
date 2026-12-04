@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dffr_async__seed0/final/testbench.sv:237: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dffr_async__seed0/final/testbench.sv:394: warning: task definition for "apply_reset" has an empty port declaration list!

@@ -1,0 +1,4 @@
+Testing gray_bit_cleared_on_read...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/final/testbench.sv:93: FAIL: [REQ_GRAY_BIT_MANAGEMENT] FIFO should be full after filling 4 entries
+       Time: 140000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT.test_gray_bit_cleared_on_read
+

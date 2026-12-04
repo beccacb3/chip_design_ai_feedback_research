@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset_asserted scenario...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:40: FAIL: [REQ_ASYNC_RESET] reset_asserted: empty not asserted after reset\n       Time: 38000 Scope: tb_REQ_ASYNC_RESET.check_reset_state",
+    "details": {
+      "stdout": "Testing reset_asserted scenario...\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:40: FAIL: [REQ_ASYNC_RESET] reset_asserted: empty not asserted after reset\n       Time: 38000 Scope: tb_REQ_ASYNC_RESET.check_reset_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTesting reset_asserted scenario...\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:40: FAIL: [REQ_ASYNC_RESET] reset_asserted: empty not asserted after reset\n       Time: 38000 Scope: tb_REQ_ASYNC_RESET.check_reset_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nTesting reset_asserted scenario...\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:40: FAIL: [REQ_ASYNC_RESET] reset_asserted: empty not asserted after reset\n       Time: 38000 Scope: tb_REQ_ASYNC_RESET.check_reset_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

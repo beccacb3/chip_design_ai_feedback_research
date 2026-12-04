@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:45: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:112: warning: task definition for "test_start_with_nonzero" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:137: warning: task definition for "test_start_with_zero" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:161: warning: task definition for "test_stop_on_zero_no_reload" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:193: warning: task definition for "test_reset_asserted" has an empty port declaration list!

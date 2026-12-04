@@ -1,0 +1,9 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:352: warning: task definition for "test_reload_enabled_write" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:389: warning: task definition for "test_reload_disabled_write" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:409: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:524: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:550: warning: task definition for "check_no_ack_no_strobe" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:578: warning: task definition for "check_no_ack_no_cycle" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:606: warning: task definition for "check_ack_deassertion" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:641: warning: task definition for "check_consecutive_acks" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/testbench.sv:799: warning: task definition for "wait_for_interrupt" has an empty port declaration list!

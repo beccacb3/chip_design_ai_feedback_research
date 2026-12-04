@@ -1,0 +1,7 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:34: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:46: warning: task definition for "apply_clear" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:65: warning: task definition for "read_data" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:74: warning: task definition for "fill_fifo" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:82: warning: task definition for "test_gray_bit_cleared_on_read" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:123: warning: task definition for "test_gray_bit_cleared_on_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_1/testbench.sv:160: warning: task definition for "test_gray_bit_cleared_on_clear" has an empty port declaration list!

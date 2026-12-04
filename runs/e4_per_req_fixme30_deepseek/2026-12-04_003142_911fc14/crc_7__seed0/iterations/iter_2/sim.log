@@ -1,0 +1,8 @@
+INFO: [REQ_FEEDBACK_COMPUTATION] feedback_when_msb_zero_bitval_zero passed (inv=0)
+INFO: [REQ_FEEDBACK_COMPUTATION] feedback_when_msb_zero_bitval_one passed (inv=1)
+PASS: [REQ_ASYNC_RESET]
+INFO: [REQ_FEEDBACK_COMPUTATION] feedback_when_msb_one_bitval_zero passed (inv=0)
+PASS: [REQ_ENABLE_GATING]
+INFO: [REQ_FEEDBACK_COMPUTATION] feedback_when_msb_one_bitval_one passed (inv=1)
+PASS: [REQ_FEEDBACK_COMPUTATION]
+ALL TESTS PASSED

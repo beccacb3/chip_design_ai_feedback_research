@@ -1,0 +1,7 @@
+Starting REQ_READ_WRITE_INDEPENDENCE tests
+Testing write_first_address...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/raminfr__seed0/final/testbench.sv:66: FAIL: [REQ_WRITE_OPERATION] write_first_address: Read mismatch at address 0: expected 165, got 0
+       Time: 27000 Scope: raminfr_combined_tb.u_REQ_WRITE_OPERATION.check_read
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/raminfr__seed0/final/testbench.sv:236: FAIL: [REQ_READ_OPERATION] read_first_address: dpo = 0, expected a5 at address 0
+       Time: 27000 Scope: raminfr_combined_tb.u_REQ_READ_OPERATION.check_read
+

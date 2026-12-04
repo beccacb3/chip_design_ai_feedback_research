@@ -1,0 +1,3 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/alu_adder__seed0/final/testbench.sv:478: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate: carry_out=xxX, expected=002
+       Time: 1000 Scope: alu_adder_combined_tb.u_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_carry
+

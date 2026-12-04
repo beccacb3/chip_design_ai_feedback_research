@@ -1,0 +1,9 @@
+Starting REQ_INTERRUPT_GENERATION tests
+  Test: interrupt_asserted
+  Test: interrupt_cleared_reset
+  Test: interrupt_cleared_no_ce
+  Test: interrupt_cleared_by_write
+  Test: interrupt_auto_reload
+  Test: no_interrupt_when_stopped
+  Test: interrupt_ce_gating
+PASS: [REQ_INTERRUPT_GENERATION]

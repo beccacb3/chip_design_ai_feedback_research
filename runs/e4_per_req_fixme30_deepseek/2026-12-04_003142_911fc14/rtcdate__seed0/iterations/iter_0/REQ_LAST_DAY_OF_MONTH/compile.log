@@ -1,0 +1,1 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:108: warning: task definition for "check_invalid_month" has an empty port declaration list!

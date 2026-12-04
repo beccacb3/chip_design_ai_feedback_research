@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/REQ_EMPTY_FLAG/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:35: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:47: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:71: warning: task definition for \"read_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:87: FAIL: [REQ_EMPTY_FLAG] after clear - empty flag not asserted when FIFO is empty\n       Time: 86000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:87: FAIL: [REQ_EMPTY_FLAG] after clear - empty flag not asserted when FIFO is empty\n       Time: 86000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:36\n__COV__:fifo4.v:24\n__COV__:fifo4.v:34\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:87: FAIL: [REQ_EMPTY_FLAG] after clear - empty flag not asserted when FIFO is empty\n       Time: 86000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:36\n__COV__:fifo4.v:24\n__COV__:fifo4.v:34\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:87: FAIL: [REQ_EMPTY_FLAG] after clear - empty flag not asserted when FIFO is empty\n       Time: 86000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

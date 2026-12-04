@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_XOR_FEEDBACK_UPDATE.sv:64: FAIL: [REQ_XOR_FEEDBACK_UPDATE] building to MSB step 1: Expected CRC = 0000100, Actual CRC = 0010010
+       Time: 56000 Scope: tb_REQ_XOR_FEEDBACK_UPDATE.apply_and_check

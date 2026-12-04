@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:104: FAIL: [REQ_YEAR_INCREMENT] year_ones_increment setup: Year mismatch. Expected 1999, got 1990
+       Time: 50000 Scope: tb_REQ_YEAR_INCREMENT.check_date

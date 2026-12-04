@@ -1,0 +1,85 @@
+{
+  "available": true,
+  "total_coverpoints": 17,
+  "hit_coverpoints_count": 11,
+  "functional_coverage_score": 0.6471,
+  "hit_coverpoints": [
+    "REQ_ASYNC_RESET:reset_asserted",
+    "REQ_ASYNC_RESET:reset_asserted_with_enable",
+    "REQ_ASYNC_RESET:reset_asserted_with_bitval",
+    "REQ_ENABLE_GATING:disabled_with_bitval_zero",
+    "REQ_ENABLE_GATING:disabled_with_bitval_one",
+    "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero",
+    "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one",
+    "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_zero",
+    "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one",
+    "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_zero",
+    "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one"
+  ],
+  "missed_coverpoints": [
+    "REQ_ENABLE_GATING:disabled_with_nonzero_crc",
+    "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_zero",
+    "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_one",
+    "REQ_SHIFT_OPERATION:enabled_shift_with_crc_msb_set",
+    "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one_from_msb",
+    "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_zero_from_both_one"
+  ],
+  "per_requirement_group": {
+    "REQ_ASYNC_RESET": {
+      "description": "When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n",
+      "hit_coverpoints": [
+        "reset_asserted",
+        "reset_asserted_with_enable",
+        "reset_asserted_with_bitval"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_ENABLE_GATING": {
+      "description": "When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n",
+      "hit_coverpoints": [
+        "disabled_with_bitval_zero",
+        "disabled_with_bitval_one"
+      ],
+      "missed_coverpoints": [
+        "disabled_with_nonzero_crc"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_FEEDBACK_COMPUTATION": {
+      "description": "The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n",
+      "hit_coverpoints": [
+        "feedback_when_msb_zero_bitval_zero",
+        "feedback_when_msb_zero_bitval_one"
+      ],
+      "missed_coverpoints": [
+        "feedback_when_msb_one_bitval_zero",
+        "feedback_when_msb_one_bitval_one"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_SHIFT_OPERATION": {
+      "description": "When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.",
+      "hit_coverpoints": [
+        "enabled_shift_with_bitval_zero",
+        "enabled_shift_with_bitval_one"
+      ],
+      "missed_coverpoints": [
+        "enabled_shift_with_crc_msb_set"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_XOR_FEEDBACK_UPDATE": {
+      "description": "When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n",
+      "hit_coverpoints": [
+        "enabled_feedback_zero",
+        "enabled_feedback_one"
+      ],
+      "missed_coverpoints": [
+        "enabled_feedback_one_from_msb",
+        "enabled_feedback_zero_from_both_one"
+      ],
+      "functional_coverage_score": 0.5
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Full FixMe-30 run: E4 functional coverage with per-requirement standalone testbench files
+# and isolated simulation working directories on DeepSeek V4 Flash.
+extends: configs/experiments/e4_functional_coverage_deepseek.yaml
+name: e4_per_req_fixme30_deepseek
+max_iterations: 3
+seeds: [0]
+designs: configs/designs/fixme30.yaml
+simulation: configs/simulation/iverilog_isolated.yaml
+feedback: configs/feedback/e2_per_requirement_files.yaml

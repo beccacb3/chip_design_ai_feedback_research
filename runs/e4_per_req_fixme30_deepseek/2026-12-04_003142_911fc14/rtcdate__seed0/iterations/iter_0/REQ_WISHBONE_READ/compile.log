@@ -1,0 +1,7 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:81: warning: task definition for "test_read_operation" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:96: warning: task definition for "test_ack_asserted" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:125: warning: task definition for "test_no_stall" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:163: warning: extra digits given for sized hex constant.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:160: warning: task definition for "test_read_after_ppd" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:180: warning: task definition for "test_read_various_dates" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_WISHBONE_READ.sv:199: warning: task definition for "test_read_no_cycle" has an empty port declaration list!

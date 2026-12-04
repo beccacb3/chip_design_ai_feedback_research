@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:95: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:95: error: malformed statement\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:116: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:116: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/REQ_GF_MULT_04/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:95: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:95: error: malformed statement\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:116: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:116: error: malformed statement"
+    }
+  }
+]

@@ -1,0 +1,5 @@
+Starting REQ_CARRY_IN_INIT tests
+  carry_in_zero check passed
+  carry_in_one check passed
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_IN_INIT.sv:115: FAIL: [REQ_CARRY_IN_INIT] carry_in_one: carry_out[0] = 0, expected 1 (ORsel=0 XORsel=0)
+       Time: 18000 Scope: tb_REQ_CARRY_IN_INIT.$ivl_for_loop1.$ivl_for_loop2

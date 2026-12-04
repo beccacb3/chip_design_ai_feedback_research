@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_YEAR.sv:107: FAIL: [REQ_LAST_DAY_OF_YEAR] December 31 should increment to Jan 1 next year. Got day=2 mon=1 year=1799
+       Time: 70000 Scope: tb_REQ_LAST_DAY_OF_YEAR.check_last_day_of_year

@@ -1,0 +1,4 @@
+Starting REQ_RUNNING_CONTROL tests...
+  [TEST] start_with_nonzero
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_RUNNING_CONTROL.sv:127: FAIL: [REQ_RUNNING_CONTROL] Timer did not start counting down after non-zero write. Expected 4, got 3
+       Time: 61000 Scope: tb_REQ_RUNNING_CONTROL.test_start_with_nonzero

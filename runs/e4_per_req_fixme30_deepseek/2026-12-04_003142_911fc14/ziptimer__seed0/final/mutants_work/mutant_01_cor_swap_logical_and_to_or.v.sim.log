@@ -1,0 +1,7 @@
+Starting REQ_INTERRUPT_GENERATION tests
+  Test: interrupt_asserted
+Testing reload_enabled_write scenario...
+Testing write ack with cycle and strobe...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/final/testbench.sv:337: FAIL: [REQ_AUTO_RELOAD_CONFIG] Auto-reload flag mismatch. Expected 1, got 0
+       Time: 65000 Scope: ziptimer_combined_tb.u_REQ_AUTO_RELOAD_CONFIG.check_auto_reload_config
+

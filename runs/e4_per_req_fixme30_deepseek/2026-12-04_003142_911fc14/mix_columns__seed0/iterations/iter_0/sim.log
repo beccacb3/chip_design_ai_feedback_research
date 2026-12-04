@@ -1,0 +1,4 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/testbench.sv:54: FAIL: [REQ_BYTE_EXTRACTION] byte0_distinct: byte1 mismatch. Expected ab, got e6
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_BYTE_EXTRACTION.check_byte_extraction
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_0/testbench.sv:337: FAIL: [REQ_DEC_Y2] y0_y1_distinct scenario mismatch: input=04030201, expected y2=20, derived y2=28
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y2.check_y2

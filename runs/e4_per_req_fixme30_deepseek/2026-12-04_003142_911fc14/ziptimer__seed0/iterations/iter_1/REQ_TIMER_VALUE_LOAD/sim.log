@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:173: FAIL: [REQ_TIMER_VALUE_LOAD] load_while_running - Expected 0x20, got 0x1e
+       Time: 435000 Scope: tb_REQ_TIMER_VALUE_LOAD.test_load_while_running
