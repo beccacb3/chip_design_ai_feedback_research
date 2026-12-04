@@ -1,0 +1,9 @@
+Starting REQ_12 tests: MOSI output behavior
+  Test: MOSI high after reset
+  PASS: MOSI high after reset
+  Test: SS high - MOSI should be high
+  PASS: SS high - MOSI is high
+  Test: SS low - MOSI reflects internal signal
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/final/testbench.sv:385: FAIL: [REQ_12] MOSI should be driven (0 or 1) when SS is low, got x
+       Time: 67000 Scope: spi_master_combined_tb.u_REQ_12.test_ss_low
+

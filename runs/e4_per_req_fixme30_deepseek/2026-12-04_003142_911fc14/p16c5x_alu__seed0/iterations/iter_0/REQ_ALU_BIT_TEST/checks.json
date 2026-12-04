@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/REQ_ALU_BIT_TEST/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_BIT_TEST.sv:104: warning: task definition for \"reset_dut\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_BIT_TEST.sv:85: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present: g = 0, expected 1 (DI=08, bit=3, set=1, tst=1)\n       Time: 31000 Scope: tb_REQ_ALU_BIT_TEST.check_bit_test",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_BIT_TEST.sv:85: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present: g = 0, expected 1 (DI=08, bit=3, set=1, tst=1)\n       Time: 31000 Scope: tb_REQ_ALU_BIT_TEST.check_bit_test",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:86\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:83\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:126\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_SHIFT_ROTATE:shift_left\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_shift\n__FCOV__:REQ_ALU_BIT_TEST:test_clear_bit_present\n__COV__:P16C5x_ALU.v:68\n__COV__:P16C5x_ALU.v:56\n__COV__:P16C5x_ALU.v:46\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_inverted\n__FCOV__:REQ_ALU_BIT_TEST:test_clear_bit_absent\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_BIT_TEST.sv:85: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present: g = 0, expected 1 (DI=08, bit=3, set=1, tst=1)\n       Time: 31000 Scope: tb_REQ_ALU_BIT_TEST.check_bit_test",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:86\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:83\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:126\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:write_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:psw_write_disabled\n__FCOV__:REQ_ALU_SHIFT_ROTATE:shift_left\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_shift\n__FCOV__:REQ_ALU_BIT_TEST:test_clear_bit_present\n__COV__:P16C5x_ALU.v:68\n__COV__:P16C5x_ALU.v:56\n__COV__:P16C5x_ALU.v:46\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_inverted\n__FCOV__:REQ_ALU_BIT_TEST:test_clear_bit_absent\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_BIT_TEST.sv:85: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present: g = 0, expected 1 (DI=08, bit=3, set=1, tst=1)\n       Time: 31000 Scope: tb_REQ_ALU_BIT_TEST.check_bit_test",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

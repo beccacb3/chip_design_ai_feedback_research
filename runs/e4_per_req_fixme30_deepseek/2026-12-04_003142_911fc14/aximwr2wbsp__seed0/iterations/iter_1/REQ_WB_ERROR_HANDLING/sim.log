@@ -1,0 +1,3 @@
+Starting test: wb_err_during_stb
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ERROR_HANDLING.sv:198: FAIL: [REQ_WB_ERROR_HANDLING] Expected error response (2'b10), got 11
+       Time: 185000 Scope: tb_REQ_WB_ERROR_HANDLING.check_error_response

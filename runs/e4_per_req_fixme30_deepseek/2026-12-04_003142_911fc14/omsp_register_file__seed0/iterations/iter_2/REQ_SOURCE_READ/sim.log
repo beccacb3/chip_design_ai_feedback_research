@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_SOURCE_READ.sv:102: FAIL: [REQ_SOURCE_READ] read_r2: expected 005a, got 015a
+       Time: 56000 Scope: tb_REQ_SOURCE_READ.check_reg_src

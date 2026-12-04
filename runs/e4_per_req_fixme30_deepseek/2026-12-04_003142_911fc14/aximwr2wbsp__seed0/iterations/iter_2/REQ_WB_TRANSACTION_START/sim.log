@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_TRANSACTION_START.sv:157: FAIL: [REQ_WB_TRANSACTION_START] wb_addr mismatch. Expected 0000040, got 0000010
+       Time: 86000 Scope: tb_REQ_WB_TRANSACTION_START.check_wb_transaction

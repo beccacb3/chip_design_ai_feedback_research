@@ -1,0 +1,3 @@
+Test: write_opcode_detected
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:125: FAIL: [REQ_WRITE_OPERATION] reg_write not asserted for successful write
+       Time: 740000 Scope: tb_REQ_WRITE_OPERATION.check_write_operation

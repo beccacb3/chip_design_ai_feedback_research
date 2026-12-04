@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:155: FAIL: [REQ_AUTO_PRECHARGE_READ] Data mismatch on bank 0: expected a5a5, got zzzz
+       Time: 806000 Scope: tb_REQ_AUTO_PRECHARGE_READ.read_auto_precharge

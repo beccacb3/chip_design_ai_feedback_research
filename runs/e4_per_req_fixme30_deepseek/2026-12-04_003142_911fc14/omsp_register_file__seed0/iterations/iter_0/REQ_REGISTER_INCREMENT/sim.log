@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:154: FAIL: [REQ_REGISTER_INCREMENT] R3 increment mismatch. Expected: 0001, Got: 0101
+       Time: 756000 Scope: tb_REQ_REGISTER_INCREMENT.test_increment

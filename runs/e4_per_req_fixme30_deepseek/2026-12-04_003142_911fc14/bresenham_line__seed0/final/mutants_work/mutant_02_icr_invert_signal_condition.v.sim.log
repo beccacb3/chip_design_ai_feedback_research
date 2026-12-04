@@ -1,0 +1,4 @@
+Starting test_line_complete
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/final/testbench.sv:129: FAIL: [REQ_RASTER_DONE] Timeout waiting for line completion
+       Time: 10046000 Scope: tb_REQ_RASTER_DONE.read_all_pixels
+

@@ -1,0 +1,3 @@
+Starting REQ_PROGRAM_COUNTER tests...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:123: FAIL: [REQ_PROGRAM_COUNTER] Timeout waiting for instruction fetch
+       Time: 1075000 Scope: tb_REQ_PROGRAM_COUNTER.wait_fetch

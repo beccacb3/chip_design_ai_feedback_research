@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:266: FAIL: [REQ_MULTIPLY] multiply_operation: PRODL mismatch, expected 0f got 00
+       Time: 2116000 Scope: tb_REQ_MULTIPLY.test_multiply_operation

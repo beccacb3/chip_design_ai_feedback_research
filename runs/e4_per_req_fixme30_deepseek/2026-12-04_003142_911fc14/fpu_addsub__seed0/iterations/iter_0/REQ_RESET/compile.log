@@ -1,0 +1,6 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:45: warning: task definition for "test_reset_asserted" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:72: warning: task definition for "test_reset_with_enable" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:99: warning: task definition for "test_reset_without_enable" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:126: warning: task definition for "test_reset_after_operation" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:154: warning: task definition for "test_reset_different_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:189: warning: task definition for "test_reset_timing" has an empty port declaration list!

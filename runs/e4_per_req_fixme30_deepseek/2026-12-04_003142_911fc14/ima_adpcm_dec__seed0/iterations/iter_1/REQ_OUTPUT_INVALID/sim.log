@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_INVALID.sv:89: FAIL: [REQ_OUTPUT_INVALID] outValid should be 0 when no predictor valid flag is set
+       Time: 56000 Scope: tb_REQ_OUTPUT_INVALID

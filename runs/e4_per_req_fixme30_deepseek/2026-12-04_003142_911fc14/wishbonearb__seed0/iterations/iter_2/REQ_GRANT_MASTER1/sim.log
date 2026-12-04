@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER1.sv:173: FAIL: [REQ_GRANT_MASTER1] Arbiter did not transition to master 2 after master 1 release
+       Time: 76000 Scope: tb_REQ_GRANT_MASTER1

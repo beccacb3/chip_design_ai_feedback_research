@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:35: warning: task definition for "wait_for_ready" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:67: warning: task definition for "check_reset_asserted" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:61: error: Cannot "return" from tasks.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:40: error: Cannot "return" from tasks.
+2 error(s) during elaboration.

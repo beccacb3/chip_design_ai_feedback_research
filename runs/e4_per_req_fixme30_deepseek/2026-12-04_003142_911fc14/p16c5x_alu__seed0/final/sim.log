@@ -1,0 +1,7 @@
+Testing reset_active...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/final/testbench.sv:1417: FAIL: [REQ_ALU_OUTPUT_SELECTION] reset_active - DO mismatch: expected 00, got zz
+       Time: 16000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_OUTPUT_SELECTION.apply_reset
+PASS: reset_active
+Testing digit_carry_selected...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/p16c5x_alu__seed0/final/testbench.sv:2264: FAIL: [REQ_ALU_CARRY_FLAG] Could not set C to 1 via addition
+       Time: 16000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_CARRY_FLAG.set_c_to_one

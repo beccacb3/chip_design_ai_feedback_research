@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:72: sorry: break statements not supported.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/REQ_CLOCK_DIVIDER/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:72: sorry: break statements not supported."
+    }
+  }
+]

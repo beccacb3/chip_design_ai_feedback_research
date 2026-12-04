@@ -1,0 +1,9 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:38: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:59: warning: task definition for "wait_for_idle" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:208: warning: task definition for "test_parity_disabled" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:218: warning: task definition for "test_odd_mode" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:228: warning: task definition for "test_even_mode" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:238: warning: task definition for "test_stick_mode_zero" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:248: warning: task definition for "test_stick_mode_one" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:258: warning: task definition for "test_parity_errors" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:281: warning: task definition for "test_parity_no_error" has an empty port declaration list!

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/REQ_START_STOP_DETECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                    0\nDEBUG i2c_slave; start condition detected at                20000\nTest: start_detected\nDEBUG i2c_slave; stop condition detected at                60000\nDEBUG i2c_slave; start condition detected at                70000\nDEBUG i2c_slave; stop condition detected at               151000\nDEBUG i2c_slave; start condition detected at               161000\nDEBUG i2c_slave; stop condition detected at               201000\nDEBUG i2c_slave; start condition detected at               221000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at               261000\nDEBUG i2c_slave; start condition detected at               271000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:106: FAIL: [REQ_START_STOP_DETECTION] Stop condition not detected - sto not set\n       Time: 292000 Scope: tb_REQ_START_STOP_DETECTION.check_stop_detected",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                    0\nDEBUG i2c_slave; start condition detected at                20000\nTest: start_detected\nDEBUG i2c_slave; stop condition detected at                60000\nDEBUG i2c_slave; start condition detected at                70000\nDEBUG i2c_slave; stop condition detected at               151000\nDEBUG i2c_slave; start condition detected at               161000\nDEBUG i2c_slave; stop condition detected at               201000\nDEBUG i2c_slave; start condition detected at               221000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at               261000\nDEBUG i2c_slave; start condition detected at               271000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:106: FAIL: [REQ_START_STOP_DETECTION] Stop condition not detected - sto not set\n       Time: 292000 Scope: tb_REQ_START_STOP_DETECTION.check_stop_detected",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                    0\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                20000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\nTest: start_detected\nDEBUG i2c_slave; stop condition detected at                60000\nDEBUG i2c_slave; start condition detected at                70000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\nDEBUG i2c_slave; stop condition detected at               151000\nDEBUG i2c_slave; start condition detected at               161000\nDEBUG i2c_slave; stop condition detected at               201000\nDEBUG i2c_slave; start condition detected at               221000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at               261000\nDEBUG i2c_slave; start condition detected at               271000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:106: FAIL: [REQ_START_STOP_DETECTION] Stop condition not detected - sto not set\n       Time: 292000 Scope: tb_REQ_START_STOP_DETECTION.check_stop_detected",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                    0\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                20000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\nTest: start_detected\nDEBUG i2c_slave; stop condition detected at                60000\nDEBUG i2c_slave; start condition detected at                70000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\nDEBUG i2c_slave; stop condition detected at               151000\nDEBUG i2c_slave; start condition detected at               161000\nDEBUG i2c_slave; stop condition detected at               201000\nDEBUG i2c_slave; start condition detected at               221000\nTest: stop_detected\nDEBUG i2c_slave; stop condition detected at               261000\nDEBUG i2c_slave; start condition detected at               271000\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:106: FAIL: [REQ_START_STOP_DETECTION] Stop condition not detected - sto not set\n       Time: 292000 Scope: tb_REQ_START_STOP_DETECTION.check_stop_detected",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

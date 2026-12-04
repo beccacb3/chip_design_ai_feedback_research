@@ -1,0 +1,26 @@
+Testing SDA driven low for ACK...
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+Test 1: Address match with write
+Testing implemented memory address (0-15)...
+DEBUG i2c_slave; start condition detected at                10000
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; start condition detected at                11000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                20000
+Test: start_detected
+DEBUG i2c_slave; stop condition detected at                30000
+DEBUG i2c_slave; start condition detected at                35000
+DEBUG i2c_slave; command byte received (write) at                47000
+DEBUG i2c_slave; stop condition detected at                66000
+DEBUG i2c_slave; start condition detected at                71000
+Test: stop_detected
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; command byte received (write) at                87000
+DEBUG i2c_slave; stop condition detected at                91000
+DEBUG i2c_slave; start condition detected at                96000
+DEBUG i2c_slave; stop condition detected at                97000
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:443: FAIL: [REQ_ADDRESS_RECOGNITION] Address write ack - Expected ACK (SDA low)
+       Time: 98000 Scope: i2c_slave_model_combined_tb.u_REQ_ADDRESS_RECOGNITION.check_ack

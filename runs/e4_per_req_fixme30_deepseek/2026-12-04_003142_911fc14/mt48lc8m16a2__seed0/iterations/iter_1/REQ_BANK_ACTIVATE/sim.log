@@ -1,0 +1,4 @@
+Test 1: Activate bank 0 from precharged
+at time       175 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BANK_ACTIVATE.sv:121: FAIL: [REQ_BANK_ACTIVATE] Bank 0 activation failed - data bus not driven after read
+       Time: 227000 Scope: tb_REQ_BANK_ACTIVATE.verify_activate

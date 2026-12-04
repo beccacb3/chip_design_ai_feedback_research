@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/REQ_OPERAND_FETCH/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:65: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:81: warning: task definition for \"wait_for_ifetch\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:109: warning: task definition for \"test_operand_from_wreg\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:125: warning: task definition for \"test_operand_from_file\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:150: warning: task definition for \"test_operand_from_literal\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:166: warning: task definition for \"test_operand_from_mask\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:187: warning: task definition for \"test_target_from_file\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:207: warning: task definition for \"test_target_from_literal\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:223: warning: task definition for \"test_target_from_wreg\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:241: warning: task definition for \"test_effective_addr_bsr\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:264: warning: task definition for \"test_effective_addr_bsa\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:282: warning: task definition for \"test_effective_addr_lit\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:300: warning: task definition for \"test_indirect_fsr0\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:337: warning: task definition for \"test_indirect_fsr1\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:374: warning: task definition for \"test_indirect_fsr2\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:411: warning: task definition for \"test_preinc_fsr0\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:448: warning: task definition for \"test_postinc_fsr1\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_FETCH.sv:485: warning: task definition for \"test_postdec_fsr2\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

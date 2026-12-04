@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/REQ_STATUS_OUTPUTS/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:77: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:175: warning: task definition for \"test_status_flags_output\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:206: warning: task definition for \"test_gie_output_set\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:212: warning: task definition for \"test_cpuoff_output_set\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:218: warning: task definition for \"test_oscoff_output_set\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:224: warning: task definition for \"test_scg1_output_set\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:230: warning: task definition for \"test_gie_output_clear\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:238: warning: task definition for \"test_cpuoff_output_clear\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:246: warning: task definition for \"test_oscoff_output_clear\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:254: warning: task definition for \"test_scg1_output_clear\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:262: warning: task definition for \"test_cpuoff_immediate_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:157: FAIL: [REQ_STATUS_OUTPUTS] status_flags_output: gie mismatch. Expected 1, got 0\n       Time: 60000 Scope: tb_REQ_STATUS_OUTPUTS.check_status_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:157: FAIL: [REQ_STATUS_OUTPUTS] status_flags_output: gie mismatch. Expected 1, got 0\n       Time: 60000 Scope: tb_REQ_STATUS_OUTPUTS.check_status_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_0_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_1_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_2_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_3_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_priority_over_sr_write\n__FCOV__:REQ_STATUS_OUTPUTS:status_flags_output\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:157: FAIL: [REQ_STATUS_OUTPUTS] status_flags_output: gie mismatch. Expected 1, got 0\n       Time: 60000 Scope: tb_REQ_STATUS_OUTPUTS.check_status_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_0_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_1_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_2_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_flag_3_write_1\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:alu_priority_over_sr_write\n__FCOV__:REQ_STATUS_OUTPUTS:status_flags_output\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:157: FAIL: [REQ_STATUS_OUTPUTS] status_flags_output: gie mismatch. Expected 1, got 0\n       Time: 60000 Scope: tb_REQ_STATUS_OUTPUTS.check_status_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,6 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:56: warning: task definition for "reset_fifo" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:74: warning: task definition for "wait_sync" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:128: warning: task definition for "test_write_only" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:164: warning: task definition for "test_read_only" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:202: warning: task definition for "test_both_enabled" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:253: warning: task definition for "test_both_disabled" has an empty port declaration list!

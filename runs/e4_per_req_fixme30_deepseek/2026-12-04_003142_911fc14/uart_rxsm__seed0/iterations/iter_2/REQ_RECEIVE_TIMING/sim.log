@@ -1,0 +1,4 @@
+Starting REQ_RECEIVE_TIMING tests
+Test: sampling_enabled
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_TIMING.sv:98: FAIL: [REQ_RECEIVE_TIMING] FSM did not enter start state with CE_16x enabled
+       Time: 26000 Scope: tb_REQ_RECEIVE_TIMING.test_sampling_enabled

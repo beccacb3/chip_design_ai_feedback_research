@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:73: warning: task definition for \"init_memory\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:84: warning: task definition for \"precharge_all\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:114: error: Unable to bind wire/reg/memory `tWRp' in `tb_REQ_READ_OPERATION.write_data'\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:114: error: Unable to elaborate (or evaluate) delay expression.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/REQ_READ_OPERATION/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:73: warning: task definition for \"init_memory\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:84: warning: task definition for \"precharge_all\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:114: error: Unable to bind wire/reg/memory `tWRp' in `tb_REQ_READ_OPERATION.write_data'\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:114: error: Unable to elaborate (or evaluate) delay expression.\n2 error(s) during elaboration."
+    }
+  }
+]

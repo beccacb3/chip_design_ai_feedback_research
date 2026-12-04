@@ -1,0 +1,3 @@
+Starting REQ_LINE_PREP tests...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:113: FAIL: [REQ_LINE_PREP] Test 1: state = 3, expected line_state (2)
+       Time: 60000 Scope: tb_REQ_LINE_PREP.check_line_prep

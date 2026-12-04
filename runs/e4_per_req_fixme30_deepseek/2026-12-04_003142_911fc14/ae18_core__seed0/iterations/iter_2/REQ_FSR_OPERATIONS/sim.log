@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_FSR_OPERATIONS.sv:152: FAIL: [REQ_FSR_OPERATIONS] fsr0_postinc: FSR at ffe9 = 10, expected 11
+       Time: 275000 Scope: tb_REQ_FSR_OPERATIONS.check_fsr

@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_WAIT_STATE.sv:48: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_WAIT_STATE.sv:64: warning: task definition for "check_wait_state" has an empty port declaration list!

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:251: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:251: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/generic_fifo_ctrl__seed0/iterations/iter_1/REQ_GRAY_ENCODING/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:251: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:251: error: malformed statement"
+    }
+  }
+]

@@ -1,0 +1,135 @@
+{
+  "available": true,
+  "total_coverpoints": 25,
+  "hit_coverpoints_count": 12,
+  "functional_coverage_score": 0.48,
+  "hit_coverpoints": [
+    "REQ_CLK_DIV_RESET:reset_active",
+    "REQ_CLK_DIV_RESET:clock_toggle",
+    "REQ_HORIZONTAL_COUNTER_RESET:reset_active",
+    "REQ_HORIZONTAL_SYNC_TIMING:visible_region",
+    "REQ_VERTICAL_COUNTER_RESET:reset_active",
+    "REQ_PIXEL_OUTPUT_BLANKING:visible_outside_pattern",
+    "REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area",
+    "REQ_READ_ADDR_GENERATION:read_addr_active",
+    "REQ_READ_ADDR_GENERATION:read_addr_inactive",
+    "REQ_VISIBLE_REGION_DETECTION:visible_region",
+    "REQ_LED_STATUS_OUTPUT:switch_status",
+    "REQ_LED_STATUS_OUTPUT:reset_status"
+  ],
+  "missed_coverpoints": [
+    "REQ_HORIZONTAL_SYNC_TIMING:front_porch",
+    "REQ_HORIZONTAL_SYNC_TIMING:sync_pulse",
+    "REQ_HORIZONTAL_SYNC_TIMING:back_porch",
+    "REQ_HORIZONTAL_SYNC_TIMING:line_end",
+    "REQ_HORIZONTAL_SYNC_TIMING:last_back_porch_count",
+    "REQ_VERTICAL_SYNC_TIMING:visible_region",
+    "REQ_VERTICAL_SYNC_TIMING:front_porch",
+    "REQ_VERTICAL_SYNC_TIMING:sync_pulse",
+    "REQ_VERTICAL_SYNC_TIMING:back_porch",
+    "REQ_VERTICAL_SYNC_TIMING:frame_end",
+    "REQ_VERTICAL_SYNC_TIMING:last_back_porch_count",
+    "REQ_PIXEL_OUTPUT_BLANKING:blanking_period",
+    "REQ_VISIBLE_REGION_DETECTION:non_visible_region"
+  ],
+  "per_requirement_group": {
+    "REQ_CLK_DIV_RESET": {
+      "description": "On reset (reset_n low), the 25 MHz divided clock (clk_25) is cleared to 0.\nWhen reset is released, clk_25 toggles on every rising edge of clk_50,\nproducing a 25 MHz clock from the 50 MHz input.\n",
+      "hit_coverpoints": [
+        "reset_active",
+        "clock_toggle"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_HORIZONTAL_COUNTER_RESET": {
+      "description": "On reset (reset_n low), the horizontal counter (hc) is cleared to 0,\nVGA_HS is deasserted (set to 1), and vsenable is cleared to 0.\n",
+      "hit_coverpoints": [
+        "reset_active"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_HORIZONTAL_SYNC_TIMING": {
+      "description": "During normal operation, the horizontal counter increments from 0 to 799.\nVGA_HS is high during the visible region (hc < 640), front porch \n(640 <= hc < 656), and back porch (752 <= hc < 800). VGA_HS is low \nduring the sync pulse (656 <= hc < 752). When hc reaches 799, it resets \nto 0 and vsenable is asserted to signal the end of a horizontal line.\n",
+      "hit_coverpoints": [
+        "visible_region"
+      ],
+      "missed_coverpoints": [
+        "front_porch",
+        "sync_pulse",
+        "back_porch",
+        "line_end",
+        "last_back_porch_count"
+      ],
+      "functional_coverage_score": 0.1667
+    },
+    "REQ_VERTICAL_COUNTER_RESET": {
+      "description": "On reset (reset_n low), the vertical counter (vc) is cleared to 0 and \nVGA_VS is deasserted (set to 1).\n",
+      "hit_coverpoints": [
+        "reset_active"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_VERTICAL_SYNC_TIMING": {
+      "description": "During normal operation, the vertical counter increments when vsenable \nis high. VGA_VS is high during the visible region (vc < 480), front porch \n(480 <= vc < 491), and back porch (493 <= vc < 524). VGA_VS is low during \nthe sync pulse (491 <= vc < 493). When vc reaches 523, it resets to 0.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "visible_region",
+        "front_porch",
+        "sync_pulse",
+        "back_porch",
+        "frame_end",
+        "last_back_porch_count"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_PIXEL_OUTPUT_BLANKING": {
+      "description": "When the display is not in the visible region (vidon == 0), all RGB \noutput channels are driven to 0 (black). This occurs during horizontal \nand vertical blanking periods.\n",
+      "hit_coverpoints": [
+        "visible_outside_pattern"
+      ],
+      "missed_coverpoints": [
+        "blanking_period"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_PIXEL_OUTPUT_VISIBLE": {
+      "description": "When the display is in the visible region (vidon == 1) and the current \nposition is within the test pattern area (hc < 480 && vc < 400), the \nRGB outputs are driven from vid_data. The 12-bit vid_data is split into \n4-bit red, green, and blue channels.\n",
+      "hit_coverpoints": [
+        "test_pattern_area"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_READ_ADDR_GENERATION": {
+      "description": "When the current position is within the read address generation area \n(hc < 400 && vc < 480), read_addr is calculated as hc/10 + (vc/10)*48 \nand vid_data is set to 12'd10. Otherwise, read_addr is set to 0 and \nvid_data is set to 12'b101010101010.\n",
+      "hit_coverpoints": [
+        "read_addr_active",
+        "read_addr_inactive"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_VISIBLE_REGION_DETECTION": {
+      "description": "The vidon signal is asserted when the current position is within the \nvisible display area (hc < 640 && vc < 480), and deasserted otherwise.\n",
+      "hit_coverpoints": [
+        "visible_region"
+      ],
+      "missed_coverpoints": [
+        "non_visible_region"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_LED_STATUS_OUTPUT": {
+      "description": "The LEDR output reflects the state of the switches and reset signal. \nLEDR[8:0] mirrors SW[8:0] and LEDR[9] reflects the reset_n signal.\n",
+      "hit_coverpoints": [
+        "switch_status",
+        "reset_status"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:119: FAIL: [REQ_RESET] reset_active: busy_o asserted after reset with draw_line_i high
+       Time: 36000 Scope: tb_REQ_RESET.test_reset_active

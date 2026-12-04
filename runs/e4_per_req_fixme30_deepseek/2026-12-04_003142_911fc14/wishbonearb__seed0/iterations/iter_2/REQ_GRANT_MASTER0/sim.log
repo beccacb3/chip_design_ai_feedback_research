@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER0.sv:63: FAIL: [REQ_GRANT_MASTER0] Timeout waiting for grant
+       Time: 120000 Scope: tb_REQ_GRANT_MASTER0.wait_for_grant

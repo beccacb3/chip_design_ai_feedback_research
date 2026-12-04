@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:61: FAIL: [REQ_EXPONENT_ALIGNMENT] normal_exponent_difference: Expected exponent_2=10, got 0
+       Time: 81000 Scope: tb_REQ_EXPONENT_ALIGNMENT.check_exponent

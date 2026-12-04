@@ -1,0 +1,16 @@
+Starting REQ_GRANT_MASTER2 tests
+  Running master2_granted_with_request
+Test: req0_active_in_req0
+PASS: [REQ_RESET] reset_active
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:293: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] req0 active in REQ_0 should grant master 0
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_REQUEST_STATE_TRANSITIONS
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:554: FAIL: [REQ_GRANT_MASTER0] Grant acquisition - gnt0 not asserted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER0.test_grant_acquisition
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:732: FAIL: [REQ_GRANT_MASTER1] Master 1 not granted when requested
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER1
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:1241: FAIL: [REQ_OUTPUT_MUX_MASTER0] Master0 not granted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER0
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:1393: FAIL: [REQ_OUTPUT_MUX_MASTER1] Test 1: gnt1 not asserted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER1
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_0/testbench.sv:1598: FAIL: [REQ_OUTPUT_MUX_MASTER2] Test 1: gnt2 not asserted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER2.grant_master2_and_check

@@ -1,0 +1,8 @@
+Test: refresh_all_banks_precharged
+at time        25 ns ERROR: tRAS violation during Precharge all bank
+at time        55 ns ERROR: tRC violation during Load Mode Register
+  PASS: refresh_all_banks_precharged
+Test: refresh_with_active_bank
+at time       475 ns ERROR: All banks must be Precharge before Auto Refresh
+  PASS: refresh_with_active_bank (command accepted)
+PASS: [REQ_AUTO_REFRESH]

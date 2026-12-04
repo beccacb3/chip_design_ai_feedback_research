@@ -1,0 +1,23 @@
+Testing read_continue scenario...
+DEBUG i2c_slave; stop condition detected at               100000
+DEBUG i2c_slave; start condition detected at               120000
+DEBUG i2c_slave; command byte received (write) at               372000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at               970000
+DEBUG i2c_slave; start condition detected at              1000000
+DEBUG i2c_slave; command byte received (write) at              1252000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write 5a to address 01
+DEBUG i2c_slave; stop condition detected at              1850000
+DEBUG i2c_slave; start condition detected at              1880000
+DEBUG i2c_slave; command byte received (write) at              2132000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; start condition detected at              2460000
+DEBUG i2c_slave; command byte received (read) at              2712000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=5a, [2]=xx
+DEBUG i2c_slave; data block read 5a from address 01 (2)
+DEBUG i2c_slave; data block read xx from address 02 (2)
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:165: FAIL: [REQ_DATA_ACK_STATE] First read data mismatch. Expected 0xA5, got 0xZZ
+       Time: 3320000 Scope: tb_REQ_DATA_ACK_STATE.test_read_continue

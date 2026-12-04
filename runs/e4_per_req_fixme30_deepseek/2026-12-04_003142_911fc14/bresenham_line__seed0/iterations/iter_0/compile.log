@@ -1,0 +1,21 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:48: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:85: warning: task definition for "drive_non_default_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:95: warning: task definition for "drive_default_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:105: warning: task definition for "test_reset_active" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:130: warning: task definition for "test_reset_release" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:166: warning: task definition for "test_reset_during_operation" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:197: warning: task definition for "test_reset_max_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:214: warning: task definition for "test_reset_min_inputs" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:231: warning: task definition for "test_multiple_resets" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:240: warning: task definition for "test_reset_with_control_signals" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:259: warning: task definition for "test_reset_outputs_non_default" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:371: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:387: warning: task definition for "check_wait_state" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:830: warning: extra digits given for sized hex constant.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:830: warning: Numeric constant truncated to 16 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:830: warning: extra digits given for sized hex constant.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:830: warning: Numeric constant truncated to 16 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:842: warning: extra digits given for sized hex constant.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:842: warning: Numeric constant truncated to 16 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:842: warning: extra digits given for sized hex constant.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_0/testbench.sv:842: warning: Numeric constant truncated to 16 bits.

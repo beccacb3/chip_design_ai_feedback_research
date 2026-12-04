@@ -1,0 +1,6 @@
+Starting REQ_GRANT_MASTER2 tests
+  Running master2_granted_with_request
+  Running master2_granted_request_released
+  Running grant_acquisition
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER2.sv:194: FAIL: [REQ_GRANT_MASTER2] master 0 did not get grant first
+       Time: 206000 Scope: tb_REQ_GRANT_MASTER2.test_grant_acquisition

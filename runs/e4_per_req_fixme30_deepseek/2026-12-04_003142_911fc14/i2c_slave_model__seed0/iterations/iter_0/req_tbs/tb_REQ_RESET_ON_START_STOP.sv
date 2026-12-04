@@ -1,0 +1,158 @@
+`timescale 1ns/1ps
+
+module tb_REQ_RESET_ON_START_STOP;
+    // DUT signals
+    reg scl;
+    wire sda;
+    
+    // Testbench control
+    integer errors;
+    
+    // DUT instantiation
+    i2c_slave_model #(.I2C_ADR(7'b001_0000)) dut (
+        .scl(scl),
+        .sda(sda)
+    );
+    
+    // SDA pull-up (default high)
+    pullup(sda);
+    
+    // Clock generation
+    initial begin
+        scl = 1;
+        forever #5 scl = ~scl;
+    end
+    
+    // Task to generate I2C start condition
+    task i2c_start;
+        begin
+            @(negedge scl);
+            sda = 1;
+            #1;
+            @(negedge scl);
+            sda = 0;
+            #1;
+            @(negedge scl);
+        end
+    endtask
+    
+    // Task to generate I2C stop condition
+    task i2c_stop;
+        begin
+            @(negedge scl);
+            sda = 0;
+            #1;
+            @(negedge scl);
+            sda = 1;
+            #1;
+            @(negedge scl);
+        end
+    endtask
+    
+    // Task to send a byte on I2C bus
+    task i2c_send_byte;
+        input [7:0] data;
+        integer i;
+        begin
+            for (i = 7; i >= 0; i = i - 1) begin
+                @(negedge scl);
+                sda = data[i];
+                #1;
+            end
+            // Release SDA for ACK
+            @(negedge scl);
+            sda = 1'bz;
+            #1;
+        end
+    endtask
+    
+    // Task to check reset behavior after start condition
+    task check_start_reset;
+        begin
+            // Send start condition
+            i2c_start();
+            
+            // Wait for DUT to process start
+            #10;
+            
+            // Check that DUT is in idle state (indirectly via SDA release)
+            // After start, SDA should be released (high due to pullup)
+            if (sda !== 1'b1) begin
+                $fatal(1, "FAIL: [REQ_RESET_ON_START_STOP] SDA not released after start condition");
+            end
+            
+            // Send stop condition to clean up
+            i2c_stop();
+            #10;
+        end
+    endtask
+    
+    // Task to check reset behavior after stop condition
+    task check_stop_reset;
+        begin
+            // First send a start to get out of idle
+            i2c_start();
+            #10;
+            
+            // Send some data to move FSM out of idle
+            i2c_send_byte(8'h00);
+            #10;
+            
+            // Send stop condition
+            i2c_stop();
+            #10;
+            
+            // After stop, SDA should be released (high due to pullup)
+            if (sda !== 1'b1) begin
+                $fatal(1, "FAIL: [REQ_RESET_ON_START_STOP] SDA not released after stop condition");
+            end
+            
+            // Verify DUT is ready for new transaction by sending start
+            i2c_start();
+            #10;
+            
+            // Send address and check for ACK
+            i2c_send_byte({7'b001_0000, 1'b0}); // Write operation
+            #10;
+            
+            // Check if DUT ACKs (SDA low during ACK)
+            // Note: We need to sample during ACK period
+            // For simplicity, just check SDA is low after address
+            if (sda !== 1'b0) begin
+                $fatal(1, "FAIL: [REQ_RESET_ON_START_STOP] DUT did not ACK address after stop reset");
+            end
+            
+            // Clean up
+            i2c_stop();
+            #10;
+        end
+    endtask
+    
+    // Main test sequence
+    initial begin
+        errors = 0;
+        
+        // Initialize SDA
+        sda = 1'bz;
+        #10;
+        
+        // Test 1: Start condition reset
+        $display("Testing start condition reset...");
+        check_start_reset();
+        
+        // Test 2: Stop condition reset
+        $display("Testing stop condition reset...");
+        check_stop_reset();
+        
+        // All tests passed
+        $display("PASS: [REQ_RESET_ON_START_STOP]");
+        $finish;
+    end
+    
+    // Timeout watchdog
+    initial begin
+        #1000;
+        $fatal(1, "FAIL: [REQ_RESET_ON_START_STOP] Test timeout");
+    end
+
+endmodule

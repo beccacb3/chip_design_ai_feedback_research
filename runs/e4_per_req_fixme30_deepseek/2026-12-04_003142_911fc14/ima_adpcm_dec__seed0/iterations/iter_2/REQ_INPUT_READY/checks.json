@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/REQ_INPUT_READY/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:21: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:59: warning: task definition for \"test_ready_when_no_predictor\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:104: warning: task definition for \"test_not_ready_when_predictor_valid\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:150: warning: task definition for \"test_ready_after_reset\" has an empty port declaration list!\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:184: warning: task definition for \"test_ready_with_state_load_and_input\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting: ready_when_no_predictor\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:69: FAIL: [REQ_INPUT_READY] inReady not asserted after reset when no predictor is valid\n       Time: 17000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+    "details": {
+      "stdout": "Testing: ready_when_no_predictor\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:69: FAIL: [REQ_INPUT_READY] inReady not asserted after reset when no predictor is valid\n       Time: 17000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTesting: ready_when_no_predictor\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:69: FAIL: [REQ_INPUT_READY] inReady not asserted after reset when no predictor is valid\n       Time: 17000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nTesting: ready_when_no_predictor\nFATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_INPUT_READY.sv:69: FAIL: [REQ_INPUT_READY] inReady not asserted after reset when no predictor is valid\n       Time: 17000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

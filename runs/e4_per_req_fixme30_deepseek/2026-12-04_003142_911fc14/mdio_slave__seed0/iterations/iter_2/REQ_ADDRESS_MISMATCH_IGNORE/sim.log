@@ -1,0 +1,5 @@
+Test 1: PHY address mismatch during read
+Test 2: PHY address mismatch during write
+Test 3: Verify module works with correct address after mismatch
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:218: FAIL: [REQ_ADDRESS_MISMATCH_IGNORE] Module failed to respond to correct address after mismatch
+       Time: 2291000 Scope: tb_REQ_ADDRESS_MISMATCH_IGNORE

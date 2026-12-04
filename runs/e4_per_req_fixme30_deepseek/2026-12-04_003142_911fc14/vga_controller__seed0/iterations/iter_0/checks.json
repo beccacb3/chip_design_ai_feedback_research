@@ -1,0 +1,445 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/vga_controller__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_HORIZONTAL_COUNTER_RESET]\nPASS: [REQ_HORIZONTAL_SYNC_TIMING]\nPASS: [REQ_LED_STATUS_OUTPUT]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 10/10 (exercised: 10/10, 100%).\n  - [REQ_CLK_DIV_RESET] (On reset (reset_n low), the 25 MHz divided clock (clk_25) is cleared to 0.\nWhen reset is released, clk_25 toggles on every rising edge of clk_50,\nproducing a 25 MHz clock from the 50 MHz input.\n): PASS\n  - [REQ_HORIZONTAL_COUNTER_RESET] (On reset (reset_n low), the horizontal counter (hc) is cleared to 0,\nVGA_HS is deasserted (set to 1), and vsenable is cleared to 0.\n): PASS\n  - [REQ_HORIZONTAL_SYNC_TIMING] (During normal operation, the horizontal counter increments from 0 to 799.\nVGA_HS is high during the visible region (hc < 640), front porch \n(640 <= hc < 656), and back porch (752 <= hc < 800). VGA_HS is low \nduring the sync pulse (656 <= hc < 752). When hc reaches 799, it resets \nto 0 and vsenable is asserted to signal the end of a horizontal line.\n): PASS\n  - [REQ_VERTICAL_COUNTER_RESET] (On reset (reset_n low), the vertical counter (vc) is cleared to 0 and \nVGA_VS is deasserted (set to 1).\n): PASS\n  - [REQ_VERTICAL_SYNC_TIMING] (During normal operation, the vertical counter increments when vsenable \nis high. VGA_VS is high during the visible region (vc < 480), front porch \n(480 <= vc < 491), and back porch (493 <= vc < 524). VGA_VS is low during \nthe sync pulse (491 <= vc < 493). When vc reaches 523, it resets to 0.\n): PASS\n  - [REQ_PIXEL_OUTPUT_BLANKING] (When the display is not in the visible region (vidon == 0), all RGB \noutput channels are driven to 0 (black). This occurs during horizontal \nand vertical blanking periods.\n): PASS\n  - [REQ_PIXEL_OUTPUT_VISIBLE] (When the display is in the visible region (vidon == 1) and the current \nposition is within the test pattern area (hc < 480 && vc < 400), the \nRGB outputs are driven from vid_data. The 12-bit vid_data is split into \n4-bit red, green, and blue channels.\n): PASS\n  - [REQ_READ_ADDR_GENERATION] (When the current position is within the read address generation area \n(hc < 400 && vc < 480), read_addr is calculated as hc/10 + (vc/10)*48 \nand vid_data is set to 12'd10. Otherwise, read_addr is set to 0 and \nvid_data is set to 12'b101010101010.\n): PASS\n  - [REQ_VISIBLE_REGION_DETECTION] (The vidon signal is asserted when the current position is within the \nvisible display area (hc < 640 && vc < 480), and deasserted otherwise.\n): PASS\n  - [REQ_LED_STATUS_OUTPUT] (The LEDR output reflects the state of the switches and reset signal. \nLEDR[8:0] mirrors SW[8:0] and LEDR[9] reflects the reset_n signal.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 10,
+      "exercised_groups": 10,
+      "passing_groups": 10,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_CLK_DIV_RESET": {
+          "description": "On reset (reset_n low), the 25 MHz divided clock (clk_25) is cleared to 0.\nWhen reset is released, clk_25 toggles on every rising edge of clk_50,\nproducing a 25 MHz clock from the 50 MHz input.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_HORIZONTAL_COUNTER_RESET": {
+          "description": "On reset (reset_n low), the horizontal counter (hc) is cleared to 0,\nVGA_HS is deasserted (set to 1), and vsenable is cleared to 0.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_HORIZONTAL_SYNC_TIMING": {
+          "description": "During normal operation, the horizontal counter increments from 0 to 799.\nVGA_HS is high during the visible region (hc < 640), front porch \n(640 <= hc < 656), and back porch (752 <= hc < 800). VGA_HS is low \nduring the sync pulse (656 <= hc < 752). When hc reaches 799, it resets \nto 0 and vsenable is asserted to signal the end of a horizontal line.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_VERTICAL_COUNTER_RESET": {
+          "description": "On reset (reset_n low), the vertical counter (vc) is cleared to 0 and \nVGA_VS is deasserted (set to 1).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_VERTICAL_SYNC_TIMING": {
+          "description": "During normal operation, the vertical counter increments when vsenable \nis high. VGA_VS is high during the visible region (vc < 480), front porch \n(480 <= vc < 491), and back porch (493 <= vc < 524). VGA_VS is low during \nthe sync pulse (491 <= vc < 493). When vc reaches 523, it resets to 0.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PIXEL_OUTPUT_BLANKING": {
+          "description": "When the display is not in the visible region (vidon == 0), all RGB \noutput channels are driven to 0 (black). This occurs during horizontal \nand vertical blanking periods.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PIXEL_OUTPUT_VISIBLE": {
+          "description": "When the display is in the visible region (vidon == 1) and the current \nposition is within the test pattern area (hc < 480 && vc < 400), the \nRGB outputs are driven from vid_data. The 12-bit vid_data is split into \n4-bit red, green, and blue channels.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_ADDR_GENERATION": {
+          "description": "When the current position is within the read address generation area \n(hc < 400 && vc < 480), read_addr is calculated as hc/10 + (vc/10)*48 \nand vid_data is set to 12'd10. Otherwise, read_addr is set to 0 and \nvid_data is set to 12'b101010101010.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_VISIBLE_REGION_DETECTION": {
+          "description": "The vidon signal is asserted when the current position is within the \nvisible display area (hc < 640 && vc < 480), and deasserted otherwise.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LED_STATUS_OUTPUT": {
+          "description": "The LEDR output reflects the state of the switches and reset signal. \nLEDR[8:0] mirrors SW[8:0] and LEDR[9] reflects the reset_n signal.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 51/56 (91%, target 100%).\n  - [REQ_CLK_DIV_RESET] code coverage: 2/2 (100%)\n  - [REQ_HORIZONTAL_COUNTER_RESET] code coverage: 3/3 (100%)\n  - [REQ_HORIZONTAL_SYNC_TIMING] code coverage: 11/11 (100%)\n  - [REQ_VERTICAL_COUNTER_RESET] code coverage: 2/2 (100%)\n  - [REQ_VERTICAL_SYNC_TIMING] code coverage: 2/7 (29%) -- uncovered RTL lines: [79, 82, 85, 88, 89]\n  - [REQ_PIXEL_OUTPUT_BLANKING] code coverage: 12/12 (100%)\n  - [REQ_PIXEL_OUTPUT_VISIBLE] code coverage: 12/12 (100%)\n  - [REQ_READ_ADDR_GENERATION] code coverage: 4/4 (100%)\n  - [REQ_VISIBLE_REGION_DETECTION] code coverage: 1/1 (100%)\n  - [REQ_LED_STATUS_OUTPUT] code coverage: 2/2 (100%)\nUncovered RTL statements:\n  - vga_controller.v:79: VGA_VS <= 1;\n  - vga_controller.v:82: VGA_VS <= 0;\n  - vga_controller.v:85: VGA_VS <= 1;\n  - vga_controller.v:88: vc <= 0;\n  - vga_controller.v:89: VGA_VS <= 1;",
+    "details": {
+      "available": true,
+      "total_points": 56,
+      "covered_points": 51,
+      "coverage_score": 0.9107,
+      "uncovered_lines": [
+        "vga_controller.v:79: VGA_VS <= 1;",
+        "vga_controller.v:82: VGA_VS <= 0;",
+        "vga_controller.v:85: VGA_VS <= 1;",
+        "vga_controller.v:88: vc <= 0;",
+        "vga_controller.v:89: VGA_VS <= 1;"
+      ],
+      "per_requirement_group": {
+        "REQ_CLK_DIV_RESET": {
+          "rtl_lines": [
+            26,
+            29
+          ],
+          "covered_lines": [
+            26,
+            29
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_HORIZONTAL_COUNTER_RESET": {
+          "rtl_lines": [
+            35,
+            36,
+            37
+          ],
+          "covered_lines": [
+            35,
+            36,
+            37
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_HORIZONTAL_SYNC_TIMING": {
+          "rtl_lines": [
+            40,
+            42,
+            45,
+            46,
+            50,
+            51,
+            55,
+            56,
+            60,
+            61,
+            62
+          ],
+          "covered_lines": [
+            40,
+            42,
+            45,
+            46,
+            50,
+            51,
+            55,
+            56,
+            60,
+            61,
+            62
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_VERTICAL_COUNTER_RESET": {
+          "rtl_lines": [
+            68,
+            69
+          ],
+          "covered_lines": [
+            68,
+            69
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_VERTICAL_SYNC_TIMING": {
+          "rtl_lines": [
+            73,
+            76,
+            79,
+            82,
+            85,
+            88,
+            89
+          ],
+          "covered_lines": [
+            73,
+            76
+          ],
+          "uncovered_lines": [
+            79,
+            82,
+            85,
+            88,
+            89
+          ],
+          "coverage_score": 0.2857
+        },
+        "REQ_PIXEL_OUTPUT_BLANKING": {
+          "rtl_lines": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "covered_lines": [
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PIXEL_OUTPUT_VISIBLE": {
+          "rtl_lines": [
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "covered_lines": [
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118,
+            119
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_READ_ADDR_GENERATION": {
+          "rtl_lines": [
+            125,
+            126,
+            129,
+            130
+          ],
+          "covered_lines": [
+            125,
+            126,
+            129,
+            130
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_VISIBLE_REGION_DETECTION": {
+          "rtl_lines": [
+            133
+          ],
+          "covered_lines": [
+            133
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_LED_STATUS_OUTPUT": {
+          "rtl_lines": [
+            21,
+            22
+          ],
+          "covered_lines": [
+            21,
+            22
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 20/25 (80%, target 100%).\n  - [REQ_CLK_DIV_RESET] functional coverage: 2/2 (100%)\n  - [REQ_HORIZONTAL_COUNTER_RESET] functional coverage: 1/1 (100%)\n  - [REQ_HORIZONTAL_SYNC_TIMING] functional coverage: 6/6 (100%)\n  - [REQ_VERTICAL_COUNTER_RESET] functional coverage: 1/1 (100%)\n  - [REQ_VERTICAL_SYNC_TIMING] functional coverage: 1/6 (17%) -- missed scenarios: ['front_porch', 'sync_pulse', 'back_porch', 'frame_end', 'last_back_porch_count']\n  - [REQ_PIXEL_OUTPUT_BLANKING] functional coverage: 2/2 (100%)\n  - [REQ_PIXEL_OUTPUT_VISIBLE] functional coverage: 1/1 (100%)\n  - [REQ_READ_ADDR_GENERATION] functional coverage: 2/2 (100%)\n  - [REQ_VISIBLE_REGION_DETECTION] functional coverage: 2/2 (100%)\n  - [REQ_LED_STATUS_OUTPUT] functional coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_coverpoints": 25,
+      "hit_coverpoints_count": 20,
+      "functional_coverage_score": 0.8,
+      "hit_coverpoints": [
+        "REQ_CLK_DIV_RESET:reset_active",
+        "REQ_CLK_DIV_RESET:clock_toggle",
+        "REQ_HORIZONTAL_COUNTER_RESET:reset_active",
+        "REQ_HORIZONTAL_SYNC_TIMING:visible_region",
+        "REQ_HORIZONTAL_SYNC_TIMING:front_porch",
+        "REQ_HORIZONTAL_SYNC_TIMING:sync_pulse",
+        "REQ_HORIZONTAL_SYNC_TIMING:back_porch",
+        "REQ_HORIZONTAL_SYNC_TIMING:line_end",
+        "REQ_HORIZONTAL_SYNC_TIMING:last_back_porch_count",
+        "REQ_VERTICAL_COUNTER_RESET:reset_active",
+        "REQ_VERTICAL_SYNC_TIMING:visible_region",
+        "REQ_PIXEL_OUTPUT_BLANKING:blanking_period",
+        "REQ_PIXEL_OUTPUT_BLANKING:visible_outside_pattern",
+        "REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area",
+        "REQ_READ_ADDR_GENERATION:read_addr_active",
+        "REQ_READ_ADDR_GENERATION:read_addr_inactive",
+        "REQ_VISIBLE_REGION_DETECTION:visible_region",
+        "REQ_VISIBLE_REGION_DETECTION:non_visible_region",
+        "REQ_LED_STATUS_OUTPUT:switch_status",
+        "REQ_LED_STATUS_OUTPUT:reset_status"
+      ],
+      "missed_coverpoints": [
+        "REQ_VERTICAL_SYNC_TIMING:front_porch",
+        "REQ_VERTICAL_SYNC_TIMING:sync_pulse",
+        "REQ_VERTICAL_SYNC_TIMING:back_porch",
+        "REQ_VERTICAL_SYNC_TIMING:frame_end",
+        "REQ_VERTICAL_SYNC_TIMING:last_back_porch_count"
+      ],
+      "per_requirement_group": {
+        "REQ_CLK_DIV_RESET": {
+          "description": "On reset (reset_n low), the 25 MHz divided clock (clk_25) is cleared to 0.\nWhen reset is released, clk_25 toggles on every rising edge of clk_50,\nproducing a 25 MHz clock from the 50 MHz input.\n",
+          "hit_coverpoints": [
+            "reset_active",
+            "clock_toggle"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_HORIZONTAL_COUNTER_RESET": {
+          "description": "On reset (reset_n low), the horizontal counter (hc) is cleared to 0,\nVGA_HS is deasserted (set to 1), and vsenable is cleared to 0.\n",
+          "hit_coverpoints": [
+            "reset_active"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_HORIZONTAL_SYNC_TIMING": {
+          "description": "During normal operation, the horizontal counter increments from 0 to 799.\nVGA_HS is high during the visible region (hc < 640), front porch \n(640 <= hc < 656), and back porch (752 <= hc < 800). VGA_HS is low \nduring the sync pulse (656 <= hc < 752). When hc reaches 799, it resets \nto 0 and vsenable is asserted to signal the end of a horizontal line.\n",
+          "hit_coverpoints": [
+            "visible_region",
+            "front_porch",
+            "sync_pulse",
+            "back_porch",
+            "line_end",
+            "last_back_porch_count"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_VERTICAL_COUNTER_RESET": {
+          "description": "On reset (reset_n low), the vertical counter (vc) is cleared to 0 and \nVGA_VS is deasserted (set to 1).\n",
+          "hit_coverpoints": [
+            "reset_active"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_VERTICAL_SYNC_TIMING": {
+          "description": "During normal operation, the vertical counter increments when vsenable \nis high. VGA_VS is high during the visible region (vc < 480), front porch \n(480 <= vc < 491), and back porch (493 <= vc < 524). VGA_VS is low during \nthe sync pulse (491 <= vc < 493). When vc reaches 523, it resets to 0.\n",
+          "hit_coverpoints": [
+            "visible_region"
+          ],
+          "missed_coverpoints": [
+            "front_porch",
+            "sync_pulse",
+            "back_porch",
+            "frame_end",
+            "last_back_porch_count"
+          ],
+          "functional_coverage_score": 0.1667
+        },
+        "REQ_PIXEL_OUTPUT_BLANKING": {
+          "description": "When the display is not in the visible region (vidon == 0), all RGB \noutput channels are driven to 0 (black). This occurs during horizontal \nand vertical blanking periods.\n",
+          "hit_coverpoints": [
+            "blanking_period",
+            "visible_outside_pattern"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_PIXEL_OUTPUT_VISIBLE": {
+          "description": "When the display is in the visible region (vidon == 1) and the current \nposition is within the test pattern area (hc < 480 && vc < 400), the \nRGB outputs are driven from vid_data. The 12-bit vid_data is split into \n4-bit red, green, and blue channels.\n",
+          "hit_coverpoints": [
+            "test_pattern_area"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_READ_ADDR_GENERATION": {
+          "description": "When the current position is within the read address generation area \n(hc < 400 && vc < 480), read_addr is calculated as hc/10 + (vc/10)*48 \nand vid_data is set to 12'd10. Otherwise, read_addr is set to 0 and \nvid_data is set to 12'b101010101010.\n",
+          "hit_coverpoints": [
+            "read_addr_active",
+            "read_addr_inactive"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_VISIBLE_REGION_DETECTION": {
+          "description": "The vidon signal is asserted when the current position is within the \nvisible display area (hc < 640 && vc < 480), and deasserted otherwise.\n",
+          "hit_coverpoints": [
+            "visible_region",
+            "non_visible_region"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_LED_STATUS_OUTPUT": {
+          "description": "The LEDR output reflects the state of the switches and reset signal. \nLEDR[8:0] mirrors SW[8:0] and LEDR[9] reflects the reset_n signal.\n",
+          "hit_coverpoints": [
+            "switch_status",
+            "reset_status"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

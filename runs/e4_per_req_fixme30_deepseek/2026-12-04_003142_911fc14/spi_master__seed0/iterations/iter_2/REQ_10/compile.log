@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:52: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:82: warning: task definition for "wait_for_transmission" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:91: warning: task definition for "wait_for_charreceived" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:125: warning: task definition for "test_read_active" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:146: warning: task definition for "test_read_inactive" has an empty port declaration list!

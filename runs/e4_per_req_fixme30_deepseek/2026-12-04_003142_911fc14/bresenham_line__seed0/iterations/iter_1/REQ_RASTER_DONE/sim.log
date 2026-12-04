@@ -1,0 +1,5 @@
+Starting test_line_complete
+test_line_complete passed
+Starting test_line_complete_no_read
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_DONE.sv:150: FAIL: [REQ_RASTER_DONE] busy_o still high after line completion without reads
+       Time: 366000 Scope: tb_REQ_RASTER_DONE.wait_for_completion_no_read

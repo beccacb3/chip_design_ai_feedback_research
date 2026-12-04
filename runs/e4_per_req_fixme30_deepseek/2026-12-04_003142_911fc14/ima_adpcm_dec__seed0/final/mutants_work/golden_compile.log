@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/final/testbench.sv:240: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/final/testbench.sv:409: warning: task definition for "apply_reset" has an empty port declaration list!

@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:47: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:99: warning: task definition for "test_write_count_normal" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:125: warning: task definition for "test_write_count_wrapped" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:166: warning: task definition for "test_read_count_normal" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:197: warning: task definition for "test_read_count_wrapped" has an empty port declaration list!

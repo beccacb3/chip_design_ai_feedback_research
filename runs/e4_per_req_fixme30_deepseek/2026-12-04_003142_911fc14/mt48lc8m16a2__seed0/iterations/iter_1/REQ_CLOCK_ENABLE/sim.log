@@ -1,0 +1,13 @@
+Testing external_clock_high_enabled...
+at time        25 ns ERROR: all banks must be Precharge before Load Mode Register
+at time        25 ns ERROR: tRC violation during Load Mode Register
+at time        35 ns ERROR: all banks must be Precharge before Load Mode Register
+at time        35 ns ERROR: tRC violation during Load Mode Register
+at time        35 ns ERROR: tMRD violation during Load Mode Register
+at time        45 ns ERROR: Bank 0 is not Precharged.
+at time        45 ns ERROR: tMRD violation during Activate bank = 0
+at time        45 ns ERROR: tRC violation during Activate bank = 0
+at time        55 ns ERROR: Bank 0 is not Precharged.
+at time        55 ns ERROR: tRC violation during Activate bank = 0
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:186: FAIL: [REQ_CLOCK_ENABLE] external_clock_high_enabled - Data mismatch: expected 0xA5A5, got 0xzzzz
+       Time: 110000 Scope: tb_REQ_CLOCK_ENABLE.test_external_clock_high_enabled

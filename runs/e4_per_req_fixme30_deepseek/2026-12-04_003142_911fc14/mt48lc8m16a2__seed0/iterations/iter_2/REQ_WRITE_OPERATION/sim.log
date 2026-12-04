@@ -1,0 +1,10 @@
+at time        65 ns ERROR: all banks must be Precharge before Load Mode Register
+at time        65 ns ERROR: tRC violation during Load Mode Register
+at time        75 ns ERROR: all banks must be Precharge before Load Mode Register
+at time        75 ns ERROR: tMRD violation during Load Mode Register
+at time       115 ns ERROR: Bank 0 is not Precharged.
+at time       125 ns ERROR: Bank 0 is not Precharged.
+at time       215 ns ERROR: Bank 0 is not Precharged.
+at time       225 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:166: FAIL: [REQ_WRITE_OPERATION] write_command mismatch: expected a5a5, got zzzz
+       Time: 310000 Scope: tb_REQ_WRITE_OPERATION.check_write

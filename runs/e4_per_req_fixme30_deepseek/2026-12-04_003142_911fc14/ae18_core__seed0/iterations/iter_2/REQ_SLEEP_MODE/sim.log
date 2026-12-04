@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_SLEEP_MODE.sv:210: FAIL: [REQ_SLEEP_MODE] wake_from_sleep_high: Instruction fetch should resume after wake
+       Time: 815000 Scope: tb_REQ_SLEEP_MODE.check_wake_from_sleep

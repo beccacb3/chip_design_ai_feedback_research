@@ -1,0 +1,7 @@
+Starting scenario: reset_active
+Test: write_opcode_detected
+Testing counter_enabled...
+Test 1: PHY address mismatch during read
+Starting scenario: reset_active_mdio_high
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mdio_slave__seed0/iterations/iter_0/testbench.sv:58: FAIL: [REQ_RESET] reset_active_mdio_high - MDIO not high-impedance
+       Time: 86000 Scope: mdio_slave_combined_tb.u_REQ_RESET.check_reset_state

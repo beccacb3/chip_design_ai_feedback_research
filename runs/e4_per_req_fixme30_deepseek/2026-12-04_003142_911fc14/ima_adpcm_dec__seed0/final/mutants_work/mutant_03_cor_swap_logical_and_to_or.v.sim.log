@@ -1,0 +1,4 @@
+Testing state_load_asserted...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ima_adpcm_dec__seed0/final/testbench.sv:109: FAIL: [REQ_STATE_LOAD] state_load_asserted - output mismatch: expected ~4096, got 32768
+       Time: 56000 Scope: ima_adpcm_dec_combined_tb.u_REQ_STATE_LOAD.check_state_load
+

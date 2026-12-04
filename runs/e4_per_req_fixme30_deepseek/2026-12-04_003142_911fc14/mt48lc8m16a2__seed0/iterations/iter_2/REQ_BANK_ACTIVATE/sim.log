@@ -1,0 +1,3 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:290: FAIL: [REQ_BANK_ACTIVATE] Invalid command combination detected
+       Time: 175000 Scope: tb_REQ_BANK_ACTIVATE
+at time       175 ns ERROR: all banks must be Precharge before Load Mode Register

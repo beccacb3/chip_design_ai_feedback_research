@@ -1,0 +1,5 @@
+Starting test: wb_err_during_stb
+Test wb_err_during_stb passed
+Starting test: wb_err_during_cycle
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_ERROR_HANDLING.sv:400: FAIL: [REQ_WB_ERROR_HANDLING] Testbench timeout
+       Time: 100000000 Scope: tb_REQ_WB_ERROR_HANDLING

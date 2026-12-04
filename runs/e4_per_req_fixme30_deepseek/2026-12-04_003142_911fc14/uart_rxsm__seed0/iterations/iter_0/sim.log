@@ -1,0 +1,3 @@
+Test: waiting_high
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/uart_rxsm__seed0/iterations/iter_0/testbench.sv:68: FAIL: [REQ_RESET] reset_asserted - RxIdle not high after reset, got 0
+       Time: 10000 Scope: uart_rxsm_combined_tb.u_REQ_RESET.check_reset_state

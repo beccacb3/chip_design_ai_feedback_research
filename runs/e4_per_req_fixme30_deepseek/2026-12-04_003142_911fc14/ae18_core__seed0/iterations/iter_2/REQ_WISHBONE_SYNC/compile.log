@@ -1,0 +1,3 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:194: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:221: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:237: warning: Static variable initialization requires explicit lifetime in this context.

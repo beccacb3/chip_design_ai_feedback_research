@@ -1,0 +1,6 @@
+Starting REQ_STACK_POINTER_WRITE tests...
+  sp_write_active: PASS
+  sp_write_odd_value: PASS
+  sp_write_with_increment: PASS
+  destination_write_priority: PASS
+PASS: [REQ_STACK_POINTER_WRITE]

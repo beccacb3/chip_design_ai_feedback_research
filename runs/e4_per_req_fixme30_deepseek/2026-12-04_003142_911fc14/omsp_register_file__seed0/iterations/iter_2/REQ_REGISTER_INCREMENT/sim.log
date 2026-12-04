@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:103: FAIL: [REQ_REGISTER_INCREMENT] Register R2 write verification failed. Expected: 1002, Got: 0002
+       Time: 31000 Scope: tb_REQ_REGISTER_INCREMENT.reset_dut

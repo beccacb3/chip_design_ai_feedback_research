@@ -1,0 +1,5 @@
+Testing enabled_operation scenario...
+Test 1: exponent_a_greater
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/final/testbench.sv:39: FAIL: [REQ_RESET] reset_asserted_with_enable - sign not cleared, got 1
+       Time: 40000 Scope: fpu_sub_combined_tb.u_REQ_RESET.check_reset_state
+

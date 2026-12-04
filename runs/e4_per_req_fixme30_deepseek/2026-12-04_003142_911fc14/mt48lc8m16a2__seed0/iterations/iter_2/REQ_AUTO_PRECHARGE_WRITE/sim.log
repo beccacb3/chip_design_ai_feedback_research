@@ -1,0 +1,5 @@
+at time        25 ns ERROR: tRAS violation during Precharge all bank
+at time        55 ns ERROR: tRC violation during Load Mode Register
+at time       245 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:142: FAIL: [REQ_AUTO_PRECHARGE_WRITE] Bank 0 data mismatch after auto-precharge write. Expected a5a5, got zzzz
+       Time: 301000 Scope: tb_REQ_AUTO_PRECHARGE_WRITE.check_auto_precharge
