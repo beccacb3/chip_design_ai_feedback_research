@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_04.sv:77: FAIL: [REQ_GF_MULT_04] y0_upper_bits_00: decryption mismatch for input 0x01, expected 0x0b0d090e, got 0x090d0b0e
+       Time: 2000 Scope: tb_REQ_GF_MULT_04.check_mult_04

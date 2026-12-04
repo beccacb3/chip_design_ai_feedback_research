@@ -1,0 +1,5 @@
+Test: ack_owed_pop
+Test: ack_read_data_valid
+Test: ack_direct_write
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:59: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] Expected o_ack high, got 0
+       Time: 50000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION.apply_request_and_check_ack

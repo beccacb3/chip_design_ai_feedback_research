@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:104: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:116: syntax error",
+    "details": {
+      "binary": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/REQ_TIMER_COUNTDOWN/sim.out",
+      "diagnostics": "/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:104: syntax error\n/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:116: syntax error"
+    }
+  }
+]

@@ -1,0 +1,6 @@
+Running test: sel_high
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dp_mux2es__seed0/final/testbench.sv:642: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] default_sel_x_equal_inputs: Expected dout=0xa5, got 0xxx
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.check_output
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dp_mux2es__seed0/final/testbench.sv:731: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_x_unequal_inputs: Expected xx, got a5
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.check_output
+

@@ -1,0 +1,5 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ACKNOWLEDGE.sv:70: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ACKNOWLEDGE.sv:96: warning: task definition for "check_no_ack_no_strobe" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ACKNOWLEDGE.sv:124: warning: task definition for "check_no_ack_no_cycle" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ACKNOWLEDGE.sv:152: warning: task definition for "check_ack_deassertion" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ACKNOWLEDGE.sv:187: warning: task definition for "check_consecutive_acks" has an empty port declaration list!

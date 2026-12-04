@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_SHIFT_OPERATION.sv:44: FAIL: [REQ_SHIFT_OPERATION] Setup state for test 1: Expected CRC = 0001000, Actual CRC = 0001001
+       Time: 26000 Scope: tb_REQ_SHIFT_OPERATION.check_crc

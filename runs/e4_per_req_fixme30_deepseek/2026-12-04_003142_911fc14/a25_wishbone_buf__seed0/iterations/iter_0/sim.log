@@ -1,0 +1,6 @@
+Test: write_request_with_buffer_space
+Test: wait_rdata_set
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:64: FAIL: [REQ_WRITE_REQUEST_BUFFERING] o_ack not asserted for write request with buffer space
+       Time: 16000 Scope: a25_wishbone_buf_combined_tb.u_REQ_WRITE_REQUEST_BUFFERING
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:1864: FAIL: [REQ_WAIT_RDATA_VALID_STATE] o_valid not set after read request accepted
+       Time: 16000 Scope: a25_wishbone_buf_combined_tb.u_REQ_WAIT_RDATA_VALID_STATE

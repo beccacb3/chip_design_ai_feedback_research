@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:283: FAIL: [REQ_EX_STALL] ex_stall_active_initial EX_Rd mismatch: expected d got 15
+       Time: 30000 Scope: tb_REQ_EX_STALL.check_outputs

@@ -1,0 +1,4 @@
+Running test: sel_high
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dp_mux2es__seed0/final/testbench.sv:608: FAIL: [REQ_SEL_LOW] Output changed unexpectedly: dout = 55, in0 = aa
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW
+

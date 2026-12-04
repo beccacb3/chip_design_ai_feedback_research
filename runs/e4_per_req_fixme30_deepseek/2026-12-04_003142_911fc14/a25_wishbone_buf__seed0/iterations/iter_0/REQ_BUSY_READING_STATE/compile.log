@@ -1,0 +1,3 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:69: warning: task definition for "check_busy_reading_set" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:98: warning: task definition for "check_busy_reading_clear" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:128: warning: task definition for "check_ready_for_new_transaction" has an empty port declaration list!

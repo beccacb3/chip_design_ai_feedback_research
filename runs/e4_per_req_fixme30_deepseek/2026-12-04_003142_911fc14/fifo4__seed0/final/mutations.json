@@ -1,0 +1,19 @@
+{
+  "available": true,
+  "reason": null,
+  "mutants_total": 3,
+  "mutants_killed": 2,
+  "mutants_survived": 1,
+  "mutants_invalid": 0,
+  "mutants_inconclusive": 0,
+  "mutation_score": 0.6667,
+  "killed_list": [
+    "mutant_01_icr_remove_negation_condition.v",
+    "mutant_03_icr_invert_signal_condition.v"
+  ],
+  "survived_list": [
+    "mutant_02_aor_swap_add_to_sub.v"
+  ],
+  "invalid_list": [],
+  "inconclusive_list": []
+}

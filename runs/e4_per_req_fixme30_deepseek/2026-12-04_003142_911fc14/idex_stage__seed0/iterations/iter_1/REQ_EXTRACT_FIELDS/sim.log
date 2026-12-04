@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:172: FAIL: [REQ_EXTRACT_FIELDS] rd_field_nonzero: EX_SignExtImm mismatch. Expected 00000000, got 00000540
+       Time: 40000 Scope: tb_REQ_EXTRACT_FIELDS.check_extract_fields

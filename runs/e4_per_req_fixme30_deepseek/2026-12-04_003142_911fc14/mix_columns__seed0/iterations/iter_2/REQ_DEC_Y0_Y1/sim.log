@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:65: FAIL: [REQ_DEC_Y0_Y1] Byte0 mismatch in scenario y0_input_nonzero: expected 0x02, got 0x0e
+       Time: 1000 Scope: tb_REQ_DEC_Y0_Y1.check_dec_output

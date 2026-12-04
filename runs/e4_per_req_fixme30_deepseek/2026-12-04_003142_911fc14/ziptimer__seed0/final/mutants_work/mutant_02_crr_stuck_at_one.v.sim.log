@@ -1,0 +1,24 @@
+Starting REQ_INTERRUPT_GENERATION tests
+  Test: interrupt_asserted
+Testing reload_enabled_write scenario...
+Testing write ack with cycle and strobe...
+Testing read ack with cycle and strobe...
+Testing no ack without strobe...
+PASS: [REQ_WB_WRITE_DETECTION] wb_write_asserted scenario
+  Test: interrupt_cleared_reset
+Testing no ack without cycle...
+Testing ack deassertion...
+Testing consecutive acks...
+  Test: interrupt_cleared_no_ce
+PASS: [REQ_WB_ACKNOWLEDGE]
+PASS: [REQ_WB_WRITE_DETECTION] wb_write_deasserted scenario
+PASS: [REQ_WB_WRITE_DETECTION]
+PASS: [REQ_WB_READ_DATA]
+  Test: interrupt_cleared_by_write
+PASS: [REQ_AUTO_RELOAD_CONFIG]
+  Test: interrupt_auto_reload
+  Test: no_interrupt_when_stopped
+  Test: interrupt_ce_gating
+PASS: [REQ_INTERRUPT_GENERATION]
+ALL TESTS PASSED
+

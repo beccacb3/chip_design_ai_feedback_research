@@ -1,0 +1,13 @@
+Starting REQ_READ_WRITE_INDEPENDENCE tests
+Memory initialized
+  Testing write_first_read_last scenario
+  write_first_read_last scenario passed
+  Testing write_last_read_first scenario
+  write_last_read_first scenario passed
+  Testing simultaneous read and write at different addresses
+  Simultaneous read/write scenario passed
+  Testing asynchronous read behavior
+  Asynchronous read scenario passed
+  Testing read independence from write enable
+  Read independence from write enable scenario passed
+PASS: [REQ_READ_WRITE_INDEPENDENCE]

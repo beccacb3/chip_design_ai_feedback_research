@@ -1,0 +1,3 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/final/testbench.sv:67: FAIL: [REQ_ENC_MIXCOLUMNS] byte0_input_nonzero: mix_out_enc byte 0 mismatch. Expected 02, got xx (input=00000001)
+       Time: 10000 Scope: tb_REQ_ENC_MIXCOLUMNS.check_encryption
+

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LEAP_YEAR_CALCULATION.sv:87: FAIL: [REQ_LEAP_YEAR_CALCULATION] nonleap_year_2023: Year mismatch. Expected 2023, got 1799
+       Time: 50000 Scope: tb_REQ_LEAP_YEAR_CALCULATION.check_leap_year

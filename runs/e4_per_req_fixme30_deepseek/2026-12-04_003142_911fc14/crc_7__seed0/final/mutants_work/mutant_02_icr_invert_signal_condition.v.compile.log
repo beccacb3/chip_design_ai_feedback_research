@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/crc_7__seed0/final/testbench.sv:47: warning: task definition for "preload_crc" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/crc_7__seed0/final/testbench.sv:222: warning: task definition for "apply_reset" has an empty port declaration list!

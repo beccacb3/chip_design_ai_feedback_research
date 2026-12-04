@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:265: FAIL: [REQ_ID_STALL_OR_FLUSH] KernelMode not cleared
+       Time: 26000 Scope: tb_REQ_ID_STALL_OR_FLUSH.check_stall_flush

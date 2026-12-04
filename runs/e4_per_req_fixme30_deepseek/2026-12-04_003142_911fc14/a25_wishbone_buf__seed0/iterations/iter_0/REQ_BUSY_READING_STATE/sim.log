@@ -1,0 +1,3 @@
+Checking busy_reading_set scenario...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:79: FAIL: [REQ_BUSY_READING_STATE] o_valid not high after read request
+       Time: 46000 Scope: tb_REQ_BUSY_READING_STATE.check_busy_reading_set
