@@ -157,11 +157,7 @@ def call_llm(
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
-        supported_models = {
-            "google/gemini-2.5-flash-lite",
-            "deepseek/deepseek-v4-flash-0731",
-        }
-        if model.model_id not in supported_models:
+        if model.model_id not in MODEL_PRICING_PER_M:
             raise RuntimeError(
                 f"Budget estimate not configured for {model.model_id}"
             )
