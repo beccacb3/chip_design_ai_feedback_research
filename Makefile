@@ -1,5 +1,5 @@
 IMAGE  = spec-fidelity
-CONFIG ?= configs/experiments/e1_monolithic.yaml
+CONFIG ?= configs/experiments/single_file/e1_monolithic.yaml
 
 # Run a command inside the Docker container as the current user with the repo and ~/.tokens mounted.
 DOCKER = docker run --rm -u $(shell id -u):$(shell id -g) -v $(CURDIR):/work -v $(HOME)/.tokens:$(HOME)/.tokens:ro -w /work -e HOME=$(HOME) -e PYTHONPATH=/work -e PYTHONDONTWRITEBYTECODE=1 -e OPENROUTER_API_KEY -e OPENROUTER_TOKEN_FILE $(IMAGE)

@@ -34,7 +34,7 @@ pip install -r requirements.txt
 make check
 
 # Print the resolved ExperimentConfig (after `extends:` and file references)
-make show-config CONFIG=configs/experiments/e4_functional_coverage.yaml
+make show-config CONFIG=configs/experiments/single_file/e4_functional_coverage.yaml
 
 # Run the infrastructure test suite (simulation, testing/feedback, control loop, and LLM)
 make test
@@ -50,20 +50,20 @@ make image
 
 ```bash
 # Run an experiment config
-python3 -m framework.control_loop configs/experiments/e4_functional_coverage.yaml
+python3 -m framework.control_loop configs/experiments/single_file/e4_functional_coverage.yaml
 
 # Run the opt-in per-requirement decomposed testbench + isolated simulation smoke test
-python3 -m framework.control_loop configs/experiments/smoke_e4_per_req_deepseek.yaml
+python3 -m framework.control_loop configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml
 
 # Run E5 (composable black-box mutation feedback on disjoint feedback_mutants/, held-out golden/mutants/ in final eval)
-python3 -m framework.control_loop configs/experiments/e5_mutation_feedback_deepseek.yaml
+python3 -m framework.control_loop configs/experiments/exploratory_e5/e5_mutation_feedback_deepseek.yaml
 
 # Resume an interrupted run (strict by default; add --auto-archive to archive incomplete trials automatically)
-python3 -m framework.control_loop --resume configs/experiments/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha>
-python3 -m framework.control_loop --resume configs/experiments/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha> --auto-archive
+python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<group>/<exp>/<ts>_<sha>
+python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<group>/<exp>/<ts>_<sha> --auto-archive
 
 # Re-run only the Section 4.1 final evaluation stage on a saved run
-python3 -m framework.control_loop --eval-only runs/<exp>/<ts>_<sha>
+python3 -m framework.control_loop --eval-only runs/<group>/<exp>/<ts>_<sha>
 ```
 
 ## Optional Framework Flags
@@ -74,7 +74,7 @@ All hardening and experimental decomposition features are **opt-in** so baseline
 | :--- | :--- | :---: | :--- |
 | `per_requirement_files` | `configs/feedback/*.yaml` (`FeedbackConfig`) | `false` | When `true` (with `decompose_requirements: true`), generates a standalone `tb_<REQ_ID>.sv` per requirement group, freezes passing files while iterating only on failing ones, and deterministically combines them into a single `final/testbench.sv` (leaving single-file outputs unchanged). |
 | `isolate_cwd` | `configs/simulation/*.yaml` (`SimulationConfig`) | `false` | When `true`, runs `vvp` inside the binary's temp/iteration folder so generated `.vcd`/dump artifacts do not clutter the repository root. |
-| `req_mutation_testing` | `configs/testing/req_mutation_testing.yaml` (composable check) | opt-in | Adds black-box, requirement-localized mutation feedback using **only** the disjoint `feedback_mutants/` pool (never held-out `golden/mutants/`). Composes with E1–E4 or `per_requirement_files` (see `configs/experiments/e5_mutation_feedback*.yaml`). |
+| `req_mutation_testing` | `configs/testing/req_mutation_testing.yaml` (composable check) | opt-in | Adds black-box, requirement-localized mutation feedback using **only** the disjoint `feedback_mutants/` pool (never held-out `golden/mutants/`). Composes with E1–E4 or `per_requirement_files` (see `configs/experiments/exploratory_e5/e5_mutation_feedback*.yaml`). |
 | `--auto-archive` | CLI flag on `--resume` | `false` | Automatically renames and archives incomplete trial folders before re-running them on resume instead of aborting. |
 | `LLM_BUDGET_USD` | Environment variable | unset | Optional hard dollar cap enforced before OpenRouter API calls. |
 

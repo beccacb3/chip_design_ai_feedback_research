@@ -130,7 +130,7 @@ def main():
         p.error('--model is required for generation')
     if a.repair_existing and not a.force:
         p.error('--repair-existing requires --force')
-    sim = load_experiment('configs/experiments/e1_monolithic.yaml').simulation
+    sim = load_experiment('configs/experiments/single_file/e1_monolithic.yaml').simulation
     model = None if a.check_only else ModelConfig(**load_yaml(a.model))
     failures = 0
     for target in a.targets:

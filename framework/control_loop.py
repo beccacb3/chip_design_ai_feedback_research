@@ -1,10 +1,10 @@
 """Control flow loop: orchestrates the E1-E4 iteration loop and the Section 4.1 final evaluation stage.
 
 Entry point for `make run`:
-    python3 -m framework.control_loop configs/experiments/e1_monolithic.yaml
+    python3 -m framework.control_loop configs/experiments/single_file/e1_monolithic.yaml
 
 Entry point for resuming an interrupted run (opt-in `--auto-archive` archives incomplete trials):
-    python3 -m framework.control_loop --resume configs/experiments/e1_monolithic.yaml runs/<exp>/<ts>_<sha> [--auto-archive]
+    python3 -m framework.control_loop --resume configs/experiments/single_file/e1_monolithic.yaml runs/<exp>/<ts>_<sha> [--auto-archive]
 
 Entry point for `make eval` (re-runs only the final evaluation stage on a saved run):
     python3 -m framework.control_loop --eval-only runs/<experiment>/<timestamp>_<git_sha>
@@ -729,19 +729,38 @@ def write_summary(run_root: Path, experiment_name: str, model_id: str, evals: li
     return summary
 
 
+def _run_group_from_config_path(config_path: str) -> Path | None:
+    """Return the subfolder relative to configs/experiments/ if config_path lives under one."""
+    p = Path(config_path)
+    resolved = p.resolve() if p.is_absolute() else (REPO_ROOT / p).resolve()
+    exp_root = (REPO_ROOT / "configs" / "experiments").resolve()
+    try:
+        rel_parent = resolved.relative_to(exp_root).parent
+    except ValueError:
+        return None
+    if rel_parent == Path(".") or "profiles" in rel_parent.parts:
+        return None
+    return rel_parent
+
+
 def run_experiment(
     config_path: str,
     llm_fn: Callable = call_llm,
     resume: Path | None = None,
     auto_archive: bool = False,
 ) -> Path:
-    """Load config, create runs/<experiment>/<timestamp>_<git_sha>/, and run all designs."""
+    """Load config, create runs/[<group>/]<experiment>/<timestamp>_<git_sha>/, and run all designs."""
     config = load_experiment(config_path)
     now = datetime.now(timezone.utc)
     ts = now.strftime("%Y-%m-%d_%H%M%S")
     prov = collect_provenance(now.isoformat())
 
-    run_root = Path(resume).resolve() if resume else REPO_ROOT / "runs" / config.name / f"{ts}_{prov.git_commit}"
+    if resume:
+        run_root = Path(resume).resolve()
+    else:
+        group = _run_group_from_config_path(config_path)
+        base_runs = (REPO_ROOT / "runs" / group) if group else (REPO_ROOT / "runs")
+        run_root = base_runs / config.name / f"{ts}_{prov.git_commit}"
     if resume:
         if not run_root.is_dir():
             raise ValueError("Resume directory does not exist")
