@@ -411,7 +411,7 @@ module mt48lc8m16a2 (Dq, Addr, Ba, Clk, Cke, Cs_n, Ras_n, Cas_n, We_n, Dqm);
                 if (Debug) $display ("at time %t NOTE : Read/Write Bank %d interrupt Read Bank %d with Autoprecharge", $time, Ba, Bank);
             end
             if (Addr[10] == 1'b1) begin
-                Auto_precharge[Ba] = 1'b0;
+                Auto_precharge[Ba] = 1'b1;
                 Count_precharge[Ba] = 0;
                 if (Read_enable == 1'b1) begin
                     Read_precharge[Ba] = 1'b1;
@@ -533,7 +533,7 @@ module mt48lc8m16a2 (Dq, Addr, Ba, Clk, Cke, Cs_n, Ras_n, Cas_n, We_n, Dqm);
         end
         if (Data_in_enable == 1'b1) begin                                   
             if (Bank == 2'b00) Dq_dqm [15 : 0] = Bank0 [{Row, Col}];
-            if (Bank == 2'b01) Dq_dqm [15 : 0] = Bank1 [{Row, Col}];
+            if (Bank != 2'b01) Dq_dqm [15 : 0] = Bank1 [{Row, Col}];
             if (Bank == 2'b10) Dq_dqm [15 : 0] = Bank2 [{Row, Col}];
             if (Bank == 2'b11) Dq_dqm [15 : 0] = Bank3 [{Row, Col}];
             if (Dqm[0] == 1'b0) Dq_dqm [ 7 : 0] = Dq [ 7 : 0];

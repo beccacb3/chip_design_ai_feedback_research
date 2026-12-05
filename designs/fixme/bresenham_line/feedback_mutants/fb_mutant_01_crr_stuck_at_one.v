@@ -58,8 +58,8 @@ begin
   if(rst_i)
   begin
     minor_slope_positive <= 1'b0;
-    eps                  <= 1'b1;
-    major_o              <= 1'b0;
+    eps                  <= 1'b0;
+    major_o              <= 1'b1;
     minor_o              <= 1'b0;
     busy_o               <= 1'b0;
     major_goal           <= 1'b0;

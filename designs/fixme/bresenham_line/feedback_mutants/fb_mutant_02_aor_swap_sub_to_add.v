@@ -59,7 +59,7 @@ begin
   begin
     minor_slope_positive <= 1'b0;
     eps                  <= 1'b0;
-    major_o              <= 1'b1;
+    major_o              <= 1'b0;
     minor_o              <= 1'b0;
     busy_o               <= 1'b0;
     major_goal           <= 1'b0;
@@ -86,7 +86,7 @@ begin
           valid_o <= 1'b0;
           if(pixel0_x_i > pixel1_x_i)
           begin
-            xdiff         <= pixel0_x_i - pixel1_x_i;
+            xdiff         <= pixel0_x_i + pixel1_x_i;
             left_pixel_x  <= pixel1_x_i;
             left_pixel_y  <= pixel1_y_i;
             right_pixel_x <= pixel0_x_i;

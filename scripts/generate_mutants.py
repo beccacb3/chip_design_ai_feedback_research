@@ -26,7 +26,8 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from evaluation.simulation import compile_verilog
+from evaluation.failure_detection import is_functional_failure
+from evaluation.simulation import compile_verilog, run_simulation
 
 
 @dataclass
@@ -70,6 +71,14 @@ RULES = [
     # Inverted condition
     MutationRule("ICR", r"(if\s*\(\s*)([A-Za-z_]\w*)(\s*\))", r"\g<1>!\g<2>\g<3>", "invert_signal_condition"),
     MutationRule("ICR", r"(if\s*\(\s*)!([A-Za-z_]\w*)(\s*\))", r"\g<1>\g<2>\g<3>", "remove_negation_condition"),
+
+    # Ternary operator branch swap (useful for compact mux/dff expressions)
+    MutationRule("TER", r"(\?\s*)([^?:;]+?)(\s*:\s*)([^?:;]+?)(\s*;)", r"\g<1>\g<4>\g<3>\g<2>\g<5>", "swap_ternary_branches"),
+
+    # Assignment RHS inversion (useful for pass-through / memory / mux designs)
+    MutationRule("AIR", r"^(\s*assign\s+[A-Za-z_][\w\[\]:\s]*=\s*)([^;]+)(;)", r"\g<1>~(\g<2>)\g<3>", "invert_assign_rhs"),
+    MutationRule("AIR", r"^(\s*[A-Za-z_][\w\[\]:\s]*<=\s*)([^;]+)(;)", r"\g<1>~(\g<2>)\g<3>", "invert_nb_assign_rhs"),
+    MutationRule("AIR", r"^(\s*[A-Za-z_][\w\[\]:\s]*=\s*)([^=;]+)(;)", r"\g<1>~(\g<2>)\g<3>", "invert_blocking_assign_rhs"),
 ]
 
 
@@ -104,6 +113,17 @@ def _inside_brackets(text: str, pos: int) -> bool:
     return depth > 0
 
 
+def _inside_parens(text: str, pos: int) -> bool:
+    """Return True if character index `pos` lies inside parentheses `(...)`."""
+    depth = 0
+    for ch in text[:pos]:
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth > 0:
+            depth -= 1
+    return depth > 0
+
+
 def generate_candidate_mutants(source_text: str) -> list[tuple[str, str, str, int]]:
     """Generate (mutated_source, operator_name, rule_desc, 1-indexed lineno) tuples."""
     candidates = []
@@ -124,6 +144,16 @@ def generate_candidate_mutants(source_text: str) -> list[tuple[str, str, str, in
                 # Avoid mutating arithmetic operators inside bit-slice ranges like [31:24] or [N-1:0].
                 if rule.category == "AOR" and _inside_brackets(code_part, m.start()):
                     continue
+                # Avoid turning non-blocking assignment `<=` into relational `<` outside conditions.
+                if rule.description == "off_by_one_less_equal" and not _inside_parens(code_part, m.start()):
+                    continue
+                # Avoid applying blocking-assignment AIR to `assign`, `<=`, `==`, `!=`, `>=`, `for`, `case`.
+                if rule.description == "invert_blocking_assign_rhs":
+                    stripped = code_part.lstrip()
+                    if stripped.startswith(("assign ", "for", "if", "else", "case", "while", "always")):
+                        continue
+                    if any(op in code_part for op in ("<=", "==", "!=", ">=")):
+                        continue
                 repl_text = replacement(m) if callable(replacement) else m.expand(replacement)
                 mutated_code = code_part[: m.start()] + repl_text + code_part[m.end() :]
                 if mutated_code != code_part:
@@ -145,11 +175,46 @@ def _diff_lines(golden_text: str, mutant_text: str) -> set[int]:
     }
 
 
+def _find_golden_tb(design_folder: Path, design_name: str) -> Path | None:
+    tb_dir = design_folder / "golden" / "tb"
+    if not tb_dir.is_dir():
+        return None
+    exact = tb_dir / f"{design_name}_tb.sv"
+    if exact.is_file():
+        return exact
+    tbs = sorted(tb_dir.glob("*.*v"))
+    return tbs[0] if tbs else None
+
+
+def _killed_by_golden_tb(
+    rtl_files: list[Path],
+    primary_rtl: Path,
+    mutant_path: Path,
+    golden_tb: Path,
+    out_bin: Path,
+    timeout_s: int = 20,
+) -> bool:
+    """Return True iff `mutant_path` compiles with `golden_tb` and is explicitly killed by it."""
+    if len(rtl_files) <= 1:
+        sources = [mutant_path, golden_tb]
+    else:
+        sources = [
+            mutant_path if f == primary_rtl else f
+            for f in rtl_files
+        ] + [golden_tb]
+    ok, _ = compile_verilog(sources, out_bin)
+    if not ok:
+        return False
+    passed, stdout, stderr = run_simulation(out_bin, timeout_s=timeout_s, isolate_cwd=True)
+    return (not passed) and is_functional_failure(stdout + "\n" + stderr)
+
+
 def generate_mutants_for_design(
     design_folder: Path,
     max_mutants: int = 3,
     force: bool = False,
     pool: str = "golden",
+    require_golden_kill: bool | None = None,
 ) -> list[Path]:
     """Generate up to max_mutants compiling mutants under `golden/mutants/` or `feedback_mutants/`."""
     design_folder = Path(design_folder)
@@ -203,18 +268,28 @@ def generate_mutants_for_design(
 
     candidates = generate_candidate_mutants(source_text)
     if pool == "feedback":
-        # Prioritize candidates on: (1) lines not mutated in golden/mutants/, (2) lines inside requirements.yaml
+        # Prioritize candidates on:
+        #   (1) lines not mutated in golden/mutants/
+        #   (2) lines mapped in requirements.yaml
+        #   (3) classic operator mutations before broad AIR RHS inversions
+        #   (4) spread across lines
         candidates.sort(
             key=lambda c: (
                 1 if c[3] in golden_lines_used else 0,
                 0 if (not req_lines or c[3] in req_lines) else 1,
+                1 if c[1] == "AIR" else 0,
                 c[3],
             )
         )
 
-    # Filter candidates by compile validation
+    # Filter candidates by compile validation (and golden-TB killability for feedback pool)
+    if require_golden_kill is None:
+        require_golden_kill = pool == "feedback"
+    golden_tb = _find_golden_tb(design_folder, design_folder.name) if require_golden_kill else None
+
     valid_mutants = []
     seen_hashes = set(excluded_hashes)
+    valid_lines: set[int] = set()
 
     with tempfile.TemporaryDirectory() as tmp:
         for idx, (mut_text, category, tag, lineno) in enumerate(candidates):
@@ -231,10 +306,17 @@ def generate_mutants_for_design(
             sources = [*other_rtls, tmp_mutant]
 
             ok, _ = compile_verilog(sources, tmp_out, args=["-s", top_module])
-            if ok:
-                valid_mutants.append((mut_text, category, tag, lineno))
-                if len(valid_mutants) >= max_mutants * 4:
-                    break
+            if not ok:
+                continue
+            if golden_tb is not None:
+                tb_bin = Path(tmp) / f"tb_bin_{idx}.out"
+                if not _killed_by_golden_tb(rtl_files, primary_rtl, tmp_mutant, golden_tb, tb_bin):
+                    continue
+            valid_mutants.append((mut_text, category, tag, lineno))
+            valid_lines.add(lineno)
+            # Stop early only once we have plenty of line & operator diversity
+            if len(valid_mutants) >= max_mutants * 4 and len(valid_lines) >= max_mutants:
+                break
 
     if not valid_mutants:
         print(f"[{design_folder.name}] Warning: No valid compiling {pool} mutants could be generated.")

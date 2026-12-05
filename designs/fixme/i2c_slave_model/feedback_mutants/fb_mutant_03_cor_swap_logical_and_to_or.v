@@ -44,7 +44,7 @@ module i2c_slave_model (scl, sda);
 	  if(scl)
 	    begin
 	        sta   <= #1 1'b1;
-		d_sta <= #1 1'b1;
+		d_sta <= #1 1'b0;
 		sto   <= #1 1'b0;
 	        if(debug)
 	          $display("DEBUG i2c_slave; start condition detected at %t", $time);
@@ -130,7 +130,7 @@ module i2c_slave_model (scl, sda);
 	                    begin
 	                        state <= #1 data_ack;
 	                        mem_adr <= #2 mem_adr + 8'h1;
-	                        sda_o <= #1 (rw && (mem_adr <= 15) ); 
+	                        sda_o <= #1 (rw || (mem_adr <= 15) ); 
 	                        if(rw)
 	                          begin
 	                              #3 mem_do <= mem[mem_adr];

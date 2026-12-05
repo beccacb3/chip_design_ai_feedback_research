@@ -21,8 +21,8 @@ module rtcdate(i_clk, i_ppd, i_wb_cyc, i_wb_stb, i_wb_we, i_wb_data,
 		5'h02: last_day_of_month <= (r_day >= 6'h29)
 				||((~is_leap_year)&&(r_day == 6'h28));
 		5'h03: last_day_of_month <= (r_day >= 6'h31); 
-		5'h04: last_day_of_month <= (r_day > 6'h30); 
-		5'h05: last_day_of_month <= (r_day >= 6'h31); 
+		5'h04: last_day_of_month <= (r_day >= 6'h30); 
+		5'h05: last_day_of_month <= (r_day > 6'h31); 
 		5'h06: last_day_of_month <= (r_day >= 6'h30); 
 		5'h07: last_day_of_month <= (r_day >= 6'h31); 
 		5'h08: last_day_of_month <= (r_day >= 6'h31); 
