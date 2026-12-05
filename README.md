@@ -14,6 +14,8 @@ testbenches follow their specifications across the 30-design FIXME benchmark sui
   [`docs/refinement_strategies.md`](docs/refinement_strategies.md)
 - **FixMe-30 Benchmark Audit (Spec–RTL Discrepancies & RTL Quirks):**
   [`docs/fixme30_issues.md`](docs/fixme30_issues.md)
+- **FixMe-30 Experimentation Results Summary:**
+  [`docs/experiment_results.md`](docs/experiment_results.md)
 
 ## Benchmark Suite (`fixme30`)
 All 30 benchmark designs under `designs/fixme/` include:
