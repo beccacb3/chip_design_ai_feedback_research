@@ -1,0 +1,13 @@
+Testing CPOL=0 (mode=00)
+Test: msb_shift_miso_0
+Test: msb_shift_miso_1
+Test: lsb_shift_miso_0
+Test: lsb_shift_miso_1
+Test: msb_shift_miso_0_mode1
+Test: lsb_shift_miso_1_mode2
+Test: msb_shift_miso_1_mode3
+Test: lsb_shift_miso_0_mode3
+PASS: [REQ_07]
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/final/testbench.sv:397: FAIL: [REQ_10] Transmission timeout
+       Time: 10040000 Scope: spi_master_combined_tb.u_REQ_10.wait_for_transmission
+

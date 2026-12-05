@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:166: FAIL: [REQ_READ_ADDR_GENERATION] read_addr at hc=20,vc=0: expected 2, got 1
+       Time: 642000 Scope: tb_REQ_READ_ADDR_GENERATION

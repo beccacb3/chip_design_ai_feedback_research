@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_MANTISSA_ALIGNMENT.sv:57: FAIL: [REQ_MANTISSA_ALIGNMENT] both_normalized: diff_2 mismatch. Expected 08000000000000, got 00000000000000
+       Time: 41000 Scope: tb_REQ_MANTISSA_ALIGNMENT.check_result

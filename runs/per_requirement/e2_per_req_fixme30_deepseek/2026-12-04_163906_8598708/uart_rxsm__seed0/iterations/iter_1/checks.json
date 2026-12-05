@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:516: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:532: warning: task definition for \"wait_idle\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:559: warning: task definition for \"pulse_ce\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:569: warning: task definition for \"test_waiting_high\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:586: warning: task definition for \"test_idle_low\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:604: warning: task definition for \"test_start_low\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:621: warning: task definition for \"test_start_high\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:640: warning: task definition for \"test_start_configs\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:672: warning: task definition for \"test_start_timing\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:697: warning: task definition for \"test_reset_behavior\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:711: warning: task definition for \"test_no_ce\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_RECEIVE_TIMING tests...\n  Test: sampling_enabled\nRunning test: reset_behavior\nTest: parity_disabled\nStarting REQ_ERROR_RECOVERY tests\nTest 1: Parity error with 7-bit data\nTest 1: 7-bit mode, receive 0x00\nTest: one_stop_mode - valid stop\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:540: FAIL: [REQ_START_DETECTION] Timeout waiting for idle state\n       Time: 1016000 Scope: uart_rxsm_combined_tb.u_REQ_START_DETECTION.wait_idle",
+    "details": {
+      "stdout": "Starting REQ_RECEIVE_TIMING tests...\n  Test: sampling_enabled\nRunning test: reset_behavior\nTest: parity_disabled\nStarting REQ_ERROR_RECOVERY tests\nTest 1: Parity error with 7-bit data\nTest 1: 7-bit mode, receive 0x00\nTest: one_stop_mode - valid stop\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_1/testbench.sv:540: FAIL: [REQ_START_DETECTION] Timeout waiting for idle state\n       Time: 1016000 Scope: uart_rxsm_combined_tb.u_REQ_START_DETECTION.wait_idle",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,163 @@
+at time         0 ns ERROR: all banks must be Precharge before Load Mode Register
+at time         0 ns ERROR: tRC violation during Load Mode Register
+at time         0 ns ERROR: all banks must be Precharge before Load Mode Register
+at time         0 ns ERROR: tRC violation during Load Mode Register
+at time         0 ns ERROR: tMRD violation during Load Mode Register
+at time         0 ns ERROR: all banks must be Precharge before Load Mode Register
+at time         0 ns ERROR: tRC violation during Load Mode Register
+at time         0 ns ERROR: tMRD violation during Load Mode Register
+at time         0 ns ERROR: all banks must be Precharge before Load Mode Register
+at time         0 ns ERROR: tRC violation during Load Mode Register
+at time         0 ns ERROR: tMRD violation during Load Mode Register
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: tMRD violation during Activate bank = 0
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 1
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: tRC violation during Auto Refresh
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: tRC violation during Load Mode Register
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 2
+at time         0 ns ERROR: Bank 2 is not Precharged.
+Running activate_bank0_precharged
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 3
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+Running activate_bank1_precharged
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+Running activate_bank2_precharged
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+Running activate_bank3_precharged
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+Running activate_already_active_bank0
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+Running activate_already_active_bank1
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+Running activate_already_active_bank2
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+Running activate_already_active_bank3
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+PASS: [REQ_BANK_ACTIVATE]
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 1
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 2
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: tRRD violation during Activate bank = 3
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 0 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 1 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 2 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+at time         0 ns ERROR: Bank 3 is not Precharged.
+PASS: [REQ_PRECHARGE]
+ALL TESTS PASSED
+

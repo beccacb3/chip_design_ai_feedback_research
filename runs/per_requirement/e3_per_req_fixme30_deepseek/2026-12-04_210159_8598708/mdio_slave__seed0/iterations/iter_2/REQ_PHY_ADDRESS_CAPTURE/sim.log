@@ -1,0 +1,2 @@
+PASS: [REQ_PHY_ADDRESS_CAPTURE] read_address_mismatch
+ALL TESTS PASSED

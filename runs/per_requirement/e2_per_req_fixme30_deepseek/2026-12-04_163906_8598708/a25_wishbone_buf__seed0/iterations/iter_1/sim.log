@@ -1,0 +1,19 @@
+Starting REQ_ACK_OWED_MANAGEMENT tests...
+Testing output_direct_write...
+Starting test: valid_zero_read_data
+  ack_owed_set test passed
+Starting test: pop_buffered_request
+Completed test: valid_zero_read_data
+Starting test: valid_nonzero_read_data
+Testing output_direct_read...
+  ack_owed_clear test passed
+PASS: [REQ_ACK_OWED_MANAGEMENT]
+Completed test: valid_nonzero_read_data
+PASS: [REQ_READ_DATA_FORWARDING]
+Test pop_buffered_request passed
+Starting test: pop_with_multiple_buffered
+Testing output_from_buffer...
+Test pop_with_multiple_buffered passed
+PASS: [REQ_BUFFER_POP_FORWARDING]
+PASS: [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT]
+ALL TESTS PASSED

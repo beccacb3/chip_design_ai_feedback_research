@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:233: FAIL: [REQ_RESET] Test 10: WE_RHR not asserted after reception, got 0
+       Time: 1871000 Scope: tb_REQ_RESET

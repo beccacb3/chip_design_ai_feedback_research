@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:73: FAIL: [REQ_WRITE_DOMAIN_CDC] read_pointer_crossing - rd_gray_meta mismatch. Expected 2, got 0
+       Time: 286000 Scope: tb_REQ_WRITE_DOMAIN_CDC.check_write_domain_regs

@@ -1,0 +1,9 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:42: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:202: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:204: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:204: error: Syntax error in task arguments.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:206: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:206: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:212: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:212: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:202: error: Incomprehensible for loop.

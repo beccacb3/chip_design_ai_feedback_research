@@ -1,0 +1,326 @@
+module tb_REQ_FRAME_COMPLETION;
+    // DUT signals
+    logic Rst, Clk, LSB, DAV, MISO;
+    logic [1:0] Mode;
+    logic [2:0] Rate;
+    logic [8:0] TD;
+    logic FRE, FWE, SS, SCK, MOSI;
+    logic [7:0] RD;
+    
+    // Clock generation
+    localparam CLK_PERIOD = 10;
+    always #(CLK_PERIOD/2) Clk = ~Clk;
+    
+    // DUT instantiation
+    SPIxIF dut (
+        .Rst(Rst),
+        .Clk(Clk),
+        .LSB(LSB),
+        .Mode(Mode),
+        .Rate(Rate),
+        .DAV(DAV),
+        .FRE(FRE),
+        .TD(TD),
+        .FWE(FWE),
+        .RD(RD),
+        .SS(SS),
+        .SCK(SCK),
+        .MOSI(MOSI),
+        .MISO(MISO)
+    );
+    
+    // Test control
+    integer errors = 0;
+    
+    // Task: Reset DUT
+    task reset_dut();
+        begin
+            Rst = 1;
+            LSB = 0;
+            Mode = 2'b00;
+            Rate = 3'b000;
+            DAV = 0;
+            TD = 9'b0;
+            MISO = 0;
+            @(posedge Clk);
+            #1;
+            Rst = 0;
+            @(posedge Clk);
+            #1;
+        end
+    endtask
+    
+    // Task: Wait for FRE assertion with timeout
+    task wait_fre();
+        begin
+            integer timeout;
+            timeout = 0;
+            while (FRE !== 1) begin
+                @(posedge Clk);
+                #1;
+                timeout++;
+                if (timeout > 1000) begin
+                    $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] Timeout waiting for FRE");
+                end
+            end
+        end
+    endtask
+    
+    // Task: Wait for FWE assertion with timeout
+    task wait_fwe();
+        begin
+            integer timeout;
+            timeout = 0;
+            while (FWE !== 1) begin
+                @(posedge Clk);
+                #1;
+                timeout++;
+                if (timeout > 1000) begin
+                    $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] Timeout waiting for FWE");
+                end
+            end
+        end
+    endtask
+    
+    // Task: Wait for SS deassertion with timeout
+    task wait_ss_high();
+        begin
+            integer timeout;
+            timeout = 0;
+            while (SS !== 1) begin
+                @(posedge Clk);
+                #1;
+                timeout++;
+                if (timeout > 1000) begin
+                    $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] Timeout waiting for SS high");
+                end
+            end
+        end
+    endtask
+    
+    // Task: Start a frame transfer
+    task start_transfer(input [8:0] data, input logic lsb, input logic [1:0] mode, input logic [2:0] rate);
+        begin
+            LSB = lsb;
+            Mode = mode;
+            Rate = rate;
+            TD = data;
+            DAV = 1;
+            @(posedge Clk);
+            #1;
+        end
+    endtask
+    
+    // Task: Complete a frame and verify FRE, FWE, SS
+    task complete_frame_check();
+        begin
+            // Wait for FRE
+            wait_fre();
+            if (FRE !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] FRE not asserted");
+            end
+            
+            // Wait for FWE (may be on subsequent clock edge)
+            wait_fwe();
+            if (FWE !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] FWE not asserted");
+            end
+            
+            // Wait for SS deassertion
+            wait_ss_high();
+            if (SS !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] SS not deasserted");
+            end
+            
+            // Deassert DAV
+            DAV = 0;
+            @(posedge Clk);
+            #1;
+        end
+    endtask
+    
+    // Test 1: frame_complete_with_data
+    task test_frame_complete_with_data();
+        begin
+            reset_dut();
+            start_transfer(9'h0A5, 0, 2'b00, 3'b001);
+            complete_frame_check();
+            
+            // Check received data (MISO is 0, so RD should be 0)
+            if (RD !== 8'h00) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] RD mismatch: expected 0x00, got 0x%02h", RD);
+            end
+        end
+    endtask
+    
+    // Test 2: frame_complete_no_data
+    task test_frame_complete_no_data();
+        begin
+            reset_dut();
+            
+            // Configure but no DAV
+            LSB = 0;
+            Mode = 2'b00;
+            Rate = 3'b001;
+            TD = 9'b0;
+            DAV = 0;
+            
+            // Run for several clock cycles
+            repeat (20) @(posedge Clk);
+            #1;
+            
+            // FRE should not be asserted without DAV
+            if (FRE !== 0) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] FRE asserted without DAV");
+            end
+            
+            // SS should remain high
+            if (SS !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] SS asserted without DAV");
+            end
+        end
+    endtask
+    
+    // Test 3: ss_deasserted
+    task test_ss_deasserted();
+        begin
+            reset_dut();
+            start_transfer(9'h1FF, 0, 2'b00, 3'b001);
+            complete_frame_check();
+        end
+    endtask
+    
+    // Test 4: Multiple frames with data
+    task test_multiple_frames();
+        begin
+            integer i;
+            logic [7:0] test_data;
+            
+            reset_dut();
+            
+            // Configure
+            LSB = 0;
+            Mode = 2'b00;
+            Rate = 3'b001;
+            
+            // Send multiple frames
+            for (i = 0; i < 3; i++) begin
+                test_data = 8'h00 + i;
+                start_transfer({1'b0, test_data}, 0, 2'b00, 3'b001);
+                complete_frame_check();
+            end
+        end
+    endtask
+    
+    // Test 5: LSB-first mode
+    task test_lsb_first();
+        begin
+            reset_dut();
+            start_transfer(9'h0A5, 1, 2'b00, 3'b001);
+            complete_frame_check();
+        end
+    endtask
+    
+    // Test 6: Different SPI modes
+    task test_spi_modes();
+        begin
+            integer mode;
+            
+            for (mode = 0; mode < 4; mode++) begin
+                reset_dut();
+                start_transfer(9'h0FF, 0, mode[1:0], 3'b001);
+                complete_frame_check();
+            end
+        end
+    endtask
+    
+    // Test 7: Different rates
+    task test_rates();
+        begin
+            integer rate;
+            
+            for (rate = 0; rate < 8; rate++) begin
+                reset_dut();
+                start_transfer(9'h0FF, 0, 2'b00, rate[2:0]);
+                complete_frame_check();
+            end
+        end
+    endtask
+    
+    // Test 8: Data with MISO input
+    task test_with_miso();
+        begin
+            reset_dut();
+            
+            // Configure
+            LSB = 0;
+            Mode = 2'b00;
+            Rate = 3'b001;
+            TD = 9'h0FF;
+            MISO = 1; // Drive MISO high
+            DAV = 1;
+            
+            @(posedge Clk);
+            #1;
+            
+            // Wait for frame completion
+            wait_fre();
+            wait_fwe();
+            wait_ss_high();
+            
+            // Check FRE, FWE, SS
+            if (FRE !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] FRE not asserted with MISO data");
+            end
+            if (FWE !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] FWE not asserted with MISO data");
+            end
+            if (SS !== 1) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] SS not deasserted with MISO data");
+            end
+            
+            // Check received data (all ones from MISO)
+            if (RD !== 8'hFF) begin
+                $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] RD mismatch with MISO high: expected 0xFF, got 0x%02h", RD);
+            end
+            
+            DAV = 0;
+            MISO = 0;
+            @(posedge Clk);
+            #1;
+        end
+    endtask
+    
+    // Main test sequence
+    initial begin
+        Clk = 0;
+        Rst = 0;
+        LSB = 0;
+        Mode = 2'b00;
+        Rate = 3'b000;
+        DAV = 0;
+        TD = 9'b0;
+        MISO = 0;
+        
+        // Run all tests
+        test_frame_complete_with_data();
+        test_frame_complete_no_data();
+        test_ss_deasserted();
+        test_multiple_frames();
+        test_lsb_first();
+        test_spi_modes();
+        test_rates();
+        test_with_miso();
+        
+        // All tests passed
+        $display("PASS: [REQ_FRAME_COMPLETION]");
+        $finish;
+    end
+    
+    // Timeout watchdog
+    initial begin
+        #200000;
+        $fatal(1, "FAIL: [REQ_FRAME_COMPLETION] Testbench timeout");
+    end
+    
+endmodule

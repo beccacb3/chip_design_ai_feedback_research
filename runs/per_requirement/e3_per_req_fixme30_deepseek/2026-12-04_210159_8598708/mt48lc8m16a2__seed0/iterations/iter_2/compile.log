@@ -1,0 +1,3 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/testbench.sv:47: warning: task definition for "initialize_signals" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/testbench.sv:104: warning: task definition for "wait_tRP" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/testbench.sv:342: warning: task definition for "init_sdram" has an empty port declaration list!

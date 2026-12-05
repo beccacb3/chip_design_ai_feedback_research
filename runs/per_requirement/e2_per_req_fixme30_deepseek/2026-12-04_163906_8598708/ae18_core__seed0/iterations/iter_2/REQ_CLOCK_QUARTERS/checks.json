@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/REQ_CLOCK_QUARTERS/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting quarter_advance_enabled...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:66: FAIL: [REQ_CLOCK_QUARTERS] quarter_advance_enabled: Quarter not at 1, got 0\n       Time: 46000 Scope: tb_REQ_CLOCK_QUARTERS.check_quarter",
+    "details": {
+      "stdout": "Testing quarter_advance_enabled...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:66: FAIL: [REQ_CLOCK_QUARTERS] quarter_advance_enabled: Quarter not at 1, got 0\n       Time: 46000 Scope: tb_REQ_CLOCK_QUARTERS.check_quarter",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

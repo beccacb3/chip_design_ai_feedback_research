@@ -1,0 +1,7 @@
+Starting REQ_ACK_OWED_MANAGEMENT tests...
+Starting REQ_BUSY_READING_STATE tests
+  [TEST] busy_reading_set
+Test: wait_rdata_set
+Test 1: write_request_with_buffer_space
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_0/testbench.sv:2381: FAIL: [REQ_WAIT_RDATA_VALID_STATE] Read request not valid after acceptance
+       Time: 16000 Scope: a25_wishbone_buf_combined_tb.u_REQ_WAIT_RDATA_VALID_STATE

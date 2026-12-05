@@ -1,0 +1,10 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:96: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:208: warning: extra digits given for sized hex constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:188: warning: task definition for "test_stack_push" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:215: warning: task definition for "test_stack_pop" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:241: warning: task definition for "test_stack_write_stkptr" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:302: warning: extra digits given for sized hex constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:302: warning: Numeric constant truncated to 16 bits.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:265: warning: task definition for "test_stack_write_tos" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:309: warning: task definition for "test_stack_overflow" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STACK_OPERATIONS.sv:336: warning: task definition for "test_stack_underflow" has an empty port declaration list!

@@ -1,0 +1,8 @@
+  read_domain_reset: PASS
+  write_pointer_crossing: PASS
+  write_pointer_settled: PASS
+PASS: [REQ_READ_DOMAIN_CDC]
+PASS: [REQ_WRITE_STATUS]
+PASS: [REQ_FIFO_LEVELS]
+ALL TESTS PASSED
+

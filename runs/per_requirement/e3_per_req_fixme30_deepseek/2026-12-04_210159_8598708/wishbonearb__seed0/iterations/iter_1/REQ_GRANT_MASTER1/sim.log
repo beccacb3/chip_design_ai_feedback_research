@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER1.sv:61: FAIL: [REQ_GRANT_MASTER1] Master 1 not granted
+       Time: 56000 Scope: tb_REQ_GRANT_MASTER1.check_master1_grant

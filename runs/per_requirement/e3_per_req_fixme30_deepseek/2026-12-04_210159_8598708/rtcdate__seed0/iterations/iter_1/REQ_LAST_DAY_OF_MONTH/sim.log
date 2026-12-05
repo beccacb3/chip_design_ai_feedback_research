@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:93: FAIL: [REQ_LAST_DAY_OF_MONTH] Write verification failed: wrote day=31 month=1 year=2023, read day=1 month=1 year=1799
+       Time: 36000 Scope: tb_REQ_LAST_DAY_OF_MONTH.write_date

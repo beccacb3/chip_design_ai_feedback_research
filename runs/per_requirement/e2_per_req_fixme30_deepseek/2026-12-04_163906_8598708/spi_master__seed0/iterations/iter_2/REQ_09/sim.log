@@ -1,0 +1,3 @@
+Starting test: char_received_toggle
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:145: FAIL: [REQ_09] wait_for_char_toggle - charreceived did not toggle within timeout
+       Time: 1875000 Scope: tb_REQ_09.wait_for_char_toggle

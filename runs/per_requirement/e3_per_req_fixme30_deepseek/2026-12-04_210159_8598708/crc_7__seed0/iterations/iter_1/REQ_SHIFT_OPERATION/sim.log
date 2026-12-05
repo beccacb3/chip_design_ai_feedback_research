@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_SHIFT_OPERATION.sv:28: FAIL: [REQ_SHIFT_OPERATION] CRC mismatch: expected 1001000, got 0001001
+       Time: 16000 Scope: tb_REQ_SHIFT_OPERATION.apply_and_check

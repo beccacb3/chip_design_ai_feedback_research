@@ -1,0 +1,7 @@
+Test 1: normal_exponent_difference
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_sub__seed0/iterations/iter_0/testbench.sv:204: FAIL: [REQ_DENORMAL_DETECTION] small_operand_denormal: expected exponent 0x3FF, got 0x000
+       Time: 40000 Scope: fpu_sub_combined_tb.u_REQ_DENORMAL_DETECTION.test_denormal_detection
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_sub__seed0/iterations/iter_0/testbench.sv:1100: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION] diff_msb_set: diff_2 mismatch. Expected 80000000000000, got 00000000000000
+       Time: 40000 Scope: fpu_sub_combined_tb.u_REQ_NORMALIZATION_SHIFT_DETECTION.apply_stimulus
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_sub__seed0/iterations/iter_0/testbench.sv:1391: FAIL: [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] Scenario 1: diff_2 mismatch. Expected 08000000000000, got 00000000000000
+       Time: 40000 Scope: fpu_sub_combined_tb.u_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.apply_and_check

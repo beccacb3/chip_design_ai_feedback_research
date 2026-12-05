@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:67: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] Direct write ack not asserted
+       Time: 30000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION

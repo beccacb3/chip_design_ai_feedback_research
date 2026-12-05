@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/REQ_WRITE_DOMAIN_CDC/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:63: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:76: warning: task definition for \"check_write_domain_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:89: warning: task definition for \"do_write\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:99: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:109: warning: task definition for \"check_read_pointer_crossing\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:149: warning: task definition for \"check_read_pointer_settled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning write domain reset test...\n  [CHECK] Write domain reset: PASS\nRunning read pointer crossing test...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:143: FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_meta mismatch after reads\n       Time: 96000 Scope: tb_REQ_WRITE_DOMAIN_CDC.check_read_pointer_crossing",
+    "details": {
+      "stdout": "Running write domain reset test...\n  [CHECK] Write domain reset: PASS\nRunning read pointer crossing test...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:143: FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_meta mismatch after reads\n       Time: 96000 Scope: tb_REQ_WRITE_DOMAIN_CDC.check_read_pointer_crossing",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

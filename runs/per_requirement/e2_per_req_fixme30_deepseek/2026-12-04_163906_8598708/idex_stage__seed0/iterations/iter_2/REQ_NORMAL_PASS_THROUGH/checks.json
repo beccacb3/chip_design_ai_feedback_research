@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:341: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:344: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:347: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:350: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:353: error: Missing argument 34 of call to task.\n5 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/REQ_NORMAL_PASS_THROUGH/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:341: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:344: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:347: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:350: error: Missing argument 34 of call to task.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:353: error: Missing argument 34 of call to task.\n5 error(s) during elaboration."
+    }
+  }
+]

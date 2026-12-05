@@ -1,0 +1,3 @@
+Checking fetch_q3 (normal fetch)
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:321: FAIL: [REQ_INSTRUCTION_FETCH] Test timeout
+       Time: 10000000 Scope: tb_REQ_INSTRUCTION_FETCH

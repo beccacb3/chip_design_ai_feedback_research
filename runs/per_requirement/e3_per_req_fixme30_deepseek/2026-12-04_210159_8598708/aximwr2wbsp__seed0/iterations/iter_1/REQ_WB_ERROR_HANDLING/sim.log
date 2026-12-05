@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ERROR_HANDLING.sv:222: FAIL: [REQ_WB_ERROR_HANDLING] Expected SLVERR response
+       Time: 155000 Scope: tb_REQ_WB_ERROR_HANDLING.check_err_response

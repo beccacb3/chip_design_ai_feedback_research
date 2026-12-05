@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/REQ_FULL_FLAG/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:35: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:60: warning: task definition for \"read_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: fifo_is_full - Fill FIFO to full state\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:87: FAIL: [REQ_FULL_FLAG] read first element: dout = 22, expected 11\n       Time: 120000 Scope: tb_REQ_FULL_FLAG.check_dout",
+    "details": {
+      "stdout": "Test 1: fifo_is_full - Fill FIFO to full state\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:87: FAIL: [REQ_FULL_FLAG] read first element: dout = 22, expected 11\n       Time: 120000 Scope: tb_REQ_FULL_FLAG.check_dout",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

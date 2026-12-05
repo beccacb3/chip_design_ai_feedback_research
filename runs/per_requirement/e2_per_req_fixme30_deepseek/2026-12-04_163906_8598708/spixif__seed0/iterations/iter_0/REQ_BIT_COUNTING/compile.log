@@ -1,0 +1,7 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:38: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:76: warning: task definition for "test_bit_counter_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:115: warning: task definition for "test_bit_counter_decrement" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:159: warning: task definition for "test_terminal_count_reached" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:194: warning: task definition for "test_counter_reset_on_terminal" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:225: warning: task definition for "test_bit_counter_rates" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_BIT_COUNTING.sv:261: warning: task definition for "test_bit_counter_modes" has an empty port declaration list!

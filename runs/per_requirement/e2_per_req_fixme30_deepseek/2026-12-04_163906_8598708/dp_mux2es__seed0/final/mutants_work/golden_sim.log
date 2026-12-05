@@ -1,0 +1,13 @@
+Running test: sel_high
+Starting REQ_DEFAULT_UNEQUAL_INPUTS tests...
+Running test: sel_high_distinct_data
+Running test: sel_high_same_data
+Running additional edge cases
+Running sanity check with sel=0
+PASS: [REQ_SEL_HIGH]
+PASS: [REQ_SEL_LOW]
+PASS: [REQ_DEFAULT_EQUAL_INPUTS]
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+Total checks performed: 488
+ALL TESTS PASSED
+

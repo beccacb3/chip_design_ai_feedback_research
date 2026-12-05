@@ -1,0 +1,201 @@
+{
+  "available": true,
+  "total_points": 56,
+  "covered_points": 56,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_CLK_DIV_RESET": {
+      "rtl_lines": [
+        26,
+        29
+      ],
+      "covered_lines": [
+        26,
+        29
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_HORIZONTAL_COUNTER_RESET": {
+      "rtl_lines": [
+        35,
+        36,
+        37
+      ],
+      "covered_lines": [
+        35,
+        36,
+        37
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_HORIZONTAL_SYNC_TIMING": {
+      "rtl_lines": [
+        40,
+        42,
+        45,
+        46,
+        50,
+        51,
+        55,
+        56,
+        60,
+        61,
+        62
+      ],
+      "covered_lines": [
+        40,
+        42,
+        45,
+        46,
+        50,
+        51,
+        55,
+        56,
+        60,
+        61,
+        62
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_VERTICAL_COUNTER_RESET": {
+      "rtl_lines": [
+        68,
+        69
+      ],
+      "covered_lines": [
+        68,
+        69
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_VERTICAL_SYNC_TIMING": {
+      "rtl_lines": [
+        73,
+        76,
+        79,
+        82,
+        85,
+        88,
+        89
+      ],
+      "covered_lines": [
+        73,
+        76,
+        79,
+        82,
+        85,
+        88,
+        89
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_PIXEL_OUTPUT_BLANKING": {
+      "rtl_lines": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "covered_lines": [
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_PIXEL_OUTPUT_VISIBLE": {
+      "rtl_lines": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "covered_lines": [
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_READ_ADDR_GENERATION": {
+      "rtl_lines": [
+        125,
+        126,
+        129,
+        130
+      ],
+      "covered_lines": [
+        125,
+        126,
+        129,
+        130
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_VISIBLE_REGION_DETECTION": {
+      "rtl_lines": [
+        133
+      ],
+      "covered_lines": [
+        133
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_LED_STATUS_OUTPUT": {
+      "rtl_lines": [
+        21,
+        22
+      ],
+      "covered_lines": [
+        21,
+        22
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

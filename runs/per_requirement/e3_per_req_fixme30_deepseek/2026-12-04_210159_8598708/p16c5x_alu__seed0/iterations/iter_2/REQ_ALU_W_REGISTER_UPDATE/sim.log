@@ -1,0 +1,3 @@
+Test 1 (reset_active) passed
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_W_REGISTER_UPDATE.sv:151: FAIL: [REQ_ALU_W_REGISTER_UPDATE] write_enabled: DO = 00, expected 05 (operation encoding may be incorrect)
+       Time: 66000 Scope: tb_REQ_ALU_W_REGISTER_UPDATE

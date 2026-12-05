@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/REQ_08/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:58: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:101: warning: task definition for \"wait_for_completion\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:133: warning: task definition for \"test_msb_mosi_phase\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:170: warning: task definition for \"test_lsb_mosi_phase\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:207: warning: task definition for \"test_word_complete\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:245: warning: task definition for \"test_word_complete_no_more_data\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:293: warning: task definition for \"test_word_complete_queued_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting MSB first MOSI phase...\nTesting LSB first MOSI phase...\nTesting word complete with data capture...\nTesting word complete with no more data...\nTesting word complete with queued data...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:333: FAIL: [REQ_08] First queued data received mismatch: expected ab, got d5\n       Time: 4000000 Scope: tb_REQ_08.test_word_complete_queued_data",
+    "details": {
+      "stdout": "Testing MSB first MOSI phase...\nTesting LSB first MOSI phase...\nTesting word complete with data capture...\nTesting word complete with no more data...\nTesting word complete with queued data...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:333: FAIL: [REQ_08] First queued data received mismatch: expected ab, got d5\n       Time: 4000000 Scope: tb_REQ_08.test_word_complete_queued_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTesting MSB first MOSI phase...\n__COV__:spi_master.v:66\n__COV__:spi_master.v:67\n__COV__:spi_master.v:68\n__COV__:spi_master.v:116\n__COV__:spi_master.v:117\n__COV__:spi_master.v:118\n__COV__:spi_master.v:119\n__COV__:spi_master.v:120\n__COV__:spi_master.v:121\n__COV__:spi_master.v:122\n__COV__:spi_master.v:123\n__COV__:spi_master.v:124\n__COV__:spi_master.v:125\n__COV__:spi_master.v:126\n__COV__:spi_master.v:127\n__COV__:spi_master.v:128\n__COV__:spi_master.v:208\n__FCOV__:REQ_01:reset_active\n__FCOV__:REQ_10:read_inactive\n__COV__:spi_master.v:213\n__FCOV__:REQ_12:ss_high\n__COV__:spi_master.v:97\n__FCOV__:REQ_04:prescaler_zero\n__FCOV__:REQ_13:no_char_pending\n__FCOV__:REQ_11:cpol_zero\n__COV__:spi_master.v:215\n__COV__:spi_master.v:216\n__COV__:spi_master.v:214\n__FCOV__:REQ_01:reset_released\n__COV__:spi_master.v:55\n__COV__:spi_master.v:76\n__COV__:spi_master.v:77\n__FCOV__:REQ_02:write_when_empty\n__FCOV__:REQ_05:idle_with_data\n__FCOV__:REQ_05:mode_0_msb_first\n__FCOV__:REQ_03:write_when_full\n__COV__:spi_master.v:137\n__COV__:spi_master.v:138\n__COV__:spi_master.v:139\n__COV__:spi_master.v:140\n__COV__:spi_master.v:141\n__COV__:spi_master.v:142\n__COV__:spi_master.v:143\n__COV__:spi_master.v:144\n__COV__:spi_master.v:148\n__FCOV__:REQ_12:ss_low\n__COV__:spi_master.v:98\n__FCOV__:REQ_04:prescaler_one\n__FCOV__:REQ_06:counting_prescaler\n__COV__:spi_master.v:158\n__FCOV__:REQ_06:prescaler_reached\n__FCOV__:REQ_07:msb_shift_miso_0\n__COV__:spi_master.v:162\n__COV__:spi_master.v:163\n__COV__:spi_master.v:168\n__COV__:spi_master.v:169\n__FCOV__:REQ_08:msb_mosi_phase\n__COV__:spi_master.v:180\n__FCOV__:REQ_08:word_complete\n__FCOV__:REQ_08:word_complete_no_more_data\n__FCOV__:REQ_09:char_received_toggle\n__COV__:spi_master.v:185\n__COV__:spi_master.v:188\n__COV__:spi_master.v:190\n__COV__:spi_master.v:192\n__COV__:spi_master.v:193\n__FCOV__:REQ_13:char_pending\n__COV__:spi_master.v:211\n__FCOV__:REQ_09:read_clears_char\n__FCOV__:REQ_10:read_active\nTesting LSB first MOSI phase...\n__FCOV__:REQ_05:mode_0_lsb_first\n__COV__:spi_master.v:150\n__FCOV__:REQ_07:lsb_shift_miso_0\n__COV__:spi_master.v:173\n__COV__:spi_master.v:174\n__FCOV__:REQ_08:lsb_mosi_phase\n__COV__:spi_master.v:182\nTesting word complete with data capture...\n__FCOV__:REQ_07:msb_shift_miso_1\nTesting word complete with no more data...\nTesting word complete with queued data...\n__FCOV__:REQ_08:word_complete_queued_data\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:333: FAIL: [REQ_08] First queued data received mismatch: expected ab, got d5\n       Time: 4000000 Scope: tb_REQ_08.test_word_complete_queued_data",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

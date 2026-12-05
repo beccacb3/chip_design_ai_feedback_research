@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_W_REGISTER_UPDATE.sv:66: FAIL: [REQ_ALU_W_REGISTER_UPDATE] write_enabled_2: W = ab, expected bb
+       Time: 95000 Scope: tb_REQ_ALU_W_REGISTER_UPDATE.apply_and_check

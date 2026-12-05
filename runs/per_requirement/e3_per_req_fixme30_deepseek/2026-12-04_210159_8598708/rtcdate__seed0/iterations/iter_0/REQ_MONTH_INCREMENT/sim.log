@@ -1,0 +1,12 @@
+Starting REQ_MONTH_INCREMENT tests
+Test 1: month_increment
+Test 2: month_tens_increment
+Test 3: year_end_reset
+Test 4: leap_february
+Test 5: 30day_months
+Test 6: 31day_months
+Test 7: tens_wrap
+Test 8: consecutive_pulses
+Test 9: century_years
+Test 10: century_year_end
+PASS: [REQ_MONTH_INCREMENT]

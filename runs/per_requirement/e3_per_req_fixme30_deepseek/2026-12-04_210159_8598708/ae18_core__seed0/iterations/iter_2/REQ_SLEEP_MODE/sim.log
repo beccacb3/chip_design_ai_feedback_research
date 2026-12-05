@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_SLEEP_MODE.sv:170: FAIL: [REQ_SLEEP_MODE] Core did not wake from sleep on high priority interrupt
+       Time: 935000 Scope: tb_REQ_SLEEP_MODE.test_wake_high_priority

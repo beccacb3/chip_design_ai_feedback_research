@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:82: FAIL: [REQ_FIFO_WRITE_ENABLE] FWE never asserted
+       Time: 50110000 Scope: tb_REQ_FIFO_WRITE_ENABLE.wait_for_fwe

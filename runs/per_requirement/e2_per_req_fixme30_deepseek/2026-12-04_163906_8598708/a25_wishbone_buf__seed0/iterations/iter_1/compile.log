@@ -1,0 +1,5 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:65: warning: task definition for "accept_bus" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:81: warning: task definition for "test_pop_buffered_request" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:111: warning: task definition for "test_pop_with_multiple_buffered" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:714: warning: task definition for "test_valid_zero_read_data" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:721: warning: task definition for "test_valid_nonzero_read_data" has an empty port declaration list!

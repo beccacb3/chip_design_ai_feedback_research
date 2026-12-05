@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:42: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26: error: Unresolved net/uwire mdio cannot have multiple drivers.\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26: error: Inout port expression must support continuous assignment.\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26:      : Port 3 (mdio) of mdio_slave is connected to mdio\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:42: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26: error: Unresolved net/uwire mdio cannot have multiple drivers.\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26: error: Inout port expression must support continuous assignment.\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:26:      : Port 3 (mdio) of mdio_slave is connected to mdio\n2 error(s) during elaboration."
+    }
+  }
+]

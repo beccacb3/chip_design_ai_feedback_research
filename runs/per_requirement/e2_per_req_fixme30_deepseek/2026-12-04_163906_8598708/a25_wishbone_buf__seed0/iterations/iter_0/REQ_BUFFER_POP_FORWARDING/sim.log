@@ -1,0 +1,5 @@
+Starting test: pop_buffered_request
+Test pop_buffered_request passed
+Starting test: pop_with_multiple_buffered
+Test pop_with_multiple_buffered passed
+PASS: [REQ_BUFFER_POP_FORWARDING]

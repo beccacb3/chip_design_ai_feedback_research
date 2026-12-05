@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/REQ_WB_READ_DATA/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nPASS: [REQ_WB_READ_DATA] read_zero_timer\nPASS: [REQ_WB_READ_DATA] read_nonzero_timer\nPASS: [REQ_WB_READ_DATA] read_auto_reload_enabled\nPASS: [REQ_WB_READ_DATA] read_auto_reload_disabled\nPASS: [REQ_WB_READ_DATA] read_decremented_timer\nPASS: [REQ_WB_READ_DATA] read_after_reload\nPASS: [REQ_WB_READ_DATA] read_zero_after_write\nPASS: [REQ_WB_READ_DATA] read_max_value\nPASS: [REQ_WB_READ_DATA] read_max_value_auto_reload\nPASS: [REQ_WB_READ_DATA] read_during_countdown\nPASS: [REQ_WB_READ_DATA] read_during_countdown_auto_reload\nPASS: [REQ_WB_READ_DATA] read_at_zero_no_reload\nPASS: [REQ_WB_READ_DATA] read_after_reload_cycle\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_READ_DATA.sv:80: FAIL: [REQ_WB_READ_DATA] Read data mismatch. Expected 01, got 81\n       Time: 760000 Scope: tb_REQ_WB_READ_DATA.check_read_data",
+    "details": {
+      "stdout": "PASS: [REQ_WB_READ_DATA] read_zero_timer\nPASS: [REQ_WB_READ_DATA] read_nonzero_timer\nPASS: [REQ_WB_READ_DATA] read_auto_reload_enabled\nPASS: [REQ_WB_READ_DATA] read_auto_reload_disabled\nPASS: [REQ_WB_READ_DATA] read_decremented_timer\nPASS: [REQ_WB_READ_DATA] read_after_reload\nPASS: [REQ_WB_READ_DATA] read_zero_after_write\nPASS: [REQ_WB_READ_DATA] read_max_value\nPASS: [REQ_WB_READ_DATA] read_max_value_auto_reload\nPASS: [REQ_WB_READ_DATA] read_during_countdown\nPASS: [REQ_WB_READ_DATA] read_during_countdown_auto_reload\nPASS: [REQ_WB_READ_DATA] read_at_zero_no_reload\nPASS: [REQ_WB_READ_DATA] read_after_reload_cycle\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_READ_DATA.sv:80: FAIL: [REQ_WB_READ_DATA] Read data mismatch. Expected 01, got 81\n       Time: 760000 Scope: tb_REQ_WB_READ_DATA.check_read_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

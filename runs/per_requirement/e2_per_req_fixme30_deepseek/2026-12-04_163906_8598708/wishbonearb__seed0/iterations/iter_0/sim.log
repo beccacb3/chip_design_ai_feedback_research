@@ -1,0 +1,19 @@
+Starting REQ_GRANT_MASTER1 tests
+  [TEST] master1_granted_with_request
+Running test: mux_selects_master0
+Test: req0_active_in_req0
+Test 1: mux_selects_master1
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:344: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] req0 active in REQ_0 should grant master 0. Expected gnt0=0 gnt1=1 gnt2=0, got gnt0=0 gnt1=0 gnt2=0
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_REQUEST_STATE_TRANSITIONS.check_grant
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:441: FAIL: [REQ_GRANT_MASTER0] Master 0 not granted after request
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER0
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:578: FAIL: [REQ_GRANT_MASTER1] gnt1 not asserted in GNT_1 state
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER1.check_master1_grant
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:831: FAIL: [REQ_GRANT_MASTER2] Master 2 not granted when requested
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER2
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:1010: FAIL: [REQ_OUTPUT_MUX_MASTER0] mux_selects_master0: gnt0 not asserted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER0.test_mux_selects_master0
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:1228: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master1 not granted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER1
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_0/testbench.sv:1387: FAIL: [REQ_OUTPUT_MUX_MASTER2] Test 1: gnt2 not asserted
+       Time: 26000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER2.grant_master2_and_check

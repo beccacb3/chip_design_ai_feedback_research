@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/REQ_ALU_EXECUTION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:62: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:103: warning: task definition for \"data_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:333: FAIL: [REQ_ALU_EXECUTION] Simulation timeout\n       Time: 100000000 Scope: tb_REQ_ALU_EXECUTION",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:333: FAIL: [REQ_ALU_EXECUTION] Simulation timeout\n       Time: 100000000 Scope: tb_REQ_ALU_EXECUTION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

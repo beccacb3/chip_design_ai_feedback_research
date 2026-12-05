@@ -1,0 +1,13 @@
+Test 1: countdown_active
+Test 2: countdown_paused
+Test 3: countdown_suspended_on_int
+Test 4: countdown_to_zero_no_reload
+Test 5: countdown_with_reload
+Test 6: countdown_ce_deasserted_at_zero
+Test 7: countdown_max_value
+Test 8: countdown_value_one
+Test 9: countdown_value_zero
+Test 10: countdown_consecutive_writes
+PASS: [REQ_TIMER_COUNTDOWN]
+PASS: [REQ_WB_STALL]
+ALL TESTS PASSED

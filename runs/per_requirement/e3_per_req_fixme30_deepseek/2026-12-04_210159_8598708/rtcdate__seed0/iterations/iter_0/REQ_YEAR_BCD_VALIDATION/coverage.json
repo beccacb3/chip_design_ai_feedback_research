@@ -1,0 +1,210 @@
+{
+  "available": true,
+  "total_points": 42,
+  "covered_points": 15,
+  "coverage_score": 0.3571,
+  "uncovered_lines": [
+    "rtcdate.v:23: 5'h03: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:24: 5'h04: last_day_of_month <= (r_day >= 6'h30);",
+    "rtcdate.v:25: 5'h05: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:26: 5'h06: last_day_of_month <= (r_day >= 6'h30);",
+    "rtcdate.v:27: 5'h07: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:28: 5'h08: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:30: 5'h10: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:31: 5'h11: last_day_of_month <= (r_day >= 6'h30);",
+    "rtcdate.v:32: 5'h12: last_day_of_month <= (r_day >= 6'h31);",
+    "rtcdate.v:52: r_day <= 6'h01;",
+    "rtcdate.v:54: r_day[3:0] <= r_day[3:0] + 4'h1;",
+    "rtcdate.v:57: r_day[3:0] <= 4'h0;",
+    "rtcdate.v:58: r_day[5:4] <= r_day[5:4] + 2'h1;",
+    "rtcdate.v:69: r_mon <= 5'h01;",
+    "rtcdate.v:71: r_mon[3:0] <= r_mon[3:0] + 4'h1;",
+    "rtcdate.v:74: r_mon[3:0] <= 4'h0;",
+    "rtcdate.v:75: r_mon[4] <= 1;",
+    "rtcdate.v:84: r_year[3:0] <= 4'h0;",
+    "rtcdate.v:86: r_year[7:4] <= 4'h0;",
+    "rtcdate.v:88: r_year[11:8] <= 4'h0;",
+    "rtcdate.v:92: r_year[3:0] <= r_year[3:0] + 4'h1;",
+    "rtcdate.v:94: r_year[3:0] <= 4'h0;",
+    "rtcdate.v:96: r_year[7:4] <= r_year[7:4] + 4'h1;",
+    "rtcdate.v:98: r_year[7:4] <= 4'h0;",
+    "rtcdate.v:100: r_year[11:8] <= r_year[11:8]+4'h1;",
+    "rtcdate.v:102: r_year[11:8] <= 4'h0;",
+    "rtcdate.v:103: r_year[13:12] <= r_year[13:12]+2'h1;"
+  ],
+  "per_requirement_group": {
+    "REQ_DAY_INCREMENT": {
+      "rtl_lines": [
+        52,
+        54,
+        57,
+        58
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        52,
+        54,
+        57,
+        58
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_MONTH_INCREMENT": {
+      "rtl_lines": [
+        69,
+        71,
+        74,
+        75
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        69,
+        71,
+        74,
+        75
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_YEAR_INCREMENT": {
+      "rtl_lines": [
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        103
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        92,
+        94,
+        96,
+        98,
+        100,
+        102,
+        103
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_LAST_DAY_OF_MONTH": {
+      "rtl_lines": [
+        20,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33
+      ],
+      "covered_lines": [
+        20,
+        29,
+        33
+      ],
+      "uncovered_lines": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31,
+        32
+      ],
+      "coverage_score": 0.25
+    },
+    "REQ_LAST_DAY_OF_YEAR": {
+      "rtl_lines": [
+        16
+      ],
+      "covered_lines": [
+        16
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_LEAP_YEAR_CALCULATION": {
+      "rtl_lines": [
+        38,
+        40,
+        42
+      ],
+      "covered_lines": [
+        38,
+        40,
+        42
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DAY_VALIDATION": {
+      "rtl_lines": [
+        50
+      ],
+      "covered_lines": [
+        50
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_MONTH_VALIDATION": {
+      "rtl_lines": [
+        67
+      ],
+      "covered_lines": [
+        67
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_YEAR_BCD_VALIDATION": {
+      "rtl_lines": [
+        84,
+        86,
+        88
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        84,
+        86,
+        88
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WISHBONE_WRITE": {
+      "rtl_lines": [
+        61,
+        78,
+        109
+      ],
+      "covered_lines": [
+        61,
+        78,
+        109
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WISHBONE_READ": {
+      "rtl_lines": [
+        112,
+        113,
+        114
+      ],
+      "covered_lines": [
+        112,
+        113,
+        114
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

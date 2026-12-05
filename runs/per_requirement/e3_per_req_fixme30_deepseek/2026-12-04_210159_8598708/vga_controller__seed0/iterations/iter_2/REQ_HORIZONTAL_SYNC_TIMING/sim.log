@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:56: FAIL: [REQ_HORIZONTAL_SYNC_TIMING] sync_pulse_start: hc=656, expected VGA_HS=0, got 1
+       Time: 58291000 Scope: tb_REQ_HORIZONTAL_SYNC_TIMING.check_hs_state

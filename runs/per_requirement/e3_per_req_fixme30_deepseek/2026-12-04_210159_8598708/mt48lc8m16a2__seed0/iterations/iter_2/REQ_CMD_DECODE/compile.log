@@ -1,0 +1,42 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:94: warning: task definition for "test_activate_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:117: warning: task definition for "test_auto_refresh_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:142: warning: task definition for "test_burst_terminate_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:150: warning: task definition for "test_load_mode_register_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:175: warning: task definition for "test_precharge_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:202: warning: task definition for "test_read_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:225: warning: task definition for "test_write_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:248: warning: task definition for "test_nop_command" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:268: warning: task definition for "test_chip_deselected" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:101: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_activate_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:104: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_activate_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:124: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_auto_refresh_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:127: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_auto_refresh_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:276: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_chip_deselected.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:279: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_chip_deselected.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:159: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_load_mode_register_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:162: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_load_mode_register_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:255: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_nop_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:258: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_nop_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:182: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_precharge_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:185: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_precharge_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:209: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_read_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:212: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_read_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:232: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_write_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:235: error: Dq is not a valid l-value in tb_REQ_CMD_DECODE.test_write_command.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:5:      : Dq is declared here as wire.
+16 error(s) during elaboration.

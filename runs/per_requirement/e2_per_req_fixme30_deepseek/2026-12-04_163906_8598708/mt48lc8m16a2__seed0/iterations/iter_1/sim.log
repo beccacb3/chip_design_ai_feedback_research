@@ -1,0 +1,15 @@
+at time       135 ns ERROR: tRC violation during Auto Refresh
+at time       155 ns ERROR: tRC violation during Load Mode Register
+Running activate_bank0_precharged
+Running activate_bank1_precharged
+Running activate_bank2_precharged
+Running activate_bank3_precharged
+Running activate_already_active_bank0
+at time       855 ns ERROR: Bank 0 is not Precharged.
+Running activate_already_active_bank1
+at time      1025 ns ERROR: Bank 1 is not Precharged.
+Running activate_already_active_bank2
+at time      1195 ns ERROR: Bank 2 is not Precharged.
+Running activate_already_active_bank3
+at time      1365 ns ERROR: Bank 3 is not Precharged.
+PASS: [REQ_BANK_ACTIVATE]

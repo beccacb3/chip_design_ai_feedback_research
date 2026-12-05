@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.sv:98: FAIL: [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] Direct read: o_wdata mismatch. Expected 00000000000000000000000000000000, got deadbeefcafebabe123456789abcdef0
+       Time: 38000 Scope: tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.check_outputs

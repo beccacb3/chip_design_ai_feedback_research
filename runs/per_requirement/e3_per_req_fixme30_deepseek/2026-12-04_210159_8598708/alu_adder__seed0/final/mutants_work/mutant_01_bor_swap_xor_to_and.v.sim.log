@@ -1,0 +1,6 @@
+Starting REQ_BITWISE_AND tests...
+  Testing and_operands_nonzero...
+Testing carry_in = 0
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/alu_adder__seed0/final/testbench.sv:397: FAIL: [REQ_BITWISE_XOR] xor_operands_equal mismatch: expected 0, got a5
+       Time: 1000 Scope: alu_adder_combined_tb.u_REQ_BITWISE_XOR.check_xor
+

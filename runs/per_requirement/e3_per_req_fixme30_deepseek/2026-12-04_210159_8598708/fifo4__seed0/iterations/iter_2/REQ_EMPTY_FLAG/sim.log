@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:81: FAIL: [REQ_EMPTY_FLAG] fifo_empty_with_read_attempt - should be full - full=0, expected=1
+       Time: 230000 Scope: tb_REQ_EMPTY_FLAG.check_full

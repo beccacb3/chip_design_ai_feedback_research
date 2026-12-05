@@ -1,0 +1,509 @@
+requirements:
+- id: REQ_CMD_DECODE
+  description: 'The module decodes SDRAM commands from the combination of chip select, row address strobe,
+
+    column address strobe, and write enable signals. Each command (activate, auto-refresh,
+
+    burst terminate, load mode register, precharge, read, write) is recognized when the
+
+    corresponding control signal combination is asserted. This requirement verifies that
+
+    command decoding produces the correct internal command enables for each valid command.
+
+    '
+  rtl_lines:
+  - 45
+  - 46
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  coverpoints:
+    activate_command: Cs_n == 1'b0 && Ras_n == 1'b0 && Cas_n == 1'b1 && We_n == 1'b1
+    auto_refresh_command: Cs_n == 1'b0 && Ras_n == 1'b0 && Cas_n == 1'b0 && We_n == 1'b1
+    burst_terminate_command: Cs_n == 1'b0 && Ras_n == 1'b1 && Cas_n == 1'b1 && We_n == 1'b0
+    load_mode_register_command: Cs_n == 1'b0 && Ras_n == 1'b0 && Cas_n == 1'b0 && We_n == 1'b0
+    precharge_command: Cs_n == 1'b0 && Ras_n == 1'b0 && Cas_n == 1'b1 && We_n == 1'b0
+    read_command: Cs_n == 1'b0 && Ras_n == 1'b1 && Cas_n == 1'b0 && We_n == 1'b1
+    write_command: Cs_n == 1'b0 && Ras_n == 1'b1 && Cas_n == 1'b0 && We_n == 1'b0
+    nop_command: Cs_n == 1'b0 && Ras_n == 1'b1 && Cas_n == 1'b1 && We_n == 1'b1
+    chip_deselected: Cs_n == 1'b1
+- id: REQ_MODE_REGISTER_CONFIG
+  description: 'The mode register is loaded with the address bus value when a load mode register command
+
+    is issued and all banks are precharged. The loaded mode register determines burst length
+
+    (1, 2, 4, or 8), CAS latency (2 or 3), burst type (sequential or interleaved), and write
+
+    burst mode. This requirement verifies that the mode register is updated and that the
+
+    derived burst length, CAS latency, and write burst mode signals reflect the loaded value.
+
+    '
+  rtl_lines:
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 170
+  coverpoints:
+    load_mode_register_all_banks_precharged: Mode_reg_enable == 1'b1 && Pc_b0 == 1'b1 && Pc_b1 == 1'b1
+      && Pc_b2 == 1'b1 && Pc_b3 == 1'b1
+    burst_length_1_configured: Mode_reg[2] == 1'b0 && Mode_reg[1] == 1'b0 && Mode_reg[0] == 1'b0
+    burst_length_2_configured: Mode_reg[2] == 1'b0 && Mode_reg[1] == 1'b0 && Mode_reg[0] == 1'b1
+    burst_length_4_configured: Mode_reg[2] == 1'b0 && Mode_reg[1] == 1'b1 && Mode_reg[0] == 1'b0
+    burst_length_8_configured: Mode_reg[2] == 1'b0 && Mode_reg[1] == 1'b1 && Mode_reg[0] == 1'b1
+    cas_latency_2_configured: Mode_reg[6] == 1'b0 && Mode_reg[5] == 1'b1 && Mode_reg[4] == 1'b0
+    cas_latency_3_configured: Mode_reg[6] == 1'b0 && Mode_reg[5] == 1'b1 && Mode_reg[4] == 1'b1
+    write_burst_mode_single_location: Mode_reg[9] == 1'b1
+    sequential_burst_configured: Mode_reg[3] == 1'b0
+    interleaved_burst_configured: Mode_reg[3] == 1'b1
+    write_burst_mode_programmed_length: Mode_reg[9] == 1'b0
+- id: REQ_BANK_ACTIVATE
+  description: 'An activate command selects a bank via the bank address and latches the row address for
+
+    that bank. The bank transitions from precharged to active state, and timing checkpoints
+
+    for RAS and RCD are recorded. Activation is only valid when the target bank is precharged.
+
+    This requirement verifies that the correct bank state and row address are updated for
+
+    each of the four banks.
+
+    '
+  rtl_lines:
+  - 218
+  - 219
+  - 220
+  - 227
+  - 228
+  - 229
+  - 236
+  - 237
+  - 238
+  - 245
+  - 246
+  - 247
+  coverpoints:
+    activate_bank0_precharged: Active_enable == 1'b1 && Ba == 2'b00 && Pc_b0 == 1'b1
+    activate_bank1_precharged: Active_enable == 1'b1 && Ba == 2'b01 && Pc_b1 == 1'b1
+    activate_bank2_precharged: Active_enable == 1'b1 && Ba == 2'b10 && Pc_b2 == 1'b1
+    activate_bank3_precharged: Active_enable == 1'b1 && Ba == 2'b11 && Pc_b3 == 1'b1
+    activate_already_active_bank0: Active_enable == 1'b1 && Ba == 2'd0 && Act_b0 == 1'b1
+    activate_already_active_bank1: Active_enable == 1'b1 && Ba == 2'd1 && Act_b1 == 1'b1
+    activate_already_active_bank2: Active_enable == 1'b1 && Ba == 2'd2 && Act_b2 == 1'b1
+    activate_already_active_bank3: Active_enable == 1'b1 && Ba == 2'd3 && Act_b3 == 1'b1
+- id: REQ_PRECHARGE
+  description: 'A precharge command deactivates the selected bank or all banks. When A10 is high, all
+
+    banks are precharged; when A10 is low, only the bank selected by the bank address is
+
+    precharged. The bank state registers are updated to precharged, and timing checkpoints
+
+    for RP are recorded. This requirement verifies that precharge correctly updates bank
+
+    states for both single-bank and all-bank precharge operations.
+
+    '
+  rtl_lines:
+  - 277
+  - 278
+  - 279
+  - 280
+  - 293
+  - 300
+  - 307
+  - 314
+  coverpoints:
+    precharge_all_banks: Prech_enable == 1'b1 && Addr[10] == 1'b1
+    precharge_bank0: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'b00
+    precharge_bank1: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'b01
+    precharge_bank2: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'b10
+    precharge_bank3: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'b11
+    precharge_active_bank0: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'd0 && Act_b0 == 1'b1
+    precharge_active_bank1: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'd1 && Act_b1 == 1'b1
+    precharge_active_bank2: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'd2 && Act_b2 == 1'b1
+    precharge_active_bank3: Prech_enable == 1'b1 && Addr[10] == 1'b0 && Ba == 2'd3 && Act_b3 == 1'b1
+    precharge_all_with_active_bank: Prech_enable == 1'b1 && Addr[10] == 1'b1 && (Act_b0 || Act_b1 || Act_b2
+      || Act_b3)
+- id: REQ_READ_OPERATION
+  description: 'A read command is issued to an activated bank. The command is placed in the pipeline
+
+    with the column address and bank address, and the CAS latency determines the pipeline
+
+    stage. When the read command reaches the head of the pipeline, the data from the
+
+    addressed memory location is read and driven onto the DQ bus after the access time.
+
+    Data masking via DQM can inhibit output on individual byte lanes. This requirement
+
+    verifies that read commands are correctly pipelined and that data is read from the
+
+    correct bank and column.
+
+    '
+  rtl_lines:
+  - 372
+  - 374
+  - 376
+  - 377
+  - 380
+  - 382
+  - 384
+  - 385
+  - 502
+  - 503
+  - 504
+  - 506
+  - 508
+  - 510
+  - 512
+  - 514
+  - 516
+  - 554
+  - 555
+  - 556
+  - 557
+  - 560
+  coverpoints:
+    read_command_cas_latency_3: Read_enable == 1'b1 && Cas_latency_3 == 1'b1
+    read_command_cas_latency_2: Read_enable == 1'b1 && Cas_latency_2 == 1'b1
+    read_with_auto_precharge: Read_enable == 1'b1 && Addr[10] == 1'b1
+    read_bank0: Read_enable == 1'b1 && Ba == 2'd0 && Act_b0 == 1'b1
+    read_bank1: Read_enable == 1'b1 && Ba == 2'd1 && Act_b1 == 1'b1
+    read_bank2: Read_enable == 1'b1 && Ba == 2'd2 && Act_b2 == 1'b1
+    read_bank3: Read_enable == 1'b1 && Ba == 2'd3 && Act_b3 == 1'b1
+    read_transfer_bank0: Data_out_enable == 1'b1 && Bank == 2'd0
+    read_transfer_bank1: Data_out_enable == 1'b1 && Bank == 2'd1
+    read_transfer_bank2: Data_out_enable == 1'b1 && Bank == 2'd2
+    read_transfer_bank3: Data_out_enable == 1'b1 && Bank == 2'd3
+    read_without_auto_precharge: Read_enable == 1'b1 && Addr[10] == 1'b0
+- id: REQ_WRITE_OPERATION
+  description: 'A write command is issued to an activated bank. The command is placed in the pipeline
+
+    with the column address and bank address. When the write command reaches the head of
+
+    the pipeline, data from the DQ bus is written to the addressed memory location. Data
+
+    masking via DQM prevents individual byte lanes from being written. This requirement
+
+    verifies that write commands are correctly pipelined and that data is written to the
+
+    correct bank and column with proper masking.
+
+    '
+  rtl_lines:
+  - 392
+  - 394
+  - 396
+  - 397
+  - 518
+  - 519
+  - 520
+  - 522
+  - 524
+  - 526
+  - 528
+  - 530
+  - 531
+  - 535
+  - 536
+  - 537
+  - 538
+  - 539
+  - 540
+  - 541
+  - 542
+  - 543
+  - 544
+  coverpoints:
+    write_command: Write_enable == 1'b1
+    write_with_auto_precharge: Write_enable == 1'b1 && Addr[10] == 1'b1
+    write_bank0: Write_enable == 1'b1 && Ba == 2'd0 && Act_b0 == 1'b1
+    write_bank1: Write_enable == 1'b1 && Ba == 2'd1 && Act_b1 == 1'b1
+    write_bank2: Write_enable == 1'b1 && Ba == 2'd2 && Act_b2 == 1'b1
+    write_bank3: Write_enable == 1'b1 && Ba == 2'd3 && Act_b3 == 1'b1
+    write_transfer_bank0: Data_in_enable == 1'b1 && Bank == 2'd0
+    write_transfer_bank1: Data_in_enable == 1'b1 && Bank == 2'd1
+    write_transfer_bank2: Data_in_enable == 1'b1 && Bank == 2'd2
+    write_transfer_bank3: Data_in_enable == 1'b1 && Bank == 2'd3
+    write_without_auto_precharge: Write_enable == 1'b1 && Addr[10] == 1'b0
+    write_unmasked: Data_in_enable == 1'b1 && Dqm == 2'b00
+    write_low_byte_masked: Data_in_enable == 1'b1 && Dqm == 2'b01
+    write_high_byte_masked: Data_in_enable == 1'b1 && Dqm == 2'b10
+    write_both_bytes_masked: Data_in_enable == 1'b1 && Dqm == 2'b11
+- id: REQ_AUTO_PRECHARGE_READ
+  description: 'When a read command with auto-precharge is issued, the bank is automatically precharged
+
+    after the read burst completes. The precharge occurs when the burst length has been
+
+    satisfied and the RAS timing constraint is met, or when an interrupt condition occurs.
+
+    This requirement verifies that the bank state is updated to precharged and the
+
+    auto-precharge flags are cleared after the read burst.
+
+    '
+  rtl_lines:
+  - 414
+  - 415
+  - 417
+  - 430
+  - 431
+  - 432
+  - 433
+  - 434
+  - 435
+  - 446
+  - 447
+  - 448
+  - 449
+  - 450
+  - 451
+  - 462
+  - 463
+  - 464
+  - 465
+  - 466
+  - 467
+  - 478
+  - 479
+  - 480
+  - 481
+  - 482
+  - 483
+  coverpoints:
+    read_auto_precharge_request_bank0: Read_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd0 && Act_b0
+      == 1'b1
+    read_auto_precharge_pending_bank0: Auto_precharge[0] == 1'b1 && Read_precharge[0] == 1'b1
+    read_auto_precharge_request_bank1: Read_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd1 && Act_b1
+      == 1'b1
+    read_auto_precharge_pending_bank1: Auto_precharge[1] == 1'b1 && Read_precharge[1] == 1'b1
+    read_auto_precharge_request_bank2: Read_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd2 && Act_b2
+      == 1'b1
+    read_auto_precharge_pending_bank2: Auto_precharge[2] == 1'b1 && Read_precharge[2] == 1'b1
+    read_auto_precharge_request_bank3: Read_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd3 && Act_b3
+      == 1'b1
+    read_auto_precharge_pending_bank3: Auto_precharge[3] == 1'b1 && Read_precharge[3] == 1'b1
+- id: REQ_AUTO_PRECHARGE_WRITE
+  description: 'When a write command with auto-precharge is issued, the bank is automatically precharged
+
+    after the write burst completes. The precharge occurs when the burst length has been
+
+    satisfied and the RAS timing constraint is met, or when an interrupt condition occurs.
+
+    This requirement verifies that the bank state is updated to precharged and the
+
+    auto-precharge flags are cleared after the write burst.
+
+    '
+  rtl_lines:
+  - 414
+  - 415
+  - 419
+  - 577
+  - 578
+  - 579
+  - 581
+  - 582
+  - 583
+  - 596
+  - 597
+  - 598
+  - 600
+  - 601
+  - 602
+  - 615
+  - 616
+  - 617
+  - 619
+  - 620
+  - 621
+  - 634
+  - 635
+  - 636
+  - 638
+  - 639
+  - 640
+  coverpoints:
+    write_auto_precharge_request_bank0: Write_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd0 && Act_b0
+      == 1'b1
+    write_auto_precharge_pending_bank0: Auto_precharge[0] == 1'b1 && Write_precharge[0] == 1'b1
+    write_auto_precharge_request_bank1: Write_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd1 && Act_b1
+      == 1'b1
+    write_auto_precharge_pending_bank1: Auto_precharge[1] == 1'b1 && Write_precharge[1] == 1'b1
+    write_auto_precharge_request_bank2: Write_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd2 && Act_b2
+      == 1'b1
+    write_auto_precharge_pending_bank2: Auto_precharge[2] == 1'b1 && Write_precharge[2] == 1'b1
+    write_auto_precharge_request_bank3: Write_enable == 1'b1 && Addr[10] == 1'b1 && Ba == 2'd3 && Act_b3
+      == 1'b1
+    write_auto_precharge_pending_bank3: Auto_precharge[3] == 1'b1 && Write_precharge[3] == 1'b1
+- id: REQ_BURST_OPERATION
+  description: 'Burst operations sequence through consecutive column addresses after an initial read or
+
+    write command. The burst length is determined by the mode register, and the column
+
+    address advances sequentially or interleaved based on the burst type. The burst
+
+    terminates when the burst counter reaches the programmed burst length, disabling data
+
+    input and output. This requirement verifies that burst addressing and termination
+
+    operate correctly for all supported burst lengths.
+
+    '
+  rtl_lines:
+  - 647
+  - 649
+  - 651
+  - 652
+  - 653
+  - 656
+  - 658
+  - 660
+  - 662
+  - 665
+  - 669
+  - 670
+  - 674
+  - 675
+  - 679
+  - 680
+  - 684
+  - 685
+  coverpoints:
+    sequential_burst: Mode_reg[3] == 1'b0 && Data_out_enable == 1'b1
+    interleaved_burst: Mode_reg[3] == 1'b1 && Data_out_enable == 1'b1
+    write_burst_single_location: Write_burst_mode == 1'b1 && Data_in_enable == 1'b1
+    read_burst_length_1: Burst_length_1 == 1'b1 && Data_out_enable == 1'b1
+    write_burst_length_1: Burst_length_1 == 1'b1 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+    burst_counter_at_1: Burst_length_1 == 1'b1 && Burst_counter == 1
+    read_burst_length_2: Burst_length_2 == 1'b1 && Data_out_enable == 1'b1
+    write_burst_length_2: Burst_length_2 == 1'b1 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+    burst_counter_at_2: Burst_length_2 == 1'b1 && Burst_counter == 2
+    read_burst_length_4: Burst_length_4 == 1'b1 && Data_out_enable == 1'b1
+    write_burst_length_4: Burst_length_4 == 1'b1 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+    burst_counter_at_4: Burst_length_4 == 1'b1 && Burst_counter == 4
+    read_burst_length_8: Burst_length_8 == 1'b1 && Data_out_enable == 1'b1
+    write_burst_length_8: Burst_length_8 == 1'b1 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+    burst_counter_at_8: Burst_length_8 == 1'b1 && Burst_counter == 8
+    sequential_write_burst: Mode_reg[3] == 1'b0 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+    interleaved_write_burst: Mode_reg[3] == 1'b1 && Data_in_enable == 1'b1 && Write_burst_mode == 1'b0
+- id: REQ_BURST_TERMINATE
+  description: 'A burst terminate command stops an ongoing burst operation. When issued, the data output
+
+    enable is cleared, and the burst terminate command is placed in the pipeline according
+
+    to the CAS latency. This requirement verifies that burst termination correctly disables
+
+    data output.
+
+    '
+  rtl_lines:
+  - 342
+  - 344
+  - 495
+  coverpoints:
+    burst_terminate_cas_latency_3: Burst_term == 1'b1 && Cas_latency_3 == 1'b1
+    burst_terminate_cas_latency_2: Burst_term == 1'b1 && Cas_latency_2 == 1'b1
+    terminate_active_read: Burst_term == 1'b1 && Data_out_enable == 1'b1
+    terminate_active_write: Burst_term == 1'b1 && Data_in_enable == 1'b1
+- id: REQ_DATA_BUS_CONTROL
+  description: 'The bidirectional data bus is driven by the DQ register during read operations and
+
+    receives data during write operations. When data output is disabled, the DQ bus is
+
+    placed in high-impedance state. The data bus is also masked according to the DQM
+
+    signals during both read and write operations. This requirement verifies that the
+
+    data bus is correctly driven, tri-stated, and masked.
+
+    '
+  rtl_lines:
+  - 61
+  - 499
+  - 558
+  - 559
+  coverpoints:
+    read_output_enabled: Data_out_enable == 1'b1
+    output_disabled_driver_released: Data_out_enable == 1'b0 && Dq_reg === 16'hzzzz
+    read_unmasked: Data_out_enable == 1'b1 && Dqm_reg0 == 2'b00
+    read_low_byte_masked: Data_out_enable == 1'b1 && Dqm_reg0 == 2'b01
+    read_high_byte_masked: Data_out_enable == 1'b1 && Dqm_reg0 == 2'b10
+    read_both_bytes_masked: Data_out_enable == 1'b1 && Dqm_reg0 == 2'b11
+- id: REQ_CLOCK_ENABLE
+  description: 'The clock enable signal controls whether the SDRAM responds to clock edges. When CKE is
+
+    high, the internal system clock is generated from the external clock. When CKE is low,
+
+    the internal system clock is disabled, pausing all synchronous operations. This
+
+    requirement verifies that the internal system clock follows the clock enable signal.
+
+    '
+  rtl_lines:
+  - 108
+  - 109
+  - 112
+  coverpoints:
+    external_clock_high_enabled: Cke == 1'b1 && Clk == 1'b1
+    external_clock_high_disabled: Cke == 1'b0 && Clk == 1'b1
+    internal_clock_high: Sys_clk == 1'b1
+    disabled_during_read: Cke == 1'b0 && Data_out_enable == 1'b1
+    disabled_during_write: Cke == 1'b0 && Data_in_enable == 1'b1
+- id: REQ_AUTO_REFRESH
+  description: The SDRAM must recognize auto-refresh commands and support refresh operation subject to
+    bank state and timing constraints.
+  rtl_lines:
+  - 46
+  coverpoints:
+    refresh_all_banks_precharged: Aref_enable == 1'b1 && Pc_b0 == 1'b1 && Pc_b1 == 1'b1 && Pc_b2 == 1'b1
+      && Pc_b3 == 1'b1
+    refresh_with_active_bank: Aref_enable == 1'b1 && (Act_b0 || Act_b1 || Act_b2 || Act_b3)
+metadata:
+  generated_by: llm
+  model: deepseek/deepseek-v4-flash-0731
+  source_attempt_log: 0c4965e129724440ad830760320931b4
+  source_attempt_number: 1
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:33:08.288371+00:00'
+  excluded_unsupported_rtl_lines: {}
+  provisional_proxy_mappings: {}
+  review_notes:
+  - Recovered from saved generation response.
+  - Normalized RTL line numbers to integers.
+  - Preserved all generated requirement groups.
+  - Unsupported statements excluded from measured code coverage denominator.
+  - Proxy mappings do not directly measure all behaviors described by their requirements.
+  - Full semantic review required before freeze.
+  - Added NOP and chip-deselected command scenarios.
+  - Added missing burst type and write mode configurations.
+  - Distinguished precharged and active bank scenarios.
+  - Added all four read and write transfer banks.
+  - Added all four byte-mask combinations.
+  - Removed idle-state proxies for auto-precharge completion.
+  - Separated burst configuration from transfer activity.
+  - Used four-state comparison for high-impedance detection.
+  - Distinguished internal driver release from shared bus state.
+  - Added explicit auto-refresh requirement from specification.
+  - Auto-refresh code coverage is limited to command decoding.
+  - Invalid command scenarios measure stimulus occurrence, not acceptance or correct rejection.
+  - Clock levels do not establish clock edges or suspension.
+  - Timing constraints and transaction completion require temporal verification beyond instantaneous coverpoints.
+  - Runtime reachability has not yet been established.
+  - Default parameter configuration is assumed.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

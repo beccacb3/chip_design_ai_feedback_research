@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:275: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:548: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:564: warning: task definition for \"wait_for_line_state\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:848: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:879: warning: task definition for \"wait_for_raster\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:896: warning: task definition for \"test_read_inside\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:925: warning: task definition for \"test_read_outside\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:948: warning: task definition for \"test_prev_outside\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:982: warning: task definition for \"test_prev_inside\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:1005: warning: task definition for \"test_read_not_requested\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 3 (pixel0_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 4 (pixel0_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 5 (pixel1_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 6 (pixel1_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning scenario 1: x_major_init_left_inside\nStarting REQ_RASTER_STEP_POS_SLOPE tests\nTest 1: Line (0,0) to (5,3)\nStarting test: neg_slope_y_major\nStarting REQ_RASTER_DONE tests...\n  Testing line_complete scenario...\nRunning test 1: x_major_selected_horizontal\n  x_major_o = 1 (expected 1) - PASS\nRunning test 2: x_major_selected_steep_x\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:591: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: major_o mismatch. Expected 1, got 0\n       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state_init",
+    "details": {
+      "stdout": "Running scenario 1: x_major_init_left_inside\nStarting REQ_RASTER_STEP_POS_SLOPE tests\nTest 1: Line (0,0) to (5,3)\nStarting test: neg_slope_y_major\nStarting REQ_RASTER_DONE tests...\n  Testing line_complete scenario...\nRunning test 1: x_major_selected_horizontal\n  x_major_o = 1 (expected 1) - PASS\nRunning test 2: x_major_selected_steep_x\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:591: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: major_o mismatch. Expected 1, got 0\n       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state_init",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

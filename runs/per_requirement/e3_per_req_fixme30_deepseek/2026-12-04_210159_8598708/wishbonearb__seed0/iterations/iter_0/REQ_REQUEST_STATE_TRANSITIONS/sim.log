@@ -1,0 +1,3 @@
+Test: req0_active_in_req0
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:68: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] req0 active in REQ_0 should grant master 0
+       Time: 26000 Scope: tb_REQ_REQUEST_STATE_TRANSITIONS

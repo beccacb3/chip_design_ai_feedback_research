@@ -1,0 +1,5 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:82: warning: task definition for "wait_ack_deassert" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:91: warning: task definition for "check_ack_owed_set" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:116: warning: task definition for "check_ack_owed_clear" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:149: warning: task definition for "check_buffer_full" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:177: warning: task definition for "check_read_request" has an empty port declaration list!

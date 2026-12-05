@@ -1,0 +1,6 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:54: warning: task definition for "initialize_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:88: warning: task definition for "wait_for_transmission" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:108: warning: task definition for "test_read_inactive" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:137: warning: task definition for "test_read_active" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:175: warning: task definition for "test_read_active_with_data" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:216: warning: task definition for "test_multiple_reads" has an empty port declaration list!

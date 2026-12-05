@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:85: FAIL: [REQ_FEEDBACK_COMPUTATION] feedback_when_msb_one_bitval_zero: expected CRC=0011001, got 0010010
+       Time: 76000 Scope: tb_REQ_FEEDBACK_COMPUTATION.check_feedback

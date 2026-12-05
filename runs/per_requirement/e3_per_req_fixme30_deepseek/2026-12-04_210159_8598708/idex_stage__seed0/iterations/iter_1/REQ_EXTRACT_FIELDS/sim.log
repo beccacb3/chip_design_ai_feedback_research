@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:188: FAIL: [REQ_EXTRACT_FIELDS] shamt_field_nonzero: EX_Shamt mismatch. Expected 0d, got 06
+       Time: 60000 Scope: tb_REQ_EXTRACT_FIELDS.check_extract_fields

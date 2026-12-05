@@ -1,0 +1,6 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:74: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:101: warning: task definition for "complete_data_write" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:155: warning: task definition for "execute_lfsr" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:169: warning: task definition for "test_prng_reset_asserted" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:181: warning: task definition for "test_prng_operating_zero_state" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PRNG.sv:196: warning: task definition for "test_read_prng" has an empty port declaration list!

@@ -1,0 +1,4 @@
+Test 1: Write first, read last
+Test 2: Read first, write last
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:68: FAIL: [REQ_READ_WRITE_INDEPENDENCE] Read mismatch at address 4: expected 0, got xx
+       Time: 61000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read

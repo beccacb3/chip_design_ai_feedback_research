@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER0.sv:57: FAIL: [REQ_GRANT_MASTER0] grant_acquisition: gnt0 not asserted
+       Time: 56000 Scope: tb_REQ_GRANT_MASTER0.check_gnt0_asserted

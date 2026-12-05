@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER0.sv:64: FAIL: [REQ_OUTPUT_MUX_MASTER0] Timeout waiting for gnt0
+       Time: 476000 Scope: tb_REQ_OUTPUT_MUX_MASTER0.wait_for_grant

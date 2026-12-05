@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BANK_ACTIVATE.sv:121: error: Dq Unable to assign to unresolved wires.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_0/REQ_BANK_ACTIVATE/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BANK_ACTIVATE.sv:121: error: Dq Unable to assign to unresolved wires.\n1 error(s) during elaboration."
+    }
+  }
+]

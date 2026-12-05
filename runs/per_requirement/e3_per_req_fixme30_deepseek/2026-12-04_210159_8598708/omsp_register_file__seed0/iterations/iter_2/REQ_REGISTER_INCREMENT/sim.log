@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:214: FAIL: [REQ_REGISTER_INCREMENT] byte_increment_r1: write verification failed. Expected 12ff, got 12fe
+       Time: 88000 Scope: tb_REQ_REGISTER_INCREMENT.test_increment

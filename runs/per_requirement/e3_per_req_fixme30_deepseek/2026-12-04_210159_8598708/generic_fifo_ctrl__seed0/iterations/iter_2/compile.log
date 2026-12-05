@@ -1,0 +1,3 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/testbench.sv:80: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/testbench.sv:512: warning: task definition for "reset_fifo" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/testbench.sv:555: warning: task definition for "wait_cdc_sync" has an empty port declaration list!

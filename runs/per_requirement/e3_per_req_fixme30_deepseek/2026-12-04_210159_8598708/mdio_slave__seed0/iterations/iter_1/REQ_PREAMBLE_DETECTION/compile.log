@@ -1,0 +1,4 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:40: warning: task definition for "init" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:59: warning: task definition for "send_preamble" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:64: warning: task definition for "send_start" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:93: warning: task definition for "check_no_response" has an empty port declaration list!

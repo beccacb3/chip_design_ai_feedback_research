@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/REQ_DATA_ACK_STATE/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:24: warning: task definition for \"start_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:38: warning: task definition for \"stop_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:86: warning: task definition for \"send_ack\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:100: warning: task definition for \"send_nack\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:124: warning: task definition for \"init_bus\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:133: warning: task definition for \"test_read_continue\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:181: warning: task definition for \"test_read_stop\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:225: warning: task definition for \"test_write_continue\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting read_continue test\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:118: FAIL: [REQ_DATA_ACK_STATE] Address ACK expected - Expected SDA=0, got 1\n       Time: 127000 Scope: tb_REQ_DATA_ACK_STATE.check_sda",
+    "details": {
+      "stdout": "Starting read_continue test\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:118: FAIL: [REQ_DATA_ACK_STATE] Address ACK expected - Expected SDA=0, got 1\n       Time: 127000 Scope: tb_REQ_DATA_ACK_STATE.check_sda",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\nStarting read_continue test\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:118: FAIL: [REQ_DATA_ACK_STATE] Address ACK expected - Expected SDA=0, got 1\n       Time: 127000 Scope: tb_REQ_DATA_ACK_STATE.check_sda",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,7 @@
+Testing reset_asserted scenario (enable=0)
+Testing reset_asserted_with_enable scenario (enable=1)
+Testing reset during active operation
+PASS: [REQ_DENORMAL_DETECTION]
+PASS: [REQ_RESET]
+PASS: [REQ_OPERAND_COMPARISON]
+ALL TESTS PASSED

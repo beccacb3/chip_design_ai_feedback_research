@@ -1,0 +1,3 @@
+Test: reset_asserted
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_ASYNC_RESET.sv:113: FAIL: [REQ_ASYNC_RESET] reset_asserted - FIFO should be full before reset
+       Time: 56000 Scope: tb_REQ_ASYNC_RESET

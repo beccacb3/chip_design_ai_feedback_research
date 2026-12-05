@@ -1,0 +1,6 @@
+PASS: [REQ_WRITE_CONTROL] Write reset test
+Testing write_gray_zero scenario...
+Test 1: write_level_zero
+Test 2: write_level_nonzero
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_0/testbench.sv:103: FAIL: [REQ_WRITE_CONTROL] Write address mismatch, expected 0 got 1
+       Time: 30000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_WRITE_CONTROL.check_accepted_write

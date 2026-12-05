@@ -1,0 +1,3 @@
+INFO: [REQ_WRITE_OPERATION] Starting write_opcode_detected test
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_OPERATION.sv:128: FAIL: [REQ_WRITE_OPERATION] write_opcode_detected - reg_write never asserted (timeout)
+       Time: 1685000 Scope: tb_REQ_WRITE_OPERATION.check_write_operation

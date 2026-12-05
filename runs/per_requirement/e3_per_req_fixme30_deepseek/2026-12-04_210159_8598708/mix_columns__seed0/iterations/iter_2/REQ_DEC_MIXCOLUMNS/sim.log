@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_MIXCOLUMNS.sv:99: FAIL: [REQ_DEC_MIXCOLUMNS] dec_input_nonzero: mix_out_enc mismatch. Expected fcc95a63, got 8354e93a
+       Time: 1000 Scope: tb_REQ_DEC_MIXCOLUMNS.check_dec

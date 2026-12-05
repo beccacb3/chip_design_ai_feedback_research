@@ -1,0 +1,15 @@
+PASS: [REQ_WB_READ_DATA] read_zero_timer
+PASS: [REQ_WB_READ_DATA] read_nonzero_timer
+PASS: [REQ_WB_READ_DATA] read_auto_reload_enabled
+PASS: [REQ_WB_READ_DATA] read_auto_reload_disabled
+PASS: [REQ_WB_READ_DATA] read_decremented_timer
+PASS: [REQ_WB_READ_DATA] read_after_reload
+PASS: [REQ_WB_READ_DATA] read_zero_after_write
+PASS: [REQ_WB_READ_DATA] read_max_value
+PASS: [REQ_WB_READ_DATA] read_max_value_auto_reload
+PASS: [REQ_WB_READ_DATA] read_during_countdown
+PASS: [REQ_WB_READ_DATA] read_during_countdown_auto_reload
+PASS: [REQ_WB_READ_DATA] read_at_zero_no_reload
+PASS: [REQ_WB_READ_DATA] read_after_reload_cycle
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_READ_DATA.sv:80: FAIL: [REQ_WB_READ_DATA] Read data mismatch. Expected 01, got 81
+       Time: 760000 Scope: tb_REQ_WB_READ_DATA.check_read_data

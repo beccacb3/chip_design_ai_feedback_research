@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_DEQUANTIZATION.sv:103: FAIL: [REQ_DEQUANTIZATION] Output not valid for code 0
+       Time: 46000 Scope: tb_REQ_DEQUANTIZATION.check_dequant

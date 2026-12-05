@@ -1,0 +1,11 @@
+Test 1: clear_asserted - Clear empty FIFO
+Test 2: clear_asserted - Clear partially filled FIFO
+Test 3: clear_asserted - Clear full FIFO
+Test 4: clear_asserted_with_we - Clear with WE asserted
+Test 5: clear_asserted_with_re - Clear with RE asserted
+Test 6: Verify FIFO operation after clear
+Test 7: Multiple clear operations
+Test 8: Clear after reset
+Test 9: Clear with data in all positions
+Test 10: Clear and verify write pointer reset
+PASS: [REQ_CLEAR_OPERATION]

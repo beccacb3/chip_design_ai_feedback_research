@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/REQ_FIFO_FULL_BACKPRESSURE/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:89: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:155: warning: task definition for \"wb_complete\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] w_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] aw_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] aw_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] w_ready_when_space\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:237: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] awready asserted when address FIFO is full\n       Time: 365000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:273: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] wready asserted when data FIFO is full\n       Time: 365000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE",
+    "details": {
+      "stdout": "PASS: [REQ_FIFO_FULL_BACKPRESSURE] w_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] aw_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] aw_ready_when_space\nPASS: [REQ_FIFO_FULL_BACKPRESSURE] w_ready_when_space\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:237: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] awready asserted when address FIFO is full\n       Time: 365000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:273: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] wready asserted when data FIFO is full\n       Time: 365000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

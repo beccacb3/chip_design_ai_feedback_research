@@ -1,0 +1,9 @@
+at time        65 ns ERROR: Bank 0 is not Precharged.
+at time        65 ns ERROR: tRC violation during Activate bank = 0
+at time        75 ns ERROR: Bank 0 is not Precharged.
+at time       105 ns ERROR: tRP violation during Activate bank 0
+at time       115 ns ERROR: Bank 0 is not Precharged.
+at time       145 ns ERROR: Bank 0 is not Precharged.
+at time       155 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:191: FAIL: [REQ_CMD_DECODE] Write command not properly decoded - Dq should be high-Z
+       Time: 180000 Scope: tb_REQ_CMD_DECODE.check_write_behavior

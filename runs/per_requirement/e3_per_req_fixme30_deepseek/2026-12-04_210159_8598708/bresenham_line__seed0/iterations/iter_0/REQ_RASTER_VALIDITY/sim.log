@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_VALIDITY.sv:117: FAIL: [REQ_RASTER_VALIDITY] valid_o mismatch: expected 1, got 0 (read=1, prev_out=0, inside=1)
+       Time: 56000 Scope: tb_REQ_RASTER_VALIDITY.check_raster_behavior

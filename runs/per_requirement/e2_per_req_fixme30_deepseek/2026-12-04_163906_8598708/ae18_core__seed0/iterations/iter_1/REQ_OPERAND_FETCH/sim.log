@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_FETCH.sv:66: FAIL: [REQ_OPERAND_FETCH] Global timeout - simulation hung
+       Time: 100000000 Scope: tb_REQ_OPERAND_FETCH

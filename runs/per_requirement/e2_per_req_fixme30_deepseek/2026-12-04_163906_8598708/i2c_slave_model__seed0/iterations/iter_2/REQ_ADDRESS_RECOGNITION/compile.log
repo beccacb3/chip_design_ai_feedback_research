@@ -1,0 +1,2 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:26: warning: task definition for "start_condition" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:38: warning: task definition for "stop_condition" has an empty port declaration list!

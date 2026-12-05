@@ -1,0 +1,11 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:107: warning: task definition for "initialize_inputs" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:130: warning: task definition for "check_reset_state" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:154: warning: task definition for "test_reset_asserted" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:167: warning: task definition for "test_reset_release" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:180: warning: task definition for "test_reset_with_concurrent_ops" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:798: warning: extra digits given for sized hex constant.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:845: warning: extra digits given for sized hex constant.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:893: warning: extra digits given for sized hex constant.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:930: warning: extra digits given for sized hex constant.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:2418: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:2484: warning: task definition for "wb_complete" has an empty port declaration list!

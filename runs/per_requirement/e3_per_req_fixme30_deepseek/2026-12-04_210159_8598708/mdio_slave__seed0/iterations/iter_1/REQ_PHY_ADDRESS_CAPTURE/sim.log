@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PHY_ADDRESS_CAPTURE.sv:132: FAIL: [REQ_PHY_ADDRESS_CAPTURE] phy_addr_shift_zero - phy_add_ok not asserted for matching address
+       Time: 975000 Scope: tb_REQ_PHY_ADDRESS_CAPTURE.check_phy_addr

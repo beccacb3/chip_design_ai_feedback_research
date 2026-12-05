@@ -1,0 +1,11 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:707: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:723: warning: task definition for "wait_idle" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:743: warning: task definition for "pulse_ce" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:753: warning: task definition for "test_waiting_high" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:770: warning: task definition for "test_idle_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:788: warning: task definition for "test_start_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:805: warning: task definition for "test_start_high" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:824: warning: task definition for "test_start_configs" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:856: warning: task definition for "test_start_timing" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:881: warning: task definition for "test_reset_behavior" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:893: warning: task definition for "test_no_ce" has an empty port declaration list!

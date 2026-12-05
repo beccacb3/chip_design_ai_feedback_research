@@ -1,0 +1,10 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1835: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1866: warning: task definition for "check_bit_counter" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1903: warning: task definition for "test_bit_counter_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1919: warning: task definition for "test_bit_counter_decrement" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1955: warning: task definition for "test_terminal_count_reached" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:1993: warning: task definition for "test_lsb_first" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:2024: warning: task definition for "test_spi_modes" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:2081: warning: task definition for "test_rates" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:2122: warning: task definition for "test_data_reception" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/final/testbench.sv:2225: warning: task definition for "reset_dut" has an empty port declaration list!

@@ -1,0 +1,4 @@
+Starting REQ_STOP_BITS tests
+Test: one_stop_mode with valid stop
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_STOP_BITS.sv:78: FAIL: [REQ_STOP_BITS] DUT not idle before frame
+       Time: 26000 Scope: tb_REQ_STOP_BITS.send_frame

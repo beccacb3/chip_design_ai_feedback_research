@@ -1,0 +1,76 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_2/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_ASYNC_RESET]\nTotal tests executed: 8",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 6/7 (exercised: 6/7, 86%).\n  - [REQ_ASYNC_RESET] (When the active-low reset (rst) is asserted, the FIFO must be cleared to its\ndefault state. This includes resetting the write pointer (wp) to 0, the read\npointer (rp) to 0, and the gray bit (gb) to 0. This makes the FIFO empty and\nready for new operations.\n): PASS\n  - [REQ_CLEAR_OPERATION] (When the clear input (clr) is asserted, the FIFO must be cleared to its\ndefault state, similar to reset. This includes resetting the write pointer\n(wp) to 0, the read pointer (rp) to 0, and the gray bit (gb) to 0. This\nmakes the FIFO empty and ready for new operations.\n): NOT EXERCISED\n  - [REQ_WRITE_OPERATION] (When the write enable (we) is asserted and the FIFO is not full, the data\non din must be written to the memory location pointed to by the write\npointer (wp). The write pointer must then be incremented (wrapping around\ndue to its 2-bit width) to point to the next write location. The write\npointer increment is calculated as wp_p1 = wp + 1.\n): PASS\n  - [REQ_READ_OPERATION] (When the read enable (re) is asserted and the FIFO is not empty, the data\nfrom the memory location pointed to by the read pointer (rp) must be\npresented on dout. The read pointer must then be incremented (wrapping\naround due to its 2-bit width) to point to the next read location. The\nread pointer increment is calculated as rp_p1 = rp + 1.\n): PASS\n  - [REQ_FULL_FLAG] (The full flag must be asserted when the write pointer equals the read\npointer and the gray bit is set. This indicates that the FIFO is full and\ncannot accept any more writes. The gray bit is set when a write operation\nwould bring the write pointer to equal the read pointer, indicating a\ntransition to the full state.\n): PASS\n  - [REQ_EMPTY_FLAG] (The empty flag must be asserted when the write pointer equals the read\npointer and the gray bit is not set. This indicates that the FIFO is empty\nand contains no data to read. The gray bit is cleared on read operations,\nwhich can transition the FIFO to the empty state.\n): PASS\n  - [REQ_GRAY_BIT_MANAGEMENT] (The gray bit (gb) is used to distinguish between full and empty states\nwhen the write and read pointers are equal. It must be cleared to 0 on a\nread operation (which can make the FIFO empty). The gray bit is also\ncleared on reset and clear operations.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 7,
+      "exercised_groups": 6,
+      "passing_groups": 6,
+      "req_group_coverage_score": 0.8571,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "When the active-low reset (rst) is asserted, the FIFO must be cleared to its\ndefault state. This includes resetting the write pointer (wp) to 0, the read\npointer (rp) to 0, and the gray bit (gb) to 0. This makes the FIFO empty and\nready for new operations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CLEAR_OPERATION": {
+          "description": "When the clear input (clr) is asserted, the FIFO must be cleared to its\ndefault state, similar to reset. This includes resetting the write pointer\n(wp) to 0, the read pointer (rp) to 0, and the gray bit (gb) to 0. This\nmakes the FIFO empty and ready for new operations.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_OPERATION": {
+          "description": "When the write enable (we) is asserted and the FIFO is not full, the data\non din must be written to the memory location pointed to by the write\npointer (wp). The write pointer must then be incremented (wrapping around\ndue to its 2-bit width) to point to the next write location. The write\npointer increment is calculated as wp_p1 = wp + 1.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_OPERATION": {
+          "description": "When the read enable (re) is asserted and the FIFO is not empty, the data\nfrom the memory location pointed to by the read pointer (rp) must be\npresented on dout. The read pointer must then be incremented (wrapping\naround due to its 2-bit width) to point to the next read location. The\nread pointer increment is calculated as rp_p1 = rp + 1.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FULL_FLAG": {
+          "description": "The full flag must be asserted when the write pointer equals the read\npointer and the gray bit is set. This indicates that the FIFO is full and\ncannot accept any more writes. The gray bit is set when a write operation\nwould bring the write pointer to equal the read pointer, indicating a\ntransition to the full state.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EMPTY_FLAG": {
+          "description": "The empty flag must be asserted when the write pointer equals the read\npointer and the gray bit is not set. This indicates that the FIFO is empty\nand contains no data to read. The gray bit is cleared on read operations,\nwhich can transition the FIFO to the empty state.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GRAY_BIT_MANAGEMENT": {
+          "description": "The gray bit (gb) is used to distinguish between full and empty states\nwhen the write and read pointers are equal. It must be cleared to 0 on a\nread operation (which can make the FIFO empty). The gray bit is also\ncleared on reset and clear operations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

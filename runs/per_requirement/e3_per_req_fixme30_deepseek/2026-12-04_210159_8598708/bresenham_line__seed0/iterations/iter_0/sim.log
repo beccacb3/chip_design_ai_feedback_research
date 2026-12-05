@@ -1,0 +1,10 @@
+Starting test: pos_slope_x_major_inc
+Starting REQ_RASTER_STEP_NEG_SLOPE tests
+Starting test 1: neg_slope_y_major
+Starting REQ_RASTER_DONE tests...
+  Running line_complete test...
+Running test: draw_started
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:139: FAIL: [REQ_WAIT_STATE] x_major_o mismatch: expected 1, got 0
+       Time: 36000 Scope: bresenham_line_combined_tb.u_REQ_WAIT_STATE.check_line_prep
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:1743: FAIL: [REQ_RASTER_DONE] valid_o should be high while busy and reading pixels
+       Time: 36000 Scope: bresenham_line_combined_tb.u_REQ_RASTER_DONE.test_line_complete

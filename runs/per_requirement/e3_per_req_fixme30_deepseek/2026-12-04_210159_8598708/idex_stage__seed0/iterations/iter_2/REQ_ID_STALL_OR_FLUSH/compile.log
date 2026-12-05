@@ -1,0 +1,16 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:81: sorry: Unpacked structs not supported.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:202: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:427: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:427: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:431: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:431: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:435: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:435: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:439: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:439: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:443: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:443: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:447: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:447: error: malformed statement
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:451: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:451: error: malformed statement

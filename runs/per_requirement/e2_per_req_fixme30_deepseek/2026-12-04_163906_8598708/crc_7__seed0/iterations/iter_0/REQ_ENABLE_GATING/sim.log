@@ -1,0 +1,5 @@
+Starting REQ_ENABLE_GATING tests...
+  [REQ_ENABLE_GATING] disabled_with_bitval_zero passed
+  [REQ_ENABLE_GATING] disabled_with_bitval_one passed
+  [REQ_ENABLE_GATING] disabled_with_nonzero_crc passed
+PASS: [REQ_ENABLE_GATING]

@@ -1,0 +1,7 @@
+Starting REQ_ALU_OUTPUT_SELECTION tests...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:469: FAIL: [REQ_ALU_SHIFT_ROTATE] lear_C_for_set_w: Z = 0, expected 1
+       Time: 26000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_SHIFT_ROTATE.check_flags
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:686: FAIL: [REQ_ALU_BIT_MANIPULATION] DO mismatch for set=1 bit=0 DI=00: expected 01, got 00
+       Time: 26000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_MANIPULATION.test_bit_manip
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:929: FAIL: [REQ_ALU_BIT_TEST] g mismatch: expected 1, got 0 (bit=0, set=1, tst=1, present=1)
+       Time: 26000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_TEST.test_bit

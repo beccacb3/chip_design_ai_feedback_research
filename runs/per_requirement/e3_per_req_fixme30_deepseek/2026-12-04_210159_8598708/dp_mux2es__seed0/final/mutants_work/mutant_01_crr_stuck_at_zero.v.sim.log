@@ -1,0 +1,4 @@
+Time=0 sel=0 in0=0x0 in1=0x0 dout=0x0
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/final/testbench.sv:296: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] sel0_normal: dout = bb, expected aa
+       Time: 5000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS
+

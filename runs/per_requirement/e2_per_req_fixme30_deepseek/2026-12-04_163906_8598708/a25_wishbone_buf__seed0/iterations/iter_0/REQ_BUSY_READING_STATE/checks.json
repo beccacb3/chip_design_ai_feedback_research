@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/REQ_BUSY_READING_STATE/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:53: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:93: warning: task definition for \"test_busy_reading_set\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:123: warning: task definition for \"test_busy_reading_clear\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:162: warning: task definition for \"test_busy_reading_back_to_back\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:204: warning: task definition for \"test_busy_reading_delayed_accept\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:244: warning: task definition for \"test_busy_reading_multiple_valid\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_BUSY_READING_STATE tests\nStarting test: busy_reading_set\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:103: FAIL: [REQ_BUSY_READING_STATE] o_valid not high after read request\n       Time: 26000 Scope: tb_REQ_BUSY_READING_STATE.test_busy_reading_set",
+    "details": {
+      "stdout": "Starting REQ_BUSY_READING_STATE tests\nStarting test: busy_reading_set\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:103: FAIL: [REQ_BUSY_READING_STATE] o_valid not high after read request\n       Time: 26000 Scope: tb_REQ_BUSY_READING_STATE.test_busy_reading_set",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/REQ_ALU_CARRY_FLAG/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:66: warning: task definition for \"test_reset_active\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:80: warning: task definition for \"test_carry_from_addition\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:97: warning: task definition for \"test_psw_write_enabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:114: warning: task definition for \"test_psw_write_disabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:128: warning: task definition for \"test_clock_disabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:142: warning: task definition for \"test_carry_from_shift_right\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:160: warning: task definition for \"test_carry_from_shift_left\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:61: FAIL: [REQ_ALU_CARRY_FLAG] Failed to set C flag to 1 (got 0)\n       Time: 40000 Scope: tb_REQ_ALU_CARRY_FLAG.set_c_flag",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:61: FAIL: [REQ_ALU_CARRY_FLAG] Failed to set C flag to 1 (got 0)\n       Time: 40000 Scope: tb_REQ_ALU_CARRY_FLAG.set_c_flag",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

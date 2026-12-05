@@ -1,0 +1,10 @@
+Running test: byte0_input_nonzero
+Running test: byte3_input_nonzero
+Running test: all_bytes_distinct
+Running test: all_zero
+Running test: all_FF
+Running test: alternating
+Running test: random_pattern
+Running test: random_pattern2
+PASS: [REQ_ENC_MIXCOLUMNS]
+

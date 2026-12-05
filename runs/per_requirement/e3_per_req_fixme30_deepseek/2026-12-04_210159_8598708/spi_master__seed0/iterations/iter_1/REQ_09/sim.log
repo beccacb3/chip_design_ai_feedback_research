@@ -1,0 +1,3 @@
+Starting test: char_received_toggle
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_09.sv:120: FAIL: [REQ_09] buffempty after write - buffempty expected 0, got 1
+       Time: 31000 Scope: tb_REQ_09.check_buffempty

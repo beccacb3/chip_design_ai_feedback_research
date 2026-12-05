@@ -1,0 +1,209 @@
+{
+  "available": true,
+  "total_points": 40,
+  "covered_points": 14,
+  "coverage_score": 0.35,
+  "uncovered_lines": [
+    "i2c_slave_model.v:82: state <= #1 slave_ack;",
+    "i2c_slave_model.v:83: rw <= #1 sr[0];",
+    "i2c_slave_model.v:84: sda_o <= #1 1'b0;",
+    "i2c_slave_model.v:92: mem_do <= #1 mem[mem_adr];",
+    "i2c_slave_model.v:104: state <= #1 data;",
+    "i2c_slave_model.v:105: sda_o <= #1 mem_do[7];",
+    "i2c_slave_model.v:108: state <= #1 get_mem_adr;",
+    "i2c_slave_model.v:109: ld    <= #1 1'b1;",
+    "i2c_slave_model.v:114: state <= #1 gma_ack;",
+    "i2c_slave_model.v:115: mem_adr <= #1 sr;",
+    "i2c_slave_model.v:116: sda_o <= #1 !(sr <= 15);",
+    "i2c_slave_model.v:122: state <= #1 data;",
+    "i2c_slave_model.v:123: ld    <= #1 1'b1;",
+    "i2c_slave_model.v:128: sda_o <= #1 mem_do[7];",
+    "i2c_slave_model.v:131: state <= #1 data_ack;",
+    "i2c_slave_model.v:132: mem_adr <= #2 mem_adr + 8'h1;",
+    "i2c_slave_model.v:133: sda_o <= #1 (rw && (mem_adr <= 15) );",
+    "i2c_slave_model.v:142: mem[ mem_adr[3:0] ] <= #1 sr;",
+    "i2c_slave_model.v:150: ld <= #1 1'b1;",
+    "i2c_slave_model.v:154: state <= #1 idle;",
+    "i2c_slave_model.v:155: sda_o <= #1 1'b1;",
+    "i2c_slave_model.v:159: state <= #1 data;",
+    "i2c_slave_model.v:160: sda_o <= #1 mem_do[7];",
+    "i2c_slave_model.v:164: state <= #1 data;",
+    "i2c_slave_model.v:165: sda_o <= #1 1'b1;",
+    "i2c_slave_model.v:172: mem_do <= #1 {mem_do[6:0], 1'b1};"
+  ],
+  "per_requirement_group": {
+    "REQ_START_STOP_DETECTION": {
+      "rtl_lines": [
+        46,
+        47,
+        48,
+        53,
+        59,
+        60,
+        65,
+        66
+      ],
+      "covered_lines": [
+        46,
+        47,
+        48,
+        53,
+        59,
+        60,
+        65,
+        66
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RESET_ON_START_STOP": {
+      "rtl_lines": [
+        70,
+        71,
+        72
+      ],
+      "covered_lines": [
+        70,
+        71,
+        72
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ADDRESS_RECOGNITION": {
+      "rtl_lines": [
+        34,
+        35,
+        82,
+        83,
+        84
+      ],
+      "covered_lines": [
+        34,
+        35
+      ],
+      "uncovered_lines": [
+        82,
+        83,
+        84
+      ],
+      "coverage_score": 0.4
+    },
+    "REQ_READ_DATA_PRELOAD": {
+      "rtl_lines": [
+        92
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        92
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_SLAVE_ACK_STATE": {
+      "rtl_lines": [
+        104,
+        105,
+        108,
+        109
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        104,
+        105,
+        108,
+        109
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_MEMORY_ADDRESS_RECEPTION": {
+      "rtl_lines": [
+        114,
+        115,
+        116
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        114,
+        115,
+        116
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_GMA_ACK_STATE": {
+      "rtl_lines": [
+        122,
+        123
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        122,
+        123
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WRITE_DATA_STORAGE": {
+      "rtl_lines": [
+        131,
+        132,
+        142
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        131,
+        132,
+        142
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_READ_DATA_SHIFT_OUT": {
+      "rtl_lines": [
+        128,
+        131,
+        132,
+        133,
+        172
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        128,
+        131,
+        132,
+        133,
+        172
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_DATA_ACK_STATE": {
+      "rtl_lines": [
+        150,
+        154,
+        155,
+        159,
+        160,
+        164,
+        165
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        150,
+        154,
+        155,
+        159,
+        160,
+        164,
+        165
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_SDA_OUTPUT_CONTROL": {
+      "rtl_lines": [
+        173
+      ],
+      "covered_lines": [
+        173
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

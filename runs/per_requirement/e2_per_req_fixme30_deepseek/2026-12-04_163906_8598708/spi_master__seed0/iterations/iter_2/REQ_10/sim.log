@@ -1,0 +1,3 @@
+PASS: [REQ_10] read_active test passed
+PASS: [REQ_10] read_inactive test passed
+PASS: [REQ_10]

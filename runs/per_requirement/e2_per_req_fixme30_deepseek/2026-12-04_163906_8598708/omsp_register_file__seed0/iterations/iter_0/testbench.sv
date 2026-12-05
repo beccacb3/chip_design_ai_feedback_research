@@ -1,0 +1,465 @@
+`timescale 1ns/1ps
+
+// ===== Requirement Group: REQ_STATUS_OUTPUTS =====
+module tb_REQ_STATUS_OUTPUTS;
+    reg __req_done = 1'b0;
+
+  // DUT signals
+  logic        cpuoff;
+  logic        gie;
+  logic        oscoff;
+  logic [15:0] pc_sw;
+  logic        pc_sw_wr;
+  logic [15:0] reg_dest;
+  logic [15:0] reg_src;
+  logic        scg1;
+  logic  [3:0] status;
+  
+  logic  [3:0] alu_stat;
+  logic  [3:0] alu_stat_wr;
+  logic        inst_bw;
+  logic [15:0] inst_dest;
+  logic [15:0] inst_src;
+  logic        mclk = 0;
+  logic [15:0] pc;
+  logic        puc;
+  logic [15:0] reg_dest_val;
+  logic        reg_dest_wr;
+  logic        reg_pc_call;
+  logic [15:0] reg_sp_val;
+  logic        reg_sp_wr;
+  logic        reg_sr_wr;
+  logic        reg_sr_clr;
+  logic        reg_incr;
+
+  // DUT instantiation
+  omsp_register_file dut (
+    .cpuoff(cpuoff),
+    .gie(gie),
+    .oscoff(oscoff),
+    .pc_sw(pc_sw),
+    .pc_sw_wr(pc_sw_wr),
+    .reg_dest(reg_dest),
+    .reg_src(reg_src),
+    .scg1(scg1),
+    .status(status),
+    .alu_stat(alu_stat),
+    .alu_stat_wr(alu_stat_wr),
+    .inst_bw(inst_bw),
+    .inst_dest(inst_dest),
+    .inst_src(inst_src),
+    .mclk(mclk),
+    .pc(pc),
+    .puc(puc),
+    .reg_dest_val(reg_dest_val),
+    .reg_dest_wr(reg_dest_wr),
+    .reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val),
+    .reg_sp_wr(reg_sp_wr),
+    .reg_sr_wr(reg_sr_wr),
+    .reg_sr_clr(reg_sr_clr),
+    .reg_incr(reg_incr)
+  );
+
+  // Clock generation
+  always #5 mclk = ~mclk;
+
+  // Test state
+  logic [15:0] expected_r2;
+  logic [15:0] expected_r1;
+  logic [15:0] expected_r0;
+  logic [15:0] expected_r3;
+  logic [15:0] expected_r4;
+  logic [15:0] expected_r5;
+  logic [15:0] expected_r6;
+  logic [15:0] expected_r7;
+  logic [15:0] expected_r8;
+  logic [15:0] expected_r9;
+  logic [15:0] expected_r10;
+  logic [15:0] expected_r11;
+  logic [15:0] expected_r12;
+  logic [15:0] expected_r13;
+  logic [15:0] expected_r14;
+  logic [15:0] expected_r15;
+
+  // Helper task to apply reset
+  task apply_reset();
+    begin
+      puc = 1;
+      alu_stat = 4'b0;
+      alu_stat_wr = 4'b0;
+      inst_bw = 0;
+      inst_dest = 16'h0000;
+      inst_src = 16'h0000;
+      pc = 16'h0000;
+      reg_dest_val = 16'h0000;
+      reg_dest_wr = 0;
+      reg_pc_call = 0;
+      reg_sp_val = 16'h0000;
+      reg_sp_wr = 0;
+      reg_sr_wr = 0;
+      reg_sr_clr = 0;
+      reg_incr = 0;
+      @(negedge mclk);
+      puc = 0;
+      @(negedge mclk);
+      // Initialize expected values
+      expected_r0 = 16'h0000;
+      expected_r1 = 16'h0000;
+      expected_r2 = 16'h0000;
+      expected_r3 = 16'h0000;
+      expected_r4 = 16'h0000;
+      expected_r5 = 16'h0000;
+      expected_r6 = 16'h0000;
+      expected_r7 = 16'h0000;
+      expected_r8 = 16'h0000;
+      expected_r9 = 16'h0000;
+      expected_r10 = 16'h0000;
+      expected_r11 = 16'h0000;
+      expected_r12 = 16'h0000;
+      expected_r13 = 16'h0000;
+      expected_r14 = 16'h0000;
+      expected_r15 = 16'h0000;
+    end
+  endtask
+
+  // Task to write to status register (r2) via reg_dest_wr
+  task write_r2(input [15:0] value);
+    begin
+      @(negedge mclk);
+      inst_dest = 16'h0004; // r2
+      reg_dest_val = value;
+      reg_dest_wr = 1;
+      @(negedge mclk);
+      reg_dest_wr = 0;
+      inst_dest = 16'h0000;
+      expected_r2 = value;
+      // Update expected outputs
+      #1;
+      check_status_outputs();
+    end
+  endtask
+
+  // Task to write to status register via reg_sr_wr
+  task write_sr(input [15:0] value);
+    begin
+      @(negedge mclk);
+      reg_sr_wr = 1;
+      reg_dest_val = value;
+      @(negedge mclk);
+      reg_sr_wr = 0;
+      expected_r2 = value;
+      #1;
+      check_status_outputs();
+    end
+  endtask
+
+  // Task to clear status register
+  task clear_sr();
+    begin
+      @(negedge mclk);
+      reg_sr_clr = 1;
+      @(negedge mclk);
+      reg_sr_clr = 0;
+      expected_r2 = 16'h0000;
+      #1;
+      check_status_outputs();
+    end
+  endtask
+
+  // Task to check status outputs
+  task check_status_outputs();
+    begin
+      // Check status flags (V, N, Z, C)
+      if (status[3] !== expected_r2[8]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status V flag mismatch: expected %b, got %b", expected_r2[8], status[3]); end
+      end
+      if (status[2] !== expected_r2[2]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status N flag mismatch: expected %b, got %b", expected_r2[2], status[2]); end
+      end
+      if (status[1] !== expected_r2[1]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status Z flag mismatch: expected %b, got %b", expected_r2[1], status[1]); end
+      end
+      if (status[0] !== expected_r2[0]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status C flag mismatch: expected %b, got %b", expected_r2[0], status[0]); end
+      end
+      // Check gie (bit 3)
+      if (gie !== expected_r2[3]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] gie mismatch: expected %b, got %b", expected_r2[3], gie); end
+      end
+      // Check cpuoff (bit 4)
+      if (cpuoff !== expected_r2[4]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] cpuoff mismatch: expected %b, got %b", expected_r2[4], cpuoff); end
+      end
+      // Check oscoff (bit 5)
+      if (oscoff !== expected_r2[5]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] oscoff mismatch: expected %b, got %b", expected_r2[5], oscoff); end
+      end
+      // Check scg1 (bit 7)
+      if (scg1 !== expected_r2[7]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] scg1 mismatch: expected %b, got %b", expected_r2[7], scg1); end
+      end
+    end
+  endtask
+
+  // Task to check cpuoff immediate write (when r2_wr is active)
+  task check_cpuoff_immediate(input [15:0] value);
+    begin
+      @(negedge mclk);
+      inst_dest = 16'h0004; // r2
+      reg_dest_val = value;
+      reg_dest_wr = 1;
+      #1; // Let combinational logic settle
+      // cpuoff should reflect bit 4 of the value being written
+      if (cpuoff !== value[4]) begin
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] cpuoff immediate write mismatch: expected %b, got %b", value[4], cpuoff); end
+      end
+      @(negedge mclk);
+      reg_dest_wr = 0;
+      inst_dest = 16'h0000;
+      expected_r2 = value;
+      #1;
+      check_status_outputs();
+    end
+  endtask
+
+  // Test sequence
+  initial begin
+    // Apply reset
+    apply_reset();
+    
+    // Test 1: status_flags_output - Set all flags via ALU status write
+    @(negedge mclk);
+    alu_stat = 4'b1111; // V=1, N=1, Z=1, C=1
+    alu_stat_wr = 4'b1111;
+    @(negedge mclk);
+    alu_stat_wr = 4'b0000;
+    expected_r2[8] = 1; // V
+    expected_r2[2] = 1; // N
+    expected_r2[1] = 1; // Z
+    expected_r2[0] = 1; // C
+    #1;
+    check_status_outputs();
+    
+    // Test 2: gie_output_set - Set GIE bit (bit 3)
+    write_r2(16'h0008);
+    
+    // Test 3: cpuoff_output_set - Set CPUOFF bit (bit 4)
+    write_r2(16'h0010);
+    
+    // Test 4: oscoff_output_set - Set OSCOFF bit (bit 5)
+    write_r2(16'h0020);
+    
+    // Test 5: scg1_output_set - Set SCG1 bit (bit 7)
+    write_r2(16'h0080);
+    
+    // Test 6: gie_output_clear - Clear GIE bit
+    write_r2(16'h0000);
+    
+    // Test 7: cpuoff_output_clear - Clear CPUOFF bit
+    write_r2(16'h0000);
+    
+    // Test 8: oscoff_output_clear - Clear OSCOFF bit
+    write_r2(16'h0000);
+    
+    // Test 9: scg1_output_clear - Clear SCG1 bit
+    write_r2(16'h0000);
+    
+    // Test 10: cpuoff_immediate_write - Check cpuoff reflects value during write
+    check_cpuoff_immediate(16'h0010);
+    
+    // Test all bits together
+    write_r2(16'h00B8); // V=1, N=1, Z=1, C=0, GIE=1, CPUOFF=1, OSCOFF=1, SCG1=1
+    
+    // Test selective ALU status write
+    @(negedge mclk);
+    alu_stat = 4'b1010; // V=1, N=0, Z=1, C=0
+    alu_stat_wr = 4'b1010; // Write V and Z only
+    @(negedge mclk);
+    alu_stat_wr = 4'b0000;
+    expected_r2[8] = 1; // V
+    expected_r2[1] = 1; // Z
+    #1;
+    check_status_outputs();
+    
+    // Test status register clear
+    clear_sr();
+    
+    // Test status register write via reg_sr_wr
+    write_sr(16'h00B8);
+    
+    // Final check
+    $display("PASS: [REQ_STATUS_OUTPUTS]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+
+endmodule
+
+// ===== Requirement Group: REQ_PC_SWITCH =====
+module tb_REQ_PC_SWITCH;
+    reg __req_done = 1'b0;
+    // DUT signals
+    logic        cpuoff, gie, oscoff, scg1;
+    logic [15:0] pc_sw;
+    logic        pc_sw_wr;
+    logic [15:0] reg_dest, reg_src;
+    logic  [3:0] status;
+    logic  [3:0] alu_stat;
+    logic  [3:0] alu_stat_wr;
+    logic        inst_bw;
+    logic [15:0] inst_dest;
+    logic [15:0] inst_src;
+    logic        mclk;
+    logic [15:0] pc;
+    logic        puc;
+    logic [15:0] reg_dest_val;
+    logic        reg_dest_wr;
+    logic        reg_pc_call;
+    logic [15:0] reg_sp_val;
+    logic        reg_sp_wr;
+    logic        reg_sr_wr;
+    logic        reg_sr_clr;
+    logic        reg_incr;
+
+    // DUT instantiation
+    omsp_register_file dut (
+        .cpuoff(cpuoff),
+        .gie(gie),
+        .oscoff(oscoff),
+        .pc_sw(pc_sw),
+        .pc_sw_wr(pc_sw_wr),
+        .reg_dest(reg_dest),
+        .reg_src(reg_src),
+        .scg1(scg1),
+        .status(status),
+        .alu_stat(alu_stat),
+        .alu_stat_wr(alu_stat_wr),
+        .inst_bw(inst_bw),
+        .inst_dest(inst_dest),
+        .inst_src(inst_src),
+        .mclk(mclk),
+        .pc(pc),
+        .puc(puc),
+        .reg_dest_val(reg_dest_val),
+        .reg_dest_wr(reg_dest_wr),
+        .reg_pc_call(reg_pc_call),
+        .reg_sp_val(reg_sp_val),
+        .reg_sp_wr(reg_sp_wr),
+        .reg_sr_wr(reg_sr_wr),
+        .reg_sr_clr(reg_sr_clr),
+        .reg_incr(reg_incr)
+    );
+
+    // Clock generation
+    initial mclk = 0;
+    always #5 mclk = ~mclk;
+
+    // Testbench tasks
+    task reset_dut();
+        puc = 1;
+        alu_stat = 4'b0;
+        alu_stat_wr = 4'b0;
+        inst_bw = 0;
+        inst_dest = 16'h0000;
+        inst_src = 16'h0000;
+        pc = 16'h0000;
+        reg_dest_val = 16'h0000;
+        reg_dest_wr = 0;
+        reg_pc_call = 0;
+        reg_sp_val = 16'h0000;
+        reg_sp_wr = 0;
+        reg_sr_wr = 0;
+        reg_sr_clr = 0;
+        reg_incr = 0;
+        @(negedge mclk);
+        puc = 0;
+        @(negedge mclk);
+    endtask
+
+    task check_pc_sw(input logic [15:0] expected_val, input logic expected_wr, input string scenario);
+        @(negedge mclk);
+        if (pc_sw !== expected_val)
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_PC_SWITCH] %s: pc_sw mismatch. Expected %04h, got %04h", scenario, expected_val, pc_sw); end
+        if (pc_sw_wr !== expected_wr)
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_PC_SWITCH] %s: pc_sw_wr mismatch. Expected %b, got %b", scenario, expected_wr, pc_sw_wr); end
+    endtask
+
+    // Test scenarios
+    initial begin
+        // Scenario: pc_write_active
+        reset_dut();
+        inst_dest = 16'h0001; // r0 (PC)
+        reg_dest_val = 16'h1234;
+        reg_dest_wr = 1;
+        reg_pc_call = 0;
+        inst_bw = 0; // word mode
+        @(negedge mclk);
+        check_pc_sw(16'h1234, 1, "pc_write_active");
+
+        // Scenario: pc_call_active
+        reset_dut();
+        inst_dest = 16'h0000; // not r0
+        reg_dest_val = 16'h5678;
+        reg_dest_wr = 0;
+        reg_pc_call = 1;
+        inst_bw = 0;
+        @(negedge mclk);
+        check_pc_sw(16'h5678, 1, "pc_call_active");
+
+        // Scenario: pc_write_byte_mode
+        reset_dut();
+        inst_dest = 16'h0001; // r0 (PC)
+        reg_dest_val = 16'hABCD;
+        reg_dest_wr = 1;
+        reg_pc_call = 0;
+        inst_bw = 1; // byte mode
+        @(negedge mclk);
+        check_pc_sw(16'h00CD, 1, "pc_write_byte_mode");
+
+        // Scenario: pc_write_word_mode
+        reset_dut();
+        inst_dest = 16'h0001; // r0 (PC)
+        reg_dest_val = 16'hABCD;
+        reg_dest_wr = 1;
+        reg_pc_call = 0;
+        inst_bw = 0; // word mode
+        @(negedge mclk);
+        check_pc_sw(16'hABCD, 1, "pc_write_word_mode");
+
+        // Negative test: no write to PC
+        reset_dut();
+        inst_dest = 16'h0002; // r1, not r0
+        reg_dest_val = 16'h1234;
+        reg_dest_wr = 1;
+        reg_pc_call = 0;
+        inst_bw = 0;
+        @(negedge mclk);
+        check_pc_sw(16'h1234, 0, "no_pc_write");
+
+        // Negative test: no write enable
+        reset_dut();
+        inst_dest = 16'h0001; // r0 (PC)
+        reg_dest_val = 16'h1234;
+        reg_dest_wr = 0;
+        reg_pc_call = 0;
+        inst_bw = 0;
+        @(negedge mclk);
+        check_pc_sw(16'h1234, 0, "no_write_enable");
+
+        $display("PASS: [REQ_PC_SWITCH]");
+        begin __req_done = 1'b1; wait (!__req_done); end
+    end
+
+endmodule
+
+// ===== Combined Top-Level Runner =====
+module omsp_register_file_combined_tb;
+    tb_REQ_STATUS_OUTPUTS u_REQ_STATUS_OUTPUTS();
+    tb_REQ_PC_SWITCH u_REQ_PC_SWITCH();
+
+    initial begin
+        wait (u_REQ_STATUS_OUTPUTS.__req_done && u_REQ_PC_SWITCH.__req_done);
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+endmodule

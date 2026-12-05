@@ -1,0 +1,94 @@
+=== E2 PER-REQ FIXME30 STARTED 2026-12-04T16:39:06Z ===
+[e2_per_req_fixme30_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e2_per_req_fixme30_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e2_per_req_fixme30_deepseek] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e2_per_req_fixme30_deepseek] running crc_7 (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e2_per_req_fixme30_deepseek] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e2_per_req_fixme30_deepseek] running alu_adder (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=95%, turns=3
+[e2_per_req_fixme30_deepseek] running fifo4 (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e2_per_req_fixme30_deepseek] running ziptimer (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e2_per_req_fixme30_deepseek] running a25_wishbone_buf (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=100%, req_cov=100%, func_cov=96%, turns=3
+[e2_per_req_fixme30_deepseek] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=50%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e2_per_req_fixme30_deepseek] running rtcdate (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+[API] Repeated length truncation on [REQ_DAY_VALIDATION]; retrying once with conciseness constraint.
+[WARN] Requirement [REQ_DAY_VALIDATION] still truncated after conciseness retry; marking attempt failed.
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e2_per_req_fixme30_deepseek] running idex_stage (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=0%, code_cov=100%, req_cov=71%, func_cov=56%, turns=3
+[e2_per_req_fixme30_deepseek] running p16c5x_alu (seed=0)...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 868, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 861, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 779, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 316, in _run_design_per_requirement_files
+    new_code, new_calls, new_hist = _call_repair(
+                                    ^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 163, in _call_repair
+    rc_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 258, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: error
+=== E2 PER-REQ FIXME30 FINISHED (rc=1) 2026-12-04T17:33:03Z ===
+=== E3 PER-REQ FIXME30 STARTED 2026-12-04T17:33:03Z ===
+[e3_per_req_fixme30_deepseek] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_per_req_fixme30_deepseek] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_per_req_fixme30_deepseek] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_per_req_fixme30_deepseek] running crc_7 (seed=0)...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 868, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 861, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 779, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 246, in _run_design_per_requirement_files
+    call_rec = _call_per_req_with_truncation_guard(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 118, in _call_per_req_with_truncation_guard
+    return _call_with_truncation_retry(llm_fn, model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 258, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: error
+=== E3 PER-REQ FIXME30 FINISHED (rc=1) 2026-12-04T17:36:13Z ===
