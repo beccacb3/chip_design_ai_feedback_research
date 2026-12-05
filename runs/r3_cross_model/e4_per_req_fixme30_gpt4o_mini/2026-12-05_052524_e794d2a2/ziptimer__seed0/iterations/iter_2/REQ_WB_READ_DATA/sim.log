@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_READ_DATA.sv:129: FAIL: [REQ_WB_READ_DATA] Expected timer value 7, got 6
+       Time: 160000 Scope: tb_REQ_WB_READ_DATA.read_nonzero_timer

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:232: FAIL: [REQ_ALU_EXECUTION] Expected result 3, got 0
+       Time: 30000 Scope: tb_REQ_ALU_EXECUTION.check_result

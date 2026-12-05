@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/alu_select__seed0/final/testbench.sv:103: FAIL: [REQ_OPERAND_SELECTS] mismatch in=00001000 out=10001000
+       Time: 55000 Scope: alu_select_combined_tb.u_REQ_OPERAND_SELECTS.apply
+

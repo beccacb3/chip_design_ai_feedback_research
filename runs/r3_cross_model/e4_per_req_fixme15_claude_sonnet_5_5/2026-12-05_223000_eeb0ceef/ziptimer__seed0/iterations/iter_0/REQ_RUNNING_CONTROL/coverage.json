@@ -1,0 +1,137 @@
+{
+  "available": true,
+  "total_points": 20,
+  "covered_points": 15,
+  "coverage_score": 0.75,
+  "uncovered_lines": [
+    "ziptimer.v:39: r_reload_value <= i_wb_data[(VW-1):0];",
+    "ziptimer.v:40: assign\treload_value = r_reload_value;",
+    "ziptimer.v:43: assign\treload_value = 0;",
+    "ziptimer.v:53: r_value <= reload_value;",
+    "ziptimer.v:61: o_int <= 1'b0;"
+  ],
+  "per_requirement_group": {
+    "REQ_WB_WRITE_DETECTION": {
+      "rtl_lines": [
+        16
+      ],
+      "covered_lines": [
+        16
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RUNNING_CONTROL": {
+      "rtl_lines": [
+        22,
+        24,
+        26
+      ],
+      "covered_lines": [
+        22,
+        24,
+        26
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_AUTO_RELOAD_CONFIG": {
+      "rtl_lines": [
+        35,
+        36,
+        39,
+        40,
+        42,
+        43
+      ],
+      "covered_lines": [
+        35,
+        36,
+        42
+      ],
+      "uncovered_lines": [
+        39,
+        40,
+        43
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_TIMER_VALUE_LOAD": {
+      "rtl_lines": [
+        49
+      ],
+      "covered_lines": [
+        49
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_TIMER_COUNTDOWN": {
+      "rtl_lines": [
+        51
+      ],
+      "covered_lines": [
+        51
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_TIMER_RELOAD": {
+      "rtl_lines": [
+        53
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        53
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_INTERRUPT_GENERATION": {
+      "rtl_lines": [
+        57,
+        59,
+        61
+      ],
+      "covered_lines": [
+        57,
+        59
+      ],
+      "uncovered_lines": [
+        61
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_WB_ACKNOWLEDGE": {
+      "rtl_lines": [
+        64
+      ],
+      "covered_lines": [
+        64
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WB_STALL": {
+      "rtl_lines": [
+        65
+      ],
+      "covered_lines": [
+        65
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WB_READ_DATA": {
+      "rtl_lines": [
+        68,
+        70
+      ],
+      "covered_lines": [
+        68,
+        70
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

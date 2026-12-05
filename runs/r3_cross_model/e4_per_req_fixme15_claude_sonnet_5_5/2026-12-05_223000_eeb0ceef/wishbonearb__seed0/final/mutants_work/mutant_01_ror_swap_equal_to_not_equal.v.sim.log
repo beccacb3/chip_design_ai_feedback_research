@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/wishbonearb__seed0/final/testbench.sv:24: FAIL: [REQ_RESET] grants not deasserted in reset, req=000
+       Time: 20000 Scope: wishbonearb_combined_tb.u_REQ_RESET.chk_reset
+

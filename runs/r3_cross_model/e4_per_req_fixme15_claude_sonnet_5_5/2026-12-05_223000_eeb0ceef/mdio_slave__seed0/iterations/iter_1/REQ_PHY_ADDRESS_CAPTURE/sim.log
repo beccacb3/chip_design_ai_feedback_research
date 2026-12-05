@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_PHY_ADDRESS_CAPTURE.sv:78: FAIL: [REQ_PHY_ADDRESS_CAPTURE] write match pa=0 no reg_write
+       Time: 12800000 Scope: tb_REQ_PHY_ADDRESS_CAPTURE.run

@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:168: FAIL: [REQ_DEST_REGISTER_WRITE] reg_src r1 got fffe exp b4d2
+       Time: 62000 Scope: omsp_register_file_combined_tb.u_REQ_DEST_REGISTER_WRITE.check_reg
+

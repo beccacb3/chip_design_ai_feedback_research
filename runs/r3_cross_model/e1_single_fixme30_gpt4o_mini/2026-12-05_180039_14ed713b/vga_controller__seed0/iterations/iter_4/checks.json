@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/testbench.sv:80: warning: task definition for \"check_initial_conditions\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/testbench.sv:87: warning: task definition for \"test_vga_signals\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/testbench.sv:141: warning: task definition for \"check_final_conditions\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/testbench.sv:82: FAIL: Initial outputs are not zero after reset.\n       Time: 220000 Scope: tb_vga_controller.check_initial_conditions",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/iterations/iter_4/testbench.sv:82: FAIL: Initial outputs are not zero after reset.\n       Time: 220000 Scope: tb_vga_controller.check_initial_conditions",
+      "stderr": ""
+    }
+  }
+]

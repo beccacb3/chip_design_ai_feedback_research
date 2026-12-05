@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:100: FAIL: [REQ_PREDICTOR_UPDATE] Unexpected output sample for input: 0010, expected: 8000, got: 0005
+       Time: 100000 Scope: tb_REQ_PREDICTOR_UPDATE.test_predictor_update

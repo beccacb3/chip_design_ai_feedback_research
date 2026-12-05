@@ -1,0 +1,753 @@
+{
+  "design": "fpu_sub",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 1,
+  "mutation_score": 0.3333,
+  "code_coverage_score": 0.9833,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 1.0,
+  "golden_tb_functional_coverage": 0.9074,
+  "missed_scenarios_vs_golden": [],
+  "extra_scenarios_over_golden": [
+    "REQ_NORMALIZATION_SHIFT_DETECTION:diff_shift_2",
+    "REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_less",
+    "REQ_SIGN_DETERMINATION:a_greater_than_b_negative_opa",
+    "REQ_SIGN_DETERMINATION:a_less_than_b_subtraction",
+    "REQ_SIGN_DETERMINATION:b_selected_negative_sign_bit"
+  ],
+  "turns": 3,
+  "num_llm_calls": 46,
+  "total_tokens": 429331,
+  "total_cost_usd": 1.63227,
+  "llm_wall_time_s": 626.7847,
+  "sim_wall_time_s": 2.1644,
+  "killed_list": [
+    "mutant_01_icr_invert_signal_condition.v"
+  ],
+  "survived_list": [
+    "mutant_02_crr_corrupt_reset_zero_to_one.v",
+    "mutant_03_crr_corrupt_reset_zero_to_one.v"
+  ],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": false,
+      "summary": "Killed 1/3 mutants (33%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 1,
+        "mutants_survived": 2,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 0.3333,
+        "killed_list": [
+          "mutant_01_icr_invert_signal_condition.v"
+        ],
+        "survived_list": [
+          "mutant_02_crr_corrupt_reset_zero_to_one.v",
+          "mutant_03_crr_corrupt_reset_zero_to_one.v"
+        ],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": false,
+      "summary": "RTL code coverage: 118/120 (98%, target 100%).\n  - [REQ_RESET] code coverage: 30/30 (100%)\n  - [REQ_OPERAND_DECOMPOSITION] code coverage: 4/4 (100%)\n  - [REQ_OPERAND_COMPARISON] code coverage: 4/4 (100%)\n  - [REQ_SIGN_DETERMINATION] code coverage: 1/1 (100%)\n  - [REQ_OPERAND_SELECTION] code coverage: 4/4 (100%)\n  - [REQ_DENORMAL_DETECTION] code coverage: 4/4 (100%)\n  - [REQ_EXPONENT_ALIGNMENT] code coverage: 1/1 (100%)\n  - [REQ_MANTISSA_ALIGNMENT] code coverage: 7/7 (100%)\n  - [REQ_SUBTRACTION] code coverage: 1/1 (100%)\n  - [REQ_NORMALIZATION_SHIFT_DETECTION] code coverage: 54/56 (96%) -- uncovered RTL lines: [168, 169]\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] code coverage: 5/5 (100%)\n  - [REQ_FINAL_RESULT_COMPOSITION] code coverage: 3/3 (100%)\nUncovered RTL statements:\n  - fpu_sub.v:168: 55'b000000000000000000000000000000000000000000000000000001?: diff_shift <=  53;\n  - fpu_sub.v:169: 55'b0000000000000000000000000000000000000000000000000000001: diff_shift <=  54;",
+      "details": {
+        "available": true,
+        "total_points": 120,
+        "covered_points": 118,
+        "coverage_score": 0.9833,
+        "uncovered_lines": [
+          "fpu_sub.v:168: 55'b000000000000000000000000000000000000000000000000000001?: diff_shift <=  53;",
+          "fpu_sub.v:169: 55'b0000000000000000000000000000000000000000000000000000001: diff_shift <=  54;"
+        ],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "rtl_lines": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78
+            ],
+            "covered_lines": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OPERAND_DECOMPOSITION": {
+            "rtl_lines": [
+              81,
+              82,
+              83,
+              84
+            ],
+            "covered_lines": [
+              81,
+              82,
+              83,
+              84
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OPERAND_COMPARISON": {
+            "rtl_lines": [
+              85,
+              86,
+              87,
+              88
+            ],
+            "covered_lines": [
+              85,
+              86,
+              87,
+              88
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_SIGN_DETERMINATION": {
+            "rtl_lines": [
+              89
+            ],
+            "covered_lines": [
+              89
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OPERAND_SELECTION": {
+            "rtl_lines": [
+              90,
+              91,
+              92,
+              93
+            ],
+            "covered_lines": [
+              90,
+              91,
+              92,
+              93
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_DENORMAL_DETECTION": {
+            "rtl_lines": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "covered_lines": [
+              94,
+              95,
+              96,
+              97
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_EXPONENT_ALIGNMENT": {
+            "rtl_lines": [
+              98
+            ],
+            "covered_lines": [
+              98
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_MANTISSA_ALIGNMENT": {
+            "rtl_lines": [
+              34,
+              35,
+              36,
+              99,
+              100,
+              101,
+              102
+            ],
+            "covered_lines": [
+              34,
+              35,
+              36,
+              99,
+              100,
+              101,
+              102
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_SUBTRACTION": {
+            "rtl_lines": [
+              104
+            ],
+            "covered_lines": [
+              104
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_NORMALIZATION_SHIFT_DETECTION": {
+            "rtl_lines": [
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              168,
+              169,
+              170
+            ],
+            "covered_lines": [
+              115,
+              116,
+              117,
+              118,
+              119,
+              120,
+              121,
+              122,
+              123,
+              124,
+              125,
+              126,
+              127,
+              128,
+              129,
+              130,
+              131,
+              132,
+              133,
+              134,
+              135,
+              136,
+              137,
+              138,
+              139,
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              146,
+              147,
+              148,
+              149,
+              150,
+              151,
+              152,
+              153,
+              154,
+              155,
+              156,
+              157,
+              158,
+              159,
+              160,
+              161,
+              162,
+              163,
+              164,
+              165,
+              166,
+              167,
+              170
+            ],
+            "uncovered_lines": [
+              168,
+              169
+            ],
+            "coverage_score": 0.9643
+          },
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+            "rtl_lines": [
+              103,
+              105,
+              106,
+              107,
+              108
+            ],
+            "covered_lines": [
+              103,
+              105,
+              106,
+              107,
+              108
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_FINAL_RESULT_COMPOSITION": {
+            "rtl_lines": [
+              44,
+              109,
+              110
+            ],
+            "covered_lines": [
+              44,
+              109,
+              110
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 12/12 (exercised: 12/12, 100%).\n  - [REQ_RESET] (When the reset signal is asserted, all internal registers and output registers\nof the fpu_sub module are cleared to zero, initializing the module to a known\nstate. This includes operand decomposition registers, comparison flags,\nalignment registers, subtraction registers, normalization shift registers,\nand final output registers.\n): PASS\n  - [REQ_OPERAND_DECOMPOSITION] (When the enable signal is asserted and reset is not asserted, the module\ndecomposes the 64-bit input operands opa and opb into their sign, exponent,\nand mantissa fields. The exponent fields (bits 62:52) are stored in\nexponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored\nin mantissa_a and mantissa_b.\n): PASS\n  - [REQ_OPERAND_COMPARISON] (When enabled, the module compares the exponents and mantissas of the two\noperands to determine their relative magnitudes. It sets flags indicating\nwhether exponent_a is greater than exponent_b, whether they are equal,\nwhether mantissa_a is greater than or equal to mantissa_b, and finally\nwhether operand a is greater than or equal to operand b considering both\nexponent and mantissa.\n): PASS\n  - [REQ_SIGN_DETERMINATION] (When enabled, the module determines the sign of the subtraction result.\nIf operand a is greater than or equal to operand b, the sign is taken\ndirectly from the sign bit of opa. Otherwise, the sign is computed as the\nXOR of the inverted sign bit of opb and the condition that fpu_op equals\n3'b000, which represents the subtraction operation.\n): PASS\n  - [REQ_OPERAND_SELECTION] (When enabled, the module selects the smaller and larger operands based on\nthe comparison result. The exponent and mantissa of the smaller operand\nare stored in exponent_small and mantissa_small, while those of the larger\noperand are stored in exponent_large and mantissa_large. This selection\nensures that the subtraction is always performed as larger minus smaller.\n): PASS\n  - [REQ_DENORMAL_DETECTION] (When enabled, the module detects whether the operands with smaller and\nlarger exponents are denormalized (i.e., have a zero exponent field).\nIt also sets a flag indicating the specific case where the larger exponent\noperand is normalized and the smaller exponent operand is denormalized.\nAdditionally, it determines whether the smaller operand is nonzero by\nchecking if its exponent is greater than zero or its mantissa is nonzero.\n): PASS\n  - [REQ_EXPONENT_ALIGNMENT] (When enabled, the module computes the exponent difference between the\nlarger and smaller operands, adjusting for the case where the larger\noperand is normalized and the smaller is denormalized. This difference\ndetermines the amount by which the smaller operand's mantissa must be\nshifted right to align it with the larger operand's mantissa.\n): PASS\n  - [REQ_MANTISSA_ALIGNMENT] (When enabled, the module constructs the minuend and subtrahend by\nprepending an implicit leading bit (1 for normalized, 0 for denormalized)\nto the mantissas and appending two zero bits. The subtrahend is then\nshifted right by the exponent difference to align it with the minuend.\nIf the shifted subtrahend becomes zero and the smaller operand is nonzero,\na special fraction enable condition substitutes a value of 1 to preserve\nthe fractional part.\n): PASS\n  - [REQ_SUBTRACTION] (When enabled, the module performs the core subtraction operation by\nsubtracting the aligned subtrahend from the minuend. The result is stored\nin the diff register. This subtraction is the fundamental arithmetic\noperation of the floating-point subtraction module.\n): PASS\n  - [REQ_NORMALIZATION_SHIFT_DETECTION] (The module uses a combinational casex block to determine the number of\nleading zeros in the subtraction result diff, which indicates the amount\nby which the result must be shifted left for normalization. The shift\namount is stored in diff_shift. This detection is performed continuously\nwhenever diff changes.\n): PASS\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] (When enabled, the module normalizes the subtraction result by shifting it\nleft by the detected shift amount. The exponent is adjusted by subtracting\nthe shift amount from the larger exponent. If the shift amount exceeds the\nlarger exponent, the result is shifted by the exponent amount and the\nexponent is set to zero. The diff_shift_2 register holds the shift amount\nfrom the previous cycle for this computation.\n): PASS\n  - [REQ_FINAL_RESULT_COMPOSITION] (When enabled, the module produces the final normalized outputs. The\nexponent_2 output is set to zero if the shift amount equals 55, otherwise\nit takes the adjusted exponent value. The diff_2 output is the normalized\nmantissa with a leading zero bit prepended. If the input was normalized\nbut the output exponent is zero, the result is shifted right by one to\nproduce a denormalized output.\n): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 12,
+        "exercised_groups": 12,
+        "passing_groups": 12,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_RESET": {
+            "description": "When the reset signal is asserted, all internal registers and output registers\nof the fpu_sub module are cleared to zero, initializing the module to a known\nstate. This includes operand decomposition registers, comparison flags,\nalignment registers, subtraction registers, normalization shift registers,\nand final output registers.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OPERAND_DECOMPOSITION": {
+            "description": "When the enable signal is asserted and reset is not asserted, the module\ndecomposes the 64-bit input operands opa and opb into their sign, exponent,\nand mantissa fields. The exponent fields (bits 62:52) are stored in\nexponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored\nin mantissa_a and mantissa_b.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OPERAND_COMPARISON": {
+            "description": "When enabled, the module compares the exponents and mantissas of the two\noperands to determine their relative magnitudes. It sets flags indicating\nwhether exponent_a is greater than exponent_b, whether they are equal,\nwhether mantissa_a is greater than or equal to mantissa_b, and finally\nwhether operand a is greater than or equal to operand b considering both\nexponent and mantissa.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_SIGN_DETERMINATION": {
+            "description": "When enabled, the module determines the sign of the subtraction result.\nIf operand a is greater than or equal to operand b, the sign is taken\ndirectly from the sign bit of opa. Otherwise, the sign is computed as the\nXOR of the inverted sign bit of opb and the condition that fpu_op equals\n3'b000, which represents the subtraction operation.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OPERAND_SELECTION": {
+            "description": "When enabled, the module selects the smaller and larger operands based on\nthe comparison result. The exponent and mantissa of the smaller operand\nare stored in exponent_small and mantissa_small, while those of the larger\noperand are stored in exponent_large and mantissa_large. This selection\nensures that the subtraction is always performed as larger minus smaller.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_DENORMAL_DETECTION": {
+            "description": "When enabled, the module detects whether the operands with smaller and\nlarger exponents are denormalized (i.e., have a zero exponent field).\nIt also sets a flag indicating the specific case where the larger exponent\noperand is normalized and the smaller exponent operand is denormalized.\nAdditionally, it determines whether the smaller operand is nonzero by\nchecking if its exponent is greater than zero or its mantissa is nonzero.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_EXPONENT_ALIGNMENT": {
+            "description": "When enabled, the module computes the exponent difference between the\nlarger and smaller operands, adjusting for the case where the larger\noperand is normalized and the smaller is denormalized. This difference\ndetermines the amount by which the smaller operand's mantissa must be\nshifted right to align it with the larger operand's mantissa.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_MANTISSA_ALIGNMENT": {
+            "description": "When enabled, the module constructs the minuend and subtrahend by\nprepending an implicit leading bit (1 for normalized, 0 for denormalized)\nto the mantissas and appending two zero bits. The subtrahend is then\nshifted right by the exponent difference to align it with the minuend.\nIf the shifted subtrahend becomes zero and the smaller operand is nonzero,\na special fraction enable condition substitutes a value of 1 to preserve\nthe fractional part.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_SUBTRACTION": {
+            "description": "When enabled, the module performs the core subtraction operation by\nsubtracting the aligned subtrahend from the minuend. The result is stored\nin the diff register. This subtraction is the fundamental arithmetic\noperation of the floating-point subtraction module.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_NORMALIZATION_SHIFT_DETECTION": {
+            "description": "The module uses a combinational casex block to determine the number of\nleading zeros in the subtraction result diff, which indicates the amount\nby which the result must be shifted left for normalization. The shift\namount is stored in diff_shift. This detection is performed continuously\nwhenever diff changes.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+            "description": "When enabled, the module normalizes the subtraction result by shifting it\nleft by the detected shift amount. The exponent is adjusted by subtracting\nthe shift amount from the larger exponent. If the shift amount exceeds the\nlarger exponent, the result is shifted by the exponent amount and the\nexponent is set to zero. The diff_shift_2 register holds the shift amount\nfrom the previous cycle for this computation.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_FINAL_RESULT_COMPOSITION": {
+            "description": "When enabled, the module produces the final normalized outputs. The\nexponent_2 output is set to zero if the shift amount equals 55, otherwise\nit takes the adjusted exponent value. The diff_2 output is the normalized\nmantissa with a leading zero bit prepended. If the input was normalized\nbut the output exponent is zero, the result is shifted right by one to\nproduce a denormalized output.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": true,
+      "summary": "Specification functional coverage: 54/54 (100%, target 100%).\n  - [REQ_RESET] functional coverage: 2/2 (100%)\n  - [REQ_OPERAND_DECOMPOSITION] functional coverage: 5/5 (100%)\n  - [REQ_OPERAND_COMPARISON] functional coverage: 6/6 (100%)\n  - [REQ_SIGN_DETERMINATION] functional coverage: 7/7 (100%)\n  - [REQ_OPERAND_SELECTION] functional coverage: 3/3 (100%)\n  - [REQ_DENORMAL_DETECTION] functional coverage: 6/6 (100%)\n  - [REQ_EXPONENT_ALIGNMENT] functional coverage: 3/3 (100%)\n  - [REQ_MANTISSA_ALIGNMENT] functional coverage: 5/5 (100%)\n  - [REQ_SUBTRACTION] functional coverage: 3/3 (100%)\n  - [REQ_NORMALIZATION_SHIFT_DETECTION] functional coverage: 5/5 (100%)\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] functional coverage: 5/5 (100%)\n  - [REQ_FINAL_RESULT_COMPOSITION] functional coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 54,
+        "hit_coverpoints_count": 54,
+        "functional_coverage_score": 1.0,
+        "hit_coverpoints": [
+          "REQ_RESET:reset_asserted",
+          "REQ_RESET:reset_asserted_with_enable",
+          "REQ_OPERAND_DECOMPOSITION:enabled_operation",
+          "REQ_OPERAND_DECOMPOSITION:enabled_with_nonzero_operands",
+          "REQ_OPERAND_DECOMPOSITION:enabled_with_denormal_operand",
+          "REQ_OPERAND_DECOMPOSITION:enabled_with_zero_operand",
+          "REQ_OPERAND_DECOMPOSITION:pipeline_disabled",
+          "REQ_OPERAND_COMPARISON:exponent_a_greater",
+          "REQ_OPERAND_COMPARISON:exponent_a_equal",
+          "REQ_OPERAND_COMPARISON:exponent_a_less",
+          "REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_greater",
+          "REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_equal",
+          "REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_less",
+          "REQ_SIGN_DETERMINATION:a_greater_than_b",
+          "REQ_SIGN_DETERMINATION:a_less_than_b_subtraction",
+          "REQ_SIGN_DETERMINATION:a_less_than_b_other_op",
+          "REQ_SIGN_DETERMINATION:a_greater_than_b_positive_opa",
+          "REQ_SIGN_DETERMINATION:a_greater_than_b_negative_opa",
+          "REQ_SIGN_DETERMINATION:b_selected_positive_sign_bit",
+          "REQ_SIGN_DETERMINATION:b_selected_negative_sign_bit",
+          "REQ_OPERAND_SELECTION:a_greater_than_b_selection",
+          "REQ_OPERAND_SELECTION:a_less_than_b_selection",
+          "REQ_OPERAND_SELECTION:a_equal_b_selection",
+          "REQ_DENORMAL_DETECTION:small_operand_denormal",
+          "REQ_DENORMAL_DETECTION:large_operand_denormal",
+          "REQ_DENORMAL_DETECTION:large_norm_small_denorm_case",
+          "REQ_DENORMAL_DETECTION:small_operand_nonzero_by_exponent",
+          "REQ_DENORMAL_DETECTION:small_operand_nonzero_by_mantissa",
+          "REQ_DENORMAL_DETECTION:small_operand_zero",
+          "REQ_EXPONENT_ALIGNMENT:normal_exponent_difference",
+          "REQ_EXPONENT_ALIGNMENT:large_norm_small_denorm_difference",
+          "REQ_EXPONENT_ALIGNMENT:equal_exponents",
+          "REQ_MANTISSA_ALIGNMENT:both_normalized",
+          "REQ_MANTISSA_ALIGNMENT:large_denormal",
+          "REQ_MANTISSA_ALIGNMENT:small_denormal",
+          "REQ_MANTISSA_ALIGNMENT:shift_makes_subtrahend_zero",
+          "REQ_MANTISSA_ALIGNMENT:shift_does_not_zero_subtrahend",
+          "REQ_SUBTRACTION:subtraction_performed",
+          "REQ_SUBTRACTION:subtraction_with_equal_operands",
+          "REQ_SUBTRACTION:subtraction_with_positive_result",
+          "REQ_NORMALIZATION_SHIFT_DETECTION:diff_msb_set",
+          "REQ_NORMALIZATION_SHIFT_DETECTION:diff_second_bit_set",
+          "REQ_NORMALIZATION_SHIFT_DETECTION:diff_zero",
+          "REQ_NORMALIZATION_SHIFT_DETECTION:diff_shift_2",
+          "REQ_NORMALIZATION_SHIFT_DETECTION:large_normalization_shift",
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:normal_shift",
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:shift_exceeds_exponent",
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:shift_equals_55",
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:shift_less_than_55",
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:shift_equals_exponent",
+          "REQ_FINAL_RESULT_COMPOSITION:normal_output",
+          "REQ_FINAL_RESULT_COMPOSITION:normalized_input_denormal_output",
+          "REQ_FINAL_RESULT_COMPOSITION:shift_equals_55_output",
+          "REQ_FINAL_RESULT_COMPOSITION:shift_not_55_output"
+        ],
+        "missed_coverpoints": [],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "description": "When the reset signal is asserted, all internal registers and output registers\nof the fpu_sub module are cleared to zero, initializing the module to a known\nstate. This includes operand decomposition registers, comparison flags,\nalignment registers, subtraction registers, normalization shift registers,\nand final output registers.\n",
+            "hit_coverpoints": [
+              "reset_asserted",
+              "reset_asserted_with_enable"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OPERAND_DECOMPOSITION": {
+            "description": "When the enable signal is asserted and reset is not asserted, the module\ndecomposes the 64-bit input operands opa and opb into their sign, exponent,\nand mantissa fields. The exponent fields (bits 62:52) are stored in\nexponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored\nin mantissa_a and mantissa_b.\n",
+            "hit_coverpoints": [
+              "enabled_operation",
+              "enabled_with_nonzero_operands",
+              "enabled_with_denormal_operand",
+              "enabled_with_zero_operand",
+              "pipeline_disabled"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OPERAND_COMPARISON": {
+            "description": "When enabled, the module compares the exponents and mantissas of the two\noperands to determine their relative magnitudes. It sets flags indicating\nwhether exponent_a is greater than exponent_b, whether they are equal,\nwhether mantissa_a is greater than or equal to mantissa_b, and finally\nwhether operand a is greater than or equal to operand b considering both\nexponent and mantissa.\n",
+            "hit_coverpoints": [
+              "exponent_a_greater",
+              "exponent_a_equal",
+              "exponent_a_less",
+              "equal_exponent_mantissa_a_greater",
+              "equal_exponent_mantissa_a_equal",
+              "equal_exponent_mantissa_a_less"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_SIGN_DETERMINATION": {
+            "description": "When enabled, the module determines the sign of the subtraction result.\nIf operand a is greater than or equal to operand b, the sign is taken\ndirectly from the sign bit of opa. Otherwise, the sign is computed as the\nXOR of the inverted sign bit of opb and the condition that fpu_op equals\n3'b000, which represents the subtraction operation.\n",
+            "hit_coverpoints": [
+              "a_greater_than_b",
+              "a_less_than_b_subtraction",
+              "a_less_than_b_other_op",
+              "a_greater_than_b_positive_opa",
+              "a_greater_than_b_negative_opa",
+              "b_selected_positive_sign_bit",
+              "b_selected_negative_sign_bit"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OPERAND_SELECTION": {
+            "description": "When enabled, the module selects the smaller and larger operands based on\nthe comparison result. The exponent and mantissa of the smaller operand\nare stored in exponent_small and mantissa_small, while those of the larger\noperand are stored in exponent_large and mantissa_large. This selection\nensures that the subtraction is always performed as larger minus smaller.\n",
+            "hit_coverpoints": [
+              "a_greater_than_b_selection",
+              "a_less_than_b_selection",
+              "a_equal_b_selection"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_DENORMAL_DETECTION": {
+            "description": "When enabled, the module detects whether the operands with smaller and\nlarger exponents are denormalized (i.e., have a zero exponent field).\nIt also sets a flag indicating the specific case where the larger exponent\noperand is normalized and the smaller exponent operand is denormalized.\nAdditionally, it determines whether the smaller operand is nonzero by\nchecking if its exponent is greater than zero or its mantissa is nonzero.\n",
+            "hit_coverpoints": [
+              "small_operand_denormal",
+              "large_operand_denormal",
+              "large_norm_small_denorm_case",
+              "small_operand_nonzero_by_exponent",
+              "small_operand_nonzero_by_mantissa",
+              "small_operand_zero"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_EXPONENT_ALIGNMENT": {
+            "description": "When enabled, the module computes the exponent difference between the\nlarger and smaller operands, adjusting for the case where the larger\noperand is normalized and the smaller is denormalized. This difference\ndetermines the amount by which the smaller operand's mantissa must be\nshifted right to align it with the larger operand's mantissa.\n",
+            "hit_coverpoints": [
+              "normal_exponent_difference",
+              "large_norm_small_denorm_difference",
+              "equal_exponents"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_MANTISSA_ALIGNMENT": {
+            "description": "When enabled, the module constructs the minuend and subtrahend by\nprepending an implicit leading bit (1 for normalized, 0 for denormalized)\nto the mantissas and appending two zero bits. The subtrahend is then\nshifted right by the exponent difference to align it with the minuend.\nIf the shifted subtrahend becomes zero and the smaller operand is nonzero,\na special fraction enable condition substitutes a value of 1 to preserve\nthe fractional part.\n",
+            "hit_coverpoints": [
+              "both_normalized",
+              "large_denormal",
+              "small_denormal",
+              "shift_makes_subtrahend_zero",
+              "shift_does_not_zero_subtrahend"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_SUBTRACTION": {
+            "description": "When enabled, the module performs the core subtraction operation by\nsubtracting the aligned subtrahend from the minuend. The result is stored\nin the diff register. This subtraction is the fundamental arithmetic\noperation of the floating-point subtraction module.\n",
+            "hit_coverpoints": [
+              "subtraction_performed",
+              "subtraction_with_equal_operands",
+              "subtraction_with_positive_result"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_NORMALIZATION_SHIFT_DETECTION": {
+            "description": "The module uses a combinational casex block to determine the number of\nleading zeros in the subtraction result diff, which indicates the amount\nby which the result must be shifted left for normalization. The shift\namount is stored in diff_shift. This detection is performed continuously\nwhenever diff changes.\n",
+            "hit_coverpoints": [
+              "diff_msb_set",
+              "diff_second_bit_set",
+              "diff_zero",
+              "diff_shift_2",
+              "large_normalization_shift"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+            "description": "When enabled, the module normalizes the subtraction result by shifting it\nleft by the detected shift amount. The exponent is adjusted by subtracting\nthe shift amount from the larger exponent. If the shift amount exceeds the\nlarger exponent, the result is shifted by the exponent amount and the\nexponent is set to zero. The diff_shift_2 register holds the shift amount\nfrom the previous cycle for this computation.\n",
+            "hit_coverpoints": [
+              "normal_shift",
+              "shift_exceeds_exponent",
+              "shift_equals_55",
+              "shift_less_than_55",
+              "shift_equals_exponent"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_FINAL_RESULT_COMPOSITION": {
+            "description": "When enabled, the module produces the final normalized outputs. The\nexponent_2 output is set to zero if the shift amount equals 55, otherwise\nit takes the adjusted exponent value. The diff_2 output is the normalized\nmantissa with a leading zero bit prepended. If the input was normalized\nbut the output exponent is zero, the result is shifted right by one to\nproduce a denormalized output.\n",
+            "hit_coverpoints": [
+              "normal_output",
+              "normalized_input_denormal_output",
+              "shift_equals_55_output",
+              "shift_not_55_output"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": true,
+      "summary": "Generated code coverage=98%, reference=57%; generated functional coverage=100%, reference=91%; missed scenarios=[]; extra scenarios=['REQ_NORMALIZATION_SHIFT_DETECTION:diff_shift_2', 'REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_less', 'REQ_SIGN_DETERMINATION:a_greater_than_b_negative_opa', 'REQ_SIGN_DETERMINATION:a_less_than_b_subtraction', 'REQ_SIGN_DETERMINATION:b_selected_negative_sign_bit'].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 0.5667,
+        "generated_code_coverage": 0.9833,
+        "golden_functional_coverage": 0.9074,
+        "generated_functional_coverage": 1.0,
+        "missed_scenarios_vs_golden": [],
+        "extra_scenarios_over_golden": [
+          "REQ_NORMALIZATION_SHIFT_DETECTION:diff_shift_2",
+          "REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_less",
+          "REQ_SIGN_DETERMINATION:a_greater_than_b_negative_opa",
+          "REQ_SIGN_DETERMINATION:a_less_than_b_subtraction",
+          "REQ_SIGN_DETERMINATION:b_selected_negative_sign_bit"
+        ]
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=3, LLM calls=46, tokens=429331, cost=$1.632270, llm_time=626.78s, sim_time=2.16s.",
+      "details": {
+        "turns": 3,
+        "num_llm_calls": 46,
+        "total_tokens": 429331,
+        "total_cost_usd": 1.63227,
+        "llm_wall_time_s": 626.7847,
+        "sim_wall_time_s": 2.1644
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

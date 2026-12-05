@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/i2c_slave_model__seed0/final/testbench.sv:57: warning: task definition for "test_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/i2c_slave_model__seed0/final/testbench.sv:85: warning: task definition for "test_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/i2c_slave_model__seed0/final/testbench.sv:114: warning: task definition for "test_address_mismatch" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/i2c_slave_model__seed0/final/testbench.sv:131: warning: task definition for "test_invalid_start_stop" has an empty port declaration list!

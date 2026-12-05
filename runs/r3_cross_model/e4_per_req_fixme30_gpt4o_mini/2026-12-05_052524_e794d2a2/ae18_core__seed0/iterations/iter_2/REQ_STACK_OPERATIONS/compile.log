@@ -1,0 +1,25 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:70: warning: task definition for "run_tests" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:89: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:89: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:82: warning: task definition for "test_stack_push" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:97: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:97: error: malformed statement
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:102: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:102: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:95: warning: task definition for "test_stack_pop" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:115: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:115: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:108: warning: task definition for "test_stack_write_stkptr" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:123: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:123: error: malformed statement
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:128: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:128: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:121: warning: task definition for "test_stack_write_tos" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:143: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:143: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:134: warning: task definition for "test_stack_overflow" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:152: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:152: error: malformed statement
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:158: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:158: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:149: warning: task definition for "test_stack_underflow" has an empty port declaration list!

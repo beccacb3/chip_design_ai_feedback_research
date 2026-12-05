@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/REQ_OUTPUT_MUX_MASTER1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:71: warning: task definition for \"test_mux_selects_master1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:93: warning: task definition for \"test_mux_selects_master1_with_strobe\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:115: warning: task definition for \"test_mux_selects_master1_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:137: warning: task definition for \"test_distinct_master_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 should be granted access\n       Time: 25000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.test_mux_selects_master1",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 should be granted access\n       Time: 25000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.test_mux_selects_master1",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:distinct_master_data\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 should be granted access\n       Time: 25000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.test_mux_selects_master1\n__COV__:wishboneArb.v:85",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:distinct_master_data\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 should be granted access\n       Time: 25000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.test_mux_selects_master1\n__COV__:wishboneArb.v:85",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

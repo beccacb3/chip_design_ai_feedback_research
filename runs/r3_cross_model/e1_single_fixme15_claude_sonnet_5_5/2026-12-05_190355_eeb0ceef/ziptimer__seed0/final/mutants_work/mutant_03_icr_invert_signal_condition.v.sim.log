@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/ziptimer__seed0/final/testbench.sv:86: FAIL: value after 3 ce ticks (got 0000000a exp 00000007)
+       Time: 366000 Scope: tb.chk_rd
+

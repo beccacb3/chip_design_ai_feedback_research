@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_WAIT_RDATA_VALID_STATE.sv:90: FAIL: [REQ_WAIT_RDATA_VALID_STATE] wait_rdata_valid_r should be set after read request accepted.
+       Time: 35000 Scope: tb_REQ_WAIT_RDATA_VALID_STATE

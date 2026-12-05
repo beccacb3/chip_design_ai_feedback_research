@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:25: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] sel=x dout=xxxxxxxx exp=01010101
+       Time: 209000 Scope: tb.apply
+

@@ -1,0 +1,3 @@
+/work/designs/fixme/async_fifo/golden/mutants/mutant_01_ror_swap_equal_to_not_equal.v:125: error: part select rd_ptr[-1:0] is out of order.
+/work/designs/fixme/async_fifo/golden/mutants/mutant_01_ror_swap_equal_to_not_equal.v:74: error: part select wr_ptr[-1:0] is out of order.
+2 error(s) during elaboration.

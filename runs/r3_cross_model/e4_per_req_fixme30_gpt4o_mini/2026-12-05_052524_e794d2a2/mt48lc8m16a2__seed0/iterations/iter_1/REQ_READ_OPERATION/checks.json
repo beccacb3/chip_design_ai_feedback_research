@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/REQ_READ_OPERATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:74: warning: task definition for \"read_command_cas_latency_3\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:82: warning: task definition for \"read_command_cas_latency_2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:90: warning: task definition for \"read_with_auto_precharge\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:98: warning: task definition for \"read_bank0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:106: warning: task definition for \"read_bank1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:114: warning: task definition for \"read_bank2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:122: warning: task definition for \"read_bank3\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:130: warning: task definition for \"read_transfer_bank0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:138: warning: task definition for \"read_transfer_bank1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:146: warning: task definition for \"read_transfer_bank2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:154: warning: task definition for \"read_transfer_bank3\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:162: warning: task definition for \"read_without_auto_precharge\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:198: FAIL: [REQ_READ_OPERATION] Data mismatch at bank 0, col 0. Expected: abcd, Got: zzzz\n       Time: 55000 Scope: tb_REQ_READ_OPERATION.check_data",
+    "details": {
+      "stdout": "at time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:198: FAIL: [REQ_READ_OPERATION] Data mismatch at bank 0, col 0. Expected: abcd, Got: zzzz\n       Time: 55000 Scope: tb_REQ_READ_OPERATION.check_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:nop_command\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:112\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__FCOV__:REQ_CMD_DECODE:read_command\n__FCOV__:REQ_READ_OPERATION:read_without_auto_precharge\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:198: FAIL: [REQ_READ_OPERATION] Data mismatch at bank 0, col 0. Expected: abcd, Got: zzzz\n       Time: 55000 Scope: tb_REQ_READ_OPERATION.check_data",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:nop_command\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:112\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__FCOV__:REQ_CMD_DECODE:read_command\n__FCOV__:REQ_READ_OPERATION:read_without_auto_precharge\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_OPERATION.sv:198: FAIL: [REQ_READ_OPERATION] Data mismatch at bank 0, col 0. Expected: abcd, Got: zzzz\n       Time: 55000 Scope: tb_REQ_READ_OPERATION.check_data",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

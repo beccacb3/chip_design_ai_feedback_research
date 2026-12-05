@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:59: warning: task definition for "start_i2c" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:142: warning: task definition for "check_memory" has an empty port declaration list!

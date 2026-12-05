@@ -1,0 +1,144 @@
+DEBUG i2c_slave; stop condition detected at                    0
+Test 0: [REQ_START_STOP_DETECTION] start_detected
+DEBUG i2c_slave; start condition detected at              3000000
+DEBUG i2c_slave; stop condition detected at             23500000
+Test 1: [REQ_START_STOP_DETECTION] stop_detected
+DEBUG i2c_slave; start condition detected at             25500000
+DEBUG i2c_slave; stop condition detected at             46000000
+DEBUG i2c_slave; start condition detected at             49000000
+DEBUG i2c_slave; stop condition detected at             69500000
+Test 2: [REQ_START_STOP_DETECTION] low_clock_data_zero
+DEBUG i2c_slave; start condition detected at             73500000
+DEBUG i2c_slave; stop condition detected at             94000000
+Test 3: [REQ_START_STOP_DETECTION] low_clock_data_one
+DEBUG i2c_slave; start condition detected at             98500000
+DEBUG i2c_slave; stop condition detected at            119000000
+Test 4: [REQ_RESET_ON_START_STOP] start_reset
+DEBUG i2c_slave; start condition detected at            121000000
+DEBUG i2c_slave; stop condition detected at            158000000
+DEBUG i2c_slave; start condition detected at            159000000
+DEBUG i2c_slave; stop condition detected at            179500000
+Test 5: [REQ_RESET_ON_START_STOP] stop_reset
+DEBUG i2c_slave; start condition detected at            181500000
+DEBUG i2c_slave; stop condition detected at            202000000
+DEBUG i2c_slave; start condition detected at            205000000
+DEBUG i2c_slave; stop condition detected at            225500000
+Test 6: [REQ_ADDRESS_RECOGNITION] address_match_write
+DEBUG i2c_slave; start condition detected at            227500000
+DEBUG i2c_slave; stop condition detected at            248000000
+Test 7: [REQ_ADDRESS_RECOGNITION] address_match_read
+DEBUG i2c_slave; start condition detected at            250000000
+DEBUG i2c_slave; stop condition detected at            270500000
+Test 8: [REQ_ADDRESS_RECOGNITION] address_mismatch
+DEBUG i2c_slave; start condition detected at            272500000
+DEBUG i2c_slave; stop condition detected at            295000000
+DEBUG i2c_slave; start condition detected at            298000000
+DEBUG i2c_slave; stop condition detected at            318500000
+Test 9: [REQ_READ_DATA_PRELOAD] read_preload
+DEBUG i2c_slave; start condition detected at            320500000
+DEBUG i2c_slave; stop condition detected at            377000000
+DEBUG i2c_slave; start condition detected at            380000000
+DEBUG i2c_slave; stop condition detected at            417000000
+DEBUG i2c_slave; start condition detected at            418000000
+DEBUG i2c_slave; stop condition detected at            457000000
+Test 10: [REQ_SLAVE_ACK_STATE] read_after_ack
+DEBUG i2c_slave; start condition detected at            459000000
+DEBUG i2c_slave; stop condition detected at            498000000
+Test 11: [REQ_SLAVE_ACK_STATE] write_after_ack
+DEBUG i2c_slave; start condition detected at            500000000
+DEBUG i2c_slave; stop condition detected at            538500000
+Test 12: [REQ_MEMORY_ADDRESS_RECEPTION] implemented_memory_address
+DEBUG i2c_slave; start condition detected at            540500000
+DEBUG i2c_slave; stop condition detected at            579000000
+DEBUG i2c_slave; start condition detected at            582000000
+DEBUG i2c_slave; stop condition detected at            620500000
+Test 13: [REQ_MEMORY_ADDRESS_RECEPTION] acknowledged_out_of_range_address
+DEBUG i2c_slave; start condition detected at            622500000
+DEBUG i2c_slave; stop condition detected at            663000000
+Test 14: [REQ_MEMORY_ADDRESS_RECEPTION] rejected_address
+DEBUG i2c_slave; start condition detected at            665000000
+DEBUG i2c_slave; stop condition detected at            705500000
+Test 15: [REQ_GMA_ACK_STATE] gma_ack_active
+DEBUG i2c_slave; start condition detected at            707500000
+DEBUG i2c_slave; stop condition detected at            764000000
+Test 16: [REQ_WRITE_DATA_STORAGE] write_data_complete
+DEBUG i2c_slave; start condition detected at            766000000
+DEBUG i2c_slave; stop condition detected at            822500000
+DEBUG i2c_slave; start condition detected at            825500000
+DEBUG i2c_slave; stop condition detected at            862500000
+DEBUG i2c_slave; start condition detected at            863500000
+DEBUG i2c_slave; stop condition detected at            902500000
+Test 17: [REQ_WRITE_DATA_STORAGE] write_data_in_progress
+DEBUG i2c_slave; start condition detected at            904500000
+DEBUG i2c_slave; stop condition detected at            997000000
+DEBUG i2c_slave; start condition detected at           1000000000
+DEBUG i2c_slave; stop condition detected at           1037000000
+DEBUG i2c_slave; start condition detected at           1038000000
+DEBUG i2c_slave; stop condition detected at           1114000000
+Test 18: [REQ_READ_DATA_SHIFT_OUT] read_data_shift
+DEBUG i2c_slave; start condition detected at           1116000000
+DEBUG i2c_slave; stop condition detected at           1172500000
+DEBUG i2c_slave; start condition detected at           1175500000
+DEBUG i2c_slave; stop condition detected at           1212500000
+DEBUG i2c_slave; start condition detected at           1213500000
+DEBUG i2c_slave; stop condition detected at           1252500000
+Test 19: [REQ_READ_DATA_SHIFT_OUT] read_data_complete_valid
+DEBUG i2c_slave; start condition detected at           1254500000
+DEBUG i2c_slave; stop condition detected at           1311000000
+DEBUG i2c_slave; start condition detected at           1314000000
+DEBUG i2c_slave; stop condition detected at           1351000000
+DEBUG i2c_slave; start condition detected at           1352000000
+DEBUG i2c_slave; stop condition detected at           1409500000
+Test 20: [REQ_READ_DATA_SHIFT_OUT] read_data_complete_invalid
+DEBUG i2c_slave; start condition detected at           1411500000
+DEBUG i2c_slave; stop condition detected at           1468000000
+DEBUG i2c_slave; start condition detected at           1471000000
+DEBUG i2c_slave; stop condition detected at           1508000000
+DEBUG i2c_slave; start condition detected at           1509000000
+DEBUG i2c_slave; stop condition detected at           1566500000
+Test 21: [REQ_DATA_ACK_STATE] read_continue
+DEBUG i2c_slave; start condition detected at           1568500000
+DEBUG i2c_slave; stop condition detected at           1605500000
+DEBUG i2c_slave; start condition detected at           1606500000
+DEBUG i2c_slave; stop condition detected at           1664000000
+Test 22: [REQ_DATA_ACK_STATE] read_stop
+DEBUG i2c_slave; start condition detected at           1666000000
+DEBUG i2c_slave; stop condition detected at           1703000000
+DEBUG i2c_slave; start condition detected at           1704000000
+DEBUG i2c_slave; stop condition detected at           1743000000
+DEBUG i2c_slave; start condition detected at           1746000000
+DEBUG i2c_slave; stop condition detected at           1766500000
+Test 23: [REQ_DATA_ACK_STATE] write_continue
+DEBUG i2c_slave; start condition detected at           1768500000
+DEBUG i2c_slave; stop condition detected at           1843000000
+DEBUG i2c_slave; start condition detected at           1846000000
+DEBUG i2c_slave; stop condition detected at           1883000000
+DEBUG i2c_slave; start condition detected at           1884000000
+DEBUG i2c_slave; stop condition detected at           1941500000
+Test 24: [REQ_SDA_OUTPUT_CONTROL] sda_driven_low
+DEBUG i2c_slave; start condition detected at           1943500000
+DEBUG i2c_slave; stop condition detected at           1964000000
+Test 25: [REQ_SDA_OUTPUT_CONTROL] sda_released
+DEBUG i2c_slave; start condition detected at           1966000000
+DEBUG i2c_slave; stop condition detected at           1988500000
+Test 26: Write/Read address 0 boundary
+DEBUG i2c_slave; start condition detected at           1990500000
+DEBUG i2c_slave; stop condition detected at           2047000000
+DEBUG i2c_slave; start condition detected at           2050000000
+DEBUG i2c_slave; stop condition detected at           2087000000
+DEBUG i2c_slave; start condition detected at           2088000000
+DEBUG i2c_slave; stop condition detected at           2127000000
+Test 27: Write/Read address 15 boundary
+DEBUG i2c_slave; start condition detected at           2129000000
+DEBUG i2c_slave; stop condition detected at           2185500000
+DEBUG i2c_slave; start condition detected at           2188500000
+DEBUG i2c_slave; stop condition detected at           2225500000
+DEBUG i2c_slave; start condition detected at           2226500000
+DEBUG i2c_slave; stop condition detected at           2265500000
+Test 28: Repeated start during write
+DEBUG i2c_slave; start condition detected at           2267500000
+DEBUG i2c_slave; stop condition detected at           2322500000
+DEBUG i2c_slave; start condition detected at           2323500000
+DEBUG i2c_slave; stop condition detected at           2344000000
+ALL TESTS PASSED
+

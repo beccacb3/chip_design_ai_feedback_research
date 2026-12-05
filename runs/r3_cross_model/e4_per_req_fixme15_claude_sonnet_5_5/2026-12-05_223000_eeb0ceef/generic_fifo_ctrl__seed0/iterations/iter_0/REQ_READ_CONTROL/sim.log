@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_CONTROL.sv:26: FAIL: [REQ_READ_CONTROL] mem_raddr 8 != exp 0 (pre)
+       Time: 352000 Scope: tb_REQ_READ_CONTROL.chk

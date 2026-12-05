@@ -1,0 +1,64 @@
+{
+  "available": true,
+  "total_points": 2,
+  "covered_points": 0,
+  "coverage_score": 0.0,
+  "uncovered_lines": [
+    "raminfr.v:20: ram[a] <= di;",
+    "raminfr.v:22: assign dpo = ram[dpra];"
+  ],
+  "per_requirement_group": {
+    "REQ_WRITE_OPERATION": {
+      "rtl_lines": [
+        20
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        20
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_READ_OPERATION": {
+      "rtl_lines": [
+        22
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        22
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_READ_WRITE_INDEPENDENCE": {
+      "rtl_lines": [
+        20,
+        22
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        20,
+        22
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WRITE_DISABLED": {
+      "rtl_lines": [
+        20
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        20
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_READ_ADDRESS_CHANGE": {
+      "rtl_lines": [
+        22
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        22
+      ],
+      "coverage_score": 0.0
+    }
+  }
+}

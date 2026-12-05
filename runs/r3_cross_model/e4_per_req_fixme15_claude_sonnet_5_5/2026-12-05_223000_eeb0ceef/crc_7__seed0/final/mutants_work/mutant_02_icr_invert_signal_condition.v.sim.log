@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/crc_7__seed0/final/testbench.sv:17: FAIL: [REQ_ASYNC_RESET] CRC not zero: power-up reset, CRC=xxxxxxx
+       Time: 1000 Scope: crc_7_combined_tb.u_REQ_ASYNC_RESET.check_zero
+

@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SUBTRACTION.sv:59: warning: task definition for "test_subtraction_performed" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SUBTRACTION.sv:79: warning: task definition for "test_subtraction_with_equal_operands" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SUBTRACTION.sv:99: warning: task definition for "test_subtraction_with_positive_result" has an empty port declaration list!

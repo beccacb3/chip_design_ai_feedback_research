@@ -1,0 +1,66 @@
+generated_by: llm
+model: google/gemini-2.5-flash-lite
+timestamp: '2026-11-30T01:22:00.038655+00:00'
+requirements:
+- id: REQ_WRITE_OPERATION
+  description: When the write enable signal 'we' is high, data from 'di' is written to the memory location
+    specified by 'a' on the rising edge of the clock 'clk'.
+  rtl_lines:
+  - 20
+  coverpoints:
+    write_first_address: we == 1'b1 && a == 0
+    write_last_address: we == 1'b1 && a == depth - 1
+    write_zero_data: we == 1'b1 && di == 0
+    write_nonzero_data: we == 1'b1 && di != 0
+- id: REQ_READ_OPERATION
+  description: Data from the memory location specified by 'dpra' is continuously available at the output
+    'dpo'.
+  rtl_lines:
+  - 22
+  coverpoints:
+    read_first_address: dpra == 0
+    read_last_address: dpra == depth - 1
+    read_zero_data: dpo == 0
+    read_nonzero_data: dpo != 0
+- id: REQ_READ_WRITE_INDEPENDENCE
+  description: Read operations are independent of the clock signal and the write enable signal 'we', allowing
+    simultaneous read and write operations at different addresses.
+  rtl_lines:
+  - 20
+  - 22
+  coverpoints:
+    write_first_read_last: we == 1'b1 && a == 0 && dpra == depth - 1
+    write_last_read_first: we == 1'b1 && a == depth - 1 && dpra == 0
+- id: REQ_WRITE_DISABLED
+  description: When the write enable signal 'we' is low, no data is written to the memory, and the memory
+    content remains unchanged.
+  rtl_lines:
+  - 20
+  coverpoints:
+    disabled_zero_data: we == 1'b0 && di == 0
+    disabled_nonzero_data: we == 1'b0 && di != 0
+- id: REQ_READ_ADDRESS_CHANGE
+  description: Changing the read address 'dpra' results in the corresponding data being available at 'dpo'
+    without waiting for a clock edge.
+  rtl_lines:
+  - 22
+  coverpoints:
+    read_first_clock_low: clk == 1'b0 && dpra == 0
+    read_last_clock_low: clk == 1'b0 && dpra == depth - 1
+    read_first_clock_high: clk == 1'b1 && dpra == 0
+    read_last_clock_high: clk == 1'b1 && dpra == depth - 1
+manually_refined: true
+manual_review_timestamp: '2026-11-30T01:22:34.584878+00:00'
+manual_review_notes: Refined functional coverpoints to represent address boundaries, zero and nonzero
+  data, independent read/write scenarios, disabled writes, and read scenarios at both clock levels. Requirement
+  descriptions and RTL mappings retained.
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

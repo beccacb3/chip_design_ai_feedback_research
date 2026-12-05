@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/fpu_sub__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/fpu_sub__seed0/iterations/iter_1/testbench.sv:47: FAIL: [REQ_FINAL_RESULT_COMPOSITION] exponent 3ff exp 400 a=3ff0000000000000 b=4008000000000000\n       Time: 216000 Scope: tb.run",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/fpu_sub__seed0/iterations/iter_1/testbench.sv:47: FAIL: [REQ_FINAL_RESULT_COMPOSITION] exponent 3ff exp 400 a=3ff0000000000000 b=4008000000000000\n       Time: 216000 Scope: tb.run",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

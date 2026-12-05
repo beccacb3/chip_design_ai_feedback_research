@@ -1,0 +1,57 @@
+{
+  "available": true,
+  "total_groups": 8,
+  "exercised_groups": 8,
+  "passing_groups": 8,
+  "req_group_coverage_score": 1.0,
+  "groups": {
+    "REQ_RESET": {
+      "description": "When rst is asserted, the arbiter must deassert all grant signals, reset the mux selector to master 0, and enter the REQ_0 state.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_REQUEST_STATE_TRANSITIONS": {
+      "description": "In each request state, if the corresponding master's request is asserted, the arbiter transitions to that master's grant state; otherwise, it moves to the next request state in round-robin order (REQ_0 -> REQ_1 -> REQ_2 -> REQ_0).\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_GRANT_MASTER0": {
+      "description": "When in GNT_0 state, the arbiter asserts gnt0, selects master 0's inputs via muxSel, and holds the grant while req0 remains asserted. When req0 deasserts, the arbiter deasserts gnt0 and transitions to REQ_1.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_GRANT_MASTER1": {
+      "description": "When in GNT_1 state, the arbiter asserts gnt1, selects master 1's inputs via muxSel, and holds the grant while req1 remains asserted. When req1 deasserts, the arbiter deasserts gnt1 and transitions to REQ_2.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_GRANT_MASTER2": {
+      "description": "When in GNT_2 state, the arbiter asserts gnt2, selects master 2's inputs via muxSel, and holds the grant while req2 remains asserted. When req2 deasserts, the arbiter deasserts gnt2 and transitions to REQ_0.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_MUX_MASTER0": {
+      "description": "When muxSel selects master 0 (value 2'b00), the arbiter forwards master 0's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_MUX_MASTER1": {
+      "description": "When muxSel selects master 1 (value 2'b01), the arbiter forwards master 1's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_MUX_MASTER2": {
+      "description": "When muxSel selects master 2 (value 2'b10), the arbiter forwards master 2's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:63: syntax error\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:63: Syntax in assignment statement l-value.\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:146: syntax error\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:146: error: Malformed conditional expression.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:63: syntax error\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:63: Syntax in assignment statement l-value.\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:146: syntax error\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:146: error: Malformed conditional expression."
+    }
+  }
+]

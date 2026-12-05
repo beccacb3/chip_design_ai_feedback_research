@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/testbench.sv:172: warning: task definition for \"init_memories\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_RESET] Testing reset assertion...\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/testbench.sv:203: FAIL: [REQ_RESET] wb_rst_o not asserted during reset\n       Time: 45000 Scope: tb_ae18_core",
+    "details": {
+      "stdout": "[REQ_RESET] Testing reset assertion...\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/testbench.sv:203: FAIL: [REQ_RESET] wb_rst_o not asserted during reset\n       Time: 45000 Scope: tb_ae18_core",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n[REQ_RESET] Testing reset assertion...\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221\n__COV__:ae18_core.v:231\n__COV__:ae18_core.v:229\n__COV__:ae18_core.v:228\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/testbench.sv:203: FAIL: [REQ_RESET] wb_rst_o not asserted during reset\n       Time: 45000 Scope: tb_ae18_core",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n[REQ_RESET] Testing reset assertion...\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221\n__COV__:ae18_core.v:231\n__COV__:ae18_core.v:229\n__COV__:ae18_core.v:228\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/testbench.sv:203: FAIL: [REQ_RESET] wb_rst_o not asserted during reset\n       Time: 45000 Scope: tb_ae18_core",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

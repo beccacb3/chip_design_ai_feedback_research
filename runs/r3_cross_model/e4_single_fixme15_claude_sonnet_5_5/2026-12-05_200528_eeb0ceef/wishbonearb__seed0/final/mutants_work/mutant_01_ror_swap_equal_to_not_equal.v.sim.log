@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/wishbonearb__seed0/final/testbench.sv:71: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] master 0 not granted
+       Time: 170000 Scope: tb.wait_gnt
+

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/fpu_sub__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/fpu_sub__seed0/iterations/iter_4/testbench.sv:59: FAIL: result not normalized a=4000000000000000 b=3ff0000000000000 diff=40000000000000 exp=1023\n       Time: 270000 Scope: tb.check",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/fpu_sub__seed0/iterations/iter_4/testbench.sv:59: FAIL: result not normalized a=4000000000000000 b=3ff0000000000000 diff=40000000000000 exp=1023\n       Time: 270000 Scope: tb.check",
+      "stderr": ""
+    }
+  }
+]

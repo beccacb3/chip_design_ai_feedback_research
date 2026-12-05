@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/mdio_slave__seed0/final/testbench.sv:171: FAIL: [REQ_PREAMBLE_DETECTION] read not detected after valid preamble
+       Time: 740000 Scope: mdio_slave_combined_tb.u_REQ_PREAMBLE_DETECTION.expect_op
+

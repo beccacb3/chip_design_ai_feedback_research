@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_STATUS.sv:89: FAIL: [REQ_WRITE_STATUS] FIFO should be full.
+       Time: 100000 Scope: tb_REQ_WRITE_STATUS.test_fifo_full

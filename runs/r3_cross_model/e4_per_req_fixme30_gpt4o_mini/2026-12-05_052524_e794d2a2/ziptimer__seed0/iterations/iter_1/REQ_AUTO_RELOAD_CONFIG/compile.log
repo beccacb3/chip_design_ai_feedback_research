@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:91: warning: task definition for "reload_disabled_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:117: warning: task definition for "check_no_auto_reload" has an empty port declaration list!

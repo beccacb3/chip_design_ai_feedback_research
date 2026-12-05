@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/fpu_sub__seed0/final/testbench.sv:71: FAIL: [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] exponent_2 1997 exceeds large exponent 0 a=0000000000000003 b=0000000000000001
+       Time: 1930000 Scope: tb.check_result

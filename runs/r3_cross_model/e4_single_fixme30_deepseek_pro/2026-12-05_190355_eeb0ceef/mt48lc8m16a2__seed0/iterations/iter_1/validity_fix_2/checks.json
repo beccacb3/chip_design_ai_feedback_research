@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nmt48lc8m16a2 Self-Checking Testbench\n========================================\n[REQ_CMD_DECODE] Testing command decoding...\nat time       215 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       305 ns ERROR: all banks must be Precharge before Load Mode Register\n[REQ_CMD_DECODE] Command decoding tests passed.\n[REQ_MODE_REGISTER_CONFIG] Testing mode register configuration...\nat time       475 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       495 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       515 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       535 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       555 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       575 ns ERROR: all banks must be Precharge before Load Mode Register\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:493: FAIL: [REQ_MODE_REGISTER_CONFIG] Burst length 8 not configured correctly. Expected=8, Got=0\n       Time: 585000 Scope: tb_mt48lc8m16a2.test_mode_register_config",
+    "details": {
+      "stdout": "========================================\nmt48lc8m16a2 Self-Checking Testbench\n========================================\n[REQ_CMD_DECODE] Testing command decoding...\nat time       215 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       305 ns ERROR: all banks must be Precharge before Load Mode Register\n[REQ_CMD_DECODE] Command decoding tests passed.\n[REQ_MODE_REGISTER_CONFIG] Testing mode register configuration...\nat time       475 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       495 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       515 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       535 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       555 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       575 ns ERROR: all banks must be Precharge before Load Mode Register\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:493: FAIL: [REQ_MODE_REGISTER_CONFIG] Burst length 8 not configured correctly. Expected=8, Got=0\n       Time: 585000 Scope: tb_mt48lc8m16a2.test_mode_register_config",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n========================================\nmt48lc8m16a2 Self-Checking Testbench\n========================================\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:61\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n[REQ_CMD_DECODE] Testing command decoding...\n__FCOV__:REQ_CMD_DECODE:nop_command\n__FCOV__:REQ_CMD_DECODE:precharge_command\n__FCOV__:REQ_PRECHARGE:precharge_bank0\n__COV__:MT48LC8M16A2.v:293\n__FCOV__:REQ_BANK_ACTIVATE:activate_bank0_precharged\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:218\n__COV__:MT48LC8M16A2.v:219\n__COV__:MT48LC8M16A2.v:220\n__FCOV__:REQ_BANK_ACTIVATE:activate_already_active_bank0\n__FCOV__:REQ_PRECHARGE:precharge_active_bank0\n__FCOV__:REQ_CMD_DECODE:auto_refresh_command\nat time       215 ns ERROR: All banks must be Precharge before Auto Refresh\n__FCOV__:REQ_CMD_DECODE:load_mode_register_command\nat time       305 ns ERROR: all banks must be Precharge before Load Mode Register\n__FCOV__:REQ_CMD_DECODE:burst_terminate_command\n[REQ_CMD_DECODE] Command decoding tests passed.\n[REQ_MODE_REGISTER_CONFIG] Testing mode register configuration...\nat time       475 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       495 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       515 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       535 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       555 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       575 ns ERROR: all banks must be Precharge before Load Mode Register\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:493: FAIL: [REQ_MODE_REGISTER_CONFIG] Burst length 8 not configured correctly. Expected=8, Got=0\n       Time: 585000 Scope: tb_mt48lc8m16a2.test_mode_register_config",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n========================================\nmt48lc8m16a2 Self-Checking Testbench\n========================================\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:61\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n[REQ_CMD_DECODE] Testing command decoding...\n__FCOV__:REQ_CMD_DECODE:nop_command\n__FCOV__:REQ_CMD_DECODE:precharge_command\n__FCOV__:REQ_PRECHARGE:precharge_bank0\n__COV__:MT48LC8M16A2.v:293\n__FCOV__:REQ_BANK_ACTIVATE:activate_bank0_precharged\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:218\n__COV__:MT48LC8M16A2.v:219\n__COV__:MT48LC8M16A2.v:220\n__FCOV__:REQ_BANK_ACTIVATE:activate_already_active_bank0\n__FCOV__:REQ_PRECHARGE:precharge_active_bank0\n__FCOV__:REQ_CMD_DECODE:auto_refresh_command\nat time       215 ns ERROR: All banks must be Precharge before Auto Refresh\n__FCOV__:REQ_CMD_DECODE:load_mode_register_command\nat time       305 ns ERROR: all banks must be Precharge before Load Mode Register\n__FCOV__:REQ_CMD_DECODE:burst_terminate_command\n[REQ_CMD_DECODE] Command decoding tests passed.\n[REQ_MODE_REGISTER_CONFIG] Testing mode register configuration...\nat time       475 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       495 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       515 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       535 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       555 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       575 ns ERROR: all banks must be Precharge before Load Mode Register\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:493: FAIL: [REQ_MODE_REGISTER_CONFIG] Burst length 8 not configured correctly. Expected=8, Got=0\n       Time: 585000 Scope: tb_mt48lc8m16a2.test_mode_register_config",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

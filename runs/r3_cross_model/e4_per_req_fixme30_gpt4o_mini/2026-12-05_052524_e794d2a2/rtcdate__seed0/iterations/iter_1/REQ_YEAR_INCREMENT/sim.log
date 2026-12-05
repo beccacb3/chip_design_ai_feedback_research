@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:125: FAIL: [REQ_YEAR_INCREMENT] Expected year 2024, got 101
+       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year

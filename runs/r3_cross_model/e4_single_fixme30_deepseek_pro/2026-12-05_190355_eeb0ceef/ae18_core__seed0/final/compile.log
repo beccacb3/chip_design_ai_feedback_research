@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/final/testbench.sv:172: warning: task definition for "init_memories" has an empty port declaration list!

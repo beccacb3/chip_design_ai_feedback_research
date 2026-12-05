@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/fpu_sub__seed0/iterations/iter_4/testbench.sv:59: FAIL: result not normalized a=4000000000000000 b=3ff0000000000000 diff=40000000000000 exp=1023
+       Time: 270000 Scope: tb.check

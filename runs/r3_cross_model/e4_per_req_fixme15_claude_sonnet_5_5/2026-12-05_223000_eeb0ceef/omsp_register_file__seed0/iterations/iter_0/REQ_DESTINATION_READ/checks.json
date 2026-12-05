@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/REQ_DESTINATION_READ/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:39: FAIL: [REQ_DESTINATION_READ] r1 read 1314 exp 1315\n       Time: 342000 Scope: tb_REQ_DESTINATION_READ.chk",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:39: FAIL: [REQ_DESTINATION_READ] r1 read 1314 exp 1315\n       Time: 342000 Scope: tb_REQ_DESTINATION_READ.chk",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:odd_stack_pointer_destination\n__COV__:omsp_register_file.v:66\n__FCOV__:REQ_DESTINATION_READ:read_dest_r3\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r3\n__COV__:omsp_register_file.v:94\n__FCOV__:REQ_DESTINATION_READ:read_dest_r4\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r4\n__COV__:omsp_register_file.v:101\n__FCOV__:REQ_DESTINATION_READ:read_dest_r5\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r5\n__COV__:omsp_register_file.v:108\n__FCOV__:REQ_DESTINATION_READ:read_dest_r6\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r6\n__COV__:omsp_register_file.v:115\n__FCOV__:REQ_DESTINATION_READ:read_dest_r7\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r7\n__COV__:omsp_register_file.v:122\n__FCOV__:REQ_DESTINATION_READ:read_dest_r8\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r8\n__COV__:omsp_register_file.v:129\n__FCOV__:REQ_DESTINATION_READ:read_dest_r9\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r9\n__COV__:omsp_register_file.v:136\n__FCOV__:REQ_DESTINATION_READ:read_dest_r10\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r10\n__COV__:omsp_register_file.v:143\n__FCOV__:REQ_DESTINATION_READ:read_dest_r11\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r11\n__COV__:omsp_register_file.v:150\n__FCOV__:REQ_DESTINATION_READ:read_dest_r12\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r12\n__COV__:omsp_register_file.v:157\n__FCOV__:REQ_DESTINATION_READ:read_dest_r13\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r13\n__COV__:omsp_register_file.v:164\n__FCOV__:REQ_DESTINATION_READ:read_dest_r14\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r14\n__COV__:omsp_register_file.v:171\n__FCOV__:REQ_DESTINATION_READ:read_dest_r15\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r15\n__COV__:omsp_register_file.v:178\n__FCOV__:REQ_DESTINATION_READ:read_dest_r2\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_write_update\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_set\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:39: FAIL: [REQ_DESTINATION_READ] r1 read 1314 exp 1315\n       Time: 342000 Scope: tb_REQ_DESTINATION_READ.chk",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:odd_stack_pointer_destination\n__COV__:omsp_register_file.v:66\n__FCOV__:REQ_DESTINATION_READ:read_dest_r3\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r3\n__COV__:omsp_register_file.v:94\n__FCOV__:REQ_DESTINATION_READ:read_dest_r4\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r4\n__COV__:omsp_register_file.v:101\n__FCOV__:REQ_DESTINATION_READ:read_dest_r5\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r5\n__COV__:omsp_register_file.v:108\n__FCOV__:REQ_DESTINATION_READ:read_dest_r6\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r6\n__COV__:omsp_register_file.v:115\n__FCOV__:REQ_DESTINATION_READ:read_dest_r7\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r7\n__COV__:omsp_register_file.v:122\n__FCOV__:REQ_DESTINATION_READ:read_dest_r8\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r8\n__COV__:omsp_register_file.v:129\n__FCOV__:REQ_DESTINATION_READ:read_dest_r9\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r9\n__COV__:omsp_register_file.v:136\n__FCOV__:REQ_DESTINATION_READ:read_dest_r10\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r10\n__COV__:omsp_register_file.v:143\n__FCOV__:REQ_DESTINATION_READ:read_dest_r11\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r11\n__COV__:omsp_register_file.v:150\n__FCOV__:REQ_DESTINATION_READ:read_dest_r12\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r12\n__COV__:omsp_register_file.v:157\n__FCOV__:REQ_DESTINATION_READ:read_dest_r13\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r13\n__COV__:omsp_register_file.v:164\n__FCOV__:REQ_DESTINATION_READ:read_dest_r14\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r14\n__COV__:omsp_register_file.v:171\n__FCOV__:REQ_DESTINATION_READ:read_dest_r15\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r15\n__COV__:omsp_register_file.v:178\n__FCOV__:REQ_DESTINATION_READ:read_dest_r2\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_write_update\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_set\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:39: FAIL: [REQ_DESTINATION_READ] r1 read 1314 exp 1315\n       Time: 342000 Scope: tb_REQ_DESTINATION_READ.chk",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

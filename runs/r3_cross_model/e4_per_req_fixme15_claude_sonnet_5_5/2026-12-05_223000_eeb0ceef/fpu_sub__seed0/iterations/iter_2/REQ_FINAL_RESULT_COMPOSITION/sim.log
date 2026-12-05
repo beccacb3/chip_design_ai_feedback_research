@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_FINAL_RESULT_COMPOSITION.sv:53: FAIL: [REQ_FINAL_RESULT_COMPOSITION] diff_2 zero for nonzero result
+       Time: 691000 Scope: tb_REQ_FINAL_RESULT_COMPOSITION.check_normal

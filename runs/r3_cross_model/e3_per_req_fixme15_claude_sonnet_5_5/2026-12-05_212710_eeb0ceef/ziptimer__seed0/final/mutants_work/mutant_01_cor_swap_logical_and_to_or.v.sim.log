@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ziptimer__seed0/final/testbench.sv:30: FAIL: [REQ_WB_WRITE_DETECTION] value mismatch exp 00000100 got 00000058
+       Time: 190000 Scope: ziptimer_combined_tb.u_REQ_WB_WRITE_DETECTION.expect_val
+

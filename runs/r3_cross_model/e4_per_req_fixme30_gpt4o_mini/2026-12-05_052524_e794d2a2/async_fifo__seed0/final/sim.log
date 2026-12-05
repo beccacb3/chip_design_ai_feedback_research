@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/async_fifo__seed0/final/testbench.sv:205: FAIL: [REQ_WRITE] FIFO should not be empty after writing zero.
+       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_WRITE.test_write_zero
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/async_fifo__seed0/final/testbench.sv:619: FAIL: [REQ_EMPTY_FLAGS] Initial almost-empty flag should be asserted.
+       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_EMPTY_FLAGS.test_empty_flags
+                  30async_fifo_combined_tb.u_REQ_CLOCK_DOMAIN_SYNC.dut error! afifo underflow!

@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dffr_async__seed0/final/testbench.sv:130: FAIL: [REQ_NORMAL_CAPTURE] Output mismatch: expected 00, got xx
+       Time: 30000 Scope: dffr_async_combined_tb.u_REQ_NORMAL_CAPTURE.check_output
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dffr_async__seed0/final/testbench.sv:198: FAIL: [REQ_SCAN_CAPTURE] Output mismatch: expected 10101010, got 00000000
+       Time: 30000 Scope: dffr_async_combined_tb.u_REQ_SCAN_CAPTURE.check_output
+

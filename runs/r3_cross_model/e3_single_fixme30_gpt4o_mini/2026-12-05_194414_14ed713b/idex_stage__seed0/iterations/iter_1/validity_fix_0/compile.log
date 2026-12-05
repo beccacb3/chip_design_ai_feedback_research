@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:241: warning: task definition for "check_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:260: warning: task definition for "test_ex_stall" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:289: warning: task definition for "test_normal_pass_through" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:307: warning: task definition for "test_id_stall_flush" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:346: warning: task definition for "test_sign_extension" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:370: warning: task definition for "test_link_reg_dst" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/idex_stage__seed0/iterations/iter_1/testbench.sv:396: warning: task definition for "test_extract_fields" has an empty port declaration list!

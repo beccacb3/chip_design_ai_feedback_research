@@ -1,0 +1,468 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:60: warning: task definition for \"start_i2c\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:137: warning: task definition for \"check_memory\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; stop condition detected at                15000\nPASS: [REQ_WRITE_DATA_STORAGE]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 5/11 (exercised: 5/11, 45%).\n  - [REQ_START_STOP_DETECTION] (Detects I2C start and stop conditions on the SDA line while SCL is high.\nA start condition (SDA falling while SCL high) sets sta and clears sto.\nA stop condition (SDA rising while SCL high) sets sto and clears sta.\nEither condition asserts i2c_reset.\n): PASS\n  - [REQ_RESET_ON_START_STOP] (On a start or stop condition, the FSM is reset to idle, the SDA output is\nreleased (sda_o set to 1), and the bit counter load signal is asserted.\nThis ensures the device is ready for a new transaction.\n): PASS\n  - [REQ_ADDRESS_RECOGNITION] (After receiving a full byte (8 bits) in the shift register, the module\ncompares the upper 7 bits against the configured I2C address. A match\nis indicated by my_adr. On a match, the FSM transitions to slave_ack,\ncaptures the R/W bit, and drives SDA low to acknowledge.\n): PASS\n  - [REQ_READ_DATA_PRELOAD] (When a read operation is requested (R/W bit set), the module preloads\nthe data from the current memory address into mem_do so it can be\nshifted out on subsequent SCL cycles.\n): NOT EXERCISED\n  - [REQ_SLAVE_ACK_STATE] (In the slave_ack state, the module transitions to data state for read\noperations (driving the MSB of mem_do onto SDA) or to get_mem_adr state\nfor write operations. The bit counter is reloaded for the next byte.\n): NOT EXERCISED\n  - [REQ_MEMORY_ADDRESS_RECEPTION] (In write operations, after the slave acknowledgment, the module receives\nan 8-bit memory address. When the byte is complete, it stores the address,\ntransitions to gma_ack, and drives SDA low to acknowledge if the address\nis within the valid memory range (0-15), otherwise it does not acknowledge.\n): NOT EXERCISED\n  - [REQ_GMA_ACK_STATE] (After acknowledging the memory address, the module transitions to the\ndata state and reloads the bit counter for the next byte transfer.\n): NOT EXERCISED\n  - [REQ_WRITE_DATA_STORAGE] (In write operations, when a full data byte is received, the module stores\nthe byte into the internal memory at the current memory address and\ntransitions to the data_ack state. The memory address is then incremented.\n): PASS\n  - [REQ_READ_DATA_SHIFT_OUT] (In read operations, the module shifts out the data from mem_do on each\nSCL cycle. When the byte is complete, it transitions to data_ack and\nacknowledges if the memory address is still within the valid range.\nThe memory address is incremented after each byte.\n): NOT EXERCISED\n  - [REQ_DATA_ACK_STATE] (In the data_ack state, the module handles the acknowledgment after a data\nbyte. For read operations, it checks the received bit to decide whether\nto continue (state=data) or stop (state=idle). For write operations, it\ntransitions back to data state. The bit counter is reloaded.\n): NOT EXERCISED\n  - [REQ_SDA_OUTPUT_CONTROL] (The SDA line is driven low when sda_o is 0, and released (high-impedance)\nwhen sda_o is 1. This allows the slave to pull SDA low for acknowledgments\nand data transmission, while letting the master control the line otherwise.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 11,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 0.4545,
+      "groups": {
+        "REQ_START_STOP_DETECTION": {
+          "description": "Detects I2C start and stop conditions on the SDA line while SCL is high.\nA start condition (SDA falling while SCL high) sets sta and clears sto.\nA stop condition (SDA rising while SCL high) sets sto and clears sta.\nEither condition asserts i2c_reset.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RESET_ON_START_STOP": {
+          "description": "On a start or stop condition, the FSM is reset to idle, the SDA output is\nreleased (sda_o set to 1), and the bit counter load signal is asserted.\nThis ensures the device is ready for a new transaction.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ADDRESS_RECOGNITION": {
+          "description": "After receiving a full byte (8 bits) in the shift register, the module\ncompares the upper 7 bits against the configured I2C address. A match\nis indicated by my_adr. On a match, the FSM transitions to slave_ack,\ncaptures the R/W bit, and drives SDA low to acknowledge.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_DATA_PRELOAD": {
+          "description": "When a read operation is requested (R/W bit set), the module preloads\nthe data from the current memory address into mem_do so it can be\nshifted out on subsequent SCL cycles.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_SLAVE_ACK_STATE": {
+          "description": "In the slave_ack state, the module transitions to data state for read\noperations (driving the MSB of mem_do onto SDA) or to get_mem_adr state\nfor write operations. The bit counter is reloaded for the next byte.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_MEMORY_ADDRESS_RECEPTION": {
+          "description": "In write operations, after the slave acknowledgment, the module receives\nan 8-bit memory address. When the byte is complete, it stores the address,\ntransitions to gma_ack, and drives SDA low to acknowledge if the address\nis within the valid memory range (0-15), otherwise it does not acknowledge.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_GMA_ACK_STATE": {
+          "description": "After acknowledging the memory address, the module transitions to the\ndata state and reloads the bit counter for the next byte transfer.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_DATA_STORAGE": {
+          "description": "In write operations, when a full data byte is received, the module stores\nthe byte into the internal memory at the current memory address and\ntransitions to the data_ack state. The memory address is then incremented.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_DATA_SHIFT_OUT": {
+          "description": "In read operations, the module shifts out the data from mem_do on each\nSCL cycle. When the byte is complete, it transitions to data_ack and\nacknowledges if the memory address is still within the valid range.\nThe memory address is incremented after each byte.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_DATA_ACK_STATE": {
+          "description": "In the data_ack state, the module handles the acknowledgment after a data\nbyte. For read operations, it checks the received bit to decide whether\nto continue (state=data) or stop (state=idle). For write operations, it\ntransitions back to data state. The bit counter is reloaded.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_SDA_OUTPUT_CONTROL": {
+          "description": "The SDA line is driven low when sda_o is 0, and released (high-impedance)\nwhen sda_o is 1. This allows the slave to pull SDA low for acknowledgments\nand data transmission, while letting the master control the line otherwise.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 11/40 (28%, target 100%).\n  - [REQ_START_STOP_DETECTION] code coverage: 5/8 (62%) -- uncovered RTL lines: [46, 47, 48]\n  - [REQ_RESET_ON_START_STOP] code coverage: 3/3 (100%)\n  - [REQ_ADDRESS_RECOGNITION] code coverage: 2/5 (40%) -- uncovered RTL lines: [82, 83, 84]\n  - [REQ_READ_DATA_PRELOAD] code coverage: 0/1 (0%) -- uncovered RTL lines: [92]\n  - [REQ_SLAVE_ACK_STATE] code coverage: 0/4 (0%) -- uncovered RTL lines: [104, 105, 108, 109]\n  - [REQ_MEMORY_ADDRESS_RECEPTION] code coverage: 0/3 (0%) -- uncovered RTL lines: [114, 115, 116]\n  - [REQ_GMA_ACK_STATE] code coverage: 0/2 (0%) -- uncovered RTL lines: [122, 123]\n  - [REQ_WRITE_DATA_STORAGE] code coverage: 0/3 (0%) -- uncovered RTL lines: [131, 132, 142]\n  - [REQ_READ_DATA_SHIFT_OUT] code coverage: 0/5 (0%) -- uncovered RTL lines: [128, 131, 132, 133, 172]\n  - [REQ_DATA_ACK_STATE] code coverage: 0/7 (0%) -- uncovered RTL lines: [150, 154, 155, 159, 160, 164, 165]\n  - [REQ_SDA_OUTPUT_CONTROL] code coverage: 1/1 (100%)\nUncovered RTL statements:\n  - i2c_slave_model.v:46: sta   <= #1 1'b1;\n  - i2c_slave_model.v:47: d_sta <= #1 1'b0;\n  - i2c_slave_model.v:48: sto   <= #1 1'b0;\n  - i2c_slave_model.v:82: state <= #1 slave_ack;\n  - i2c_slave_model.v:83: rw <= #1 sr[0];\n  - i2c_slave_model.v:84: sda_o <= #1 1'b0;\n  - i2c_slave_model.v:92: mem_do <= #1 mem[mem_adr];\n  - i2c_slave_model.v:104: state <= #1 data;\n  - i2c_slave_model.v:105: sda_o <= #1 mem_do[7];\n  - i2c_slave_model.v:108: state <= #1 get_mem_adr;\n  - i2c_slave_model.v:109: ld    <= #1 1'b1;\n  - i2c_slave_model.v:114: state <= #1 gma_ack;\n  - i2c_slave_model.v:115: mem_adr <= #1 sr;\n  - i2c_slave_model.v:116: sda_o <= #1 !(sr <= 15);\n  - i2c_slave_model.v:122: state <= #1 data;\n  - i2c_slave_model.v:123: ld    <= #1 1'b1;\n  - i2c_slave_model.v:128: sda_o <= #1 mem_do[7];\n  - i2c_slave_model.v:131: state <= #1 data_ack;\n  - i2c_slave_model.v:132: mem_adr <= #2 mem_adr + 8'h1;\n  - i2c_slave_model.v:133: sda_o <= #1 (rw && (mem_adr <= 15) );\n  - i2c_slave_model.v:142: mem[ mem_adr[3:0] ] <= #1 sr;\n  - i2c_slave_model.v:150: ld <= #1 1'b1;\n  - i2c_slave_model.v:154: state <= #1 idle;\n  - i2c_slave_model.v:155: sda_o <= #1 1'b1;\n  - i2c_slave_model.v:159: state <= #1 data;\n  - i2c_slave_model.v:160: sda_o <= #1 mem_do[7];\n  - i2c_slave_model.v:164: state <= #1 data;\n  - i2c_slave_model.v:165: sda_o <= #1 1'b1;\n  - i2c_slave_model.v:172: mem_do <= #1 {mem_do[6:0], 1'b1};",
+    "details": {
+      "available": true,
+      "total_points": 40,
+      "covered_points": 11,
+      "coverage_score": 0.275,
+      "uncovered_lines": [
+        "i2c_slave_model.v:46: sta   <= #1 1'b1;",
+        "i2c_slave_model.v:47: d_sta <= #1 1'b0;",
+        "i2c_slave_model.v:48: sto   <= #1 1'b0;",
+        "i2c_slave_model.v:82: state <= #1 slave_ack;",
+        "i2c_slave_model.v:83: rw <= #1 sr[0];",
+        "i2c_slave_model.v:84: sda_o <= #1 1'b0;",
+        "i2c_slave_model.v:92: mem_do <= #1 mem[mem_adr];",
+        "i2c_slave_model.v:104: state <= #1 data;",
+        "i2c_slave_model.v:105: sda_o <= #1 mem_do[7];",
+        "i2c_slave_model.v:108: state <= #1 get_mem_adr;",
+        "i2c_slave_model.v:109: ld    <= #1 1'b1;",
+        "i2c_slave_model.v:114: state <= #1 gma_ack;",
+        "i2c_slave_model.v:115: mem_adr <= #1 sr;",
+        "i2c_slave_model.v:116: sda_o <= #1 !(sr <= 15);",
+        "i2c_slave_model.v:122: state <= #1 data;",
+        "i2c_slave_model.v:123: ld    <= #1 1'b1;",
+        "i2c_slave_model.v:128: sda_o <= #1 mem_do[7];",
+        "i2c_slave_model.v:131: state <= #1 data_ack;",
+        "i2c_slave_model.v:132: mem_adr <= #2 mem_adr + 8'h1;",
+        "i2c_slave_model.v:133: sda_o <= #1 (rw && (mem_adr <= 15) );",
+        "i2c_slave_model.v:142: mem[ mem_adr[3:0] ] <= #1 sr;",
+        "i2c_slave_model.v:150: ld <= #1 1'b1;",
+        "i2c_slave_model.v:154: state <= #1 idle;",
+        "i2c_slave_model.v:155: sda_o <= #1 1'b1;",
+        "i2c_slave_model.v:159: state <= #1 data;",
+        "i2c_slave_model.v:160: sda_o <= #1 mem_do[7];",
+        "i2c_slave_model.v:164: state <= #1 data;",
+        "i2c_slave_model.v:165: sda_o <= #1 1'b1;",
+        "i2c_slave_model.v:172: mem_do <= #1 {mem_do[6:0], 1'b1};"
+      ],
+      "per_requirement_group": {
+        "REQ_START_STOP_DETECTION": {
+          "rtl_lines": [
+            46,
+            47,
+            48,
+            53,
+            59,
+            60,
+            65,
+            66
+          ],
+          "covered_lines": [
+            53,
+            59,
+            60,
+            65,
+            66
+          ],
+          "uncovered_lines": [
+            46,
+            47,
+            48
+          ],
+          "coverage_score": 0.625
+        },
+        "REQ_RESET_ON_START_STOP": {
+          "rtl_lines": [
+            70,
+            71,
+            72
+          ],
+          "covered_lines": [
+            70,
+            71,
+            72
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ADDRESS_RECOGNITION": {
+          "rtl_lines": [
+            34,
+            35,
+            82,
+            83,
+            84
+          ],
+          "covered_lines": [
+            34,
+            35
+          ],
+          "uncovered_lines": [
+            82,
+            83,
+            84
+          ],
+          "coverage_score": 0.4
+        },
+        "REQ_READ_DATA_PRELOAD": {
+          "rtl_lines": [
+            92
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            92
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_SLAVE_ACK_STATE": {
+          "rtl_lines": [
+            104,
+            105,
+            108,
+            109
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            104,
+            105,
+            108,
+            109
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_MEMORY_ADDRESS_RECEPTION": {
+          "rtl_lines": [
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            114,
+            115,
+            116
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_GMA_ACK_STATE": {
+          "rtl_lines": [
+            122,
+            123
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            122,
+            123
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_WRITE_DATA_STORAGE": {
+          "rtl_lines": [
+            131,
+            132,
+            142
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            131,
+            132,
+            142
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_READ_DATA_SHIFT_OUT": {
+          "rtl_lines": [
+            128,
+            131,
+            132,
+            133,
+            172
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            128,
+            131,
+            132,
+            133,
+            172
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_DATA_ACK_STATE": {
+          "rtl_lines": [
+            150,
+            154,
+            155,
+            159,
+            160,
+            164,
+            165
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            150,
+            154,
+            155,
+            159,
+            160,
+            164,
+            165
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_SDA_OUTPUT_CONTROL": {
+          "rtl_lines": [
+            173
+          ],
+          "covered_lines": [
+            173
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 5/26 (19%, target 100%).\n  - [REQ_START_STOP_DETECTION] functional coverage: 2/4 (50%) -- missed scenarios: ['start_detected', 'low_clock_data_one']\n  - [REQ_RESET_ON_START_STOP] functional coverage: 1/2 (50%) -- missed scenarios: ['start_reset']\n  - [REQ_ADDRESS_RECOGNITION] functional coverage: 1/3 (33%) -- missed scenarios: ['address_match_read', 'address_match_write']\n  - [REQ_READ_DATA_PRELOAD] functional coverage: 0/1 (0%) -- missed scenarios: ['read_preload']\n  - [REQ_SLAVE_ACK_STATE] functional coverage: 0/2 (0%) -- missed scenarios: ['read_after_ack', 'write_after_ack']\n  - [REQ_MEMORY_ADDRESS_RECEPTION] functional coverage: 0/3 (0%) -- missed scenarios: ['implemented_memory_address', 'acknowledged_out_of_range_address', 'rejected_address']\n  - [REQ_GMA_ACK_STATE] functional coverage: 0/1 (0%) -- missed scenarios: ['gma_ack_active']\n  - [REQ_WRITE_DATA_STORAGE] functional coverage: 0/2 (0%) -- missed scenarios: ['write_data_complete', 'write_data_in_progress']\n  - [REQ_READ_DATA_SHIFT_OUT] functional coverage: 0/3 (0%) -- missed scenarios: ['read_data_shift', 'read_data_complete_valid', 'read_data_complete_invalid']\n  - [REQ_DATA_ACK_STATE] functional coverage: 0/3 (0%) -- missed scenarios: ['read_continue', 'read_stop', 'write_continue']\n  - [REQ_SDA_OUTPUT_CONTROL] functional coverage: 1/2 (50%) -- missed scenarios: ['sda_driven_low']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 26,
+      "hit_coverpoints_count": 5,
+      "functional_coverage_score": 0.1923,
+      "hit_coverpoints": [
+        "REQ_START_STOP_DETECTION:stop_detected",
+        "REQ_START_STOP_DETECTION:low_clock_data_zero",
+        "REQ_RESET_ON_START_STOP:stop_reset",
+        "REQ_ADDRESS_RECOGNITION:address_mismatch",
+        "REQ_SDA_OUTPUT_CONTROL:sda_released"
+      ],
+      "missed_coverpoints": [
+        "REQ_START_STOP_DETECTION:start_detected",
+        "REQ_START_STOP_DETECTION:low_clock_data_one",
+        "REQ_RESET_ON_START_STOP:start_reset",
+        "REQ_ADDRESS_RECOGNITION:address_match_read",
+        "REQ_ADDRESS_RECOGNITION:address_match_write",
+        "REQ_READ_DATA_PRELOAD:read_preload",
+        "REQ_SLAVE_ACK_STATE:read_after_ack",
+        "REQ_SLAVE_ACK_STATE:write_after_ack",
+        "REQ_MEMORY_ADDRESS_RECEPTION:implemented_memory_address",
+        "REQ_MEMORY_ADDRESS_RECEPTION:acknowledged_out_of_range_address",
+        "REQ_MEMORY_ADDRESS_RECEPTION:rejected_address",
+        "REQ_GMA_ACK_STATE:gma_ack_active",
+        "REQ_WRITE_DATA_STORAGE:write_data_complete",
+        "REQ_WRITE_DATA_STORAGE:write_data_in_progress",
+        "REQ_READ_DATA_SHIFT_OUT:read_data_shift",
+        "REQ_READ_DATA_SHIFT_OUT:read_data_complete_valid",
+        "REQ_READ_DATA_SHIFT_OUT:read_data_complete_invalid",
+        "REQ_DATA_ACK_STATE:read_continue",
+        "REQ_DATA_ACK_STATE:read_stop",
+        "REQ_DATA_ACK_STATE:write_continue",
+        "REQ_SDA_OUTPUT_CONTROL:sda_driven_low"
+      ],
+      "per_requirement_group": {
+        "REQ_START_STOP_DETECTION": {
+          "description": "Detects I2C start and stop conditions on the SDA line while SCL is high.\nA start condition (SDA falling while SCL high) sets sta and clears sto.\nA stop condition (SDA rising while SCL high) sets sto and clears sta.\nEither condition asserts i2c_reset.\n",
+          "hit_coverpoints": [
+            "stop_detected",
+            "low_clock_data_zero"
+          ],
+          "missed_coverpoints": [
+            "start_detected",
+            "low_clock_data_one"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_RESET_ON_START_STOP": {
+          "description": "On a start or stop condition, the FSM is reset to idle, the SDA output is\nreleased (sda_o set to 1), and the bit counter load signal is asserted.\nThis ensures the device is ready for a new transaction.\n",
+          "hit_coverpoints": [
+            "stop_reset"
+          ],
+          "missed_coverpoints": [
+            "start_reset"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_ADDRESS_RECOGNITION": {
+          "description": "After receiving a full byte (8 bits) in the shift register, the module\ncompares the upper 7 bits against the configured I2C address. A match\nis indicated by my_adr. On a match, the FSM transitions to slave_ack,\ncaptures the R/W bit, and drives SDA low to acknowledge.\n",
+          "hit_coverpoints": [
+            "address_mismatch"
+          ],
+          "missed_coverpoints": [
+            "address_match_read",
+            "address_match_write"
+          ],
+          "functional_coverage_score": 0.3333
+        },
+        "REQ_READ_DATA_PRELOAD": {
+          "description": "When a read operation is requested (R/W bit set), the module preloads\nthe data from the current memory address into mem_do so it can be\nshifted out on subsequent SCL cycles.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "read_preload"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_SLAVE_ACK_STATE": {
+          "description": "In the slave_ack state, the module transitions to data state for read\noperations (driving the MSB of mem_do onto SDA) or to get_mem_adr state\nfor write operations. The bit counter is reloaded for the next byte.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "read_after_ack",
+            "write_after_ack"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_MEMORY_ADDRESS_RECEPTION": {
+          "description": "In write operations, after the slave acknowledgment, the module receives\nan 8-bit memory address. When the byte is complete, it stores the address,\ntransitions to gma_ack, and drives SDA low to acknowledge if the address\nis within the valid memory range (0-15), otherwise it does not acknowledge.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "implemented_memory_address",
+            "acknowledged_out_of_range_address",
+            "rejected_address"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_GMA_ACK_STATE": {
+          "description": "After acknowledging the memory address, the module transitions to the\ndata state and reloads the bit counter for the next byte transfer.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "gma_ack_active"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_WRITE_DATA_STORAGE": {
+          "description": "In write operations, when a full data byte is received, the module stores\nthe byte into the internal memory at the current memory address and\ntransitions to the data_ack state. The memory address is then incremented.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "write_data_complete",
+            "write_data_in_progress"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_READ_DATA_SHIFT_OUT": {
+          "description": "In read operations, the module shifts out the data from mem_do on each\nSCL cycle. When the byte is complete, it transitions to data_ack and\nacknowledges if the memory address is still within the valid range.\nThe memory address is incremented after each byte.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "read_data_shift",
+            "read_data_complete_valid",
+            "read_data_complete_invalid"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_DATA_ACK_STATE": {
+          "description": "In the data_ack state, the module handles the acknowledgment after a data\nbyte. For read operations, it checks the received bit to decide whether\nto continue (state=data) or stop (state=idle). For write operations, it\ntransitions back to data state. The bit counter is reloaded.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "read_continue",
+            "read_stop",
+            "write_continue"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_SDA_OUTPUT_CONTROL": {
+          "description": "The SDA line is driven low when sda_o is 0, and released (high-impedance)\nwhen sda_o is 1. This allows the slave to pull SDA low for acknowledgments\nand data transmission, while letting the master control the line otherwise.\n",
+          "hit_coverpoints": [
+            "sda_released"
+          ],
+          "missed_coverpoints": [
+            "sda_driven_low"
+          ],
+          "functional_coverage_score": 0.5
+        }
+      }
+    }
+  }
+]

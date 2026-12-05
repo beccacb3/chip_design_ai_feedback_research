@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:25: FAIL: [REQ_ADDRESS_MISMATCH_IGNORE] no reg_read on matching read
+       Time: 1420000 Scope: tb_REQ_ADDRESS_MISMATCH_IGNORE.fail

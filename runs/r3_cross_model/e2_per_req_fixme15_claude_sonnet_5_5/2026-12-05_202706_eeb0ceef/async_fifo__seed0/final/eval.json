@@ -1,0 +1,459 @@
+{
+  "design": "async_fifo",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 1,
+  "mutation_score": 0.3333,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 1.0,
+  "golden_tb_functional_coverage": 0.9688,
+  "missed_scenarios_vs_golden": [],
+  "extra_scenarios_over_golden": [
+    "REQ_INDEPENDENT_OPERATION:both_enabled"
+  ],
+  "turns": 3,
+  "num_llm_calls": 20,
+  "total_tokens": 172362,
+  "total_cost_usd": 0.623812,
+  "llm_wall_time_s": 214.143,
+  "sim_wall_time_s": 1.2379,
+  "killed_list": [
+    "mutant_02_crr_stuck_at_one.v"
+  ],
+  "survived_list": [
+    "mutant_01_ror_swap_equal_to_not_equal.v",
+    "mutant_03_ror_swap_equal_to_not_equal.v"
+  ],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": false,
+      "summary": "Killed 1/3 mutants (33%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 1,
+        "mutants_survived": 2,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 0.3333,
+        "killed_list": [
+          "mutant_02_crr_stuck_at_one.v"
+        ],
+        "survived_list": [
+          "mutant_01_ror_swap_equal_to_not_equal.v",
+          "mutant_03_ror_swap_equal_to_not_equal.v"
+        ],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 39/39 (100%, target 100%).\n  - [REQ_RESET] code coverage: 10/10 (100%)\n  - [REQ_WRITE] code coverage: 4/4 (100%)\n  - [REQ_READ] code coverage: 5/5 (100%)\n  - [REQ_FULL_FLAGS] code coverage: 5/5 (100%)\n  - [REQ_EMPTY_FLAGS] code coverage: 5/5 (100%)\n  - [REQ_CLOCK_DOMAIN_SYNC] code coverage: 6/6 (100%)\n  - [REQ_POINTER_WRAPAROUND] code coverage: 4/4 (100%)\n  - [REQ_INDEPENDENT_OPERATION] code coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 39,
+        "covered_points": 39,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "rtl_lines": [
+              53,
+              54,
+              55,
+              81,
+              82,
+              103,
+              104,
+              105,
+              134,
+              135
+            ],
+            "covered_lines": [
+              53,
+              54,
+              55,
+              81,
+              82,
+              103,
+              104,
+              105,
+              134,
+              135
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_WRITE": {
+            "rtl_lines": [
+              47,
+              58,
+              59,
+              74
+            ],
+            "covered_lines": [
+              47,
+              58,
+              59,
+              74
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_READ": {
+            "rtl_lines": [
+              96,
+              109,
+              110,
+              125,
+              129
+            ],
+            "covered_lines": [
+              96,
+              109,
+              110,
+              125,
+              129
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_FULL_FLAGS": {
+            "rtl_lines": [
+              48,
+              49,
+              50,
+              70,
+              71
+            ],
+            "covered_lines": [
+              48,
+              49,
+              50,
+              70,
+              71
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_EMPTY_FLAGS": {
+            "rtl_lines": [
+              98,
+              99,
+              100,
+              122,
+              123
+            ],
+            "covered_lines": [
+              98,
+              99,
+              100,
+              122,
+              123
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_CLOCK_DOMAIN_SYNC": {
+            "rtl_lines": [
+              85,
+              86,
+              89,
+              138,
+              139,
+              142
+            ],
+            "covered_lines": [
+              85,
+              86,
+              89,
+              138,
+              139,
+              142
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_POINTER_WRAPAROUND": {
+            "rtl_lines": [
+              154,
+              168,
+              217,
+              220
+            ],
+            "covered_lines": [
+              154,
+              168,
+              217,
+              220
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_INDEPENDENT_OPERATION": {
+            "rtl_lines": [
+              58,
+              74,
+              109,
+              125
+            ],
+            "covered_lines": [
+              58,
+              74,
+              109,
+              125
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_RESET] (Active-low resets initialize the respective domain pointers, synchronization registers and flags.): PASS\n  - [REQ_WRITE] (A legal enabled write stores data and advances the write pointer; disabled writes retain the pointer.): PASS\n  - [REQ_READ] (Legal enabled reads retrieve stored data in FIFO order and advance the read pointer.): PASS\n  - [REQ_FULL_FLAGS] (Indicate full and almost-full conditions according to occupancy and clear the flags as space becomes available.): PASS\n  - [REQ_EMPTY_FLAGS] (Indicate empty and almost-empty conditions and clear the flags as data becomes available.): PASS\n  - [REQ_CLOCK_DOMAIN_SYNC] (Synchronize Gray-coded pointers across the two clock domains and convert them back to binary.): PASS\n  - [REQ_POINTER_WRAPAROUND] (Convert pointers between binary and Gray code and calculate occupancy correctly across wraparound.): PASS\n  - [REQ_INDEPENDENT_OPERATION] (Support independent read and write operations across the two clock domains while respecting the full and empty conditions.): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 8,
+        "exercised_groups": 8,
+        "passing_groups": 8,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_RESET": {
+            "description": "Active-low resets initialize the respective domain pointers, synchronization registers and flags.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_WRITE": {
+            "description": "A legal enabled write stores data and advances the write pointer; disabled writes retain the pointer.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_READ": {
+            "description": "Legal enabled reads retrieve stored data in FIFO order and advance the read pointer.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_FULL_FLAGS": {
+            "description": "Indicate full and almost-full conditions according to occupancy and clear the flags as space becomes available.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_EMPTY_FLAGS": {
+            "description": "Indicate empty and almost-empty conditions and clear the flags as data becomes available.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_CLOCK_DOMAIN_SYNC": {
+            "description": "Synchronize Gray-coded pointers across the two clock domains and convert them back to binary.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_POINTER_WRAPAROUND": {
+            "description": "Convert pointers between binary and Gray code and calculate occupancy correctly across wraparound.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_INDEPENDENT_OPERATION": {
+            "description": "Support independent read and write operations across the two clock domains while respecting the full and empty conditions.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": true,
+      "summary": "Specification functional coverage: 32/32 (100%, target 100%).\n  - [REQ_RESET] functional coverage: 3/3 (100%)\n  - [REQ_WRITE] functional coverage: 4/4 (100%)\n  - [REQ_READ] functional coverage: 5/5 (100%)\n  - [REQ_FULL_FLAGS] functional coverage: 4/4 (100%)\n  - [REQ_EMPTY_FLAGS] functional coverage: 4/4 (100%)\n  - [REQ_CLOCK_DOMAIN_SYNC] functional coverage: 4/4 (100%)\n  - [REQ_POINTER_WRAPAROUND] functional coverage: 4/4 (100%)\n  - [REQ_INDEPENDENT_OPERATION] functional coverage: 4/4 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 32,
+        "hit_coverpoints_count": 32,
+        "functional_coverage_score": 1.0,
+        "hit_coverpoints": [
+          "REQ_RESET:write_reset",
+          "REQ_RESET:read_reset",
+          "REQ_RESET:both_released",
+          "REQ_WRITE:write_zero",
+          "REQ_WRITE:write_nonzero",
+          "REQ_WRITE:write_disabled",
+          "REQ_WRITE:write_last_address",
+          "REQ_READ:read_enabled",
+          "REQ_READ:read_disabled",
+          "REQ_READ:read_zero",
+          "REQ_READ:read_nonzero",
+          "REQ_READ:read_last_address",
+          "REQ_FULL_FLAGS:full_asserted",
+          "REQ_FULL_FLAGS:full_deasserted",
+          "REQ_FULL_FLAGS:almost_full",
+          "REQ_FULL_FLAGS:not_almost_full",
+          "REQ_EMPTY_FLAGS:empty_asserted",
+          "REQ_EMPTY_FLAGS:empty_deasserted",
+          "REQ_EMPTY_FLAGS:almost_empty",
+          "REQ_EMPTY_FLAGS:not_almost_empty",
+          "REQ_CLOCK_DOMAIN_SYNC:read_pointer_pending",
+          "REQ_CLOCK_DOMAIN_SYNC:read_pointer_aligned",
+          "REQ_CLOCK_DOMAIN_SYNC:write_pointer_pending",
+          "REQ_CLOCK_DOMAIN_SYNC:write_pointer_aligned",
+          "REQ_POINTER_WRAPAROUND:write_count_normal",
+          "REQ_POINTER_WRAPAROUND:write_count_wrapped",
+          "REQ_POINTER_WRAPAROUND:read_count_normal",
+          "REQ_POINTER_WRAPAROUND:read_count_wrapped",
+          "REQ_INDEPENDENT_OPERATION:write_only",
+          "REQ_INDEPENDENT_OPERATION:read_only",
+          "REQ_INDEPENDENT_OPERATION:both_enabled",
+          "REQ_INDEPENDENT_OPERATION:both_disabled"
+        ],
+        "missed_coverpoints": [],
+        "per_requirement_group": {
+          "REQ_RESET": {
+            "description": "Active-low resets initialize the respective domain pointers, synchronization registers and flags.",
+            "hit_coverpoints": [
+              "write_reset",
+              "read_reset",
+              "both_released"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_WRITE": {
+            "description": "A legal enabled write stores data and advances the write pointer; disabled writes retain the pointer.",
+            "hit_coverpoints": [
+              "write_zero",
+              "write_nonzero",
+              "write_disabled",
+              "write_last_address"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_READ": {
+            "description": "Legal enabled reads retrieve stored data in FIFO order and advance the read pointer.",
+            "hit_coverpoints": [
+              "read_enabled",
+              "read_disabled",
+              "read_zero",
+              "read_nonzero",
+              "read_last_address"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_FULL_FLAGS": {
+            "description": "Indicate full and almost-full conditions according to occupancy and clear the flags as space becomes available.",
+            "hit_coverpoints": [
+              "full_asserted",
+              "full_deasserted",
+              "almost_full",
+              "not_almost_full"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_EMPTY_FLAGS": {
+            "description": "Indicate empty and almost-empty conditions and clear the flags as data becomes available.",
+            "hit_coverpoints": [
+              "empty_asserted",
+              "empty_deasserted",
+              "almost_empty",
+              "not_almost_empty"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_CLOCK_DOMAIN_SYNC": {
+            "description": "Synchronize Gray-coded pointers across the two clock domains and convert them back to binary.",
+            "hit_coverpoints": [
+              "read_pointer_pending",
+              "read_pointer_aligned",
+              "write_pointer_pending",
+              "write_pointer_aligned"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_POINTER_WRAPAROUND": {
+            "description": "Convert pointers between binary and Gray code and calculate occupancy correctly across wraparound.",
+            "hit_coverpoints": [
+              "write_count_normal",
+              "write_count_wrapped",
+              "read_count_normal",
+              "read_count_wrapped"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_INDEPENDENT_OPERATION": {
+            "description": "Support independent read and write operations across the two clock domains while respecting the full and empty conditions.",
+            "hit_coverpoints": [
+              "write_only",
+              "read_only",
+              "both_enabled",
+              "both_disabled"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": true,
+      "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=97%; missed scenarios=[]; extra scenarios=['REQ_INDEPENDENT_OPERATION:both_enabled'].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 0.9688,
+        "generated_functional_coverage": 1.0,
+        "missed_scenarios_vs_golden": [],
+        "extra_scenarios_over_golden": [
+          "REQ_INDEPENDENT_OPERATION:both_enabled"
+        ]
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=3, LLM calls=20, tokens=172362, cost=$0.623812, llm_time=214.14s, sim_time=1.24s.",
+      "details": {
+        "turns": 3,
+        "num_llm_calls": 20,
+        "total_tokens": 172362,
+        "total_cost_usd": 0.623812,
+        "llm_wall_time_s": 214.143,
+        "sim_wall_time_s": 1.2379
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

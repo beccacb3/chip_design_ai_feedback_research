@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/REQ_READ_DATA_FORWARDING/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_FORWARDING.sv:110: FAIL: [REQ_READ_DATA_FORWARDING] o_valid should be asserted after read operation\n       Time: 25000 Scope: tb_REQ_READ_DATA_FORWARDING.perform_read_test",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_FORWARDING.sv:110: FAIL: [REQ_READ_DATA_FORWARDING] o_valid should be asserted after read operation\n       Time: 25000 Scope: tb_REQ_READ_DATA_FORWARDING.perform_read_test",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_new_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_set\n__COV__:a25_wishbone_buf.v:64\n__COV__:a25_wishbone_buf.v:63\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_set\n__COV__:a25_wishbone_buf.v:58\n__COV__:a25_wishbone_buf.v:59\n__COV__:a25_wishbone_buf.v:60\n__COV__:a25_wishbone_buf.v:61\n__COV__:a25_wishbone_buf.v:62\n__COV__:a25_wishbone_buf.v:72\n__COV__:a25_wishbone_buf.v:67\n__FCOV__:REQ_ACKNOWLEDGMENT_GENERATION:ack_read_data_valid\n__FCOV__:REQ_READ_DATA_FORWARDING:valid_zero_read_data\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_clear\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_clear\n__FCOV__:REQ_ACK_OWED_MANAGEMENT:ack_owed_clear\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_FORWARDING.sv:110: FAIL: [REQ_READ_DATA_FORWARDING] o_valid should be asserted after read operation\n       Time: 25000 Scope: tb_REQ_READ_DATA_FORWARDING.perform_read_test\n__COV__:a25_wishbone_buf.v:45",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_new_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_set\n__COV__:a25_wishbone_buf.v:64\n__COV__:a25_wishbone_buf.v:63\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_set\n__COV__:a25_wishbone_buf.v:58\n__COV__:a25_wishbone_buf.v:59\n__COV__:a25_wishbone_buf.v:60\n__COV__:a25_wishbone_buf.v:61\n__COV__:a25_wishbone_buf.v:62\n__COV__:a25_wishbone_buf.v:72\n__COV__:a25_wishbone_buf.v:67\n__FCOV__:REQ_ACKNOWLEDGMENT_GENERATION:ack_read_data_valid\n__FCOV__:REQ_READ_DATA_FORWARDING:valid_zero_read_data\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_clear\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_clear\n__FCOV__:REQ_ACK_OWED_MANAGEMENT:ack_owed_clear\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_FORWARDING.sv:110: FAIL: [REQ_READ_DATA_FORWARDING] o_valid should be asserted after read operation\n       Time: 25000 Scope: tb_REQ_READ_DATA_FORWARDING.perform_read_test\n__COV__:a25_wishbone_buf.v:45",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

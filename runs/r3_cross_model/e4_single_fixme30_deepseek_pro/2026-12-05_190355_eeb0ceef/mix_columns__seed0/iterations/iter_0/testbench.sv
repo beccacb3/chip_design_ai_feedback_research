@@ -1,0 +1,334 @@
+// Self-checking testbench for mix_columns module
+// Tests all requirement groups from the specification
+
+module tb_mix_columns;
+
+    // DUT interface
+    logic [31:0] mix_in;
+    logic [31:0] mix_out_enc;
+    logic [31:0] mix_out_dec;
+
+    // Instantiate DUT
+    mix_columns dut (
+        .mix_out_enc(mix_out_enc),
+        .mix_out_dec(mix_out_dec),
+        .mix_in(mix_in)
+    );
+
+    // Reference functions for GF(2^8) multiplication
+    function automatic logic [7:0] gf_mult_02(input logic [7:0] b);
+        logic [7:0] result;
+        result = {b[6:0], 1'b0};
+        if (b[7])
+            result = result ^ 8'h1b;
+        return result;
+    endfunction
+
+    function automatic logic [7:0] gf_mult_04(input logic [7:0] b);
+        logic [7:0] result;
+        result = gf_mult_02(gf_mult_02(b));
+        return result;
+    endfunction
+
+    // Reference model for encryption MixColumns
+    function automatic logic [31:0] ref_mix_enc(input logic [31:0] in);
+        logic [7:0] col [0:3];
+        logic [7:0] sum_p [0:3];
+        logic [7:0] out [0:3];
+        integer j;
+        // Extract bytes: col[0] = LSB, col[3] = MSB
+        for (j = 0; j < 4; j++) begin
+            col[j] = in[8*j +: 8];
+        end
+        // Compute sum_p[j] = XOR of all columns except col[j]
+        for (j = 0; j < 4; j++) begin
+            sum_p[j] = 8'h00;
+            for (int k = 0; k < 4; k++) begin
+                if (k != j)
+                    sum_p[j] = sum_p[j] ^ col[k];
+            end
+        end
+        // Compute encryption output
+        for (j = 0; j < 4; j++) begin
+            out[j] = gf_mult_02(col[j] ^ col[(j+3)%4]) ^ sum_p[j];
+        end
+        return {out[3], out[2], out[1], out[0]};
+    endfunction
+
+    // Reference model for decryption MixColumns
+    function automatic logic [31:0] ref_mix_dec(input logic [31:0] in);
+        logic [7:0] col [0:3];
+        logic [7:0] y [0:2];
+        logic [31:0] enc_out;
+        logic [7:0] enc_col [0:3];
+        logic [7:0] dec_col [0:3];
+        integer j;
+        // Extract bytes
+        for (j = 0; j < 4; j++) begin
+            col[j] = in[8*j +: 8];
+        end
+        // Compute encryption output
+        enc_out = ref_mix_enc(in);
+        for (j = 0; j < 4; j++) begin
+            enc_col[j] = enc_out[8*j +: 8];
+        end
+        // Compute y[0] and y[1]
+        y[0] = gf_mult_04(col[2] ^ col[0]);
+        y[1] = gf_mult_04(col[3] ^ col[1]);
+        // Compute y[2]
+        y[2] = gf_mult_02(y[1] ^ y[0]);
+        // Compute decryption output
+        for (j = 0; j < 4; j++) begin
+            dec_col[j] = enc_col[j] ^ y[2];
+        end
+        return {dec_col[3], dec_col[2], dec_col[1], dec_col[0]};
+    endfunction
+
+    // Test helper: check encryption output
+    task automatic check_enc(input logic [31:0] input_val, input string test_name);
+        logic [31:0] expected;
+        expected = ref_mix_enc(input_val);
+        #1; // Allow combinational propagation
+        if (mix_out_enc !== expected) begin
+            $fatal(1, "FAIL [%s]: mix_out_enc mismatch. Input=0x%08h, Expected=0x%08h, Got=0x%08h",
+                   test_name, input_val, expected, mix_out_enc);
+        end
+    endtask
+
+    // Test helper: check decryption output
+    task automatic check_dec(input logic [31:0] input_val, input string test_name);
+        logic [31:0] expected;
+        expected = ref_mix_dec(input_val);
+        #1;
+        if (mix_out_dec !== expected) begin
+            $fatal(1, "FAIL [%s]: mix_out_dec mismatch. Input=0x%08h, Expected=0x%08h, Got=0x%08h",
+                   test_name, input_val, expected, mix_out_dec);
+        end
+    endtask
+
+    // Test helper: check both outputs
+    task automatic check_both(input logic [31:0] input_val, input string test_name);
+        check_enc(input_val, test_name);
+        check_dec(input_val, test_name);
+    endtask
+
+    // =========================================================================
+    // Test procedures
+    // =========================================================================
+
+    initial begin
+        // ---------------------------------------------------------------
+        // [REQ_BYTE_EXTRACTION] - Verify byte extraction
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+            logic [7:0] expected_enc [0:3];
+            logic [7:0] expected_dec [0:3];
+            integer j;
+
+            // byte0_distinct: col[0] distinct, others zero
+            test_val = 32'h000000AB;
+            check_both(test_val, "REQ_BYTE_EXTRACTION_byte0_distinct");
+
+            // byte3_distinct: col[3] distinct, others zero
+            test_val = 32'hCD000000;
+            check_both(test_val, "REQ_BYTE_EXTRACTION_byte3_distinct");
+
+            // all_bytes_distinct: all bytes different
+            test_val = 32'hDEADBEEF;
+            check_both(test_val, "REQ_BYTE_EXTRACTION_all_bytes_distinct");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_GF_MULT_02] - Galois Field multiplication by 2
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // operand_msb_set: Input byte with MSB=1 triggers XOR with 0x1b
+            // Use col[0] with MSB set, others zero to isolate effect
+            test_val = 32'h00000080;
+            check_both(test_val, "REQ_GF_MULT_02_operand_msb_set");
+
+            // Another test with MSB set and other bits set
+            test_val = 32'h000000FF;
+            check_both(test_val, "REQ_GF_MULT_02_operand_msb_set_FF");
+
+            // operand_msb_clear: Input byte with MSB=0, no XOR with 0x1b
+            test_val = 32'h0000007F;
+            check_both(test_val, "REQ_GF_MULT_02_operand_msb_clear");
+
+            // Zero input
+            test_val = 32'h00000000;
+            check_both(test_val, "REQ_GF_MULT_02_zero");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_GF_MULT_04] - Galois Field multiplication by 4
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // y0_upper_bits_00: bits 7:6 = 00
+            test_val = 32'h0000003F;
+            check_both(test_val, "REQ_GF_MULT_04_y0_upper_bits_00");
+
+            // y0_upper_bits_01: bits 7:6 = 01 (bit6=1, bit7=0)
+            test_val = 32'h00000040;
+            check_both(test_val, "REQ_GF_MULT_04_y0_upper_bits_01");
+
+            // y0_upper_bits_10: bits 7:6 = 10 (bit7=1, bit6=0)
+            test_val = 32'h00000080;
+            check_both(test_val, "REQ_GF_MULT_04_y0_upper_bits_10");
+
+            // y0_upper_bits_11: bits 7:6 = 11
+            test_val = 32'h000000C0;
+            check_both(test_val, "REQ_GF_MULT_04_y0_upper_bits_11");
+
+            // y1_upper_bits_00: col[1] and col[3] with bits 7:6 = 00
+            test_val = 32'h3F003F00;
+            check_both(test_val, "REQ_GF_MULT_04_y1_upper_bits_00");
+
+            // y1_upper_bits_01
+            test_val = 32'h40004000;
+            check_both(test_val, "REQ_GF_MULT_04_y1_upper_bits_01");
+
+            // y1_upper_bits_10
+            test_val = 32'h80008000;
+            check_both(test_val, "REQ_GF_MULT_04_y1_upper_bits_10");
+
+            // y1_upper_bits_11
+            test_val = 32'hC000C000;
+            check_both(test_val, "REQ_GF_MULT_04_y1_upper_bits_11");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_ENC_SUM_PARTIAL] - Partial sum computation
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // sum_p0_nonzero: col[1]^col[2]^col[3] != 0
+            test_val = 32'h01010100;
+            check_both(test_val, "REQ_ENC_SUM_PARTIAL_sum_p0_nonzero");
+
+            // sum_p0_zero: col[1]^col[2]^col[3] == 0
+            test_val = 32'h000000FF;
+            check_both(test_val, "REQ_ENC_SUM_PARTIAL_sum_p0_zero");
+
+            // sum_p3_nonzero: col[0]^col[1]^col[2] != 0
+            test_val = 32'h00010101;
+            check_both(test_val, "REQ_ENC_SUM_PARTIAL_sum_p3_nonzero");
+
+            // sum_p3_zero: col[0]^col[1]^col[2] == 0
+            test_val = 32'hFF000000;
+            check_both(test_val, "REQ_ENC_SUM_PARTIAL_sum_p3_zero");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_ENC_MIXCOLUMNS] - Encryption MixColumns
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // byte0_input_nonzero: col[0] non-zero, others zero
+            test_val = 32'h000000AB;
+            check_enc(test_val, "REQ_ENC_MIXCOLUMNS_byte0_input_nonzero");
+
+            // byte3_input_nonzero: col[3] non-zero, others zero
+            test_val = 32'hCD000000;
+            check_enc(test_val, "REQ_ENC_MIXCOLUMNS_byte3_input_nonzero");
+
+            // all_bytes_distinct: all bytes different
+            test_val = 32'hDEADBEEF;
+            check_enc(test_val, "REQ_ENC_MIXCOLUMNS_all_bytes_distinct");
+
+            // Zero input
+            test_val = 32'h00000000;
+            check_enc(test_val, "REQ_ENC_MIXCOLUMNS_zero_input");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_DEC_Y0_Y1] - Decryption y[0] and y[1] computation
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // y0_input_nonzero: col[2]^col[0] != 0, col[3]^col[1] == 0
+            test_val = 32'h0000ABAB;
+            check_dec(test_val, "REQ_DEC_Y0_Y1_y0_input_nonzero");
+
+            // y1_input_nonzero: col[3]^col[1] != 0, col[2]^col[0] == 0
+            test_val = 32'hCDCD0000;
+            check_dec(test_val, "REQ_DEC_Y0_Y1_y1_input_nonzero");
+
+            // both_inputs_nonzero: both XOR pairs non-zero
+            test_val = 32'hCDABEF01;
+            check_dec(test_val, "REQ_DEC_Y0_Y1_both_inputs_nonzero");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_DEC_Y2] - Decryption y[2] computation
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // y0_y1_distinct: y[0] != y[1]
+            test_val = 32'hCDABEF01;
+            check_dec(test_val, "REQ_DEC_Y2_y0_y1_distinct");
+
+            // y0_y1_same: y[0] == y[1] (when col[2]^col[0] == col[3]^col[1])
+            test_val = 32'hABABCDCD;
+            check_dec(test_val, "REQ_DEC_Y2_y0_y1_same");
+        end
+
+        // ---------------------------------------------------------------
+        // [REQ_DEC_MIXCOLUMNS] - Decryption MixColumns
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // dec_input_nonzero: general non-zero input
+            test_val = 32'h01020304;
+            check_dec(test_val, "REQ_DEC_MIXCOLUMNS_dec_input_nonzero");
+
+            // dec_all_bytes_distinct: all bytes different
+            test_val = 32'hDEADBEEF;
+            check_dec(test_val, "REQ_DEC_MIXCOLUMNS_dec_all_bytes_distinct");
+
+            // dec_y0_y1_distinct: y[0] and y[1] different
+            test_val = 32'h0F1E2D3C;
+            check_dec(test_val, "REQ_DEC_MIXCOLUMNS_dec_y0_y1_distinct");
+
+            // dec_zero_input: zero input
+            test_val = 32'h00000000;
+            check_dec(test_val, "REQ_DEC_MIXCOLUMNS_dec_zero_input");
+        end
+
+        // ---------------------------------------------------------------
+        // Additional corner cases
+        // ---------------------------------------------------------------
+        begin
+            logic [31:0] test_val;
+
+            // All ones
+            test_val = 32'hFFFFFFFF;
+            check_both(test_val, "CORNER_all_ones");
+
+            // Alternating bits
+            test_val = 32'hAA55AA55;
+            check_both(test_val, "CORNER_alternating");
+
+            // Single bit set in each byte position
+            for (int i = 0; i < 32; i++) begin
+                test_val = 32'h00000001 << i;
+                check_both(test_val, $sformatf("CORNER_single_bit_%0d", i));
+            end
+        end
+
+        // All tests passed
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+
+endmodule

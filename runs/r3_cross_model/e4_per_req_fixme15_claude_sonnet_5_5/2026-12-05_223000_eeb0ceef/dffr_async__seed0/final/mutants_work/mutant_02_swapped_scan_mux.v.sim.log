@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/dffr_async__seed0/final/testbench.sv:86: FAIL: [REQ_NORMAL_CAPTURE] q=5a expected a5 (din=a5 si=5a)
+       Time: 26000 Scope: dffr_async_combined_tb.u_REQ_NORMAL_CAPTURE.cap
+

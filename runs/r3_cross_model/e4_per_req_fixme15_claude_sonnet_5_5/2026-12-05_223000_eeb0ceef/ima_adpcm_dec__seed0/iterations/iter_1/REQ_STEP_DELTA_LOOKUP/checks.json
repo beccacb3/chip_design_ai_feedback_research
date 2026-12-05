@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/REQ_STEP_DELTA_LOOKUP/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:98: FAIL: [REQ_STEP_DELTA_LOOKUP] code 0 (idx model 38) got 4138 exp 80\n       Time: 210000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:98: FAIL: [REQ_STEP_DELTA_LOOKUP] code 0 (idx model 38) got 4138 exp 80\n       Time: 210000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__COV__:ima_adpcm_dec.v:206\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:60\n__COV__:ima_adpcm_dec.v:117\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:54\n__COV__:ima_adpcm_dec.v:82\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__FCOV__:REQ_STATE_LOAD:load_zero_predictor\n__COV__:ima_adpcm_dec.v:103\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_normal\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_0\n__FCOV__:REQ_PREDICTION_CORRECTION:add_difference\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_0\n__COV__:ima_adpcm_dec.v:111\n__COV__:ima_adpcm_dec.v:50\n__COV__:ima_adpcm_dec.v:51\n__FCOV__:REQ_INPUT_READY:not_ready_when_predictor_valid\n__FCOV__:REQ_OUTPUT_GENERATION:output_normal\n__COV__:ima_adpcm_dec.v:78\n__COV__:ima_adpcm_dec.v:79\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:98: FAIL: [REQ_STEP_DELTA_LOOKUP] code 0 (idx model 38) got 4138 exp 80\n       Time: 210000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__COV__:ima_adpcm_dec.v:206\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:60\n__COV__:ima_adpcm_dec.v:117\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:54\n__COV__:ima_adpcm_dec.v:82\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__FCOV__:REQ_STATE_LOAD:load_zero_predictor\n__COV__:ima_adpcm_dec.v:103\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_normal\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_0\n__FCOV__:REQ_PREDICTION_CORRECTION:add_difference\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_0\n__COV__:ima_adpcm_dec.v:111\n__COV__:ima_adpcm_dec.v:50\n__COV__:ima_adpcm_dec.v:51\n__FCOV__:REQ_INPUT_READY:not_ready_when_predictor_valid\n__FCOV__:REQ_OUTPUT_GENERATION:output_normal\n__COV__:ima_adpcm_dec.v:78\n__COV__:ima_adpcm_dec.v:79\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:98: FAIL: [REQ_STEP_DELTA_LOOKUP] code 0 (idx model 38) got 4138 exp 80\n       Time: 210000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

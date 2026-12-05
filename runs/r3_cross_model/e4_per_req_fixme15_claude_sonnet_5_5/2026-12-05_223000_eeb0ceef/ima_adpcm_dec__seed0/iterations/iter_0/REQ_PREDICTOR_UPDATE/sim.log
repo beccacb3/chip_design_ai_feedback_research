@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:48: FAIL: [REQ_PREDICTOR_UPDATE] outSamp 44 expected 43
+       Time: 95000 Scope: tb_REQ_PREDICTOR_UPDATE

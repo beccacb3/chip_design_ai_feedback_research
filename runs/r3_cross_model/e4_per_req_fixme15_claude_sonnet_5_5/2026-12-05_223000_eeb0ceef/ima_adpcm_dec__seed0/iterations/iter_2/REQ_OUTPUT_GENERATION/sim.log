@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:63: FAIL: [REQ_OUTPUT_GENERATION] p=30000 i=50 c=7 outSamp=31643 expected=31642
+       Time: 570000 Scope: tb_REQ_OUTPUT_GENERATION.one

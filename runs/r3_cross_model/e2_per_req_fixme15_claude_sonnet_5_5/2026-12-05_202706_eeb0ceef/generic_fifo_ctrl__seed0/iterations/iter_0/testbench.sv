@@ -1,0 +1,538 @@
+`timescale 1ns/1ps
+
+// ===== Requirement Group: REQ_GRAY_ENCODING =====
+module tb_REQ_GRAY_ENCODING;
+    reg __req_done = 1'b0;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+  generic_fifo_ctrl dut(.wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),
+    .walmost_full(walmost_full),.mem_wen(mem_wen),.mem_waddr(mem_waddr),
+    .rclk(rclk),.rrst_n(rrst_n),.ren(ren),.rempty(rempty),
+    .ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+  always #5 wclk=~wclk;
+  always #7 rclk=~rclk;
+
+  integer count, i, k;
+
+  task settle;
+    begin repeat(8) @(negedge wclk); repeat(8) @(negedge rclk); end
+  endtask
+
+  task do_write;
+    begin
+      @(negedge wclk); wen=1;
+      @(negedge wclk); wen=0;
+      count=count+1;
+    end
+  endtask
+
+  task do_read;
+    begin
+      @(negedge rclk); ren=1;
+      @(negedge rclk); ren=0;
+      count=count-1;
+    end
+  endtask
+
+  task check;
+    begin
+      settle;
+      if (rempty !== (count==0))
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_GRAY_ENCODING] rempty wrong at count %0d", count); end
+      if (wfull !== (count==8))
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_GRAY_ENCODING] wfull wrong at count %0d", count); end
+    end
+  endtask
+
+  initial begin
+    count=0;
+    repeat(3) @(negedge wclk);
+    wrst_n=1; rrst_n=1;
+    settle;
+    check; // zero pointers
+    for (k=0;k<4;k=k+1) begin
+      // fill step by step (nonzero write pointers)
+      for (i=0;i<8;i=i+1) begin do_write; check; end
+      // drain step by step (nonzero read pointers)
+      for (i=0;i<8;i=i+1) begin do_read; check; end
+      // partial offset so pointers shift each pass
+      for (i=0;i<=k;i=i+1) begin do_write; check; end
+      for (i=0;i<=k;i=i+1) begin do_read; check; end
+    end
+    $display("PASS: [REQ_GRAY_ENCODING]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_GRAY_DECODING =====
+module tb_REQ_GRAY_DECODING;
+    reg __req_done = 1'b0;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+  generic_fifo_ctrl dut(.wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),
+    .walmost_full(walmost_full),.mem_wen(mem_wen),.mem_waddr(mem_waddr),
+    .rclk(rclk),.rrst_n(rrst_n),.ren(ren),.rempty(rempty),
+    .ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+  always #5 wclk=~wclk;
+  always #7 rclk=~rclk;
+
+  integer level;
+  integer i;
+
+  task settle; begin repeat(6) @(posedge wclk); repeat(6) @(posedge rclk); end endtask
+
+  task chk(input integer lvl);
+  begin
+    settle;
+    if (rempty !== (lvl==0)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_GRAY_DECODING] rempty wrong at level %0d",lvl); end
+    if (wfull !== (lvl==8)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_GRAY_DECODING] wfull wrong at level %0d",lvl); end
+    if (lvl==0 && ralmost_empty !== 1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_GRAY_DECODING] ralmost_empty not set at level 0"); end
+    if (lvl>=4 && lvl<8 && (ralmost_empty !== 1'b0)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_GRAY_DECODING] ralmost_empty set at level %0d",lvl); end
+  end endtask
+
+  task wr1; begin
+    @(negedge wclk); wen=1; @(negedge wclk); wen=0; level=level+1;
+  end endtask
+  task rd1; begin
+    @(negedge rclk); ren=1; @(negedge rclk); ren=0; level=level-1;
+  end endtask
+
+  initial begin
+    level=0;
+    repeat(3) @(posedge wclk);
+    wrst_n=1; rrst_n=1;
+    chk(0);
+    // write gray nonzero: step up to full
+    for (i=0;i<8;i=i+1) begin wr1; chk(level); end
+    // read gray nonzero: drain, wrapping pointers
+    for (i=0;i<8;i=i+1) begin rd1; chk(level); end
+    // wrap: pointers 8..16
+    for (i=0;i<8;i=i+1) begin wr1; chk(level); end
+    for (i=0;i<8;i=i+1) begin rd1; chk(level); end
+    // interleaved with offset pointers
+    for (i=0;i<5;i=i+1) begin wr1; chk(level); end
+    for (i=0;i<5;i=i+1) begin rd1; chk(level); end
+    for (i=0;i<8;i=i+1) begin wr1; chk(level); end
+    for (i=0;i<8;i=i+1) begin rd1; chk(level); end
+    chk(0);
+    $display("PASS: [REQ_GRAY_DECODING]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_READ_DOMAIN_CDC =====
+module tb_REQ_READ_DOMAIN_CDC;
+    reg __req_done = 1'b0;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+  generic_fifo_ctrl #(.AWIDTH(3),.CLOCK_CROSSING(1),.EARLY_READ(0)) dut(
+    .wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),.walmost_full(walmost_full),
+    .mem_wen(mem_wen),.mem_waddr(mem_waddr),.rclk(rclk),.rrst_n(rrst_n),.ren(ren),
+    .rempty(rempty),.ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+  always #5 wclk=~wclk;
+  always #7 rclk=~rclk;
+
+  integer n, i;
+
+  task count_edges;
+    begin
+      n=0;
+      while (rempty && n<8) begin
+        @(posedge rclk); #1; n=n+1;
+      end
+    end
+  endtask
+
+  initial begin
+    #33; @(negedge wclk); wrst_n=1; @(negedge rclk); rrst_n=1;
+    @(negedge wclk);
+    if (rempty!==1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] not empty after reset"); end
+    // write pointer crossing
+    for (i=0;i<3;i=i+1) begin wen=1; @(negedge wclk); end
+    wen=0;
+    @(posedge wclk); #1;
+    count_edges;
+    if (rempty) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] write pointer never crossed"); end
+    // settled: rempty stays low
+    repeat(3) begin @(posedge rclk); #1;
+      if (rempty) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] rempty not settled low"); end end
+    // read domain reset
+    #2; rrst_n=0; #1;
+    if (rempty!==1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] rempty not 1 on read reset"); end
+    repeat(4) begin @(posedge rclk); #1;
+      if (rempty!==1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] rempty not held in reset"); end end
+    if (mem_raddr!==4'd0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] raddr not cleared"); end
+    // release; sync must refill after 2+ edges
+    @(negedge rclk); rrst_n=1;
+    @(posedge rclk); #1;
+    if (rempty!==1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] sync too fast after reset (edge1)"); end
+    count_edges;
+    if (rempty) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] write ptr not re-synchronized"); end
+    if (n>3) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] sync latency too long"); end
+    // drain 3 entries
+    @(negedge rclk);
+    for (i=0;i<3;i=i+1) begin ren=1; @(negedge rclk); end
+    ren=0;
+    repeat(2) @(posedge rclk);
+    #1;
+    if (rempty!==1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] not empty after drain"); end
+    if (wfull) begin if (!__req_done) $fatal(1,"FAIL: [REQ_READ_DOMAIN_CDC] unexpected wfull"); end
+    $display("PASS: [REQ_READ_DOMAIN_CDC]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_WRITE_DOMAIN_CDC =====
+module tb_REQ_WRITE_DOMAIN_CDC;
+    reg __req_done = 1'b0;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+
+  generic_fifo_ctrl dut(.wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),
+    .walmost_full(walmost_full),.mem_wen(mem_wen),.mem_waddr(mem_waddr),
+    .rclk(rclk),.rrst_n(rrst_n),.ren(ren),.rempty(rempty),
+    .ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+
+  always #5 wclk=~wclk;
+  always #7 rclk=~rclk;
+
+  reg [3:0] exp_meta, exp_sync;
+  reg [3:0] pre_rg, pre_meta;
+  reg track;
+  integer i;
+
+  function [3:0] g(input [3:0] b);
+    g = b ^ (b>>1);
+  endfunction
+
+  always @(posedge wclk) begin
+    pre_rg   = dut.rd_gray_reg;
+    pre_meta = dut.rd_gray_meta;
+  end
+
+  // check shortly after write posedge
+  always @(posedge wclk) begin
+    #1;
+    if (track) begin
+      if (dut.rd_gray_meta !== pre_rg)
+        begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_meta did not capture read gray"); end
+      if (dut.rd_gray_sync !== pre_meta)
+        begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_sync did not capture meta"); end
+      if (dut.wr_gray_reg !== g(dut.wr_ptr) && dut.wr_gray_reg !== dut.wr_gray)
+        ; // allow either register alignment
+    end
+  end
+
+  task chk_reset;
+    begin
+      #1;
+      if (dut.wr_gray_reg !== 0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] wr_gray_reg not cleared"); end
+      if (dut.rd_gray_meta !== 0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_meta not cleared"); end
+      if (dut.rd_gray_sync !== 0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_sync not cleared"); end
+    end
+  endtask
+
+  initial begin
+    track=0;
+    #23; @(negedge wclk); wrst_n=1; rrst_n=1;
+    // write some entries
+    for (i=0;i<5;i=i+1) begin @(negedge wclk); wen=1; end
+    @(negedge wclk); wen=0;
+    repeat(3) @(negedge wclk);
+    // reads crossing
+    track=1;
+    for (i=0;i<4;i=i+1) begin @(negedge rclk); ren=1; end
+    @(negedge rclk); ren=0;
+    repeat(8) @(negedge wclk);
+    // settled
+    if (dut.rd_gray_sync !== dut.rd_gray_reg)
+      begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd_gray_sync not settled to read gray"); end
+    if (dut.rd_gray_reg !== g(dut.rd_ptr))
+      begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] rd gray mismatch with rd_ptr"); end
+    if (dut.wr_gray_reg !== g(dut.wr_ptr))
+      begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] wr_gray_reg mismatch with wr_ptr"); end
+    if (dut.rd_gray_sync === 0)
+      begin if (!__req_done) $fatal(1,"FAIL: [REQ_WRITE_DOMAIN_CDC] read pointer never crossed"); end
+    // write reset with activity
+    track=0;
+    @(negedge wclk); wen=1;
+    #2; wrst_n=0;
+    chk_reset;
+    repeat(3) @(posedge wclk);
+    chk_reset;
+    wen=0;
+    @(negedge wclk); wrst_n=1;
+    repeat(4) @(negedge wclk);
+    $display("PASS: [REQ_WRITE_DOMAIN_CDC]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_FIFO_LEVELS =====
+module tb_REQ_FIFO_LEVELS;
+    reg __req_done = 1'b0;
+  localparam AW = 3;
+  localparam D = 8;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [AW:0] mem_waddr, mem_raddr;
+  generic_fifo_ctrl dut(.wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),
+    .walmost_full(walmost_full),.mem_wen(mem_wen),.mem_waddr(mem_waddr),
+    .rclk(rclk),.rrst_n(rrst_n),.ren(ren),.rempty(rempty),
+    .ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+  always #5 wclk = ~wclk;
+  always #5 rclk = ~rclk;
+
+  integer level;
+  integer i;
+
+  task automatic chk(input [127:0] tag);
+    begin
+      if (wfull !== (level==D)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] wfull wrong at level %0d", level); end
+      if (rempty !== (level==0)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] rempty wrong at level %0d", level); end
+      if (level==0 && walmost_full !== 1'b0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] walmost_full at zero level"); end
+      if (level==D && walmost_full !== 1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] walmost_full not set at full"); end
+      if (level==D && ralmost_empty !== 1'b0) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] ralmost_empty set at full"); end
+      if (level==0 && ralmost_empty !== 1'b1) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] ralmost_empty not set at empty"); end
+      if (level>0 && level<D && (wfull!==1'b0 || rempty!==1'b0)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] flags wrong at nonzero level"); end
+      if (mem_waddr !== mem_waddr) begin if (!__req_done) $fatal(1,"FAIL: [REQ_FIFO_LEVELS] X addr"); end
+    end
+  endtask
+
+  task automatic wr(input integer n);
+    integer k;
+    begin
+      for (k=0;k<n;k=k+1) begin
+        @(negedge wclk);
+        wen = 1;
+        if (level<D) level = level+1;
+      end
+      @(negedge wclk); wen = 0;
+    end
+  endtask
+
+  task automatic rd(input integer n);
+    integer k;
+    begin
+      for (k=0;k<n;k=k+1) begin
+        @(negedge rclk);
+        ren = 1;
+        if (level>0) level = level-1;
+      end
+      @(negedge rclk); ren = 0;
+    end
+  endtask
+
+  task automatic settle;
+    begin repeat(8) @(negedge wclk); end
+  endtask
+
+  initial begin
+    level = 0;
+    repeat(3) @(negedge wclk);
+    wrst_n = 1; rrst_n = 1;
+    settle;
+    chk("init");
+    // incremental fill, checking each level
+    for (i=1;i<=D;i=i+1) begin
+      wr(1); settle; chk("fill");
+    end
+    // write past full
+    wr(2); settle; chk("overfill");
+    // incremental drain
+    for (i=1;i<=D;i=i+1) begin
+      rd(1); settle; chk("drain");
+    end
+    // read past empty
+    rd(2); settle; chk("underflow");
+    // burst fill partial then drain
+    wr(5); settle; chk("p5");
+    rd(2); settle; chk("p3");
+    wr(4); settle; chk("p7");
+    rd(7); settle; chk("p0");
+    $display("PASS: [REQ_FIFO_LEVELS]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_WRITE_STATUS =====
+module tb_REQ_WRITE_STATUS;
+    reg __req_done = 1'b0;
+  localparam DEPTH = 8;
+  localparam AFT = 6;
+  reg wclk = 0, rclk = 0, wrst_n = 0, rrst_n = 0, wen = 0, ren = 0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+  generic_fifo_ctrl dut(.wclk(wclk), .wrst_n(wrst_n), .wen(wen), .wfull(wfull),
+    .walmost_full(walmost_full), .mem_wen(mem_wen), .mem_waddr(mem_waddr),
+    .rclk(rclk), .rrst_n(rrst_n), .ren(ren), .rempty(rempty),
+    .ralmost_empty(ralmost_empty), .mem_ren(mem_ren), .mem_raddr(mem_raddr));
+  always #5 wclk = ~wclk;
+  always #7 rclk = ~rclk;
+
+  integer level;
+  integer i;
+
+  task check(input integer lvl);
+    reg ef, eaf;
+    begin
+      ef = (lvl == DEPTH);
+      eaf = (lvl >= DEPTH - AFT);
+      if (wfull !== ef)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_WRITE_STATUS] wfull=%b expected %b at level %0d", wfull, ef, lvl); end
+      if (walmost_full !== eaf)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_WRITE_STATUS] walmost_full=%b expected %b at level %0d", walmost_full, eaf, lvl); end
+    end
+  endtask
+
+  task wr1;
+    begin
+      @(negedge wclk); wen = 1;
+      @(negedge wclk); wen = 0;
+      if (level < DEPTH) level = level + 1;
+      #1;
+    end
+  endtask
+
+  task rd1;
+    begin
+      @(negedge rclk); ren = 1;
+      @(negedge rclk); ren = 0;
+      if (level > 0) level = level - 1;
+      repeat (8) @(negedge wclk);
+      #1;
+    end
+  endtask
+
+  initial begin
+    level = 0;
+    #23; wrst_n = 1; rrst_n = 1;
+    repeat (3) @(negedge wclk);
+    #1;
+    check(0);
+    for (i = 0; i < DEPTH; i = i + 1) begin
+      wr1;
+      check(level);
+    end
+    if (!wfull) begin if (!__req_done) $fatal(1, "FAIL: [REQ_WRITE_STATUS] not full after depth writes"); end
+    // extra write when full
+    wr1;
+    check(level);
+    wr1;
+    check(level);
+    // read out and check status drops
+    for (i = 0; i < DEPTH; i = i + 1) begin
+      rd1;
+      check(level);
+    end
+    if (wfull) begin if (!__req_done) $fatal(1, "FAIL: [REQ_WRITE_STATUS] wfull stuck after reads"); end
+    // refill again
+    for (i = 0; i < DEPTH; i = i + 1) begin
+      wr1;
+      check(level);
+    end
+    $display("PASS: [REQ_WRITE_STATUS]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_READ_STATUS =====
+module tb_REQ_READ_STATUS;
+    reg __req_done = 1'b0;
+  localparam DEPTH = 8;
+  localparam THRESH = 1;
+  reg wclk=0, rclk=0, wrst_n=0, rrst_n=0, wen=0, ren=0;
+  wire wfull, walmost_full, mem_wen, rempty, ralmost_empty, mem_ren;
+  wire [3:0] mem_waddr, mem_raddr;
+  integer cnt;
+
+  generic_fifo_ctrl dut(.wclk(wclk),.wrst_n(wrst_n),.wen(wen),.wfull(wfull),
+    .walmost_full(walmost_full),.mem_wen(mem_wen),.mem_waddr(mem_waddr),
+    .rclk(rclk),.rrst_n(rrst_n),.ren(ren),.rempty(rempty),
+    .ralmost_empty(ralmost_empty),.mem_ren(mem_ren),.mem_raddr(mem_raddr));
+
+  always #5 wclk = ~wclk;
+  always #7 rclk = ~rclk;
+
+  task check(input [255:0] name);
+    begin
+      if (rempty !== (cnt==0))
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_READ_STATUS] rempty wrong at cnt=%0d (%0s)", cnt, name); end
+      if (ralmost_empty !== (cnt<=THRESH))
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_READ_STATUS] ralmost_empty wrong at cnt=%0d (%0s)", cnt, name); end
+    end
+  endtask
+
+  task wr1;
+    begin
+      @(negedge wclk); wen=1;
+      @(negedge wclk); wen=0;
+      cnt = cnt+1;
+    end
+  endtask
+
+  task rd1;
+    begin
+      @(negedge rclk); ren=1;
+      @(negedge rclk); ren=0;
+      cnt = cnt-1;
+    end
+  endtask
+
+  task settle;
+    begin
+      repeat(6) @(negedge rclk);
+    end
+  endtask
+
+  integer i;
+  initial begin
+    cnt = 0;
+    #23;
+    @(negedge wclk); wrst_n=1;
+    @(negedge rclk); rrst_n=1;
+    settle;
+    check("after reset");
+    // fill up one at a time, checking each level
+    for (i=0;i<DEPTH;i=i+1) begin
+      wr1; settle; check("fill");
+    end
+    // drain one at a time, checking each level
+    for (i=0;i<DEPTH;i=i+1) begin
+      rd1; settle; check("drain");
+    end
+    // check boundary again: 0 ->1 ->2 ->1 ->0
+    wr1; settle; check("0to1");
+    wr1; settle; check("1to2");
+    rd1; settle; check("2to1");
+    rd1; settle; check("1to0");
+    // burst writes then burst reads
+    for (i=0;i<5;i=i+1) wr1;
+    settle; check("burst write");
+    for (i=0;i<5;i=i+1) rd1;
+    settle; check("burst read");
+    $display("PASS: [REQ_READ_STATUS]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Combined Top-Level Runner =====
+module generic_fifo_ctrl_combined_tb;
+    tb_REQ_GRAY_ENCODING u_REQ_GRAY_ENCODING();
+    tb_REQ_GRAY_DECODING u_REQ_GRAY_DECODING();
+    tb_REQ_READ_DOMAIN_CDC u_REQ_READ_DOMAIN_CDC();
+    tb_REQ_WRITE_DOMAIN_CDC u_REQ_WRITE_DOMAIN_CDC();
+    tb_REQ_FIFO_LEVELS u_REQ_FIFO_LEVELS();
+    tb_REQ_WRITE_STATUS u_REQ_WRITE_STATUS();
+    tb_REQ_READ_STATUS u_REQ_READ_STATUS();
+
+    initial begin
+        wait (u_REQ_GRAY_ENCODING.__req_done && u_REQ_GRAY_DECODING.__req_done && u_REQ_READ_DOMAIN_CDC.__req_done && u_REQ_WRITE_DOMAIN_CDC.__req_done && u_REQ_FIFO_LEVELS.__req_done && u_REQ_WRITE_STATUS.__req_done && u_REQ_READ_STATUS.__req_done);
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+endmodule

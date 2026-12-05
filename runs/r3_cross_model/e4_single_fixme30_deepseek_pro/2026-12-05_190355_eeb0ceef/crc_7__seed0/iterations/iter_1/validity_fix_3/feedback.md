@@ -1,0 +1,9 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Running [REQ_ASYNC_RESET] tests...
+[REQ_ASYNC_RESET] tests passed.
+Running [REQ_ENABLE_GATING] tests...
+[REQ_ENABLE_GATING] tests passed.
+Running [REQ_FEEDBACK_COMPUTATION] tests...
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:103: [REQ_SHIFT_OPERATION][REQ_XOR_FEEDBACK_UPDATE] FAIL: CRC mismatch. Expected  11, got  27 (prev=  9, bit=1, en=1)
+       Time: 176000 Scope: tb_CRC_7.apply_cycle

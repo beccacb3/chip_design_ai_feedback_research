@@ -1,0 +1,202 @@
+{
+  "available": true,
+  "total_points": 57,
+  "covered_points": 55,
+  "coverage_score": 0.9649,
+  "uncovered_lines": [
+    "omsp_register_file.v:94: else if (r3_wr)  r3 <= reg_dest_val_in;",
+    "omsp_register_file.v:95: else if (r3_inc) r3 <= reg_incr_val;"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        65,
+        81,
+        93,
+        100,
+        107,
+        114,
+        121,
+        128,
+        135,
+        142,
+        149,
+        156,
+        163,
+        170,
+        177
+      ],
+      "covered_lines": [
+        65,
+        81,
+        93,
+        100,
+        107,
+        114,
+        121,
+        128,
+        135,
+        142,
+        149,
+        156,
+        163,
+        170,
+        177
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DEST_REGISTER_WRITE": {
+      "rtl_lines": [
+        66,
+        94,
+        101,
+        108,
+        115,
+        122,
+        129,
+        136,
+        143,
+        150,
+        157,
+        164,
+        171,
+        178
+      ],
+      "covered_lines": [
+        66,
+        101,
+        108,
+        115,
+        122,
+        129,
+        136,
+        143,
+        150,
+        157,
+        164,
+        171,
+        178
+      ],
+      "uncovered_lines": [
+        94
+      ],
+      "coverage_score": 0.9286
+    },
+    "REQ_STACK_POINTER_WRITE": {
+      "rtl_lines": [
+        67
+      ],
+      "covered_lines": [
+        67
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_REGISTER_INCREMENT": {
+      "rtl_lines": [
+        68,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130,
+        137,
+        144,
+        151,
+        158,
+        165,
+        172,
+        179
+      ],
+      "covered_lines": [
+        68,
+        102,
+        109,
+        116,
+        123,
+        130,
+        137,
+        144,
+        151,
+        158,
+        165,
+        172,
+        179
+      ],
+      "uncovered_lines": [
+        95
+      ],
+      "coverage_score": 0.9286
+    },
+    "REQ_STATUS_REGISTER_UPDATE": {
+      "rtl_lines": [
+        82,
+        83
+      ],
+      "covered_lines": [
+        82,
+        83
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_STATUS_OUTPUTS": {
+      "rtl_lines": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "covered_lines": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SOURCE_READ": {
+      "rtl_lines": [
+        57,
+        58,
+        180
+      ],
+      "covered_lines": [
+        57,
+        58,
+        180
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DESTINATION_READ": {
+      "rtl_lines": [
+        58,
+        196
+      ],
+      "covered_lines": [
+        58,
+        196
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_PC_SWITCH": {
+      "rtl_lines": [
+        59,
+        60
+      ],
+      "covered_lines": [
+        59,
+        60
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

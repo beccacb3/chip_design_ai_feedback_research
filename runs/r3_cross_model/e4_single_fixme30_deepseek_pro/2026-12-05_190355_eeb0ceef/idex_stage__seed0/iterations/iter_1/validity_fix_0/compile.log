@@ -1,0 +1,15 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:161: warning: task definition for "init_id_inputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:201: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:209: warning: task definition for "posedge_clock" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:541: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:542: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:542: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:564: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:565: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:565: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:588: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:589: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:589: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:614: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:615: warning: Numeric constant truncated to 5 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:615: warning: Numeric constant truncated to 5 bits.

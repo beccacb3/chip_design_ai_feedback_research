@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.sv:82: FAIL: [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] diff_2 got 40000000000000 exp 80000000000000 (shift=2 exp2=3fe ea=400 eb=400 ma=8000000000000 mb=4000000000000)
+       Time: 230000 Scope: tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.run

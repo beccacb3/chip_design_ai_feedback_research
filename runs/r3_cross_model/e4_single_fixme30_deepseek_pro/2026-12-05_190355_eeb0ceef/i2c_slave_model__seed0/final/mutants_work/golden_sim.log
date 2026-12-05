@@ -1,0 +1,263 @@
+DEBUG i2c_slave; stop condition detected at                    0
+Test 0: [REQ_START_STOP_DETECTION] start_detected
+DEBUG i2c_slave; start condition detected at              3000000
+DEBUG i2c_slave; command byte received (write) at             20002000
+DEBUG i2c_slave; stop condition detected at             23500000
+Test 1: [REQ_START_STOP_DETECTION] stop_detected
+DEBUG i2c_slave; start condition detected at             25500000
+DEBUG i2c_slave; command byte received (write) at             42502000
+DEBUG i2c_slave; stop condition detected at             46000000
+DEBUG i2c_slave; start condition detected at             49000000
+DEBUG i2c_slave; command byte received (write) at             66002000
+DEBUG i2c_slave; stop condition detected at             69500000
+Test 2: [REQ_START_STOP_DETECTION] low_clock_data_zero
+DEBUG i2c_slave; start condition detected at             73500000
+DEBUG i2c_slave; command byte received (write) at             90502000
+DEBUG i2c_slave; stop condition detected at             94000000
+Test 3: [REQ_START_STOP_DETECTION] low_clock_data_one
+DEBUG i2c_slave; start condition detected at             98500000
+DEBUG i2c_slave; command byte received (write) at            115502000
+DEBUG i2c_slave; stop condition detected at            119000000
+Test 4: [REQ_RESET_ON_START_STOP] start_reset
+DEBUG i2c_slave; start condition detected at            121000000
+DEBUG i2c_slave; command byte received (write) at            138002000
+DEBUG i2c_slave; address received. adr=05, ack=1
+DEBUG i2c_slave; stop condition detected at            158000000
+DEBUG i2c_slave; start condition detected at            159000000
+DEBUG i2c_slave; command byte received (read) at            176002000
+DEBUG i2c_slave; data block read xx from address 05 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx
+Test 5: [REQ_RESET_ON_START_STOP] stop_reset
+DEBUG i2c_slave; data block read xx from address 06 (2)
+DEBUG i2c_slave; data block read xx from address 07 (2)
+Test 6: [REQ_ADDRESS_RECOGNITION] address_match_write
+DEBUG i2c_slave; data block read xx from address 08 (2)
+DEBUG i2c_slave; stop condition detected at            248000000
+Test 7: [REQ_ADDRESS_RECOGNITION] address_match_read
+DEBUG i2c_slave; start condition detected at            250000000
+DEBUG i2c_slave; command byte received (read) at            267002000
+DEBUG i2c_slave; data block read xx from address 08 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx
+Test 8: [REQ_ADDRESS_RECOGNITION] address_mismatch
+DEBUG i2c_slave; data block read xx from address 09 (2)
+DEBUG i2c_slave; data block read xx from address 0a (2)
+Test 9: [REQ_READ_DATA_PRELOAD] read_preload
+DEBUG i2c_slave; data block read xx from address 0b (2)
+DEBUG i2c_slave; stop condition detected at            377000000
+DEBUG i2c_slave; start condition detected at            380000000
+DEBUG i2c_slave; command byte received (write) at            397002000
+DEBUG i2c_slave; address received. adr=03, ack=1
+DEBUG i2c_slave; stop condition detected at            417000000
+DEBUG i2c_slave; start condition detected at            418000000
+DEBUG i2c_slave; command byte received (read) at            435002000
+DEBUG i2c_slave; data block read xx from address 03 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx
+DEBUG i2c_slave; data block read xx from address 04 (2)
+DEBUG i2c_slave; stop condition detected at            457000000
+Test 10: [REQ_SLAVE_ACK_STATE] read_after_ack
+DEBUG i2c_slave; start condition detected at            459000000
+DEBUG i2c_slave; command byte received (read) at            476002000
+DEBUG i2c_slave; data block read xx from address 04 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx
+DEBUG i2c_slave; data block read xx from address 05 (2)
+DEBUG i2c_slave; stop condition detected at            498000000
+Test 11: [REQ_SLAVE_ACK_STATE] write_after_ack
+DEBUG i2c_slave; start condition detected at            500000000
+DEBUG i2c_slave; command byte received (write) at            517002000
+DEBUG i2c_slave; address received. adr=07, ack=1
+DEBUG i2c_slave; stop condition detected at            538500000
+Test 12: [REQ_MEMORY_ADDRESS_RECEPTION] implemented_memory_address
+DEBUG i2c_slave; start condition detected at            540500000
+DEBUG i2c_slave; command byte received (write) at            557502000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at            579000000
+DEBUG i2c_slave; start condition detected at            582000000
+DEBUG i2c_slave; command byte received (write) at            599002000
+DEBUG i2c_slave; address received. adr=0f, ack=1
+DEBUG i2c_slave; stop condition detected at            620500000
+Test 13: [REQ_MEMORY_ADDRESS_RECEPTION] acknowledged_out_of_range_address
+DEBUG i2c_slave; start condition detected at            622500000
+DEBUG i2c_slave; command byte received (write) at            639502000
+DEBUG i2c_slave; address received. adr=10, ack=1
+DEBUG i2c_slave; stop condition detected at            663000000
+Test 14: [REQ_MEMORY_ADDRESS_RECEPTION] rejected_address
+DEBUG i2c_slave; start condition detected at            665000000
+DEBUG i2c_slave; command byte received (write) at            682002000
+DEBUG i2c_slave; address received. adr=ff, ack=1
+DEBUG i2c_slave; stop condition detected at            705500000
+Test 15: [REQ_GMA_ACK_STATE] gma_ack_active
+DEBUG i2c_slave; start condition detected at            707500000
+DEBUG i2c_slave; command byte received (write) at            724502000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write cd to address 02
+DEBUG i2c_slave; stop condition detected at            764000000
+Test 16: [REQ_WRITE_DATA_STORAGE] write_data_complete
+DEBUG i2c_slave; start condition detected at            766000000
+DEBUG i2c_slave; command byte received (write) at            783002000
+DEBUG i2c_slave; address received. adr=04, ack=1
+DEBUG i2c_slave; data block write 55 to address 04
+DEBUG i2c_slave; stop condition detected at            822500000
+DEBUG i2c_slave; start condition detected at            825500000
+DEBUG i2c_slave; command byte received (write) at            842502000
+DEBUG i2c_slave; address received. adr=04, ack=1
+DEBUG i2c_slave; stop condition detected at            862500000
+DEBUG i2c_slave; start condition detected at            863500000
+DEBUG i2c_slave; command byte received (read) at            880502000
+DEBUG i2c_slave; data block read xx from address 04 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 05 (2)
+DEBUG i2c_slave; stop condition detected at            902500000
+Test 17: [REQ_WRITE_DATA_STORAGE] write_data_in_progress
+DEBUG i2c_slave; start condition detected at            904500000
+DEBUG i2c_slave; command byte received (write) at            921502000
+DEBUG i2c_slave; address received. adr=08, ack=1
+DEBUG i2c_slave; data block write 11 to address 08
+DEBUG i2c_slave; data block write 22 to address 09
+DEBUG i2c_slave; data block write 33 to address 0a
+DEBUG i2c_slave; stop condition detected at            997000000
+DEBUG i2c_slave; start condition detected at           1000000000
+DEBUG i2c_slave; command byte received (write) at           1017002000
+DEBUG i2c_slave; address received. adr=08, ack=1
+DEBUG i2c_slave; stop condition detected at           1037000000
+DEBUG i2c_slave; start condition detected at           1038000000
+DEBUG i2c_slave; command byte received (read) at           1055002000
+DEBUG i2c_slave; data block read xx from address 08 (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 09 (2)
+DEBUG i2c_slave; data block read xx from address 0a (2)
+DEBUG i2c_slave; data block read xx from address 0b (2)
+DEBUG i2c_slave; stop condition detected at           1114000000
+Test 18: [REQ_READ_DATA_SHIFT_OUT] read_data_shift
+DEBUG i2c_slave; start condition detected at           1116000000
+DEBUG i2c_slave; command byte received (write) at           1133002000
+DEBUG i2c_slave; address received. adr=0a, ack=1
+DEBUG i2c_slave; data block write a5 to address 0a
+DEBUG i2c_slave; stop condition detected at           1172500000
+DEBUG i2c_slave; start condition detected at           1175500000
+DEBUG i2c_slave; command byte received (write) at           1192502000
+DEBUG i2c_slave; address received. adr=0a, ack=1
+DEBUG i2c_slave; stop condition detected at           1212500000
+DEBUG i2c_slave; start condition detected at           1213500000
+DEBUG i2c_slave; command byte received (read) at           1230502000
+DEBUG i2c_slave; data block read xx from address 0a (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 0b (2)
+DEBUG i2c_slave; stop condition detected at           1252500000
+Test 19: [REQ_READ_DATA_SHIFT_OUT] read_data_complete_valid
+DEBUG i2c_slave; start condition detected at           1254500000
+DEBUG i2c_slave; command byte received (write) at           1271502000
+DEBUG i2c_slave; address received. adr=0b, ack=1
+DEBUG i2c_slave; data block write bc to address 0b
+DEBUG i2c_slave; stop condition detected at           1311000000
+DEBUG i2c_slave; start condition detected at           1314000000
+DEBUG i2c_slave; command byte received (write) at           1331002000
+DEBUG i2c_slave; address received. adr=0b, ack=1
+DEBUG i2c_slave; stop condition detected at           1351000000
+DEBUG i2c_slave; start condition detected at           1352000000
+DEBUG i2c_slave; command byte received (read) at           1369002000
+DEBUG i2c_slave; data block read xx from address 0b (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 0c (2)
+DEBUG i2c_slave; data block read xx from address 0d (2)
+DEBUG i2c_slave; stop condition detected at           1409500000
+Test 20: [REQ_READ_DATA_SHIFT_OUT] read_data_complete_invalid
+DEBUG i2c_slave; start condition detected at           1411500000
+DEBUG i2c_slave; command byte received (write) at           1428502000
+DEBUG i2c_slave; address received. adr=0f, ack=1
+DEBUG i2c_slave; data block write ef to address 0f
+DEBUG i2c_slave; stop condition detected at           1468000000
+DEBUG i2c_slave; start condition detected at           1471000000
+DEBUG i2c_slave; command byte received (write) at           1488002000
+DEBUG i2c_slave; address received. adr=0f, ack=1
+DEBUG i2c_slave; stop condition detected at           1508000000
+DEBUG i2c_slave; start condition detected at           1509000000
+DEBUG i2c_slave; command byte received (read) at           1526002000
+DEBUG i2c_slave; data block read xx from address 0f (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 10 (2)
+DEBUG i2c_slave; data block read xx from address 11 (2)
+Test 21: [REQ_DATA_ACK_STATE] read_continue
+DEBUG i2c_slave; data block read xx from address 12 (2)
+DEBUG i2c_slave; data block read xx from address 13 (2)
+DEBUG i2c_slave; data block read xx from address 14 (2)
+DEBUG i2c_slave; data block read xx from address 15 (2)
+DEBUG i2c_slave; data block read xx from address 16 (2)
+Test 22: [REQ_DATA_ACK_STATE] read_stop
+DEBUG i2c_slave; data block read xx from address 17 (2)
+DEBUG i2c_slave; data block read xx from address 18 (2)
+DEBUG i2c_slave; data block read xx from address 19 (2)
+DEBUG i2c_slave; data block read xx from address 1a (2)
+DEBUG i2c_slave; data block read xx from address 1b (2)
+DEBUG i2c_slave; data block read xx from address 1c (2)
+DEBUG i2c_slave; stop condition detected at           1766500000
+DEBUG i2c_slave; stop condition detected at           1766502000
+Test 23: [REQ_DATA_ACK_STATE] write_continue
+DEBUG i2c_slave; start condition detected at           1768500000
+DEBUG i2c_slave; command byte received (write) at           1785502000
+DEBUG i2c_slave; address received. adr=0e, ack=1
+DEBUG i2c_slave; data block write aa to address 0e
+DEBUG i2c_slave; data block write bb to address 0f
+DEBUG i2c_slave; stop condition detected at           1843000000
+DEBUG i2c_slave; start condition detected at           1846000000
+DEBUG i2c_slave; command byte received (write) at           1863002000
+DEBUG i2c_slave; address received. adr=0e, ack=1
+DEBUG i2c_slave; stop condition detected at           1883000000
+DEBUG i2c_slave; start condition detected at           1884000000
+DEBUG i2c_slave; command byte received (read) at           1901002000
+DEBUG i2c_slave; data block read xx from address 0e (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 0f (2)
+DEBUG i2c_slave; data block read xx from address 10 (2)
+DEBUG i2c_slave; stop condition detected at           1941500000
+Test 24: [REQ_SDA_OUTPUT_CONTROL] sda_driven_low
+DEBUG i2c_slave; start condition detected at           1943500000
+DEBUG i2c_slave; command byte received (write) at           1960502000
+DEBUG i2c_slave; stop condition detected at           1964000000
+Test 25: [REQ_SDA_OUTPUT_CONTROL] sda_released
+DEBUG i2c_slave; start condition detected at           1966000000
+DEBUG i2c_slave; command byte received (write) at           1983002000
+DEBUG i2c_slave; stop condition detected at           1988500000
+Test 26: Write/Read address 0 boundary
+DEBUG i2c_slave; start condition detected at           1990500000
+DEBUG i2c_slave; command byte received (write) at           2007502000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 01 to address 00
+DEBUG i2c_slave; stop condition detected at           2047000000
+DEBUG i2c_slave; start condition detected at           2050000000
+DEBUG i2c_slave; command byte received (write) at           2067002000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at           2087000000
+DEBUG i2c_slave; start condition detected at           2088000000
+DEBUG i2c_slave; command byte received (read) at           2105002000
+DEBUG i2c_slave; data block read 01 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=01, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 01 (2)
+DEBUG i2c_slave; stop condition detected at           2127000000
+Test 27: Write/Read address 15 boundary
+DEBUG i2c_slave; start condition detected at           2129000000
+DEBUG i2c_slave; command byte received (write) at           2146002000
+DEBUG i2c_slave; address received. adr=0f, ack=1
+DEBUG i2c_slave; data block write ff to address 0f
+DEBUG i2c_slave; stop condition detected at           2185500000
+DEBUG i2c_slave; start condition detected at           2188500000
+DEBUG i2c_slave; command byte received (write) at           2205502000
+DEBUG i2c_slave; address received. adr=0f, ack=1
+DEBUG i2c_slave; stop condition detected at           2225500000
+DEBUG i2c_slave; start condition detected at           2226500000
+DEBUG i2c_slave; command byte received (read) at           2243502000
+DEBUG i2c_slave; data block read xx from address 0f (1)
+DEBUG i2c_slave; memcheck [0]=01, [1]=xx, [2]=cd
+DEBUG i2c_slave; data block read xx from address 10 (2)
+DEBUG i2c_slave; stop condition detected at           2265500000
+Test 28: Repeated start during write
+DEBUG i2c_slave; start condition detected at           2267500000
+DEBUG i2c_slave; command byte received (write) at           2284502000
+DEBUG i2c_slave; address received. adr=06, ack=1
+DEBUG i2c_slave; data block write 77 to address 06
+DEBUG i2c_slave; stop condition detected at           2322500000
+DEBUG i2c_slave; start condition detected at           2323500000
+DEBUG i2c_slave; command byte received (read) at           2340502000
+DEBUG i2c_slave; data block read xx from address 07 (1)
+DEBUG i2c_slave; memcheck [0]=01, [1]=xx, [2]=cd
+ALL TESTS PASSED
+

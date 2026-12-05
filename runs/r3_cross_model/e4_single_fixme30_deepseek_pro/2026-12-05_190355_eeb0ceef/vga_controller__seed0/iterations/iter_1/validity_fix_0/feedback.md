@@ -1,0 +1,6 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Testing clock division...
+Testing horizontal timing...
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/vga_controller__seed0/iterations/iter_0/testbench.sv:160: FAIL [REQ_PIXEL_OUTPUT_VISIBLE/BLANKING] hc=0: VGA_R mismatch. Expected 0, got a (hc=6, vc=0, vidon=1)
+       Time: 251000 Scope: tb_vga_controller.check_outputs

@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/dffr_async__seed0/final/testbench.sv:17: FAIL: q8 mismatch normal A5 got 3c exp a5
+       Time: 56000 Scope: tb.check
+

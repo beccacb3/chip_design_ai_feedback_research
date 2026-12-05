@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:121: FAIL: [REQ_STATUS_REGISTER_UPDATE] alu_flag_0_write_1 failed
+       Time: 50000 Scope: tb_REQ_STATUS_REGISTER_UPDATE.test_alu_flag_write

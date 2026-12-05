@@ -97,7 +97,52 @@ Cell format for passing trials: **`PASS (killed/total, func%)`**. Other statuses
 
 ---
 
-## 5. Pilot, A/B, and Exploratory Runs
+## 5. R3 Cross-Model Results (Completed Runs So Far)
+
+Extending R1/R2 across three additional models: **`anthropic/claude-sonnet-5.5`** (`fixme15`, 7/7 complete, `reasoning.effort="low"`), **`openai/gpt-4o-mini`** (`fixme30`, 5/7 complete), and **`deepseek/deepseek-v4-pro`** (`fixme30`, `e4_single` complete, `reasoning.enabled=false`).
+
+### 5.1 Claude Sonnet 5.5 (`fixme15`, `n = 15` designs, 43 held-out mutants — Complete 7/7)
+
+| Configuration | Mode | Compile Pass | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | LLM Calls | Total Tokens | API Cost | Cost / Accepted |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **E1 Single-File** | Single | 15/15 (100.0%) | **11/15 (73.3%)** (5/5, 3/5, 3/5) | 26/43 (92.6%) | 99.7% / 100.0% / 94.1% | 63 | 603,925 | $2.42 | $0.2196 |
+| **E2 Single-File** | Single | 15/15 (100.0%) | **10/15 (66.7%)** (5/5, 3/5, 2/5) | 27/43 (96.7%) | 100.0% / 100.0% / 98.6% | 79 | 964,160 | $3.75 | $0.3747 |
+| **E3 Single-File** | Single | 15/15 (100.0%) | **11/15 (73.3%)** (5/5, 4/5, 2/5) | 28/43 (90.9%) | 99.9% / 100.0% / 99.4% | 69 | 850,277 | $3.36 | $0.3058 |
+| **E4 Single-File** | Single | 14/15 (93.3%) | **10/15 (66.7%)** (5/5, 3/5, 2/5) | 27/43 (96.7%) | 100.0% / 100.0% / 100.0% | 71 | 864,648 | $3.38 | $0.3384 |
+| **E2 Modular** | Per-Req | 15/15 (100.0%) | **14/15 (93.3%)** (4/5, 5/5, 5/5) | **35/43 (85.7%)** | 98.7% / 99.1% / 96.8% | 262 | 2,304,377 | $9.03 | $0.6452 |
+| **E3 Modular** | Per-Req | 15/15 (100.0%) | **15/15 (100.0%)** (5/5, 5/5, 5/5) | **37/43 (90.5%)** | 96.8% / 99.2% / 97.6% | 276 | 2,460,839 | $9.63 | $0.6417 |
+| **E4 Modular** | Per-Req | 15/15 (100.0%) | **15/15 (100.0%)** (5/5, 5/5, 5/5) | **37/43 (86.7%)** | 96.6% / 99.2% / 96.9% | 284 | 2,534,188 | $9.91 | $0.6609 |
+
+### 5.2 GPT-4o-mini & DeepSeek-v4-pro (`fixme30`, `n = 30` designs, 86 held-out mutants — Completed So Far)
+
+| Model & Configuration | Mode | Compile Pass | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | LLM Calls | Total Tokens | API Cost | Cost / Accepted |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **GPT-4o-mini — E1 Single** | Single | 25/30 (83.3%) | **4/30 (13.3%)** (4/10, 0/10, 0/10) | 6/86 (66.7%) | 87.5% / 87.5% / 67.8% | 248 | 1,390,006 | $0.25 | $0.0632 |
+| **GPT-4o-mini — E2 Single** | Single | 23/30 (76.7%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 93.5% | 260 | 1,963,602 | $0.35 | $0.1761 |
+| **GPT-4o-mini — E3 Single** | Single | 21/30 (70.0%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 96.7% | 262 | 2,026,937 | $0.37 | $0.1825 |
+| **GPT-4o-mini — E4 Single** | Single | 21/30 (70.0%) | **3/30 (10.0%)** (3/10, 0/10, 0/10) | 7/86 (88.9%) | 100.0% / 100.0% / 100.0% | 254 | 1,972,606 | $0.35 | $0.1180 |
+| **GPT-4o-mini — E4 Modular** | Per-Req | 30/30 (100.0%) | **24/30 (80.0%)** (9/10, 7/10, 8/10) | 12/86 (19.6%) | 67.9% / 71.3% / 46.8% | 1,221 | 6,948,347 | $1.23 | $0.0511 |
+| **DeepSeek-v4-pro — E4 Single** | Single | 29/30 (96.7%) | **4/30 (13.3%)** (3/10, 1/10, 0/10) | 8/86 (83.3%) | 100.0% / 100.0% / 100.0% | 250 | 4,220,339 | $1.82 | $0.4557 |
+
+### 5.3 Apples-to-Apples Cross-Model Comparison on `fixme15` (`n = 15`, 43 held-out mutants)
+
+Slicing the 30-design runs to the exact 15 designs in [`fixme15`](../configs/designs/fixme15.yaml) enables direct comparison across all model capability tiers:
+
+| Feedback Config | GPT-4o-mini (Accept / Mutants) | DeepSeek-v4-flash (Accept / Mutants) | DeepSeek-v4-pro (Accept / Mutants) | Claude Sonnet 5.5 (Accept / Mutants) |
+| :--- | :---: | :---: | :---: | :---: |
+| **E1 Single-File** | 3/15 (20.0%) · 6/43 | 3/15 (20.0%) · 7/43 | *(running)* | **11/15 (73.3%) · 26/43** |
+| **E2 Single-File** | 2/15 (13.3%) · 4/43 | 3/15 (20.0%) · 7/43 | *(running)* | **10/15 (66.7%) · 27/43** |
+| **E3 Single-File** | 2/15 (13.3%) · 4/43 | 5/15 (33.3%) · 10/43 | *(running)* | **11/15 (73.3%) · 28/43** |
+| **E4 Single-File** | 3/15 (20.0%) · 7/43 | 4/15 (26.7%) · 8/43 | 3/15 (20.0%) · 7/43 | **10/15 (66.7%) · 27/43** |
+| **E2 Modular** | *(running)* | 13/15 (86.7%) · 26/43 | *(running)* | **14/15 (93.3%) · 35/43** |
+| **E3 Modular** | *(queued)* | 13/15 (86.7%) · 27/43 | *(running)* | **15/15 (100.0%) · 37/43** |
+| **E4 Modular** | 12/15 (80.0%) · 11/43 | 14/15 (93.3%) · 26/43 | *(running)* | **15/15 (100.0%) · 37/43** |
+
+> **Headline Cross-Model Takeaway:** Modular per-requirement decomposition elevates a low-cost mid-tier model (`deepseek-v4-flash`: **14/15 = 93.3%** accept, **26/43** mutants) past a frontier model running monolithically (`claude-sonnet-5.5` single-file: **10–11/15 = 66.7–73.3%** accept, **26–28/43** mutants) — and combining frontier capability *with* modular decomposition + E3/E4 feedback achieves **15/15 (100.0%) golden acceptance** and **37/43 (86.0%) mutants killed**.
+
+---
+
+## 6. Pilot, A/B, and Exploratory Runs
 
 | Run | Scope / Description | Model | Trials | Compile Pass | Golden Accept | Avg Mutation | Total Tokens | API Cost (USD) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -110,7 +155,7 @@ Cell format for passing trials: **`PASS (killed/total, func%)`**. Other statuses
 
 ---
 
-## 6. Reproducibility & Artifact Provenance
+## 7. Reproducibility & Artifact Provenance
 
 | Configuration | Run Folder | Git Status |
 | :--- | :--- | :--- |

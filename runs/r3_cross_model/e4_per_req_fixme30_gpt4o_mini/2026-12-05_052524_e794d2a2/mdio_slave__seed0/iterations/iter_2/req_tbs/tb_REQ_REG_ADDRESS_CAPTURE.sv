@@ -1,0 +1,152 @@
+module tb_REQ_REG_ADDRESS_CAPTURE;
+
+  // Parameters
+  localparam DEVICE_ADDR = 5'b00001; // Example device address
+
+  // DUT Signals
+  reg reset;
+  reg mdc;
+  reg [4:0] dev_addr;
+  reg [15:0] reg_din;
+  wire [4:0] reg_addr;
+  wire reg_read;
+  wire reg_write;
+  wire [15:0] reg_dout;
+  reg mdio; // Change to reg to allow driving
+
+  // Instantiate the DUT
+  mdio_slave dut (
+    .reset(reset),
+    .mdc(mdc),
+    .mdio(mdio),
+    .dev_addr(dev_addr),
+    .reg_addr(reg_addr),
+    .reg_read(reg_read),
+    .reg_write(reg_write),
+    .reg_dout(reg_dout),
+    .reg_din(reg_din)
+  );
+
+  // Clock generation
+  initial begin
+    mdc = 0;
+    forever #5 mdc = ~mdc; // 100MHz clock
+  end
+
+  // Test procedure
+  initial begin
+    reset = 1;
+    dev_addr = DEVICE_ADDR;
+    reg_din = 16'h0000; // Initialize reg_din
+
+    // Reset DUT
+    #10 reset = 0;
+    #10 reset = 1;
+
+    // Test scenarios
+    reg_addr_shift(5'b00010);
+    reg_addr_shift(5'b00000);
+    reg_addr_shift(5'b00001);
+    reg_addr_shift(5'b00011);
+    read_register_minimum();
+    read_register_intermediate();
+    read_register_maximum();
+    write_register_minimum();
+    write_register_intermediate();
+    write_register_maximum();
+
+    $display("PASS: [REQ_REG_ADDRESS_CAPTURE]");
+    $finish;
+  end
+
+  // Task to simulate shifting in register address
+  task reg_addr_shift(input [4:0] expected_addr);
+    integer i;
+    reg [4:0] addr;
+    addr = expected_addr;
+
+    // Simulate MDIO shifting for register address
+    #10;
+    drive_mdio(DEVICE_ADDR, addr); // Shift in address
+    #10;
+
+    if (reg_addr !== expected_addr) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] reg_addr_shift failed for addr %b", expected_addr);
+  endtask
+
+  // Task to simulate reading minimum register
+  task read_register_minimum();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b00000); // Shift in address
+    #10;
+    if (reg_read !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] read_register_minimum failed");
+  endtask
+
+  // Task to simulate reading intermediate register
+  task read_register_intermediate();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b00001); // Shift in address
+    #10;
+    if (reg_read !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] read_register_intermediate failed");
+  endtask
+
+  // Task to simulate reading maximum register
+  task read_register_maximum();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b11111); // Shift in address
+    #10;
+    if (reg_read !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] read_register_maximum failed");
+  endtask
+
+  // Task to simulate writing minimum register
+  task write_register_minimum();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b00000); // Shift in address
+    #10;
+    if (reg_write !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] write_register_minimum failed");
+  endtask
+
+  // Task to simulate writing intermediate register
+  task write_register_intermediate();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b00001); // Shift in address
+    #10;
+    if (reg_write !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] write_register_intermediate failed");
+  endtask
+
+  // Task to simulate writing maximum register
+  task write_register_maximum();
+    #10;
+    drive_mdio(DEVICE_ADDR, 5'b11111); // Shift in address
+    #10;
+    if (reg_write !== 1'b1) 
+      $fatal(1, "FAIL: [REQ_REG_ADDRESS_CAPTURE] write_register_maximum failed");
+  endtask
+
+  // Task to drive MDIO line
+  task drive_mdio(input [4:0] addr, input [4:0] reg_addr);
+    integer i;
+
+    // Shift in the device address first
+    for (i = 4; i >= 0; i--) begin
+      #10; // Wait for clock edge
+      mdio = addr[i]; // Drive the MDIO line with device address bits
+    end
+
+    // Shift in the register address
+    for (i = 4; i >= 0; i--) begin
+      #10; // Wait for clock edge
+      mdio = reg_addr[i]; // Drive the MDIO line with register address bits
+    end
+
+    // Release MDIO line to high impedance state
+    #10;
+    mdio = 1'bz; 
+  endtask
+
+endmodule

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:110: FAIL: [REQ_OUTPUT_GENERATION] outSamp=0c2f expected 0db0 or 0db1
+       Time: 10390000 Scope: tb

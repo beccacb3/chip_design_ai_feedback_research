@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mix_columns__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mix_columns__seed0/iterations/iter_0/testbench.sv:93: FAIL [REQ_BYTE_EXTRACTION_byte0_distinct]: mix_out_enc mismatch. Input=0x000000ab, Expected=0xababe64d, Got=0xxxxxxxxx\n       Time: 1000 Scope: tb_mix_columns.check_enc",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mix_columns__seed0/iterations/iter_0/testbench.sv:93: FAIL [REQ_BYTE_EXTRACTION_byte0_distinct]: mix_out_enc mismatch. Input=0x000000ab, Expected=0xababe64d, Got=0xxxxxxxxx\n       Time: 1000 Scope: tb_mix_columns.check_enc",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mix_columns__seed0/iterations/iter_0/testbench.sv:93: FAIL [REQ_BYTE_EXTRACTION_byte0_distinct]: mix_out_enc mismatch. Input=0x000000ab, Expected=0xababe64d, Got=0xxxxxxxxx\n       Time: 1000 Scope: tb_mix_columns.check_enc",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mix_columns__seed0/iterations/iter_0/testbench.sv:93: FAIL [REQ_BYTE_EXTRACTION_byte0_distinct]: mix_out_enc mismatch. Input=0x000000ab, Expected=0xababe64d, Got=0xxxxxxxxx\n       Time: 1000 Scope: tb_mix_columns.check_enc",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

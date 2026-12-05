@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:36: FAIL: [REQ_LINE_PREP] x_major_o wrong for (12,0)-(0,10) exp 0 got 1
+       Time: 1456000 Scope: tb_REQ_LINE_PREP.run

@@ -1,0 +1,181 @@
+{
+  "available": true,
+  "total_points": 40,
+  "covered_points": 40,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_START_STOP_DETECTION": {
+      "rtl_lines": [
+        46,
+        47,
+        48,
+        53,
+        59,
+        60,
+        65,
+        66
+      ],
+      "covered_lines": [
+        46,
+        47,
+        48,
+        53,
+        59,
+        60,
+        65,
+        66
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RESET_ON_START_STOP": {
+      "rtl_lines": [
+        70,
+        71,
+        72
+      ],
+      "covered_lines": [
+        70,
+        71,
+        72
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ADDRESS_RECOGNITION": {
+      "rtl_lines": [
+        34,
+        35,
+        82,
+        83,
+        84
+      ],
+      "covered_lines": [
+        34,
+        35,
+        82,
+        83,
+        84
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_READ_DATA_PRELOAD": {
+      "rtl_lines": [
+        92
+      ],
+      "covered_lines": [
+        92
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SLAVE_ACK_STATE": {
+      "rtl_lines": [
+        104,
+        105,
+        108,
+        109
+      ],
+      "covered_lines": [
+        104,
+        105,
+        108,
+        109
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_MEMORY_ADDRESS_RECEPTION": {
+      "rtl_lines": [
+        114,
+        115,
+        116
+      ],
+      "covered_lines": [
+        114,
+        115,
+        116
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_GMA_ACK_STATE": {
+      "rtl_lines": [
+        122,
+        123
+      ],
+      "covered_lines": [
+        122,
+        123
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WRITE_DATA_STORAGE": {
+      "rtl_lines": [
+        131,
+        132,
+        142
+      ],
+      "covered_lines": [
+        131,
+        132,
+        142
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_READ_DATA_SHIFT_OUT": {
+      "rtl_lines": [
+        128,
+        131,
+        132,
+        133,
+        172
+      ],
+      "covered_lines": [
+        128,
+        131,
+        132,
+        133,
+        172
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DATA_ACK_STATE": {
+      "rtl_lines": [
+        150,
+        154,
+        155,
+        159,
+        160,
+        164,
+        165
+      ],
+      "covered_lines": [
+        150,
+        154,
+        155,
+        159,
+        160,
+        164,
+        165
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SDA_OUTPUT_CONTROL": {
+      "rtl_lines": [
+        173
+      ],
+      "covered_lines": [
+        173
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

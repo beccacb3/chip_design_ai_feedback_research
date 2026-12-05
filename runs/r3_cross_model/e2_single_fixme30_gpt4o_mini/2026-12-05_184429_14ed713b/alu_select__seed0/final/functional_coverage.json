@@ -1,0 +1,128 @@
+{
+  "available": true,
+  "total_coverpoints": 46,
+  "hit_coverpoints_count": 40,
+  "functional_coverage_score": 0.8696,
+  "hit_coverpoints": [
+    "REQ_OUTPUT_ENABLES:alu_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_oe_1",
+    "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_shift_oe_1",
+    "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+    "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+    "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+    "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+    "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+    "REQ_OUTPUT_ENABLES:all_low",
+    "REQ_OUTPUT_ENABLES:all_high",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+    "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+    "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+    "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+    "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+    "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+    "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+    "REQ_OPERAND_SELECTS:all_low",
+    "REQ_OPERAND_SELECTS:all_high",
+    "REQ_CORE_FLAGS:alu_core_r_0",
+    "REQ_CORE_FLAGS:alu_core_r_1",
+    "REQ_CORE_FLAGS:alu_core_v_0",
+    "REQ_CORE_FLAGS:alu_core_v_1",
+    "REQ_CORE_FLAGS:alu_core_s_0",
+    "REQ_CORE_FLAGS:alu_core_s_1",
+    "REQ_CORE_FLAGS:all_low",
+    "REQ_CORE_FLAGS:all_high"
+  ],
+  "missed_coverpoints": [
+    "REQ_OUTPUT_ENABLES:alternating_0",
+    "REQ_OUTPUT_ENABLES:alternating_1",
+    "REQ_OPERAND_SELECTS:alternating_0",
+    "REQ_OPERAND_SELECTS:alternating_1",
+    "REQ_CORE_FLAGS:alternating_0",
+    "REQ_CORE_FLAGS:alternating_1"
+  ],
+  "per_requirement_group": {
+    "REQ_OUTPUT_ENABLES": {
+      "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+      "hit_coverpoints": [
+        "alu_oe_0",
+        "alu_oe_1",
+        "alu_shift_oe_0",
+        "alu_shift_oe_1",
+        "alu_op2_oe_0",
+        "alu_op2_oe_1",
+        "alu_res_oe_0",
+        "alu_res_oe_1",
+        "alu_op1_oe_0",
+        "alu_op1_oe_1",
+        "alu_bs_oe_0",
+        "alu_bs_oe_1",
+        "all_low",
+        "all_high"
+      ],
+      "missed_coverpoints": [
+        "alternating_0",
+        "alternating_1"
+      ],
+      "functional_coverage_score": 0.875
+    },
+    "REQ_OPERAND_SELECTS": {
+      "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+      "hit_coverpoints": [
+        "alu_op1_sel_bus_0",
+        "alu_op1_sel_bus_1",
+        "alu_op1_sel_low_0",
+        "alu_op1_sel_low_1",
+        "alu_op1_sel_zero_0",
+        "alu_op1_sel_zero_1",
+        "alu_op2_sel_zero_0",
+        "alu_op2_sel_zero_1",
+        "alu_op2_sel_bus_0",
+        "alu_op2_sel_bus_1",
+        "alu_op2_sel_lq_0",
+        "alu_op2_sel_lq_1",
+        "alu_sel_op2_neg_0",
+        "alu_sel_op2_neg_1",
+        "alu_sel_op2_high_0",
+        "alu_sel_op2_high_1",
+        "all_low",
+        "all_high"
+      ],
+      "missed_coverpoints": [
+        "alternating_0",
+        "alternating_1"
+      ],
+      "functional_coverage_score": 0.9
+    },
+    "REQ_CORE_FLAGS": {
+      "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+      "hit_coverpoints": [
+        "alu_core_r_0",
+        "alu_core_r_1",
+        "alu_core_v_0",
+        "alu_core_v_1",
+        "alu_core_s_0",
+        "alu_core_s_1",
+        "all_low",
+        "all_high"
+      ],
+      "missed_coverpoints": [
+        "alternating_0",
+        "alternating_1"
+      ],
+      "functional_coverage_score": 0.8
+    }
+  }
+}

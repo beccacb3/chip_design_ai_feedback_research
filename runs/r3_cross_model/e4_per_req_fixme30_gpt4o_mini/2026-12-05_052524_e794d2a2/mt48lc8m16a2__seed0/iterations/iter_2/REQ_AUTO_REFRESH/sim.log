@@ -1,0 +1,2 @@
+PASS: [REQ_AUTO_REFRESH]
+at time        35 ns ERROR: Bank 0 is not Precharged.

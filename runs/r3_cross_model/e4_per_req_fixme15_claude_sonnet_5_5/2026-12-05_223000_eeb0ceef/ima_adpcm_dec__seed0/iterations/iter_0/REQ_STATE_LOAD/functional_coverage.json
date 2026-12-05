@@ -1,0 +1,180 @@
+{
+  "available": true,
+  "total_coverpoints": 40,
+  "hit_coverpoints_count": 35,
+  "functional_coverage_score": 0.875,
+  "hit_coverpoints": [
+    "REQ_STATE_LOAD:state_load_asserted",
+    "REQ_STATE_LOAD:load_positive_predictor",
+    "REQ_STATE_LOAD:load_negative_predictor",
+    "REQ_STATE_LOAD:load_zero_predictor",
+    "REQ_STATE_LOAD:load_priority_over_valid",
+    "REQ_PREDICTOR_UPDATE:valid_input_positive_overflow",
+    "REQ_PREDICTOR_UPDATE:valid_input_negative_overflow",
+    "REQ_PREDICTOR_UPDATE:valid_input_normal",
+    "REQ_PREDICTOR_INVALID:no_valid_input",
+    "REQ_DEQUANTIZATION:magnitude_code_1",
+    "REQ_DEQUANTIZATION:magnitude_code_2",
+    "REQ_DEQUANTIZATION:magnitude_code_3",
+    "REQ_DEQUANTIZATION:magnitude_code_4",
+    "REQ_DEQUANTIZATION:magnitude_code_5",
+    "REQ_DEQUANTIZATION:magnitude_code_6",
+    "REQ_DEQUANTIZATION:magnitude_code_7",
+    "REQ_PREDICTION_CORRECTION:subtract_difference",
+    "REQ_PREDICTION_CORRECTION:add_difference",
+    "REQ_INPUT_READY:ready_when_no_predictor",
+    "REQ_INPUT_READY:not_ready_when_predictor_valid",
+    "REQ_OUTPUT_GENERATION:output_positive_overflow",
+    "REQ_OUTPUT_GENERATION:output_normal",
+    "REQ_OUTPUT_INVALID:no_predictor_no_output",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_1",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_2",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_3",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_4",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_5",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_6",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_7",
+    "REQ_STEP_INDEX_UPDATE:step_index_overflow",
+    "REQ_STEP_INDEX_UPDATE:step_index_normal",
+    "REQ_STEP_SIZE_LOOKUP:step_index_zero",
+    "REQ_STEP_SIZE_LOOKUP:step_index_max",
+    "REQ_STEP_SIZE_LOOKUP:step_index_intermediate"
+  ],
+  "missed_coverpoints": [
+    "REQ_RESET_INIT:reset_asserted",
+    "REQ_DEQUANTIZATION:magnitude_code_0",
+    "REQ_STEP_DELTA_LOOKUP:delta_code_0",
+    "REQ_STEP_INDEX_UPDATE:step_index_underflow",
+    "REQ_STEP_SIZE_LOOKUP:step_index_out_of_range"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET_INIT": {
+      "description": "When reset is asserted, the decoder must initialize its internal state.\nThe predictor sample is cleared to zero, the predictor valid flag is\ndeasserted, the output sample is cleared to zero, the output valid flag\nis deasserted, and the step index is cleared to zero.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "reset_asserted"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_STATE_LOAD": {
+      "description": "When inStateLoad is asserted (and reset is not asserted), the decoder\nloads the initial predictor sample and step index from the input ports.\nThe predictor sample is loaded with inPredictSamp shifted left by 3 bits,\nthe predictor valid flag is cleared, and the step index is loaded with\ninStepIndex.\n",
+      "hit_coverpoints": [
+        "state_load_asserted",
+        "load_positive_predictor",
+        "load_negative_predictor",
+        "load_zero_predictor",
+        "load_priority_over_valid"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_PREDICTOR_UPDATE": {
+      "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe decoder updates the predictor sample based on the dequantized\ndifference and the current predictor. The predictor sample is saturated\nto the maximum positive or negative value if the corrected prediction\noverflows, otherwise it is set to the corrected prediction. The predictor\nvalid flag is set to indicate a new predictor is available.\n",
+      "hit_coverpoints": [
+        "valid_input_positive_overflow",
+        "valid_input_negative_overflow",
+        "valid_input_normal"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_PREDICTOR_INVALID": {
+      "description": "When no valid input is present and neither reset nor inStateLoad is\nasserted, the predictor valid flag is cleared, indicating that no new\npredictor sample is available for output generation.\n",
+      "hit_coverpoints": [
+        "no_valid_input"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DEQUANTIZATION": {
+      "description": "The dequantized difference signal is computed combinationally from the\ninput ADPCM code and the current step size. The step size is added with\nweights based on the lower three bits of the input code.\n",
+      "hit_coverpoints": [
+        "magnitude_code_1",
+        "magnitude_code_2",
+        "magnitude_code_3",
+        "magnitude_code_4",
+        "magnitude_code_5",
+        "magnitude_code_6",
+        "magnitude_code_7"
+      ],
+      "missed_coverpoints": [
+        "magnitude_code_0"
+      ],
+      "functional_coverage_score": 0.875
+    },
+    "REQ_PREDICTION_CORRECTION": {
+      "description": "The corrected prediction is computed combinationally by adding or\nsubtracting the dequantized difference from the current predictor,\ndepending on the sign bit of the input ADPCM code.\n",
+      "hit_coverpoints": [
+        "subtract_difference",
+        "add_difference"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_INPUT_READY": {
+      "description": "The inReady output is asserted when the decoder is not holding a valid\npredictor, indicating it is ready to accept new input data.\n",
+      "hit_coverpoints": [
+        "ready_when_no_predictor",
+        "not_ready_when_predictor_valid"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_OUTPUT_GENERATION": {
+      "description": "When the predictor valid flag is set (and reset is not asserted), the\ndecoder generates the output sample from the predictor. The output is\nsaturated to the maximum positive or negative 16-bit value if the\npre-output overflows, otherwise it is set to the lower 16 bits of the\npre-output. The output valid flag is set to indicate a new sample is\navailable.\n",
+      "hit_coverpoints": [
+        "output_positive_overflow",
+        "output_normal"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_OUTPUT_INVALID": {
+      "description": "When the predictor valid flag is not set (and reset is not asserted),\nthe output valid flag is cleared, indicating that no new output sample\nis available.\n",
+      "hit_coverpoints": [
+        "no_predictor_no_output"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_STEP_DELTA_LOOKUP": {
+      "description": "The step delta is determined by the lower three bits of the ADPCM input. Codes 0 through 3 produce a signed delta of -1, encoded as 5'd31. Codes 4 through 7 produce positive deltas of 2, 4, 6 and 8 respectively.",
+      "hit_coverpoints": [
+        "delta_code_1",
+        "delta_code_2",
+        "delta_code_3",
+        "delta_code_4",
+        "delta_code_5",
+        "delta_code_6",
+        "delta_code_7"
+      ],
+      "missed_coverpoints": [
+        "delta_code_0"
+      ],
+      "functional_coverage_score": 0.875
+    },
+    "REQ_STEP_INDEX_UPDATE": {
+      "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe step index is updated based on the pre-step index. The new index is\nclamped to the range 0 to 88.\n",
+      "hit_coverpoints": [
+        "step_index_overflow",
+        "step_index_normal"
+      ],
+      "missed_coverpoints": [
+        "step_index_underflow"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_STEP_SIZE_LOOKUP": {
+      "description": "The step size is updated on every clock edge based on the current step\nindex. The step size is looked up from the IMA ADPCM step size table,\nwith indices 0 through 88 mapping to the standard table values and any\nout-of-range index defaulting to the maximum step size.\n",
+      "hit_coverpoints": [
+        "step_index_zero",
+        "step_index_max",
+        "step_index_intermediate"
+      ],
+      "missed_coverpoints": [
+        "step_index_out_of_range"
+      ],
+      "functional_coverage_score": 0.75
+    }
+  }
+}

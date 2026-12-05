@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/raminfr__seed0/iterations/iter_0/testbench.sv:52: warning: task definition for "test_write_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/raminfr__seed0/iterations/iter_0/testbench.sv:76: warning: task definition for "test_corner_cases" has an empty port declaration list!

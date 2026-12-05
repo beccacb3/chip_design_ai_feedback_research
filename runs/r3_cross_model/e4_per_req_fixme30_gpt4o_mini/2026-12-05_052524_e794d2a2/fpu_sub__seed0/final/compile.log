@@ -1,0 +1,8 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:52: warning: task definition for "reset_asserted" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:75: warning: task definition for "reset_asserted_with_enable" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:159: warning: task definition for "test_normal_exponent_difference" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:177: warning: task definition for "test_large_norm_small_denorm_difference" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:195: warning: task definition for "test_equal_exponents" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:274: warning: task definition for "test_subtraction_performed" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:294: warning: task definition for "test_subtraction_with_equal_operands" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/final/testbench.sv:314: warning: task definition for "test_subtraction_with_positive_result" has an empty port declaration list!

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:46: warning: task definition for \"test_bitwise_and\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:58: warning: task definition for \"test_bitwise_or\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:70: warning: task definition for \"test_bitwise_xor\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:82: warning: task definition for \"test_carry_in_init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:91: warning: task definition for \"test_addition_with_xorsel\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:106: warning: task definition for \"test_carry_propagation_with_orsel\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:88: [REQ_CARRY_IN_INIT] FAIL: carry_in_one\n       Time: 11000 Scope: tb_alu_adder.test_carry_in_init",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:88: [REQ_CARRY_IN_INIT] FAIL: carry_in_one\n       Time: 11000 Scope: tb_alu_adder.test_carry_in_init",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_different\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\n__FCOV__:REQ_BITWISE_AND:and_operand_zero\n__FCOV__:REQ_BITWISE_OR:or_operand_zero\n__FCOV__:REQ_BITWISE_XOR:xor_operand_zero\n__FCOV__:REQ_BITWISE_AND:and_all_ones\n__FCOV__:REQ_BITWISE_OR:or_all_ones\n__FCOV__:REQ_BITWISE_XOR:xor_operands_equal\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_one\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:88: [REQ_CARRY_IN_INIT] FAIL: carry_in_one\n       Time: 11000 Scope: tb_alu_adder.test_carry_in_init",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_different\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\n__FCOV__:REQ_BITWISE_AND:and_operand_zero\n__FCOV__:REQ_BITWISE_OR:or_operand_zero\n__FCOV__:REQ_BITWISE_XOR:xor_operand_zero\n__FCOV__:REQ_BITWISE_AND:and_all_ones\n__FCOV__:REQ_BITWISE_OR:or_all_ones\n__FCOV__:REQ_BITWISE_XOR:xor_operands_equal\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_one\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_adder__seed0/iterations/iter_0/testbench.sv:88: [REQ_CARRY_IN_INIT] FAIL: carry_in_one\n       Time: 11000 Scope: tb_alu_adder.test_carry_in_init",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

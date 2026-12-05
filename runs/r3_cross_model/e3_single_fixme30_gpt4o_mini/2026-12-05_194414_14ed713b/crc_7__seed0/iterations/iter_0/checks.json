@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/crc_7__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/crc_7__seed0/iterations/iter_0/testbench.sv:28: FAIL: CRC mismatch. Expected: 0000001, Got: 0000000\n       Time: 70000 Scope: tb_CRC_7.check_crc",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/crc_7__seed0/iterations/iter_0/testbench.sv:28: FAIL: CRC mismatch. Expected: 0000001, Got: 0000000\n       Time: 70000 Scope: tb_CRC_7.check_crc",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:CRC_7.v:13\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero\n__COV__:CRC_7.v:10\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_enable\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_bitval\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/crc_7__seed0/iterations/iter_0/testbench.sv:28: FAIL: CRC mismatch. Expected: 0000001, Got: 0000000\n       Time: 70000 Scope: tb_CRC_7.check_crc",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

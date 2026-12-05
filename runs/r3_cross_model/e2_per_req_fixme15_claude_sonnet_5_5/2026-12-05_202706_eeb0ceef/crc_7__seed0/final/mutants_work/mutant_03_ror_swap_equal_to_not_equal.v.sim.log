@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/crc_7__seed0/final/testbench.sv:381: FAIL: [REQ_XOR_FEEDBACK_UPDATE] crc=0000000 exp=0001001 b=1 en=1
+       Time: 36000 Scope: crc_7_combined_tb.u_REQ_XOR_FEEDBACK_UPDATE.step
+

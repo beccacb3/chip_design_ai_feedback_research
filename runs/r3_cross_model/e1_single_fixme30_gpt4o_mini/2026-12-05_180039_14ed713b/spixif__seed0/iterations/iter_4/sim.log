@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:82: FAIL: Timeout waiting for signals.
+       Time: 1030000 Scope: tb_SPIxIF.wait_for_signals

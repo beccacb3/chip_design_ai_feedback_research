@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:66: syntax error\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:68: Syntax in assignment statement l-value.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:84: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:84: warning: Numeric constant truncated to 64 bits.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:155: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:66: syntax error\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:68: Syntax in assignment statement l-value.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:84: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:84: warning: Numeric constant truncated to 64 bits.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:155: syntax error"
+    }
+  }
+]

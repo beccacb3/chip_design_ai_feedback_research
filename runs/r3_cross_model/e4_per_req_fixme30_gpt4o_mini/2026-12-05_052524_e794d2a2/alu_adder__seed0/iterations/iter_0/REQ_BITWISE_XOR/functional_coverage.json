@@ -1,0 +1,100 @@
+{
+  "available": true,
+  "total_coverpoints": 21,
+  "hit_coverpoints_count": 12,
+  "functional_coverage_score": 0.5714,
+  "hit_coverpoints": [
+    "REQ_BITWISE_AND:and_operands_nonzero",
+    "REQ_BITWISE_AND:and_operand_zero",
+    "REQ_BITWISE_OR:or_operands_nonzero",
+    "REQ_BITWISE_OR:or_operand_zero",
+    "REQ_BITWISE_OR:or_all_ones",
+    "REQ_BITWISE_XOR:xor_operands_equal",
+    "REQ_BITWISE_XOR:xor_operands_different",
+    "REQ_BITWISE_XOR:xor_operand_zero",
+    "REQ_CARRY_IN_INIT:carry_in_zero",
+    "REQ_ADDITION_WITH_XORSEL:xorsel_disabled",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill"
+  ],
+  "missed_coverpoints": [
+    "REQ_BITWISE_AND:and_all_ones",
+    "REQ_CARRY_IN_INIT:carry_in_one",
+    "REQ_ADDITION_WITH_XORSEL:xorsel_enabled",
+    "REQ_ADDITION_WITH_XORSEL:xorsel_enabled_with_carry",
+    "REQ_ADDITION_WITH_XORSEL:xorsel_disabled_with_carry",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_propagate",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_nonzero",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_zero",
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_without_incoming_carry"
+  ],
+  "per_requirement_group": {
+    "REQ_BITWISE_AND": {
+      "description": "Computes the bitwise AND of input operands x and y and drives it to the\nand_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+      "hit_coverpoints": [
+        "and_operands_nonzero",
+        "and_operand_zero"
+      ],
+      "missed_coverpoints": [
+        "and_all_ones"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_BITWISE_OR": {
+      "description": "Computes the bitwise OR of input operands x and y and drives it to the\nor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+      "hit_coverpoints": [
+        "or_operands_nonzero",
+        "or_operand_zero",
+        "or_all_ones"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_BITWISE_XOR": {
+      "description": "Computes the bitwise XOR of input operands x and y and drives it to the\nxor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+      "hit_coverpoints": [
+        "xor_operands_equal",
+        "xor_operands_different",
+        "xor_operand_zero"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_CARRY_IN_INIT": {
+      "description": "Initializes the carry chain by assigning the carry_in input to the\nleast significant bit of the carry_out register. This establishes the\nstarting carry value for the addition operation.\n",
+      "hit_coverpoints": [
+        "carry_in_zero"
+      ],
+      "missed_coverpoints": [
+        "carry_in_one"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_ADDITION_WITH_XORSEL": {
+      "description": "Computes each bit of the sum output z as the XOR of the bitwise XOR of\nthe operands and the carry bit, conditionally gated by XORsel. When\nXORsel is 1, the carry propagates into the sum; when XORsel is 0, the\nsum is simply the bitwise XOR of the operands.\n",
+      "hit_coverpoints": [
+        "xorsel_disabled"
+      ],
+      "missed_coverpoints": [
+        "xorsel_enabled",
+        "xorsel_enabled_with_carry",
+        "xorsel_disabled_with_carry"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL": {
+      "description": "Each carry bit is computed from the operand AND, operand OR, incoming carry, and ORsel. When ORsel is zero, the standard carry recurrence is used. When ORsel is one, the next carry equals the bitwise OR of the corresponding operand bits.",
+      "hit_coverpoints": [
+        "normal_carry_generate",
+        "normal_carry_kill"
+      ],
+      "missed_coverpoints": [
+        "normal_carry_propagate",
+        "or_mode_nonzero",
+        "or_mode_zero",
+        "or_mode_without_incoming_carry"
+      ],
+      "functional_coverage_score": 0.3333
+    }
+  }
+}

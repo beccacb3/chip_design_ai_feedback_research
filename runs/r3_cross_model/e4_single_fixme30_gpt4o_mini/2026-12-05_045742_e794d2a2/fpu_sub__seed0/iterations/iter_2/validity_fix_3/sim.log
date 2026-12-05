@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/fpu_sub__seed0/iterations/iter_2/testbench.sv:127: [REQ_OPERAND_COMPARISON] FAIL: Operand comparison failed for exponent_a > exponent_b.
+       Time: 100000 Scope: tb_fpu_sub.test_operand_comparison

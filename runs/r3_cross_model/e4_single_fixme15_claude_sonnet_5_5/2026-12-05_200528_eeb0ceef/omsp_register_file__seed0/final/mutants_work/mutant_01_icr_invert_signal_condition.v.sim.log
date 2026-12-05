@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:32: FAIL: [REQ_SOURCE_READ] reg_src mismatch at iter 0 got=xxxx exp=0000 exsr=0000 dest=0002 wr=0 srwr=0 srclr=0 bw=0 val=0000
+       Time: 6000 Scope: tb.fail
+

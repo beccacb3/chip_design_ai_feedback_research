@@ -1,0 +1,55 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:104: warning: task definition for "test_instruction_fetch" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:120: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:120: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:115: warning: task definition for "test_instruction_decode" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:128: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:128: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:123: warning: task definition for "test_operand_fetch" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:136: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:136: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:131: warning: task definition for "test_alu_execution" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:144: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:144: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:139: warning: task definition for "test_status_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:152: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:152: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:147: warning: task definition for "test_data_memory_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:160: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:160: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:155: warning: task definition for "test_program_counter" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:168: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:168: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:163: warning: task definition for "test_branch_skip" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:176: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:176: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:171: warning: task definition for "test_interrupt_handling" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:184: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:184: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:179: warning: task definition for "test_stack_operations" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:192: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:192: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:187: warning: task definition for "test_watchdog_timer" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:200: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:200: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:195: warning: task definition for "test_sleep_mode" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:208: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:208: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:203: warning: task definition for "test_special_function_registers" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:216: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:216: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:211: warning: task definition for "test_table_operations" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:224: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:224: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:219: warning: task definition for "test_fsr_operations" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:232: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:232: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:227: warning: task definition for "test_multiply" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:240: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:240: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:235: warning: task definition for "test_prng" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:248: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:248: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:243: warning: task definition for "test_clock_quarters" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:256: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:256: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/ae18_core__seed0/final/testbench.sv:251: warning: task definition for "test_wishbone_sync" has an empty port declaration list!

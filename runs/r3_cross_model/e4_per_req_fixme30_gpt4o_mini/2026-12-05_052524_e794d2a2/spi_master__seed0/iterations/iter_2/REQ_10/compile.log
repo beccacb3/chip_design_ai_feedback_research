@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:96: error: dut.data is not a valid l-value in tb_REQ_10.test_read_active.
+/work/designs/fixme/spi_master/golden/rtl/spi_master.v:24:      : dut.data is declared here as wire.
+1 error(s) during elaboration.

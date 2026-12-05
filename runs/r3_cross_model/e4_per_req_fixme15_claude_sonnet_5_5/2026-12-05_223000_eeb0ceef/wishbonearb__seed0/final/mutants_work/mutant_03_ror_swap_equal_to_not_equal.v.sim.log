@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/wishbonearb__seed0/final/testbench.sv:52: FAIL: [REQ_RESET] lower priority granted first after reset
+       Time: 80000 Scope: wishbonearb_combined_tb.u_REQ_RESET.check_priority_after_release
+

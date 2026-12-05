@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/raminfr__seed0/final/testbench.sv:49: [REQ_READ_OPERATION] FAIL: Expected aa at address 0, got xx
+       Time: 37000 Scope: tb_raminfr.read_memory

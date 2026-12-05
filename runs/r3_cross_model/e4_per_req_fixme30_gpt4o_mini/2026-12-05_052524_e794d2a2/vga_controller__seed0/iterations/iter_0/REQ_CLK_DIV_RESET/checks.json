@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/REQ_CLK_DIV_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_CLK_DIV_RESET.sv:68: FAIL: [REQ_CLK_DIV_RESET] clk_25 did not toggle correctly.\n       Time: 10000 Scope: tb_REQ_CLK_DIV_RESET.check_clk_25",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_CLK_DIV_RESET.sv:68: FAIL: [REQ_CLK_DIV_RESET] clk_25 did not toggle correctly.\n       Time: 10000 Scope: tb_REQ_CLK_DIV_RESET.check_clk_25",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_LED_STATUS_OUTPUT:switch_status\n__COV__:vga_controller.v:26\n__COV__:vga_controller.v:68\n__COV__:vga_controller.v:69\n__COV__:vga_controller.v:35\n__COV__:vga_controller.v:36\n__COV__:vga_controller.v:37\n__FCOV__:REQ_CLK_DIV_RESET:reset_active\n__FCOV__:REQ_HORIZONTAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_VERTICAL_COUNTER_RESET:reset_active\n__COV__:vga_controller.v:21\n__COV__:vga_controller.v:22\n__COV__:vga_controller.v:125\n__COV__:vga_controller.v:126\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_active\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:visible_region\n__COV__:vga_controller.v:133\n__FCOV__:REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_CLK_DIV_RESET.sv:68: FAIL: [REQ_CLK_DIV_RESET] clk_25 did not toggle correctly.\n       Time: 10000 Scope: tb_REQ_CLK_DIV_RESET.check_clk_25\n__COV__:vga_controller.v:29\n__FCOV__:REQ_CLK_DIV_RESET:clock_toggle\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:visible_region\n__FCOV__:REQ_LED_STATUS_OUTPUT:reset_status",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_LED_STATUS_OUTPUT:switch_status\n__COV__:vga_controller.v:26\n__COV__:vga_controller.v:68\n__COV__:vga_controller.v:69\n__COV__:vga_controller.v:35\n__COV__:vga_controller.v:36\n__COV__:vga_controller.v:37\n__FCOV__:REQ_CLK_DIV_RESET:reset_active\n__FCOV__:REQ_HORIZONTAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_VERTICAL_COUNTER_RESET:reset_active\n__COV__:vga_controller.v:21\n__COV__:vga_controller.v:22\n__COV__:vga_controller.v:125\n__COV__:vga_controller.v:126\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_active\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:visible_region\n__COV__:vga_controller.v:133\n__FCOV__:REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_CLK_DIV_RESET.sv:68: FAIL: [REQ_CLK_DIV_RESET] clk_25 did not toggle correctly.\n       Time: 10000 Scope: tb_REQ_CLK_DIV_RESET.check_clk_25\n__COV__:vga_controller.v:29\n__FCOV__:REQ_CLK_DIV_RESET:clock_toggle\n__FCOV__:REQ_HORIZONTAL_SYNC_TIMING:visible_region\n__FCOV__:REQ_LED_STATUS_OUTPUT:reset_status",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

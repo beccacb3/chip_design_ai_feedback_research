@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:18: FAIL: [REQ_SEL_HIGH] sel=1 in0=00 in1=ff dout=xx expected ff
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_HIGH.check
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:79: FAIL: [REQ_SEL_LOW] sel=0 in0=00 in1=ff dout=ff expected 00
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW.apply_check
+

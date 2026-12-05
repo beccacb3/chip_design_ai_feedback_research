@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:66: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:75: warning: task definition for \"test_operand_decomposition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:92: warning: task definition for \"test_operand_comparison\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:106: warning: task definition for \"test_sign_determination\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:120: warning: task definition for \"test_operand_selection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:134: warning: task definition for \"test_denormal_detection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:148: warning: task definition for \"test_exponent_alignment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:162: warning: task definition for \"test_mantissa_alignment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:176: warning: task definition for \"test_subtraction\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:190: warning: task definition for \"test_normalization_and_exponent_adjustment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:204: warning: task definition for \"test_final_result_composition\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:85: [REQ_OPERAND_DECOMPOSITION] FAIL: Operand decomposition failed for opa.\n       Time: 50000 Scope: tb_fpu_sub.test_operand_decomposition",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fpu_sub__seed0/iterations/iter_1/testbench.sv:85: [REQ_OPERAND_DECOMPOSITION] FAIL: Operand decomposition failed for opa.\n       Time: 50000 Scope: tb_fpu_sub.test_operand_decomposition",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

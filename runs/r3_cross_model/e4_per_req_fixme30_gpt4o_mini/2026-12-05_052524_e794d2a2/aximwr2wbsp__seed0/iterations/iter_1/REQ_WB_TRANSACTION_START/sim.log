@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_TRANSACTION_START.sv:123: FAIL: [REQ_WB_TRANSACTION_START] wb_cyc not asserted
+       Time: 31000 Scope: tb_REQ_WB_TRANSACTION_START

@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:78: warning: task definition for "test_one_stop_bit" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:98: warning: task definition for "test_two_stop_bits" has an empty port declaration list!

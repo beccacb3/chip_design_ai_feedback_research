@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/alu_select__seed0/final/testbench.sv:29: FAIL: in=00000000000000000 out=10000000000000000
+       Time: 1000 Scope: tb.apply
+

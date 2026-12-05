@@ -1,0 +1,248 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:16:10.661463+00:00'
+requirements:
+- id: REQ_RESET
+  description: "Upon assertion of the synchronous reset signal, all internal state must be cleared to\
+    \ prepare the module for operation. \nThis includes clearing the physical address shift register,\
+    \ register address shift register, data output shift register, \ndata input register, and the frame\
+    \ counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be\
+    \ disabled (high-impedance), and all internal enable signals must be deasserted.\n"
+  rtl_lines:
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  coverpoints:
+    reset_active: reset == 1'b1
+    reset_active_mdio_high: reset == 1'b1 && mdio == 1'b1
+    reset_active_mdio_low: reset == 1'b1 && mdio == 1'b0
+- id: REQ_PREAMBLE_DETECTION
+  description: "The module must detect the MDIO frame preamble and start sequence. The preamble consists\
+    \ of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine\
+    \ tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed\
+    \ to the address phase after successfully detecting the complete \npreamble and start pattern.\n"
+  rtl_lines:
+  - 96
+  - 100
+  - 106
+  - 164
+  - 168
+  - 174
+  - 178
+  - 182
+  - 186
+  - 190
+  - 194
+  - 198
+  - 202
+  coverpoints:
+    preamble_start: reset == 1'b0 && (mdio_wait == 1'b1 && mdio == 1'b1)
+    preamble_ones: reset == 1'b0 && (mdio_run[0] == 1'b1 && mdio == 1'b1 && ok_32 == 1'b0)
+    start_bit_zero: reset == 1'b0 && (mdio_run[1] == 1'b1 && mdio == 1'b0)
+    start_bit_one: reset == 1'b0 && (mdio_run[2] == 1'b1 && mdio == 1'b1)
+    opcode_first_bit: reset == 1'b0 && (mdio_run[3] == 1'b1 && mdio == 1'b1)
+    opcode_second_bit: reset == 1'b0 && (mdio_run[4] == 1'b1 && mdio == 1'b0)
+    preamble_complete: reset == 1'b0 && (mdio_run[0] == 1'b1 && ok_32 == 1'b1 && mdio == 1'b1)
+    interrupted_preamble: reset == 1'b0 && (mdio_run[0] == 1'b1 && ok_32 == 1'b0 && mdio == 1'b0)
+    invalid_second_start_bit: reset == 1'b0 && (mdio_run[2] == 1'b1 && mdio == 1'b0)
+    write_opcode_first_bit: reset == 1'b0 && (mdio_run[3] == 1'b1 && mdio == 1'b0)
+    write_opcode_second_bit: reset == 1'b0 && (mdio_run[10] == 1'b1 && mdio == 1'b1)
+    invalid_read_opcode: reset == 1'b0 && (mdio_run[4] == 1'b1 && mdio == 1'b1)
+    invalid_write_opcode: reset == 1'b0 && (mdio_run[10] == 1'b1 && mdio == 1'b0)
+- id: REQ_PHY_ADDRESS_CAPTURE
+  description: "During the address phase, the module must shift in the 5-bit physical address from the\
+    \ MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address\
+    \ is then compared against the dev_addr input \nto determine if the frame is intended for this slave.\
+    \ The phy_add_ok signal indicates a match.\n"
+  rtl_lines:
+  - 60
+  - 64
+  - 104
+  - 207
+  - 211
+  - 315
+  - 319
+  coverpoints:
+    phy_addr_shift: reset == 1'b0 && (en_phy_add == 1'b1 && mdio == 1'b1)
+    phy_addr_shift_zero: reset == 1'b0 && (en_phy_add == 1'b1 && mdio == 1'b0)
+    phy_addr_capture_start: reset == 1'b0 && (mdio_run[4] == 1'b1 && mdio == 1'b0)
+    read_address_mismatch: reset == 1'b0 && (mdio_run[6] == 1'b1 && phy_add_ok == 1'b0)
+    read_address_match: reset == 1'b0 && (mdio_run[6] == 1'b1 && phy_add_ok == 1'b1)
+    write_address_mismatch: reset == 1'b0 && (mdio_run[12] == 1'b1 && phy_add_ok == 1'b0)
+    write_address_match: reset == 1'b0 && (mdio_run[12] == 1'b1 && phy_add_ok == 1'b1)
+    write_phy_capture_start: reset == 1'b0 && (mdio_run[10] == 1'b1 && mdio == 1'b1)
+- id: REQ_REG_ADDRESS_CAPTURE
+  description: "After the physical address, the module must shift in the 5-bit register address from the\
+    \ MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register\
+    \ address is then presented on the reg_addr \noutput for use by the external logic.\n"
+  rtl_lines:
+  - 68
+  - 72
+  - 114
+  - 217
+  - 221
+  - 326
+  - 330
+  coverpoints:
+    reg_addr_shift: reset == 1'b0 && (en_reg_add == 1'b1 && mdio == 1'b1)
+    reg_addr_shift_zero: reset == 1'b0 && (en_reg_add == 1'b1 && mdio == 1'b0)
+    reg_addr_capture_start: reset == 1'b0 && (mdio_run[5] == 1'b1 && ok_5 == 1'b1)
+    write_reg_addr_capture_start: reset == 1'b0 && (mdio_run[11] == 1'b1 && ok_5 == 1'b1)
+    read_register_minimum: reset == 1'b0 && (mdio_run[7] == 1'b1 && reg_add == 5'd0)
+    read_register_intermediate: reset == 1'b0 && (mdio_run[7] == 1'b1 && reg_add == 5'd15)
+    read_register_maximum: reset == 1'b0 && (mdio_run[7] == 1'b1 && reg_add == 5'd31)
+    write_register_minimum: reset == 1'b0 && (mdio_run[13] == 1'b1 && reg_add == 5'd0)
+    write_register_intermediate: reset == 1'b0 && (mdio_run[13] == 1'b1 && reg_add == 5'd15)
+    write_register_maximum: reset == 1'b0 && (mdio_run[13] == 1'b1 && reg_add == 5'd31)
+- id: REQ_READ_OPERATION
+  description: "When a read operation is decoded (opcode 10), the module must drive the MDIO line with\
+    \ the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output\
+    \ signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when\
+    \ cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n"
+  rtl_lines:
+  - 84
+  - 88
+  - 92
+  - 116
+  - 226
+  - 230
+  - 234
+  - 238
+  - 243
+  - 247
+  - 345
+  - 349
+  - 353
+  - 354
+  - 355
+  coverpoints:
+    read_opcode_second_bit: reset == 1'b0 && (mdio_run[4] == 1'b1 && mdio == 1'b0)
+    read_turnaround_high: reset == 1'b0 && (mdio_run[7] == 1'b1 && mdio == 1'b1)
+    read_turnaround_invalid: reset == 1'b0 && (mdio_run[7] == 1'b1 && mdio == 1'b0)
+    read_turnaround_drive_zero: reset == 1'b0 && (mdio_run[8] == 1'b1 && cd_oe == 1'b0)
+    read_load_zero: reset == 1'b0 && (en_data_in == 1'b1 && reg_din == 16'h0000)
+    read_load_ones: reset == 1'b0 && (en_data_in == 1'b1 && reg_din == 16'hffff)
+    read_load_mixed: reset == 1'b0 && (en_data_in == 1'b1 && reg_din != 16'h0000 && reg_din != 16'hffff)
+    read_data_bit_one: reset == 1'b0 && (shift_data_in == 1'b1 && cd_oe == 1'b0 && mux_0 == 1'b1)
+    read_data_bit_zero: reset == 1'b0 && (shift_data_in == 1'b1 && cd_oe == 1'b0 && mux_0 == 1'b0)
+    read_signal_asserted: reset == 1'b0 && (reg_read == 1'b1)
+    read_completion: reset == 1'b0 && (mdio_run[9] == 1'b1 && ok_16 == 1'b1)
+    idle_driver_disabled: reset == 1'b0 && (mdio_wait == 1'b1 && cd_oe == 1'b1)
+- id: REQ_WRITE_OPERATION
+  description: "When a write operation is decoded (opcode 01), the module must capture the 16-bit data\
+    \ from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register.\
+    \ After the complete data word is received, the \nreg_write output signal is asserted, and the captured\
+    \ data is presented on the reg_dout output.\n"
+  rtl_lines:
+  - 76
+  - 80
+  - 115
+  - 251
+  - 255
+  - 260
+  - 264
+  - 270
+  - 274
+  - 279
+  - 283
+  - 287
+  - 291
+  - 296
+  - 300
+  - 304
+  - 308
+  - 335
+  - 339
+  - 358
+  coverpoints:
+    write_opcode_detected: reset == 1'b0 && (mdio_run[10] == 1'b1 && mdio == 1'b1)
+    write_data_shift: reset == 1'b0 && (en_data_out == 1'b1 && mdio == 1'b1)
+    write_data_shift_zero: reset == 1'b0 && (en_data_out == 1'b1 && mdio == 1'b0)
+    write_complete: reset == 1'b0 && (mdio_run[16] == 1'b1)
+    write_signal_asserted: reset == 1'b0 && (reg_write == 1'b1)
+    write_turnaround_first_bit: reset == 1'b0 && (mdio_run[13] == 1'b1 && mdio == 1'b1)
+    write_turnaround_second_bit: reset == 1'b0 && (mdio_run[14] == 1'b1 && mdio == 1'b0)
+    invalid_first_turnaround_bit: reset == 1'b0 && (mdio_run[13] == 1'b1 && mdio == 1'b0)
+    invalid_second_turnaround_bit: reset == 1'b0 && (mdio_run[14] == 1'b1 && mdio == 1'b1)
+    write_complete_zero: reset == 1'b0 && (reg_write == 1'b1 && reg_out == 16'h0000)
+    write_complete_ones: reset == 1'b0 && (reg_write == 1'b1 && reg_out == 16'hffff)
+    write_complete_mixed: reset == 1'b0 && (reg_write == 1'b1 && reg_out != 16'h0000 && reg_out != 16'hffff)
+    write_driver_disabled: reset == 1'b0 && (en_data_out == 1'b1 && cd_oe == 1'b1)
+- id: REQ_ADDRESS_MISMATCH_IGNORE
+  description: "If the received physical address does not match the dev_addr input, the module must ignore\
+    \ the rest of the frame. \nThe state machine must return to the idle/wait state without asserting\
+    \ any read or write control signals, and without \ncapturing any register data.\n"
+  rtl_lines:
+  - 154
+  - 158
+  - 217
+  - 221
+  - 270
+  - 274
+  coverpoints:
+    phy_addr_mismatch_during_read: reset == 1'b0 && (mdio_run[6] == 1'b1 && phy_add_ok == 1'b0)
+    phy_addr_mismatch_during_write: reset == 1'b0 && (mdio_run[12] == 1'b1 && phy_add_ok == 1'b0)
+- id: REQ_FRAME_COUNTER
+  description: "The module must maintain a frame counter (cnt_32) to track progress through the 32-bit\
+    \ MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero\
+    \ when the frame is complete or when an \nerror condition causes the module to return to the idle\
+    \ state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n"
+  rtl_lines:
+  - 96
+  - 100
+  - 106
+  - 108
+  - 110
+  - 112
+  - 359
+  coverpoints:
+    counter_enabled: reset == 1'b0 && (run_cnt_32 == 1'b1)
+    counter_disabled: reset == 1'b0 && (run_cnt_32 == 1'b0)
+    preamble_terminal_count: reset == 1'b0 && (mdio_run[0] == 1'b1 && ok_32 == 1'b1)
+    read_phy_terminal_count: reset == 1'b0 && (mdio_run[5] == 1'b1 && ok_5 == 1'b1)
+    write_phy_terminal_count: reset == 1'b0 && (mdio_run[11] == 1'b1 && ok_5 == 1'b1)
+    read_register_terminal_count: reset == 1'b0 && (mdio_run[6] == 1'b1 && ok_10 == 1'b1)
+    write_register_terminal_count: reset == 1'b0 && (mdio_run[12] == 1'b1 && ok_10 == 1'b1)
+    read_data_terminal_count: reset == 1'b0 && (mdio_run[9] == 1'b1 && ok_16 == 1'b1)
+    write_data_terminal_count: reset == 1'b0 && (mdio_run[15] == 1'b1 && ok_16 == 1'b1)
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:32:07.051867+00:00'
+  spec_rtl_discrepancies:
+  - Specification describes synchronous reset, but RTL uses asynchronous active-high reset.
+  - Specification reverses reg_din and reg_dout roles in its data-transfer description. RTL loads reg_din
+    for read transactions and exposes received write data through reg_dout.
+  - Specification describes operation decoding after address capture, whereas RTL decodes the opcode before
+    capturing PHY and register addresses.
+  review_notes:
+  - Added interrupted preamble and invalid frame scenarios.
+  - Qualified PHY address matching by protocol phase.
+  - Removed direct wiring equality coverpoints.
+  - Added register address boundaries.
+  - Distinguished opcode decoding from turnaround.
+  - Added read and write data-pattern scenarios.
+  - Qualified frame counter scenarios by protocol phase.
+  - Removed ordinary idle as a proxy for mismatch recovery.
+  - Driver-disabled state does not prove the shared MDIO bus is high impedance because an external master
+    may drive the bus.
+  - Coverpoints measure instantaneous scenario occurrence, not complete protocol sequencing or timing
+    correctness.
+  - Original specification and RTL mappings retained.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

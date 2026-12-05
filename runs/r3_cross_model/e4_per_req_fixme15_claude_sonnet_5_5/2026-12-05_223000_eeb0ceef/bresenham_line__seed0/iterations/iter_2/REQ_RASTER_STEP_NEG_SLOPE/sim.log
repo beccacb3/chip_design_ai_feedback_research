@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:21: FAIL: [REQ_RASTER_STEP_NEG_SLOPE] y-major negative slope decrement not exercised
+       Time: 5200000 Scope: tb_REQ_RASTER_STEP_NEG_SLOPE.fail

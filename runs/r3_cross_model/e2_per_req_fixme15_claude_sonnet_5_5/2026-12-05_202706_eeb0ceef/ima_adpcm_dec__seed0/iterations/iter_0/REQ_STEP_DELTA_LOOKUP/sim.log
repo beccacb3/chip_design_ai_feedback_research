@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:51: FAIL: [REQ_STEP_DELTA_LOOKUP] no outValid
+       Time: 136000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send

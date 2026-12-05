@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:109: warning: task definition for \"check_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:123: warning: task definition for \"test_dest_register_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:144: warning: task definition for \"test_stack_pointer_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:161: warning: task definition for \"test_register_increment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:180: warning: task definition for \"test_status_register_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:197: warning: task definition for \"test_status_outputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:210: warning: task definition for \"test_source_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:227: warning: task definition for \"test_destination_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:237: warning: task definition for \"test_pc_switch\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:116: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 20000 Scope: tb_omsp_register_file.check_reset",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/omsp_register_file__seed0/iterations/iter_0/testbench.sv:116: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 20000 Scope: tb_omsp_register_file.check_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

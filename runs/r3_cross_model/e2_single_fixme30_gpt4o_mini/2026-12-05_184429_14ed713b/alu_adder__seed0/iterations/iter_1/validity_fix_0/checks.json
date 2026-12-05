@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/alu_adder__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/alu_adder__seed0/iterations/iter_1/testbench.sv:70: FAIL: Carry In initialization failed [REQ_CARRY_IN_INIT]\n       Time: 130000 Scope: tb_alu_adder",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/alu_adder__seed0/iterations/iter_1/testbench.sv:70: FAIL: Carry In initialization failed [REQ_CARRY_IN_INIT]\n       Time: 130000 Scope: tb_alu_adder",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

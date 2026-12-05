@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/REQ_TIMER_VALUE_LOAD/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:79: FAIL: [REQ_TIMER_VALUE_LOAD] Acknowledgment not received after loading timer value.\n       Time: 40000 Scope: tb_REQ_TIMER_VALUE_LOAD.load_timer_value",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:79: FAIL: [REQ_TIMER_VALUE_LOAD] Acknowledgment not received after loading timer value.\n       Time: 40000 Scope: tb_REQ_TIMER_VALUE_LOAD.load_timer_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\n__FCOV__:REQ_WB_ACKNOWLEDGE:no_ack_no_strobe\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:79: FAIL: [REQ_TIMER_VALUE_LOAD] Acknowledgment not received after loading timer value.\n       Time: 40000 Scope: tb_REQ_TIMER_VALUE_LOAD.load_timer_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_paused\n__FCOV__:REQ_WB_ACKNOWLEDGE:no_ack_no_strobe\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:79: FAIL: [REQ_TIMER_VALUE_LOAD] Acknowledgment not received after loading timer value.\n       Time: 40000 Scope: tb_REQ_TIMER_VALUE_LOAD.load_timer_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

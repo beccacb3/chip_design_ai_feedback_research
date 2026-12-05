@@ -1,0 +1,150 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/crc_7__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_ENABLE_GATING]\nPASS: [REQ_ASYNC_RESET]\nPASS: [REQ_SHIFT_OPERATION]\nPASS: [REQ_FEEDBACK_COMPUTATION]\nPASS: [REQ_XOR_FEEDBACK_UPDATE]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 5/5 (exercised: 5/5, 100%).\n  - [REQ_ASYNC_RESET] (When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n): PASS\n  - [REQ_ENABLE_GATING] (When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n): PASS\n  - [REQ_FEEDBACK_COMPUTATION] (The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n): PASS\n  - [REQ_SHIFT_OPERATION] (When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.): PASS\n  - [REQ_XOR_FEEDBACK_UPDATE] (When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 5,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ENABLE_GATING": {
+          "description": "When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FEEDBACK_COMPUTATION": {
+          "description": "The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SHIFT_OPERATION": {
+          "description": "When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_XOR_FEEDBACK_UPDATE": {
+          "description": "When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 9/9 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 1/1 (100%)\n  - [REQ_ENABLE_GATING] code coverage: 7/7 (100%)\n  - [REQ_FEEDBACK_COMPUTATION] code coverage: 1/1 (100%)\n  - [REQ_SHIFT_OPERATION] code coverage: 5/5 (100%)\n  - [REQ_XOR_FEEDBACK_UPDATE] code coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 9,
+      "covered_points": 9,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_ASYNC_RESET": {
+          "rtl_lines": [
+            13
+          ],
+          "covered_lines": [
+            13
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ENABLE_GATING": {
+          "rtl_lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "covered_lines": [
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_FEEDBACK_COMPUTATION": {
+          "rtl_lines": [
+            10
+          ],
+          "covered_lines": [
+            10
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SHIFT_OPERATION": {
+          "rtl_lines": [
+            17,
+            18,
+            19,
+            21,
+            22
+          ],
+          "covered_lines": [
+            17,
+            18,
+            19,
+            21,
+            22
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_XOR_FEEDBACK_UPDATE": {
+          "rtl_lines": [
+            20,
+            23
+          ],
+          "covered_lines": [
+            20,
+            23
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

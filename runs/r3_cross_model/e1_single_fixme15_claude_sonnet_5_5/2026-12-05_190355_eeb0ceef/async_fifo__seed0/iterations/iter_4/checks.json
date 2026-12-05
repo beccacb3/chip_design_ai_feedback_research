@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_4/testbench.sv:25: FAIL: aempty after reset\n       Time: 154000 Scope: tb.fail",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_4/testbench.sv:25: FAIL: aempty after reset\n       Time: 154000 Scope: tb.fail",
+      "stderr": ""
+    }
+  }
+]

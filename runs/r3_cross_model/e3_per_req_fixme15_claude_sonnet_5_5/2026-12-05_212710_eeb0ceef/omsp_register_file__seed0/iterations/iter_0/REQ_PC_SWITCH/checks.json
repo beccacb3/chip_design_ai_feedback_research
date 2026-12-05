@@ -1,0 +1,312 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/REQ_PC_SWITCH/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_PC_SWITCH]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 5/9 (exercised: 5/9, 56%).\n  - [REQ_RESET] (On power-up clear (puc), all registers r1 through r15 are reset to zero, and the status register r2 is cleared to zero, clearing all status flags and control bits.): NOT EXERCISED\n  - [REQ_DEST_REGISTER_WRITE] (When reg_dest_wr is asserted and a destination register is selected via inst_dest, the selected register is written with the modified destination value reg_dest_val_in. For byte operations (inst_bw=1), the upper 8 bits are zeroed; for word operations, the full 16-bit value is written. The stack pointer r1 additionally masks bit 0 to zero.): PASS\n  - [REQ_STACK_POINTER_WRITE] (When reg_sp_wr is asserted, the stack pointer register r1 is updated with the stack pointer value reg_sp_val, with bit 0 masked to zero. This takes priority over increment operations but not over destination writes or reset.): NOT EXERCISED\n  - [REQ_REGISTER_INCREMENT] (When reg_incr is asserted and a source register is selected via inst_src (or inst_src_in when reg_sr_clr is active), the selected register is incremented by 1 for byte operations or by 2 for word operations. The stack pointer r1 masks bit 0 to zero after increment.): NOT EXERCISED\n  - [REQ_STATUS_REGISTER_UPDATE] (The status register r2 is updated on each clock edge. When reg_sr_clr is asserted, r2 is cleared to zero. Otherwise, the status flags (carry, zero, negative, overflow) are updated from alu_stat when the corresponding alu_stat_wr bits are set, or from the destination value when r2_wr is asserted, or retain their previous values. The upper bits [7:3] are updated from the destination value when r2_wr is asserted, otherwise retained.): PASS\n  - [REQ_STATUS_OUTPUTS] (The status register r2 drives the status output (bits 8, 2, 1, 0 for V, N, Z, C), the gie output (bit 3), the cpuoff output (bit 4 or combinational next value when r2_wr is active), the oscoff output (bit 5), and the scg1 output (bit 7).): PASS\n  - [REQ_SOURCE_READ] (The reg_src output is a mux of all registers r0-r15, selected by the one-hot inst_src_in signal. When reg_sr_clr is asserted, inst_src_in forces selection of r2 (bit 2), otherwise it mirrors inst_src. The r0 register always reflects the current pc value.): NOT EXERCISED\n  - [REQ_DESTINATION_READ] (The reg_dest output is a mux of all registers r0-r15, selected by the one-hot inst_dest signal. The r0 register always reflects the current pc value.): PASS\n  - [REQ_PC_SWITCH] (The pc_sw output provides the modified destination value reg_dest_val_in for branch or call operations. The pc_sw_wr output is asserted when the destination register is r0 (PC) with a write, or when reg_pc_call is asserted for a CALL instruction.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 9,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 0.5556,
+      "groups": {
+        "REQ_RESET": {
+          "description": "On power-up clear (puc), all registers r1 through r15 are reset to zero, and the status register r2 is cleared to zero, clearing all status flags and control bits.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_DEST_REGISTER_WRITE": {
+          "description": "When reg_dest_wr is asserted and a destination register is selected via inst_dest, the selected register is written with the modified destination value reg_dest_val_in. For byte operations (inst_bw=1), the upper 8 bits are zeroed; for word operations, the full 16-bit value is written. The stack pointer r1 additionally masks bit 0 to zero.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STACK_POINTER_WRITE": {
+          "description": "When reg_sp_wr is asserted, the stack pointer register r1 is updated with the stack pointer value reg_sp_val, with bit 0 masked to zero. This takes priority over increment operations but not over destination writes or reset.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_REGISTER_INCREMENT": {
+          "description": "When reg_incr is asserted and a source register is selected via inst_src (or inst_src_in when reg_sr_clr is active), the selected register is incremented by 1 for byte operations or by 2 for word operations. The stack pointer r1 masks bit 0 to zero after increment.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_STATUS_REGISTER_UPDATE": {
+          "description": "The status register r2 is updated on each clock edge. When reg_sr_clr is asserted, r2 is cleared to zero. Otherwise, the status flags (carry, zero, negative, overflow) are updated from alu_stat when the corresponding alu_stat_wr bits are set, or from the destination value when r2_wr is asserted, or retain their previous values. The upper bits [7:3] are updated from the destination value when r2_wr is asserted, otherwise retained.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STATUS_OUTPUTS": {
+          "description": "The status register r2 drives the status output (bits 8, 2, 1, 0 for V, N, Z, C), the gie output (bit 3), the cpuoff output (bit 4 or combinational next value when r2_wr is active), the oscoff output (bit 5), and the scg1 output (bit 7).",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SOURCE_READ": {
+          "description": "The reg_src output is a mux of all registers r0-r15, selected by the one-hot inst_src_in signal. When reg_sr_clr is asserted, inst_src_in forces selection of r2 (bit 2), otherwise it mirrors inst_src. The r0 register always reflects the current pc value.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_DESTINATION_READ": {
+          "description": "The reg_dest output is a mux of all registers r0-r15, selected by the one-hot inst_dest signal. The r0 register always reflects the current pc value.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PC_SWITCH": {
+          "description": "The pc_sw output provides the modified destination value reg_dest_val_in for branch or call operations. The pc_sw_wr output is asserted when the destination register is r0 (PC) with a write, or when reg_pc_call is asserted for a CALL instruction.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 39/57 (68%, target 100%).\n  - [REQ_RESET] code coverage: 15/15 (100%)\n  - [REQ_DEST_REGISTER_WRITE] code coverage: 14/14 (100%)\n  - [REQ_STACK_POINTER_WRITE] code coverage: 0/1 (0%) -- uncovered RTL lines: [67]\n  - [REQ_REGISTER_INCREMENT] code coverage: 0/14 (0%) -- uncovered RTL lines: [68, 95, 102, 109, 116, 123, 130, 137, 144, 151, 158, 165, 172, 179]\n  - [REQ_STATUS_REGISTER_UPDATE] code coverage: 1/2 (50%) -- uncovered RTL lines: [82]\n  - [REQ_STATUS_OUTPUTS] code coverage: 5/5 (100%)\n  - [REQ_SOURCE_READ] code coverage: 1/3 (33%) -- uncovered RTL lines: [57, 58]\n  - [REQ_DESTINATION_READ] code coverage: 1/2 (50%) -- uncovered RTL lines: [58]\n  - [REQ_PC_SWITCH] code coverage: 2/2 (100%)\nUncovered RTL statements:\n  - omsp_register_file.v:57: wire [15:0] inst_src_in = reg_sr_clr ? 16'h0004 : inst_src;\n  - omsp_register_file.v:58: wire [15:0] r0       = pc;\n  - omsp_register_file.v:67: else if (reg_sp_wr) r1 <= reg_sp_val      & 16'hfffe;\n  - omsp_register_file.v:68: else if (r1_inc)    r1 <= reg_incr_val    & 16'hfffe;\n  - omsp_register_file.v:82: else if (reg_sr_clr) r2 <= 16'h0000;\n  - omsp_register_file.v:95: else if (r3_inc) r3 <= reg_incr_val;\n  - omsp_register_file.v:102: else if (r4_inc)  r4  <= reg_incr_val;\n  - omsp_register_file.v:109: else if (r5_inc)  r5  <= reg_incr_val;\n  - omsp_register_file.v:116: else if (r6_inc)  r6  <= reg_incr_val;\n  - omsp_register_file.v:123: else if (r7_inc)  r7  <= reg_incr_val;\n  - omsp_register_file.v:130: else if (r8_inc)  r8  <= reg_incr_val;\n  - omsp_register_file.v:137: else if (r9_inc)  r9  <= reg_incr_val;\n  - omsp_register_file.v:144: else if (r10_inc) r10 <= reg_incr_val;\n  - omsp_register_file.v:151: else if (r11_inc) r11 <= reg_incr_val;\n  - omsp_register_file.v:158: else if (r12_inc) r12 <= reg_incr_val;\n  - omsp_register_file.v:165: else if (r13_inc) r13 <= reg_incr_val;\n  - omsp_register_file.v:172: else if (r14_inc) r14 <= reg_incr_val;\n  - omsp_register_file.v:179: else if (r15_inc) r15 <= reg_incr_val;",
+    "details": {
+      "available": true,
+      "total_points": 57,
+      "covered_points": 39,
+      "coverage_score": 0.6842,
+      "uncovered_lines": [
+        "omsp_register_file.v:57: wire [15:0] inst_src_in = reg_sr_clr ? 16'h0004 : inst_src;",
+        "omsp_register_file.v:58: wire [15:0] r0       = pc;",
+        "omsp_register_file.v:67: else if (reg_sp_wr) r1 <= reg_sp_val      & 16'hfffe;",
+        "omsp_register_file.v:68: else if (r1_inc)    r1 <= reg_incr_val    & 16'hfffe;",
+        "omsp_register_file.v:82: else if (reg_sr_clr) r2 <= 16'h0000;",
+        "omsp_register_file.v:95: else if (r3_inc) r3 <= reg_incr_val;",
+        "omsp_register_file.v:102: else if (r4_inc)  r4  <= reg_incr_val;",
+        "omsp_register_file.v:109: else if (r5_inc)  r5  <= reg_incr_val;",
+        "omsp_register_file.v:116: else if (r6_inc)  r6  <= reg_incr_val;",
+        "omsp_register_file.v:123: else if (r7_inc)  r7  <= reg_incr_val;",
+        "omsp_register_file.v:130: else if (r8_inc)  r8  <= reg_incr_val;",
+        "omsp_register_file.v:137: else if (r9_inc)  r9  <= reg_incr_val;",
+        "omsp_register_file.v:144: else if (r10_inc) r10 <= reg_incr_val;",
+        "omsp_register_file.v:151: else if (r11_inc) r11 <= reg_incr_val;",
+        "omsp_register_file.v:158: else if (r12_inc) r12 <= reg_incr_val;",
+        "omsp_register_file.v:165: else if (r13_inc) r13 <= reg_incr_val;",
+        "omsp_register_file.v:172: else if (r14_inc) r14 <= reg_incr_val;",
+        "omsp_register_file.v:179: else if (r15_inc) r15 <= reg_incr_val;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            65,
+            81,
+            93,
+            100,
+            107,
+            114,
+            121,
+            128,
+            135,
+            142,
+            149,
+            156,
+            163,
+            170,
+            177
+          ],
+          "covered_lines": [
+            65,
+            81,
+            93,
+            100,
+            107,
+            114,
+            121,
+            128,
+            135,
+            142,
+            149,
+            156,
+            163,
+            170,
+            177
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEST_REGISTER_WRITE": {
+          "rtl_lines": [
+            66,
+            94,
+            101,
+            108,
+            115,
+            122,
+            129,
+            136,
+            143,
+            150,
+            157,
+            164,
+            171,
+            178
+          ],
+          "covered_lines": [
+            66,
+            94,
+            101,
+            108,
+            115,
+            122,
+            129,
+            136,
+            143,
+            150,
+            157,
+            164,
+            171,
+            178
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_STACK_POINTER_WRITE": {
+          "rtl_lines": [
+            67
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            67
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_REGISTER_INCREMENT": {
+          "rtl_lines": [
+            68,
+            95,
+            102,
+            109,
+            116,
+            123,
+            130,
+            137,
+            144,
+            151,
+            158,
+            165,
+            172,
+            179
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            68,
+            95,
+            102,
+            109,
+            116,
+            123,
+            130,
+            137,
+            144,
+            151,
+            158,
+            165,
+            172,
+            179
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_STATUS_REGISTER_UPDATE": {
+          "rtl_lines": [
+            82,
+            83
+          ],
+          "covered_lines": [
+            83
+          ],
+          "uncovered_lines": [
+            82
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_STATUS_OUTPUTS": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SOURCE_READ": {
+          "rtl_lines": [
+            57,
+            58,
+            180
+          ],
+          "covered_lines": [
+            180
+          ],
+          "uncovered_lines": [
+            57,
+            58
+          ],
+          "coverage_score": 0.3333
+        },
+        "REQ_DESTINATION_READ": {
+          "rtl_lines": [
+            58,
+            196
+          ],
+          "covered_lines": [
+            196
+          ],
+          "uncovered_lines": [
+            58
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_PC_SWITCH": {
+          "rtl_lines": [
+            59,
+            60
+          ],
+          "covered_lines": [
+            59,
+            60
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

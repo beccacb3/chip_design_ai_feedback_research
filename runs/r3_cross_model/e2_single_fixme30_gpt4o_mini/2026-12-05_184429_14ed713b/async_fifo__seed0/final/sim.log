@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:82: [REQ_WRITE] FAIL: FIFO should not be empty after write
+       Time: 65000 Scope: tb_async_fifo.test_write

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/REQ_FIFO_FULL_BACKPRESSURE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:110: warning: extra digits given for sized hex constant."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:136: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] aw_fifo should be full, awready should not be asserted\n       Time: 185000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:136: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] aw_fifo should be full, awready should not be asserted\n       Time: 185000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__FCOV__:REQ_RESET:reset_release\n__COV__:aximwr2wbsp.v:177\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_handshake\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_burst_len_nonzero\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_fifo_not_full\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:136: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] aw_fifo should be full, awready should not be asserted\n       Time: 185000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE\n__COV__:aximwr2wbsp.v:97",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__FCOV__:REQ_RESET:reset_release\n__COV__:aximwr2wbsp.v:177\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_handshake\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_burst_len_nonzero\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_fifo_not_full\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FULL_BACKPRESSURE.sv:136: FAIL: [REQ_FIFO_FULL_BACKPRESSURE] aw_fifo should be full, awready should not be asserted\n       Time: 185000 Scope: tb_REQ_FIFO_FULL_BACKPRESSURE\n__COV__:aximwr2wbsp.v:97",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

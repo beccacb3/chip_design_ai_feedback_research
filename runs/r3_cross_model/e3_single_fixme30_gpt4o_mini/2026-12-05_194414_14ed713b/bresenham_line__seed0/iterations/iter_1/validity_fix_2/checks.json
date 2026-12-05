@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:68: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:76: warning: task definition for \"test_wait_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:112: warning: task definition for \"wait_for_busy\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:117: warning: task definition for \"test_line_prep\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:141: warning: task definition for \"test_line_state_init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:158: warning: task definition for \"test_raster_validity\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:174: warning: task definition for \"test_raster_step_pos_slope\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:185: warning: task definition for \"test_raster_step_neg_slope\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:196: warning: task definition for \"test_raster_done\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/raminfr__seed0/final/testbench.sv:69: [REQ_WRITE_OPERATION] FAIL: Expected 0xAA at address 0x0, got xx
+       Time: 57000 Scope: tb_raminfr

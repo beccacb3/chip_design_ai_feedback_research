@@ -1,0 +1,8 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/final/testbench.sv:146: FAIL: [REQ_ALU_OPERAND_SELECTION] A selection failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_OPERAND_SELECTION.check_outputs
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/final/testbench.sv:716: FAIL: [REQ_ALU_BIT_MANIPULATION] Expected mask for bit 0: 01, got: 00
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_MANIPULATION.test_bit_masks
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/final/testbench.sv:840: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_TEST.test_set_bit_present
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/final/testbench.sv:1099: FAIL: [REQ_ALU_W_REGISTER_UPDATE] DO not as expected before W update
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_W_REGISTER_UPDATE

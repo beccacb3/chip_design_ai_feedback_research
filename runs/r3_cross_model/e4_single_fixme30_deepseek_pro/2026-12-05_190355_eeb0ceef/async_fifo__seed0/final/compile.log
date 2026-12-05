@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:54: warning: task definition for "init_signals" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:65: warning: task definition for "reset_write_domain" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:80: warning: task definition for "reset_read_domain" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:94: warning: task definition for "wait_wr_to_rd_sync" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:99: warning: task definition for "wait_rd_to_wr_sync" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:120: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/final/testbench.sv:144: warning: task definition for "update_expected_flags" has an empty port declaration list!

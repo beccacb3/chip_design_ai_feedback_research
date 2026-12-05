@@ -1,0 +1,12 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:68: warning: task definition for "test_day_increment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:79: warning: task definition for "test_month_increment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:87: warning: task definition for "test_year_increment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:95: warning: task definition for "test_last_day_of_month" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:108: warning: task definition for "test_last_day_of_year" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:116: warning: task definition for "test_leap_year_calculation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:127: warning: task definition for "test_day_validation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:137: warning: task definition for "test_month_validation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:147: warning: task definition for "test_year_bcd_validation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:156: warning: task definition for "test_wishbone_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:163: warning: task definition for "test_wishbone_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/rtcdate__seed0/final/testbench.sv:187: warning: task definition for "write_year" has an empty port declaration list!

@@ -1,0 +1,10 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:144: FAIL: [REQ_ALU_OPERAND_SELECTION] A selection failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_OPERAND_SELECTION.check_outputs
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:574: FAIL: [REQ_ALU_SHIFT_ROTATE] swap_nibbles failed. Expected: 5a, Got: a6
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_SHIFT_ROTATE.swap_nibbles
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:700: FAIL: [REQ_ALU_BIT_MANIPULATION] Expected mask for bit 0: 01, got: 00
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_MANIPULATION.test_bit_masks
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:824: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_TEST.test_set_bit_present
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:1078: FAIL: [REQ_ALU_W_REGISTER_UPDATE] W register not updated when WE_W is set
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_W_REGISTER_UPDATE

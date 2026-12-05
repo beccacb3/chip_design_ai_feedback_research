@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:22: FAIL: [REQ_SEL_LOW] dout=xxxxxxxx exp in0=10100101
+       Time: 2000 Scope: tb.apply
+

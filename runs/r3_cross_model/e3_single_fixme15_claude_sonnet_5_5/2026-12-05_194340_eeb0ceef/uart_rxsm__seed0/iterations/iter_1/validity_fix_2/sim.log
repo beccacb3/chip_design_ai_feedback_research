@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_single_fixme15_claude_sonnet_5_5/2026-12-05_194340_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:94: FAIL: [REQ_RECEIVE_OUTPUT] WE_RHR count 2 (Len=0 NS=0 ParEn=0 Par=0 d=55)
+       Time: 10057000 Scope: tb.expect_good

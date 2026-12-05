@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/dffr_async__seed0/final/testbench.sv:12: FAIL: [REQ_NORMAL_CAPTURE] normal_zero q=ff exp=00
+       Time: 30000 Scope: tb.chk
+

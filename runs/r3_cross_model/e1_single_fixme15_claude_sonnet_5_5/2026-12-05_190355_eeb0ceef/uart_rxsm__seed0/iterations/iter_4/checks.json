@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/uart_rxsm__seed0/iterations/iter_4/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/uart_rxsm__seed0/iterations/iter_4/testbench.sv:101: FAIL: data mismatch exp 81 got 01 RD=101 (8-bit NS=0 PE=0 Par=00)\n       Time: 11275000 Scope: tb.good",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/uart_rxsm__seed0/iterations/iter_4/testbench.sv:101: FAIL: data mismatch exp 81 got 01 RD=101 (8-bit NS=0 PE=0 Par=00)\n       Time: 11275000 Scope: tb.good",
+      "stderr": ""
+    }
+  }
+]

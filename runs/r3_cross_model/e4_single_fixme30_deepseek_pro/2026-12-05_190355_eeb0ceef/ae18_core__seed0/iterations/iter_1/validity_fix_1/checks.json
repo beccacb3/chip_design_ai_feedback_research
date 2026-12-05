@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\nCompilation timed out.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/ae18_core__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "Compilation timed out."
+    }
+  }
+]

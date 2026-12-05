@@ -1,0 +1,75 @@
+{
+  "available": true,
+  "total_points": 9,
+  "covered_points": 9,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_BITWISE_AND": {
+      "rtl_lines": [
+        35,
+        33
+      ],
+      "covered_lines": [
+        35,
+        33
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_BITWISE_OR": {
+      "rtl_lines": [
+        36,
+        32
+      ],
+      "covered_lines": [
+        36,
+        32
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_BITWISE_XOR": {
+      "rtl_lines": [
+        34,
+        31
+      ],
+      "covered_lines": [
+        34,
+        31
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_CARRY_IN_INIT": {
+      "rtl_lines": [
+        39
+      ],
+      "covered_lines": [
+        39
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ADDITION_WITH_XORSEL": {
+      "rtl_lines": [
+        42
+      ],
+      "covered_lines": [
+        42
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_CARRY_PROPAGATION_WITH_ORSEL": {
+      "rtl_lines": [
+        43
+      ],
+      "covered_lines": [
+        43
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

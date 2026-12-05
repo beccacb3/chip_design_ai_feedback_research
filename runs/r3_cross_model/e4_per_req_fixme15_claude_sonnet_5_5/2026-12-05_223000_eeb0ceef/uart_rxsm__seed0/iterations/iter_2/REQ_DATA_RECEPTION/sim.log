@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:82: FAIL: [REQ_DATA_RECEPTION] data mismatch len=1 sent=ff RD@WE=17f RDheld=17f
+       Time: 196000000 Scope: tb_REQ_DATA_RECEPTION.do_frame

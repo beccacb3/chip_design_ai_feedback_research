@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:114: warning: task definition for \"check_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:138: warning: task definition for \"test_dest_register_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:161: warning: task definition for \"test_stack_pointer_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:178: warning: task definition for \"test_register_increment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:190: warning: task definition for \"test_status_register_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:206: warning: task definition for \"test_status_outputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:216: warning: task definition for \"test_source_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:228: warning: task definition for \"test_destination_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:239: warning: task definition for \"test_pc_switch\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:125: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 40000 Scope: tb_omsp_register_file.check_reset",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:125: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 40000 Scope: tb_omsp_register_file.check_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:180\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:83\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:125: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 40000 Scope: tb_omsp_register_file.check_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:180\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:83\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/omsp_register_file__seed0/iterations/iter_1/testbench.sv:125: [REQ_RESET] FAIL: Register r          0 not reset to 0\n       Time: 40000 Scope: tb_omsp_register_file.check_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

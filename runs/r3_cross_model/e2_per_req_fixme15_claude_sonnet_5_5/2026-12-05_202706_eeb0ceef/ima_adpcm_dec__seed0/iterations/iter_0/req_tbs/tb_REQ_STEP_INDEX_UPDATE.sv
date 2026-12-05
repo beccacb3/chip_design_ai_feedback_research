@@ -1,0 +1,123 @@
+module tb_REQ_STEP_INDEX_UPDATE;
+  reg clock=0, reset=1, inValid=0, inStateLoad=0;
+  reg [3:0] inPCM=0;
+  reg [15:0] inPredictSamp=0;
+  reg [6:0] inStepIndex=0;
+  wire inReady, outValid;
+  wire [15:0] outSamp;
+
+  ima_adpcm_dec dut(.clock(clock),.reset(reset),.inPCM(inPCM),.inValid(inValid),
+    .inReady(inReady),.inPredictSamp(inPredictSamp),.inStepIndex(inStepIndex),
+    .inStateLoad(inStateLoad),.outSamp(outSamp),.outValid(outValid));
+
+  always #5 clock=~clock;
+
+  integer steptab [0:88];
+  integer idxtab [0:7];
+  integer exp_q [0:4095];
+  integer wr, rd;
+  integer pred, idx;
+
+  task init_tab;
+    integer i;
+    integer t [0:88];
+  begin
+    t[0]=7;t[1]=8;t[2]=9;t[3]=10;t[4]=11;t[5]=12;t[6]=13;t[7]=14;t[8]=16;t[9]=17;
+    t[10]=19;t[11]=21;t[12]=23;t[13]=25;t[14]=28;t[15]=31;t[16]=34;t[17]=37;t[18]=41;t[19]=45;
+    t[20]=50;t[21]=55;t[22]=60;t[23]=66;t[24]=73;t[25]=80;t[26]=88;t[27]=97;t[28]=107;t[29]=118;
+    t[30]=130;t[31]=143;t[32]=157;t[33]=173;t[34]=190;t[35]=209;t[36]=230;t[37]=253;t[38]=279;t[39]=307;
+    t[40]=337;t[41]=371;t[42]=408;t[43]=449;t[44]=494;t[45]=544;t[46]=598;t[47]=658;t[48]=724;t[49]=796;
+    t[50]=876;t[51]=963;t[52]=1060;t[53]=1166;t[54]=1282;t[55]=1411;t[56]=1552;t[57]=1707;t[58]=1878;t[59]=2066;
+    t[60]=2272;t[61]=2499;t[62]=2749;t[63]=3024;t[64]=3327;t[65]=3660;t[66]=4026;t[67]=4428;t[68]=4871;t[69]=5358;
+    t[70]=5894;t[71]=6484;t[72]=7132;t[73]=7845;t[74]=8630;t[75]=9493;t[76]=10442;t[77]=11487;t[78]=12635;t[79]=13899;
+    t[80]=15289;t[81]=16818;t[82]=18500;t[83]=20350;t[84]=22385;t[85]=24623;t[86]=27086;t[87]=29794;t[88]=32767;
+    for (i=0;i<89;i=i+1) steptab[i]=t[i];
+    idxtab[0]=-1;idxtab[1]=-1;idxtab[2]=-1;idxtab[3]=-1;
+    idxtab[4]=2;idxtab[5]=4;idxtab[6]=6;idxtab[7]=8;
+  end
+  endtask
+
+  task load(input integer p, input integer s);
+  begin
+    @(negedge clock);
+    inValid=0; inStateLoad=1; inPredictSamp=p[15:0]; inStepIndex=s[6:0];
+    @(negedge clock);
+    inStateLoad=0;
+    pred=p; idx=s;
+  end
+  endtask
+
+  task send(input [3:0] c);
+    integer st, d;
+  begin
+    st=steptab[idx];
+    d=st>>3;
+    if (c[2]) d=d+st;
+    if (c[1]) d=d+(st>>1);
+    if (c[0]) d=d+(st>>2);
+    if (c[3]) pred=pred-d; else pred=pred+d;
+    if (pred>32767) pred=32767;
+    if (pred<-32768) pred=-32768;
+    idx=idx+idxtab[c[2:0]];
+    if (idx<0) idx=0;
+    if (idx>88) idx=88;
+    exp_q[wr]=pred; wr=wr+1;
+    @(negedge clock);
+    inValid=1; inPCM=c;
+    @(negedge clock);
+    inValid=0;
+  end
+  endtask
+
+  task drain;
+    integer k;
+  begin
+    for (k=0;k<6;k=k+1) @(negedge clock);
+    if (rd!=wr) $fatal(1,"FAIL: [REQ_STEP_INDEX_UPDATE] output count mismatch");
+  end
+  endtask
+
+  always @(posedge clock) begin
+    #1;
+    if (!reset && outValid) begin
+      if (rd>=wr) $fatal(1,"FAIL: [REQ_STEP_INDEX_UPDATE] unexpected output");
+      if ($signed(outSamp)!==exp_q[rd])
+        $fatal(1,"FAIL: [REQ_STEP_INDEX_UPDATE] sample mismatch got %0d exp %0d",$signed(outSamp),exp_q[rd]);
+      rd=rd+1;
+    end
+  end
+
+  integer i,j;
+  initial begin
+    init_tab; wr=0; rd=0; pred=0; idx=0;
+    repeat(3) @(negedge clock);
+    reset=0;
+    // underflow
+    load(0,0);
+    for (i=0;i<6;i=i+1) send(4'h0);
+    send(4'h7); send(4'h7); send(4'h0); send(4'hF);
+    drain;
+    // overflow
+    load(0,88);
+    for (i=0;i<6;i=i+1) send(4'h7);
+    send(4'h0); send(4'hF); send(4'h0);
+    drain;
+    // near overflow
+    load(0,85);
+    for (i=0;i<5;i=i+1) send(4'h6);
+    for (i=0;i<10;i=i+1) send(4'h0);
+    drain;
+    // normal, all codes
+    load(0,40);
+    for (i=0;i<16;i=i+1) send(i[3:0]);
+    drain;
+    // random from several indices
+    for (j=0;j<6;j=j+1) begin
+      load(0,(j==0)?0:(j==1)?1:(j==2)?87:(j==3)?88:(j*13));
+      for (i=0;i<60;i=i+1) send($urandom);
+      drain;
+    end
+    $display("PASS: [REQ_STEP_INDEX_UPDATE]");
+    $finish;
+  end
+endmodule

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:76: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:87: warning: task definition for \"test_basic_transmission\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:102: warning: task definition for \"test_lsb_first_transmission\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:118: warning: task definition for \"test_spi_modes\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:136: warning: task definition for \"test_data_rates\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:154: warning: task definition for \"test_fifo_signals\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:82: FAIL: Timeout waiting for signals.\n       Time: 1030000 Scope: tb_SPIxIF.wait_for_signals",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_4/testbench.sv:82: FAIL: Timeout waiting for signals.\n       Time: 1030000 Scope: tb_SPIxIF.wait_for_signals",
+      "stderr": ""
+    }
+  }
+]

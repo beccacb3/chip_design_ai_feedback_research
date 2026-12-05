@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:144: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] selx_from0 sel=x in=00 dout=xx
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.chk
+

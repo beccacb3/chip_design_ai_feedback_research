@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:58: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION] diff_shift=1 expected=2 diff=20000000000000 id=2
+       Time: 290000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_lz

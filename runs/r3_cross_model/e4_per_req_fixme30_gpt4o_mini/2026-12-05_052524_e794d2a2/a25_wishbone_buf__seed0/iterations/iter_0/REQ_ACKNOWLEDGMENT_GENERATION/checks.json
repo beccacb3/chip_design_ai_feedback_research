@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_0/REQ_ACKNOWLEDGMENT_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:77: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write not asserted\n       Time: 25000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:77: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write not asserted\n       Time: 25000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read\n__COV__:a25_wishbone_buf.v:64\n__COV__:a25_wishbone_buf.v:63\n__COV__:a25_wishbone_buf.v:58\n__COV__:a25_wishbone_buf.v:59\n__COV__:a25_wishbone_buf.v:60\n__COV__:a25_wishbone_buf.v:61\n__COV__:a25_wishbone_buf.v:62\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:write_request_with_buffer_space\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_new_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_write\n__FCOV__:REQ_ACK_OWED_MANAGEMENT:ack_owed_set\n__FCOV__:REQ_ACKNOWLEDGMENT_GENERATION:ack_direct_write\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:buffered_write_request\n__COV__:a25_wishbone_buf.v:38\n__COV__:a25_wishbone_buf.v:49\n__COV__:a25_wishbone_buf.v:50\n__COV__:a25_wishbone_buf.v:51\n__COV__:a25_wishbone_buf.v:52\n__COV__:a25_wishbone_buf.v:53\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_one_slot\n__FCOV__:REQ_BUFFER_POP_FORWARDING:pop_buffered_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_buffered\n__FCOV__:REQ_SIMULTANEOUS_PUSH_POP:simultaneous_push_pop\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:77: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write not asserted\n       Time: 25000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION\n__COV__:a25_wishbone_buf.v:57\n__COV__:a25_wishbone_buf.v:43\n__COV__:a25_wishbone_buf.v:36",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read\n__COV__:a25_wishbone_buf.v:64\n__COV__:a25_wishbone_buf.v:63\n__COV__:a25_wishbone_buf.v:58\n__COV__:a25_wishbone_buf.v:59\n__COV__:a25_wishbone_buf.v:60\n__COV__:a25_wishbone_buf.v:61\n__COV__:a25_wishbone_buf.v:62\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:write_request_with_buffer_space\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_new_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_write\n__FCOV__:REQ_ACK_OWED_MANAGEMENT:ack_owed_set\n__FCOV__:REQ_ACKNOWLEDGMENT_GENERATION:ack_direct_write\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:buffered_write_request\n__COV__:a25_wishbone_buf.v:38\n__COV__:a25_wishbone_buf.v:49\n__COV__:a25_wishbone_buf.v:50\n__COV__:a25_wishbone_buf.v:51\n__COV__:a25_wishbone_buf.v:52\n__COV__:a25_wishbone_buf.v:53\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_one_slot\n__FCOV__:REQ_BUFFER_POP_FORWARDING:pop_buffered_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_buffered\n__FCOV__:REQ_SIMULTANEOUS_PUSH_POP:simultaneous_push_pop\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:77: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write not asserted\n       Time: 25000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION\n__COV__:a25_wishbone_buf.v:57\n__COV__:a25_wishbone_buf.v:43\n__COV__:a25_wishbone_buf.v:36",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

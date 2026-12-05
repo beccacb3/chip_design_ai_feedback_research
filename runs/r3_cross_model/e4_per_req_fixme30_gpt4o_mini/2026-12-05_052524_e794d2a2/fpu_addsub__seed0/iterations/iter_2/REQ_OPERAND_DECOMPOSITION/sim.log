@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:95: FAIL: [REQ_OPERAND_DECOMPOSITION] Operand decomposition failed for opa: 4000000000000000, opb: 4000000000000000
+       Time: 266000 Scope: tb_REQ_OPERAND_DECOMPOSITION.check_operand_decomposition

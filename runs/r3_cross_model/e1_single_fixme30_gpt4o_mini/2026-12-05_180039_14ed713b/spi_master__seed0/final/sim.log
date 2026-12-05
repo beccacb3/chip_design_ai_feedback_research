@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spi_master__seed0/final/testbench.sv:143: FAIL: Read data mismatch, expected a5, got zz
+       Time: 60000 Scope: tb_spi_master.test_read

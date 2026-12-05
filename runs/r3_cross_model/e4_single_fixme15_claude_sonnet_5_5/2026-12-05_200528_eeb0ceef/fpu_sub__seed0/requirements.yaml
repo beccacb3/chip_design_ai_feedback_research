@@ -1,0 +1,394 @@
+requirements:
+- id: REQ_RESET
+  description: 'When the reset signal is asserted, all internal registers and output registers
+
+    of the fpu_sub module are cleared to zero, initializing the module to a known
+
+    state. This includes operand decomposition registers, comparison flags,
+
+    alignment registers, subtraction registers, normalization shift registers,
+
+    and final output registers.
+
+    '
+  rtl_lines:
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 64
+  - 65
+  - 66
+  - 67
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  - 78
+  coverpoints:
+    reset_asserted: rst == 1'b1
+    reset_asserted_with_enable: rst == 1'b1 && enable == 1'b1
+- id: REQ_OPERAND_DECOMPOSITION
+  description: 'When the enable signal is asserted and reset is not asserted, the module
+
+    decomposes the 64-bit input operands opa and opb into their sign, exponent,
+
+    and mantissa fields. The exponent fields (bits 62:52) are stored in
+
+    exponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored
+
+    in mantissa_a and mantissa_b.
+
+    '
+  rtl_lines:
+  - 81
+  - 82
+  - 83
+  - 84
+  coverpoints:
+    enabled_operation: enable == 1'b1 && rst == 1'b0
+    enabled_with_nonzero_operands: enable == 1'b1 && rst == 1'b0 && opa[62:52] != 11'b0 && opb[62:52]
+      != 11'b0
+    enabled_with_denormal_operand: enable == 1'b1 && rst == 1'b0 && ((opa[62:52] == 0 && opa[51:0] !=
+      0) || (opb[62:52] == 0 && opb[51:0] != 0))
+    enabled_with_zero_operand: enable == 1'b1 && rst == 1'b0 && (opa[62:0] == 0 || opb[62:0] == 0)
+    pipeline_disabled: enable == 1'b0 && rst == 1'b0
+- id: REQ_OPERAND_COMPARISON
+  description: 'When enabled, the module compares the exponents and mantissas of the two
+
+    operands to determine their relative magnitudes. It sets flags indicating
+
+    whether exponent_a is greater than exponent_b, whether they are equal,
+
+    whether mantissa_a is greater than or equal to mantissa_b, and finally
+
+    whether operand a is greater than or equal to operand b considering both
+
+    exponent and mantissa.
+
+    '
+  rtl_lines:
+  - 85
+  - 86
+  - 87
+  - 88
+  coverpoints:
+    exponent_a_greater: enable == 1'b1 && rst == 1'b0 && exponent_a > exponent_b
+    exponent_a_equal: enable == 1'b1 && rst == 1'b0 && exponent_a == exponent_b
+    exponent_a_less: enable == 1'b1 && rst == 1'b0 && exponent_a < exponent_b
+    equal_exponent_mantissa_a_greater: enable == 1'b1 && rst == 1'b0 && exponent_a == exponent_b && mantissa_a
+      > mantissa_b
+    equal_exponent_mantissa_a_equal: enable == 1'b1 && rst == 1'b0 && exponent_a == exponent_b && mantissa_a
+      == mantissa_b
+    equal_exponent_mantissa_a_less: enable == 1'b1 && rst == 1'b0 && exponent_a == exponent_b && mantissa_a
+      < mantissa_b
+- id: REQ_SIGN_DETERMINATION
+  description: 'When enabled, the module determines the sign of the subtraction result.
+
+    If operand a is greater than or equal to operand b, the sign is taken
+
+    directly from the sign bit of opa. Otherwise, the sign is computed as the
+
+    XOR of the inverted sign bit of opb and the condition that fpu_op equals
+
+    3''b000, which represents the subtraction operation.
+
+    '
+  rtl_lines:
+  - 89
+  coverpoints:
+    a_greater_than_b: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1
+    a_less_than_b_subtraction: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0 && fpu_op == 3'b000
+    a_less_than_b_other_op: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0 && fpu_op != 3'b000
+    a_greater_than_b_positive_opa: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1 && opa[63] == 1'b0
+    a_greater_than_b_negative_opa: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1 && opa[63] == 1'b1
+    b_selected_positive_sign_bit: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0 && opb[63] == 1'b0
+    b_selected_negative_sign_bit: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0 && opb[63] == 1'b1
+- id: REQ_OPERAND_SELECTION
+  description: 'When enabled, the module selects the smaller and larger operands based on
+
+    the comparison result. The exponent and mantissa of the smaller operand
+
+    are stored in exponent_small and mantissa_small, while those of the larger
+
+    operand are stored in exponent_large and mantissa_large. This selection
+
+    ensures that the subtraction is always performed as larger minus smaller.
+
+    '
+  rtl_lines:
+  - 90
+  - 91
+  - 92
+  - 93
+  coverpoints:
+    a_greater_than_b_selection: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1
+    a_less_than_b_selection: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0
+    a_equal_b_selection: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1 && exponent_a == exponent_b
+      && mantissa_a == mantissa_b
+- id: REQ_DENORMAL_DETECTION
+  description: 'When enabled, the module detects whether the operands with smaller and
+
+    larger exponents are denormalized (i.e., have a zero exponent field).
+
+    It also sets a flag indicating the specific case where the larger exponent
+
+    operand is normalized and the smaller exponent operand is denormalized.
+
+    Additionally, it determines whether the smaller operand is nonzero by
+
+    checking if its exponent is greater than zero or its mantissa is nonzero.
+
+    '
+  rtl_lines:
+  - 94
+  - 95
+  - 96
+  - 97
+  coverpoints:
+    small_operand_denormal: enable == 1'b1 && rst == 1'b0 && exponent_small == 11'b0
+    large_operand_denormal: enable == 1'b1 && rst == 1'b0 && exponent_large == 11'b0
+    large_norm_small_denorm_case: enable == 1'b1 && rst == 1'b0 && exponent_small == 11'b0 && exponent_large
+      > 11'b0
+    small_operand_nonzero_by_exponent: enable == 1'b1 && rst == 1'b0 && exponent_small > 11'b0
+    small_operand_nonzero_by_mantissa: enable == 1'b1 && rst == 1'b0 && exponent_small == 11'b0 && mantissa_small
+      != 52'b0
+    small_operand_zero: enable == 1'b1 && rst == 1'b0 && exponent_small == 11'b0 && mantissa_small ==
+      52'b0
+- id: REQ_EXPONENT_ALIGNMENT
+  description: 'When enabled, the module computes the exponent difference between the
+
+    larger and smaller operands, adjusting for the case where the larger
+
+    operand is normalized and the smaller is denormalized. This difference
+
+    determines the amount by which the smaller operand''s mantissa must be
+
+    shifted right to align it with the larger operand''s mantissa.
+
+    '
+  rtl_lines:
+  - 98
+  coverpoints:
+    normal_exponent_difference: enable == 1'b1 && rst == 1'b0 && exponent_large > exponent_small && large_norm_small_denorm
+      == 1'b0
+    large_norm_small_denorm_difference: enable == 1'b1 && rst == 1'b0 && large_norm_small_denorm == 1'b1
+    equal_exponents: enable == 1'b1 && rst == 1'b0 && exponent_large == exponent_small && large_norm_small_denorm
+      == 1'b0
+- id: REQ_MANTISSA_ALIGNMENT
+  description: 'When enabled, the module constructs the minuend and subtrahend by
+
+    prepending an implicit leading bit (1 for normalized, 0 for denormalized)
+
+    to the mantissas and appending two zero bits. The subtrahend is then
+
+    shifted right by the exponent difference to align it with the minuend.
+
+    If the shifted subtrahend becomes zero and the smaller operand is nonzero,
+
+    a special fraction enable condition substitutes a value of 1 to preserve
+
+    the fractional part.
+
+    '
+  rtl_lines:
+  - 34
+  - 35
+  - 36
+  - 99
+  - 100
+  - 101
+  - 102
+  coverpoints:
+    both_normalized: enable == 1'b1 && rst == 1'b0 && large_is_denorm == 1'b0 && small_is_denorm == 1'b0
+    large_denormal: enable == 1'b1 && rst == 1'b0 && large_is_denorm == 1'b1
+    small_denormal: enable == 1'b1 && rst == 1'b0 && small_is_denorm == 1'b1
+    shift_makes_subtrahend_zero: enable == 1'b1 && rst == 1'b0 && subtra_shift == 55'b0 && small_is_nonzero
+      == 1'b1
+    shift_does_not_zero_subtrahend: enable == 1'b1 && rst == 1'b0 && subtra_shift != 55'b0
+- id: REQ_SUBTRACTION
+  description: 'When enabled, the module performs the core subtraction operation by
+
+    subtracting the aligned subtrahend from the minuend. The result is stored
+
+    in the diff register. This subtraction is the fundamental arithmetic
+
+    operation of the floating-point subtraction module.
+
+    '
+  rtl_lines:
+  - 104
+  coverpoints:
+    subtraction_performed: enable == 1'b1 && rst == 1'b0
+    subtraction_with_equal_operands: enable == 1'b1 && rst == 1'b0 && minuend == subtra_shift_3
+    subtraction_with_positive_result: enable == 1'b1 && rst == 1'b0 && minuend > subtra_shift_3
+- id: REQ_NORMALIZATION_SHIFT_DETECTION
+  description: 'The module uses a combinational casex block to determine the number of
+
+    leading zeros in the subtraction result diff, which indicates the amount
+
+    by which the result must be shifted left for normalization. The shift
+
+    amount is stored in diff_shift. This detection is performed continuously
+
+    whenever diff changes.
+
+    '
+  rtl_lines:
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 147
+  - 148
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  coverpoints:
+    diff_msb_set: diff[54] == 1'b1
+    diff_second_bit_set: diff[54] == 1'b0 && diff[53] == 1'b1
+    diff_zero: diff == 55'b0
+    diff_shift_2: diff[54:52] == 3'b001
+    large_normalization_shift: diff[54:27] == 0 && diff[26:0] != 0
+- id: REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT
+  description: 'When enabled, the module normalizes the subtraction result by shifting it
+
+    left by the detected shift amount. The exponent is adjusted by subtracting
+
+    the shift amount from the larger exponent. If the shift amount exceeds the
+
+    larger exponent, the result is shifted by the exponent amount and the
+
+    exponent is set to zero. The diff_shift_2 register holds the shift amount
+
+    from the previous cycle for this computation.
+
+    '
+  rtl_lines:
+  - 103
+  - 105
+  - 106
+  - 107
+  - 108
+  coverpoints:
+    normal_shift: enable == 1'b1 && rst == 1'b0 && diffshift_gt_exponent == 1'b0
+    shift_exceeds_exponent: enable == 1'b1 && rst == 1'b0 && diffshift_gt_exponent == 1'b1
+    shift_equals_55: enable == 1'b1 && rst == 1'b0 && diffshift_et_55 == 1'b1
+    shift_less_than_55: enable == 1'b1 && rst == 1'b0 && diffshift_et_55 == 1'b0
+    shift_equals_exponent: enable == 1'b1 && rst == 1'b0 && diff_shift_2 == exponent_large
+- id: REQ_FINAL_RESULT_COMPOSITION
+  description: 'When enabled, the module produces the final normalized outputs. The
+
+    exponent_2 output is set to zero if the shift amount equals 55, otherwise
+
+    it takes the adjusted exponent value. The diff_2 output is the normalized
+
+    mantissa with a leading zero bit prepended. If the input was normalized
+
+    but the output exponent is zero, the result is shifted right by one to
+
+    produce a denormalized output.
+
+    '
+  rtl_lines:
+  - 44
+  - 109
+  - 110
+  coverpoints:
+    normal_output: enable == 1'b1 && rst == 1'b0 && in_norm_out_denorm == 1'b0
+    normalized_input_denormal_output: enable == 1'b1 && rst == 1'b0 && in_norm_out_denorm == 1'b1
+    shift_equals_55_output: enable == 1'b1 && rst == 1'b0 && diffshift_et_55 == 1'b1
+    shift_not_55_output: enable == 1'b1 && rst == 1'b0 && diffshift_et_55 == 1'b0
+metadata:
+  generated_by: llm
+  model: deepseek/deepseek-v4-flash-0731
+  source_attempt_log: dc3f1ebf37464487abcd3b17acda3b1f
+  source_attempt_number: 1
+  manually_refined: true
+  semantic_review_complete: false
+  review_notes:
+  - Recovered from an unsuccessful generation attempt.
+  - Normalized RTL mappings to supported integer lines.
+  - Unsupported direct mappings are excluded from the measurable code coverage denominator.
+  - Mapped statements are coverage proxies, not proof of requirement correctness.
+  - Further semantic review is required before freeze.
+  - Separated zero and nonzero denormal input scenarios.
+  - Added disabled-pipeline stimulus scenario.
+  - Removed duplicate one-bit normalization scenario.
+  - Added large normalization shift and exponent boundary.
+  - Internal pipeline stages can represent different input cycles.
+  - Coverage occurrence does not prove numerical correctness.
+  manual_review_timestamp: '2026-11-30T04:22:59.783385+00:00'
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

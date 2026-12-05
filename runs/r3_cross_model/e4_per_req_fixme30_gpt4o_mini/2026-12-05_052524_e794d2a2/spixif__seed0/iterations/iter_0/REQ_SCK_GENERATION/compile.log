@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_SCK_GENERATION.sv:80: warning: task definition for "check_sck_idle_level" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_SCK_GENERATION.sv:90: warning: task definition for "check_sck_inverted_idle" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_SCK_GENERATION.sv:100: warning: task definition for "check_sck_toggle_event" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_SCK_GENERATION.sv:115: warning: task definition for "check_osr_clock_active" has an empty port declaration list!

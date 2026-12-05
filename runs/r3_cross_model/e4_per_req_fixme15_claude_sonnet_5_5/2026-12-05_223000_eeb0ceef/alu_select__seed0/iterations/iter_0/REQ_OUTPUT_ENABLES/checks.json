@@ -1,0 +1,256 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/alu_select__seed0/iterations/iter_0/REQ_OUTPUT_ENABLES/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_OUTPUT_ENABLES]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 17/17 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 8/8 (100%)\n  - [REQ_CORE_FLAGS] code coverage: 3/3 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 17,
+      "covered_points": 17,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_OUTPUT_ENABLES": {
+          "rtl_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "covered_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_OPERAND_SELECTS": {
+          "rtl_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "covered_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_CORE_FLAGS": {
+          "rtl_lines": [
+            86,
+            87,
+            88
+          ],
+          "covered_lines": [
+            86,
+            87,
+            88
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 42/46 (91%, target 100%).\n  - [REQ_OUTPUT_ENABLES] functional coverage: 16/16 (100%)\n  - [REQ_OPERAND_SELECTS] functional coverage: 18/20 (90%) -- missed scenarios: ['alternating_0', 'alternating_1']\n  - [REQ_CORE_FLAGS] functional coverage: 8/10 (80%) -- missed scenarios: ['alternating_0', 'alternating_1']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 46,
+      "hit_coverpoints_count": 42,
+      "functional_coverage_score": 0.913,
+      "hit_coverpoints": [
+        "REQ_OUTPUT_ENABLES:alu_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_shift_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+        "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+        "REQ_OUTPUT_ENABLES:all_low",
+        "REQ_OUTPUT_ENABLES:all_high",
+        "REQ_OUTPUT_ENABLES:alternating_0",
+        "REQ_OUTPUT_ENABLES:alternating_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+        "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+        "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+        "REQ_OPERAND_SELECTS:all_low",
+        "REQ_OPERAND_SELECTS:all_high",
+        "REQ_CORE_FLAGS:alu_core_r_0",
+        "REQ_CORE_FLAGS:alu_core_r_1",
+        "REQ_CORE_FLAGS:alu_core_v_0",
+        "REQ_CORE_FLAGS:alu_core_v_1",
+        "REQ_CORE_FLAGS:alu_core_s_0",
+        "REQ_CORE_FLAGS:alu_core_s_1",
+        "REQ_CORE_FLAGS:all_low",
+        "REQ_CORE_FLAGS:all_high"
+      ],
+      "missed_coverpoints": [
+        "REQ_OPERAND_SELECTS:alternating_0",
+        "REQ_OPERAND_SELECTS:alternating_1",
+        "REQ_CORE_FLAGS:alternating_0",
+        "REQ_CORE_FLAGS:alternating_1"
+      ],
+      "per_requirement_group": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "hit_coverpoints": [
+            "alu_oe_0",
+            "alu_oe_1",
+            "alu_shift_oe_0",
+            "alu_shift_oe_1",
+            "alu_op2_oe_0",
+            "alu_op2_oe_1",
+            "alu_res_oe_0",
+            "alu_res_oe_1",
+            "alu_op1_oe_0",
+            "alu_op1_oe_1",
+            "alu_bs_oe_0",
+            "alu_bs_oe_1",
+            "all_low",
+            "all_high",
+            "alternating_0",
+            "alternating_1"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "hit_coverpoints": [
+            "alu_op1_sel_bus_0",
+            "alu_op1_sel_bus_1",
+            "alu_op1_sel_low_0",
+            "alu_op1_sel_low_1",
+            "alu_op1_sel_zero_0",
+            "alu_op1_sel_zero_1",
+            "alu_op2_sel_zero_0",
+            "alu_op2_sel_zero_1",
+            "alu_op2_sel_bus_0",
+            "alu_op2_sel_bus_1",
+            "alu_op2_sel_lq_0",
+            "alu_op2_sel_lq_1",
+            "alu_sel_op2_neg_0",
+            "alu_sel_op2_neg_1",
+            "alu_sel_op2_high_0",
+            "alu_sel_op2_high_1",
+            "all_low",
+            "all_high"
+          ],
+          "missed_coverpoints": [
+            "alternating_0",
+            "alternating_1"
+          ],
+          "functional_coverage_score": 0.9
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "hit_coverpoints": [
+            "alu_core_r_0",
+            "alu_core_r_1",
+            "alu_core_v_0",
+            "alu_core_v_1",
+            "alu_core_s_0",
+            "alu_core_s_1",
+            "all_low",
+            "all_high"
+          ],
+          "missed_coverpoints": [
+            "alternating_0",
+            "alternating_1"
+          ],
+          "functional_coverage_score": 0.8
+        }
+      }
+    }
+  }
+]

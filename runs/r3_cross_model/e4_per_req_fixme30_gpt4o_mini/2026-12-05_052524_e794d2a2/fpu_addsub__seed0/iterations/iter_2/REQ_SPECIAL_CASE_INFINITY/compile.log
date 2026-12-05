@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:54: warning: task definition for "test_infinity_cases" has an empty port declaration list!

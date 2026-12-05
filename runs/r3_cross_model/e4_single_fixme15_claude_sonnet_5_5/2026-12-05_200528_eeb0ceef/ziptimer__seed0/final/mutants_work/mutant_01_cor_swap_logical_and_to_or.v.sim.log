@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/ziptimer__seed0/final/testbench.sv:24: FAIL: [REQ_WB_WRITE_DETECTION] no load without full write
+       Time: 130000 Scope: tb.chk
+

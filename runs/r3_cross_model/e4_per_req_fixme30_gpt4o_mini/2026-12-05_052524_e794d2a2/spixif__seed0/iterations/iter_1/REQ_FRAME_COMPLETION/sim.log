@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_FRAME_COMPLETION.sv:85: FAIL: [REQ_FRAME_COMPLETION] Frame not completed with data.
+       Time: 40000 Scope: tb_REQ_FRAME_COMPLETION.test_frame_complete_with_data

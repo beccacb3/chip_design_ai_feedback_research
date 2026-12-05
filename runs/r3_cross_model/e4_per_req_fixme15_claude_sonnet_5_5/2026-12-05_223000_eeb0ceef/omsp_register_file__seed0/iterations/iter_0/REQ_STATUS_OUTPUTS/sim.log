@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:39: FAIL: [REQ_STATUS_OUTPUTS] cpuoff immediate write val 0020
+       Time: 91000 Scope: tb_REQ_STATUS_OUTPUTS.wr

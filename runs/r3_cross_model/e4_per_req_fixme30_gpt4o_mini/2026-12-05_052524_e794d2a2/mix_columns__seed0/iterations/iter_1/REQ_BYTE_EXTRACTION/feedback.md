@@ -1,0 +1,10 @@
+### Requirement Group `[REQ_BYTE_EXTRACTION]`
+Requirement: The module extracts four 8-bit bytes from the 32-bit input mix_in, 
+where col[0] is the least significant byte and col[3] is the most significant byte.
+This provides the individual column bytes used by all subsequent transformations.
+
+
+### compile feedback
+Compilation failed:
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_BYTE_EXTRACTION.sv:16: sorry: Subroutine ports with unpacked dimensions are not yet supported.
+1 error(s) during elaboration.

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_INDEX_UPDATE.sv:75: FAIL: [REQ_STEP_INDEX_UPDATE] idx 0 code 8 pred 1 got -4095 exp 1
+       Time: 240000 Scope: tb_REQ_STEP_INDEX_UPDATE.send

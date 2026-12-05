@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:373: warning: task definition for \"test_waiting_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:382: warning: task definition for \"test_idle_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:394: warning: task definition for \"test_start_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:406: warning: task definition for \"test_start_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:620: warning: task definition for \"test_parity_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:647: warning: task definition for \"test_odd_mode\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:677: warning: task definition for \"test_even_mode\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:707: warning: task definition for \"test_stick_mode_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:737: warning: task definition for \"test_stick_mode_one\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:767: warning: task definition for \"test_parity_error\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:796: warning: task definition for \"test_parity_no_error\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:906: warning: task definition for \"test_one_stop_bit\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:926: warning: task definition for \"test_two_stop_bits\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1200: warning: task definition for \"test_output_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1211: warning: task definition for \"test_output_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1222: warning: task definition for \"test_valid_output_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1233: warning: task definition for \"test_valid_output_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1244: warning: task definition for \"test_error_output_enabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

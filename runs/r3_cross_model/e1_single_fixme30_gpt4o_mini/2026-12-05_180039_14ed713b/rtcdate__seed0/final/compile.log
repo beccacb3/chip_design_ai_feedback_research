@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/rtcdate__seed0/final/testbench.sv:70: warning: Numeric constant truncated to 8 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/rtcdate__seed0/final/testbench.sv:88: warning: Numeric constant truncated to 8 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/rtcdate__seed0/final/testbench.sv:106: warning: Numeric constant truncated to 8 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/rtcdate__seed0/final/testbench.sv:118: warning: Numeric constant truncated to 8 bits.

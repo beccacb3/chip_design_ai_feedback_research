@@ -1,0 +1,545 @@
+`timescale 1ns/1ps
+
+// ===== Requirement Group: REQ_RESET =====
+module tb_REQ_RESET;
+    reg __req_done = 1'b0;
+  reg [3:0] alu_stat = 0, alu_stat_wr = 0;
+  reg inst_bw = 0;
+  reg [15:0] inst_dest = 0, inst_src = 0, pc = 16'h1234;
+  reg mclk = 0, puc = 0;
+  reg [15:0] reg_dest_val = 0, reg_sp_val = 0;
+  reg reg_dest_wr = 0, reg_pc_call = 0, reg_sp_wr = 0, reg_sr_wr = 0, reg_sr_clr = 0, reg_incr = 0;
+  wire cpuoff, gie, oscoff, scg1, pc_sw_wr;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+
+  omsp_register_file dut(.cpuoff(cpuoff), .gie(gie), .oscoff(oscoff), .pc_sw(pc_sw),
+    .pc_sw_wr(pc_sw_wr), .reg_dest(reg_dest), .reg_src(reg_src), .scg1(scg1),
+    .status(status), .alu_stat(alu_stat), .alu_stat_wr(alu_stat_wr), .inst_bw(inst_bw),
+    .inst_dest(inst_dest), .inst_src(inst_src), .mclk(mclk), .pc(pc), .puc(puc),
+    .reg_dest_val(reg_dest_val), .reg_dest_wr(reg_dest_wr), .reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val), .reg_sp_wr(reg_sp_wr), .reg_sr_wr(reg_sr_wr),
+    .reg_sr_clr(reg_sr_clr), .reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+
+  integer i;
+
+  task clk; begin @(posedge mclk); #1; end endtask
+
+  task idle; begin
+    reg_dest_wr = 0; reg_sp_wr = 0; reg_sr_wr = 0; reg_sr_clr = 0; reg_incr = 0;
+    alu_stat_wr = 0; inst_dest = 0;
+  end endtask
+
+  task wr(input integer r, input [15:0] v); begin
+    inst_dest = 16'h1 << r; reg_dest_val = v; reg_dest_wr = 1;
+    clk; reg_dest_wr = 0; inst_dest = 0;
+  end endtask
+
+  task fill; begin
+    for (i = 1; i < 16; i = i + 1) wr(i, 16'hA5A5 ^ (i * 16'h1111) | 16'h0101);
+    // SR set with all bits
+    inst_dest = 16'h4; reg_dest_val = 16'hFFFF; reg_sr_wr = 1; clk; reg_sr_wr = 0; inst_dest = 0;
+  end endtask
+
+  task check_zero; begin
+    for (i = 1; i < 16; i = i + 1) begin
+      inst_src = 16'h1 << i; inst_dest = 16'h1 << i; #1;
+      if (reg_src !== 16'h0) begin if (!__req_done) $fatal(1, "FAIL: [REQ_RESET] reg_src r%0d not zero: %h", i, reg_src); end
+      if (reg_dest !== 16'h0) begin if (!__req_done) $fatal(1, "FAIL: [REQ_RESET] reg_dest r%0d not zero: %h", i, reg_dest); end
+    end
+    if (status !== 4'h0) begin if (!__req_done) $fatal(1, "FAIL: [REQ_RESET] status not zero"); end
+    if (cpuoff !== 0 || gie !== 0 || oscoff !== 0 || scg1 !== 0)
+      begin if (!__req_done) $fatal(1, "FAIL: [REQ_RESET] control bits not zero"); end
+    inst_src = 0; inst_dest = 0;
+  end endtask
+
+  task do_puc; begin
+    #2 puc = 1; #2; clk; clk; puc = 0; #1;
+  end endtask
+
+  initial begin
+    // initial reset to get defined state
+    puc = 1; clk; clk; puc = 0; #1;
+    // puc_asserted
+    fill;
+    do_puc;
+    check_zero;
+    // puc_with_dest_write
+    fill;
+    #2 puc = 1;
+    inst_dest = 16'h0020; reg_dest_val = 16'hBEEF; reg_dest_wr = 1;
+    clk; clk; puc = 0; #1;
+    idle;
+    check_zero;
+    // puc_with_sr_write
+    fill;
+    #2 puc = 1;
+    inst_dest = 16'h0004; reg_dest_val = 16'hFFFF; reg_sr_wr = 1;
+    alu_stat = 4'hF; alu_stat_wr = 4'hF;
+    clk; clk; puc = 0; #1;
+    idle;
+    check_zero;
+    // stays zero after puc release with no writes
+    clk; clk;
+    check_zero;
+    $display("PASS: [REQ_RESET]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_DEST_REGISTER_WRITE =====
+module tb_REQ_DEST_REGISTER_WRITE;
+    reg __req_done = 1'b0;
+  reg mclk=0, puc=0, inst_bw=0, reg_dest_wr=0, reg_pc_call=0, reg_sp_wr=0, reg_sr_wr=0, reg_sr_clr=0, reg_incr=0;
+  reg [3:0] alu_stat=0, alu_stat_wr=0;
+  reg [15:0] inst_dest=0, inst_src=0, pc=16'h1234, reg_dest_val=0, reg_sp_val=0;
+  wire cpuoff, gie, oscoff, pc_sw_wr, scg1;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+  reg [15:0] model [0:15];
+  integer i, k, b;
+
+  omsp_register_file dut(.cpuoff(cpuoff),.gie(gie),.oscoff(oscoff),.pc_sw(pc_sw),.pc_sw_wr(pc_sw_wr),
+    .reg_dest(reg_dest),.reg_src(reg_src),.scg1(scg1),.status(status),.alu_stat(alu_stat),
+    .alu_stat_wr(alu_stat_wr),.inst_bw(inst_bw),.inst_dest(inst_dest),.inst_src(inst_src),.mclk(mclk),
+    .pc(pc),.puc(puc),.reg_dest_val(reg_dest_val),.reg_dest_wr(reg_dest_wr),.reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val),.reg_sp_wr(reg_sp_wr),.reg_sr_wr(reg_sr_wr),.reg_sr_clr(reg_sr_clr),.reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+
+  task rd(input integer r, output [15:0] v);
+    begin
+      inst_src = 16'h1 << r; inst_dest = 16'h1 << r;
+      #1;
+      v = reg_src;
+      if (reg_dest !== reg_src)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_DEST_REGISTER_WRITE] reg_dest != reg_src r%0d", r); end
+    end
+  endtask
+
+  task chk_all;
+    reg [15:0] v;
+    integer j;
+    begin
+      for (j=3; j<16; j=j+1) begin
+        rd(j, v);
+        if (v !== model[j])
+          begin if (!__req_done) $fatal(1, "FAIL: [REQ_DEST_REGISTER_WRITE] r%0d got %h exp %h", j, v, model[j]); end
+      end
+      rd(1, v);
+      if (v !== model[1])
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_DEST_REGISTER_WRITE] r1 got %h exp %h", v, model[1]); end
+    end
+  endtask
+
+  task wr(input integer r, input bw, input [15:0] val, input en);
+    reg [15:0] v, e;
+    begin
+      @(negedge mclk);
+      inst_dest = 16'h1 << r; inst_src = 16'h1 << r;
+      inst_bw = bw; reg_dest_val = val; reg_dest_wr = en;
+      @(negedge mclk);
+      reg_dest_wr = 0;
+      if (en) begin
+        e = bw ? (val & 16'h00FF) : val;
+        if (r == 1) e = e & 16'hFFFE;
+        model[r] = e;
+      end
+      rd(r, v);
+      if (v !== model[r])
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_DEST_REGISTER_WRITE] r%0d bw=%0d en=%0d val=%h got %h exp %h", r, bw, en, val, v, model[r]); end
+      chk_all;
+    end
+  endtask
+
+  initial begin
+    puc = 1;
+    @(negedge mclk); @(negedge mclk);
+    puc = 0;
+    for (i=0; i<16; i=i+1) model[i] = 0;
+    @(negedge mclk);
+    chk_all;
+    for (k=0; k<16; k=k+1) begin
+      i = (k==0) ? 1 : (k+2 > 15 ? 0 : k+2);
+      if (k==0) i = 1;
+      else if (k==1) i = 3;
+      else i = k+2;
+      if (i <= 15) begin
+        for (b=0; b<2; b=b+1) begin
+          wr(i, b, 16'hA5C3 ^ (i*16'h0111), 1);
+          wr(i, b, 16'hFFFF, 1);
+          wr(i, b, 16'h8001, 1);
+          wr(i, b, 16'h1234, 0);
+        end
+      end
+    end
+    // r1 odd cases
+    wr(1, 0, 16'h0001, 1);
+    wr(1, 0, 16'hFFFF, 1);
+    wr(1, 0, 16'h1235, 1);
+    wr(1, 1, 16'hABFF, 1);
+    wr(1, 1, 16'h12FD, 1);
+    // byte with nonzero upper byte across registers
+    for (i=3; i<16; i=i+1) wr(i, 1, 16'hDE00 | i | 16'h0080, 1);
+    $display("PASS: [REQ_DEST_REGISTER_WRITE]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_STACK_POINTER_WRITE =====
+module tb_REQ_STACK_POINTER_WRITE;
+    reg __req_done = 1'b0;
+  reg mclk=0, puc=0, inst_bw=0, reg_dest_wr=0, reg_pc_call=0, reg_sp_wr=0, reg_sr_wr=0, reg_sr_clr=0, reg_incr=0;
+  reg [3:0] alu_stat=0, alu_stat_wr=0;
+  reg [15:0] inst_dest=16'h0002, inst_src=16'h0002, pc=16'h0100, reg_dest_val=0, reg_sp_val=0;
+  wire cpuoff, gie, oscoff, pc_sw_wr, scg1;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+
+  omsp_register_file dut(.cpuoff(cpuoff),.gie(gie),.oscoff(oscoff),.pc_sw(pc_sw),.pc_sw_wr(pc_sw_wr),
+    .reg_dest(reg_dest),.reg_src(reg_src),.scg1(scg1),.status(status),.alu_stat(alu_stat),
+    .alu_stat_wr(alu_stat_wr),.inst_bw(inst_bw),.inst_dest(inst_dest),.inst_src(inst_src),.mclk(mclk),
+    .pc(pc),.puc(puc),.reg_dest_val(reg_dest_val),.reg_dest_wr(reg_dest_wr),.reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val),.reg_sp_wr(reg_sp_wr),.reg_sr_wr(reg_sr_wr),.reg_sr_clr(reg_sr_clr),.reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+  reg [15:0] exp_sp;
+
+  task check(input [255:0] name);
+    begin
+      if (reg_src !== exp_sp || reg_dest !== exp_sp)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_STACK_POINTER_WRITE] %0s: src=%h dest=%h exp=%h", name, reg_src, reg_dest, exp_sp); end
+    end
+  endtask
+
+  // one cycle: drive at negedge, check after posedge
+  task cyc(input p, input spw, input dw, input inc, input bw,
+           input [15:0] spv, input [15:0] dv, input [255:0] name);
+    reg [15:0] dvin;
+    begin
+      @(negedge mclk);
+      puc=p; reg_sp_wr=spw; reg_dest_wr=dw; reg_incr=inc; inst_bw=bw;
+      reg_sp_val=spv; reg_dest_val=dv; inst_dest=16'h0002; inst_src=16'h0002;
+      dvin = bw ? {8'h00, dv[7:0]} : dv;
+      if (p) exp_sp = 16'h0000;
+      else if (dw) exp_sp = {dvin[15:1],1'b0};
+      else if (spw) exp_sp = {spv[15:1],1'b0};
+      else if (inc) exp_sp = {(exp_sp + (bw ? 16'd1 : 16'd2)) >> 1, 1'b0};
+      @(posedge mclk); #2;
+      check(name);
+    end
+  endtask
+
+  integer i;
+  initial begin
+    cyc(1,0,0,0,0,16'h0,16'h0,"reset");
+    cyc(0,1,0,0,0,16'h1234,16'h0,"sp_write_even");
+    cyc(0,1,0,0,0,16'h4321,16'h0,"sp_write_odd");
+    cyc(0,1,0,0,0,16'hFFFF,16'h0,"sp_write_ffff");
+    cyc(0,1,0,0,0,16'h0001,16'h0,"sp_write_one");
+    cyc(0,1,0,0,1,16'h2001,16'h0,"sp_write_bw");
+    cyc(0,1,0,1,0,16'h3001,16'h0,"sp_over_inc_word");
+    cyc(0,1,0,1,1,16'h5557,16'h0,"sp_over_inc_byte");
+    cyc(0,0,0,1,0,16'h0,16'h0,"inc_word");
+    cyc(0,0,0,0,0,16'h0,16'h0,"hold");
+    cyc(0,0,0,0,0,16'h9999,16'h0,"no_write_hold");
+    cyc(0,1,1,0,0,16'h1111,16'h2223,"dest_priority");
+    cyc(0,1,1,1,0,16'h1111,16'h3335,"dest_priority_inc");
+    cyc(0,1,1,0,1,16'h1111,16'hAB77,"dest_priority_byte");
+    cyc(0,0,1,0,0,16'h1111,16'h6666,"dest_only");
+    cyc(0,1,0,0,0,16'h7770,16'h0,"sp_write_again");
+    cyc(1,1,0,0,0,16'h7770,16'h0,"reset_over_sp");
+    cyc(1,1,1,1,0,16'h7770,16'h8888,"reset_over_all");
+    for (i=0;i<8;i=i+1)
+      cyc(0,1,0,i[0],i[1],16'h0F01 + i*16'h1111,16'h0,"loop_sp");
+    $display("PASS: [REQ_STACK_POINTER_WRITE]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_REGISTER_INCREMENT =====
+module tb_REQ_REGISTER_INCREMENT;
+    reg __req_done = 1'b0;
+  reg mclk=0, puc=1;
+  reg [3:0] alu_stat=0, alu_stat_wr=0;
+  reg inst_bw=0;
+  reg [15:0] inst_dest=0, inst_src=0, pc=0, reg_dest_val=0, reg_sp_val=0;
+  reg reg_dest_wr=0, reg_pc_call=0, reg_sp_wr=0, reg_sr_wr=0, reg_sr_clr=0, reg_incr=0;
+  wire cpuoff, gie, oscoff, pc_sw_wr, scg1;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+
+  omsp_register_file dut(.cpuoff(cpuoff),.gie(gie),.oscoff(oscoff),.pc_sw(pc_sw),
+    .pc_sw_wr(pc_sw_wr),.reg_dest(reg_dest),.reg_src(reg_src),.scg1(scg1),
+    .status(status),.alu_stat(alu_stat),.alu_stat_wr(alu_stat_wr),.inst_bw(inst_bw),
+    .inst_dest(inst_dest),.inst_src(inst_src),.mclk(mclk),.pc(pc),.puc(puc),
+    .reg_dest_val(reg_dest_val),.reg_dest_wr(reg_dest_wr),.reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val),.reg_sp_wr(reg_sp_wr),.reg_sr_wr(reg_sr_wr),
+    .reg_sr_clr(reg_sr_clr),.reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+
+  task clk; begin @(posedge mclk); #1; end endtask
+
+  task idle; begin
+    reg_dest_wr=0; reg_sp_wr=0; reg_incr=0; reg_sr_clr=0; reg_sr_wr=0;
+    inst_dest=0; inst_src=0; inst_bw=0;
+  end endtask
+
+  task load(input integer r, input [15:0] v); begin
+    idle;
+    if (r==1) begin reg_sp_val=v; reg_sp_wr=1; end
+    else begin inst_dest=16'h1<<r; reg_dest_val=v; reg_dest_wr=1; end
+    clk; idle;
+  end endtask
+
+  task rd(input integer r, output [15:0] v); begin
+    idle; inst_src=16'h1<<r; #1; v=reg_src; inst_src=0;
+  end endtask
+
+  task incr(input integer r, input bw); begin
+    idle; inst_src=16'h1<<r; inst_bw=bw; reg_incr=1; clk; idle;
+  end endtask
+
+  task test(input integer r, input bw, input [15:0] v);
+    reg [15:0] exp, got, base;
+    begin
+      load(r, v);
+      rd(r, base);
+      if (r==1) begin
+        if (base !== (v & 16'hFFFE)) begin if (!__req_done) $fatal(1,"FAIL: [REQ_REGISTER_INCREMENT] r%0d load mismatch",r); end
+      end else if (base !== v) begin if (!__req_done) $fatal(1,"FAIL: [REQ_REGISTER_INCREMENT] r%0d load mismatch",r); end
+      exp = base + (bw ? 16'd1 : 16'd2);
+      if (r==1) exp = exp & 16'hFFFE;
+      incr(r, bw);
+      rd(r, got);
+      if (got !== exp) begin if (!__req_done) $fatal(1,"FAIL: [REQ_REGISTER_INCREMENT] r%0d bw=%0d v=%h exp=%h got=%h",r,bw,v,exp,got); end
+    end
+  endtask
+
+  integer r, b;
+  reg [15:0] g, o;
+  initial begin
+    repeat(2) clk;
+    puc=0; clk;
+    for (r=1; r<16; r=r+1) if (r!=2)
+      for (b=0; b<2; b=b+1) begin
+        test(r, b, 16'h1234);
+        test(r, b, 16'h00FF);
+        test(r, b, 16'h4001);
+      end
+    // wraparound
+    for (b=0; b<2; b=b+1) begin
+      test(5, b, 16'hFFFF);
+      test(5, b, 16'hFFFE);
+      test(1, b, 16'hFFFE);
+      test(1, b, 16'hFFFF);
+    end
+    // reg_sr_clr: r5 selected by inst_src must not increment
+    load(5, 16'h0100);
+    idle; inst_src=16'h0020; reg_sr_clr=1; reg_incr=1; clk; idle;
+    rd(5, g);
+    if (g !== 16'h0100) begin if (!__req_done) $fatal(1,"FAIL: [REQ_REGISTER_INCREMENT] sr_clr incremented r5 instead of r2"); end
+    // other registers unaffected
+    load(6, 16'h0200);
+    idle; inst_src=16'h0040; reg_sr_clr=1; reg_incr=1; inst_bw=0; clk; idle;
+    rd(6, g);
+    if (g !== 16'h0200) begin if (!__req_done) $fatal(1,"FAIL: [REQ_REGISTER_INCREMENT] sr_clr incremented r6"); end
+    $display("PASS: [REQ_REGISTER_INCREMENT]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_SOURCE_READ =====
+module tb_REQ_SOURCE_READ;
+    reg __req_done = 1'b0;
+  reg mclk=0, puc=1, inst_bw=0, reg_dest_wr=0, reg_pc_call=0, reg_sp_wr=0, reg_sr_wr=0, reg_sr_clr=0, reg_incr=0;
+  reg [3:0] alu_stat=0, alu_stat_wr=0;
+  reg [15:0] inst_dest=0, inst_src=0, pc=0, reg_dest_val=0, reg_sp_val=0;
+  wire cpuoff, gie, oscoff, scg1, pc_sw_wr;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+
+  omsp_register_file dut(.cpuoff(cpuoff),.gie(gie),.oscoff(oscoff),.pc_sw(pc_sw),
+    .pc_sw_wr(pc_sw_wr),.reg_dest(reg_dest),.reg_src(reg_src),.scg1(scg1),.status(status),
+    .alu_stat(alu_stat),.alu_stat_wr(alu_stat_wr),.inst_bw(inst_bw),.inst_dest(inst_dest),
+    .inst_src(inst_src),.mclk(mclk),.pc(pc),.puc(puc),.reg_dest_val(reg_dest_val),
+    .reg_dest_wr(reg_dest_wr),.reg_pc_call(reg_pc_call),.reg_sp_val(reg_sp_val),
+    .reg_sp_wr(reg_sp_wr),.reg_sr_wr(reg_sr_wr),.reg_sr_clr(reg_sr_clr),.reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+
+  reg [15:0] exp [0:15];
+  integer i, k;
+  reg [15:0] got, r2ref;
+
+  task chk(input [15:0] e, input [15:0] g, input integer n);
+    begin
+      if (e !== g) begin if (!__req_done) $fatal(1, "FAIL: [REQ_SOURCE_READ] reg %0d exp %h got %h", n, e, g); end
+    end
+  endtask
+
+  task rd(input integer n);
+    begin
+      inst_src = 16'h1 << n;
+      #1;
+      got = reg_src;
+    end
+  endtask
+
+  initial begin
+    @(negedge mclk); @(negedge mclk);
+    puc = 0;
+    @(negedge mclk);
+
+    // write r3..r15 via destination path
+    for (i=3;i<16;i=i+1) begin
+      inst_dest = 16'h1 << i;
+      reg_dest_val = 16'h1111*(i%15+1) ^ (16'h0A05 + i);
+      exp[i] = reg_dest_val;
+      reg_dest_wr = 1;
+      @(negedge mclk);
+      reg_dest_wr = 0;
+    end
+    inst_dest = 0;
+
+    // write r1 via SP path
+    reg_sp_val = 16'hBEE0;
+    reg_sp_wr = 1;
+    @(negedge mclk);
+    reg_sp_wr = 0;
+    exp[1] = 16'hBEE0;
+
+    // write r2 via dest path
+    inst_dest = 16'h0004;
+    reg_dest_val = 16'h0000;
+    reg_dest_wr = 1;
+    @(negedge mclk);
+    reg_dest_wr = 0;
+    inst_dest = 0;
+
+    // read r0 follows pc
+    for (k=0;k<4;k=k+1) begin
+      pc = 16'h1234 + k*16'h1111;
+      rd(0);
+      chk(pc, got, 0);
+    end
+
+    // read r1, r3..r15 twice
+    rd(1); chk(exp[1], got, 1);
+    for (i=3;i<16;i=i+1) begin
+      rd(i); chk(exp[i], got, i);
+      rd(i); chk(exp[i], got, i);
+    end
+
+    // read r2 and capture reference
+    rd(2);
+    r2ref = got;
+    rd(2);
+    chk(r2ref, got, 2);
+
+    // sr_clr forces r2 selection
+    reg_sr_clr = 1;
+    for (i=0;i<16;i=i+1) begin
+      inst_src = 16'h1 << i;
+      #1;
+      chk(r2ref, reg_src, 100+i);
+    end
+    inst_src = 16'h0020;
+    #1;
+    chk(r2ref, reg_src, 105);
+    reg_sr_clr = 0;
+    #1;
+    chk(exp[5], reg_src, 5);
+
+    $display("PASS: [REQ_SOURCE_READ]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Requirement Group: REQ_PC_SWITCH =====
+module tb_REQ_PC_SWITCH;
+    reg __req_done = 1'b0;
+  reg mclk = 0;
+  reg puc = 0;
+  reg [3:0] alu_stat = 0, alu_stat_wr = 0;
+  reg inst_bw = 0;
+  reg [15:0] inst_dest = 0, inst_src = 0, pc = 16'h1234, reg_dest_val = 0, reg_sp_val = 0;
+  reg reg_dest_wr = 0, reg_pc_call = 0, reg_sp_wr = 0, reg_sr_wr = 0, reg_sr_clr = 0, reg_incr = 0;
+  wire cpuoff, gie, oscoff, scg1, pc_sw_wr;
+  wire [15:0] pc_sw, reg_dest, reg_src;
+  wire [3:0] status;
+
+  omsp_register_file dut (
+    .cpuoff(cpuoff), .gie(gie), .oscoff(oscoff), .pc_sw(pc_sw), .pc_sw_wr(pc_sw_wr),
+    .reg_dest(reg_dest), .reg_src(reg_src), .scg1(scg1), .status(status),
+    .alu_stat(alu_stat), .alu_stat_wr(alu_stat_wr), .inst_bw(inst_bw),
+    .inst_dest(inst_dest), .inst_src(inst_src), .mclk(mclk), .pc(pc), .puc(puc),
+    .reg_dest_val(reg_dest_val), .reg_dest_wr(reg_dest_wr), .reg_pc_call(reg_pc_call),
+    .reg_sp_val(reg_sp_val), .reg_sp_wr(reg_sp_wr), .reg_sr_wr(reg_sr_wr),
+    .reg_sr_clr(reg_sr_clr), .reg_incr(reg_incr));
+
+  always #5 mclk = ~mclk;
+
+  task automatic check(input [15:0] dst, input [15:0] val, input bw, input wr, input call);
+    reg [15:0] exp_val;
+    reg exp_wr;
+    begin
+      @(negedge mclk);
+      inst_dest = dst; reg_dest_val = val; inst_bw = bw;
+      reg_dest_wr = wr; reg_pc_call = call;
+      #2;
+      exp_val = bw ? {8'h00, val[7:0]} : val;
+      exp_wr = (dst[0] & wr) | call;
+      if (pc_sw !== exp_val)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_PC_SWITCH] pc_sw=%h exp=%h (dst=%h val=%h bw=%b wr=%b call=%b)",
+               pc_sw, exp_val, dst, val, bw, wr, call); end
+      if (pc_sw_wr !== exp_wr)
+        begin if (!__req_done) $fatal(1, "FAIL: [REQ_PC_SWITCH] pc_sw_wr=%b exp=%b (dst=%h wr=%b call=%b)",
+               pc_sw_wr, exp_wr, dst, wr, call); end
+    end
+  endtask
+
+  integer i;
+  initial begin
+    // pc_write_word_mode
+    check(16'h0001, 16'hABCD, 0, 1, 0);
+    // pc_write_byte_mode
+    check(16'h0001, 16'hABCD, 1, 1, 0);
+    check(16'h0001, 16'hFF80, 1, 1, 0);
+    // PC dest, no write
+    check(16'h0001, 16'h5555, 0, 0, 0);
+    // non-PC dest writes
+    check(16'h0002, 16'h1234, 0, 1, 0);
+    check(16'h8000, 16'h1234, 1, 1, 0);
+    // pc_call_active
+    check(16'h0004, 16'hBEEF, 0, 0, 1);
+    check(16'h0004, 16'hBEEF, 1, 1, 1);
+    check(16'h0001, 16'hCAFE, 0, 0, 1);
+    check(16'h0000, 16'hCAFE, 0, 0, 0);
+    // random
+    for (i = 0; i < 300; i = i + 1)
+      check(16'h0001 << ($urandom % 16), $urandom, $urandom % 2, $urandom % 2, $urandom % 2);
+    check(16'h0000, $urandom, $urandom % 2, 1, 0);
+    $display("PASS: [REQ_PC_SWITCH]");
+    begin __req_done = 1'b1; wait (!__req_done); end
+  end
+endmodule
+
+// ===== Combined Top-Level Runner =====
+module omsp_register_file_combined_tb;
+    tb_REQ_RESET u_REQ_RESET();
+    tb_REQ_DEST_REGISTER_WRITE u_REQ_DEST_REGISTER_WRITE();
+    tb_REQ_STACK_POINTER_WRITE u_REQ_STACK_POINTER_WRITE();
+    tb_REQ_REGISTER_INCREMENT u_REQ_REGISTER_INCREMENT();
+    tb_REQ_SOURCE_READ u_REQ_SOURCE_READ();
+    tb_REQ_PC_SWITCH u_REQ_PC_SWITCH();
+
+    initial begin
+        wait (u_REQ_RESET.__req_done && u_REQ_DEST_REGISTER_WRITE.__req_done && u_REQ_STACK_POINTER_WRITE.__req_done && u_REQ_REGISTER_INCREMENT.__req_done && u_REQ_SOURCE_READ.__req_done && u_REQ_PC_SWITCH.__req_done);
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+endmodule

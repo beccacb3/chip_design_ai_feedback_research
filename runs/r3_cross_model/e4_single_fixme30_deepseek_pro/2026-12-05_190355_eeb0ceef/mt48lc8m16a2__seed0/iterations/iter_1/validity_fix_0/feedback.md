@@ -1,0 +1,18 @@
+### compile feedback
+Compilation failed:
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:78: sorry: Unpacked structs not supported.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:97: warning: task definition for "init_testbench" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:156: warning: task definition for "precharge_all" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:392: warning: task definition for "test_cmd_decode" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:449: warning: task definition for "test_mode_register_config" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:529: warning: task definition for "test_bank_activate" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:579: warning: task definition for "test_precharge" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:636: warning: task definition for "test_read_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:695: warning: task definition for "test_write_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:767: warning: task definition for "test_auto_precharge_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:808: warning: task definition for "test_auto_precharge_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:845: warning: task definition for "test_burst_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:925: warning: task definition for "test_burst_terminate" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:975: warning: task definition for "test_data_bus_control" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:1036: warning: task definition for "test_clock_enable" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:1090: warning: task definition for "test_auto_refresh" has an empty port declaration list!

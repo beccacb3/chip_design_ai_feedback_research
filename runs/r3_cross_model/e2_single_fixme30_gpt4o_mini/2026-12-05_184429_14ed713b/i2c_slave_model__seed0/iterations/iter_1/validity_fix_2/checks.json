@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:52: warning: task definition for \"test_start_stop_detection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:70: warning: task definition for \"test_address_recognition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:100: warning: task definition for \"test_memory_address_reception\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:116: warning: task definition for \"test_data_storage\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:125: warning: task definition for \"test_read_data_shift\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:133: warning: task definition for \"test_sda_output_control\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; start condition detected at                25000\nDEBUG i2c_slave; stop condition detected at                45000\nDEBUG i2c_slave; start condition detected at                65000\nDEBUG i2c_slave; stop condition detected at                75000\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:83: [REQ_ADDRESS_RECOGNITION] FAIL: Address not acknowledged.\n       Time: 125000 Scope: tb_i2c_slave_model.test_address_recognition",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; start condition detected at                25000\nDEBUG i2c_slave; stop condition detected at                45000\nDEBUG i2c_slave; start condition detected at                65000\nDEBUG i2c_slave; stop condition detected at                75000\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:83: [REQ_ADDRESS_RECOGNITION] FAIL: Address not acknowledged.\n       Time: 125000 Scope: tb_i2c_slave_model.test_address_recognition",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

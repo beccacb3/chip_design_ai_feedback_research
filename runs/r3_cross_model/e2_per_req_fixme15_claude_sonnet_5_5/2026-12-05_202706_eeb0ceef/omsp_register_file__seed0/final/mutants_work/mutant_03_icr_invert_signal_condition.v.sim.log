@@ -1,0 +1,4 @@
+sp_write: got 0000 exp 1234
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:279: FAIL: [REQ_STACK_POINTER_WRITE] r1 mismatch
+       Time: 37000 Scope: omsp_register_file_combined_tb.u_REQ_STACK_POINTER_WRITE.chk
+

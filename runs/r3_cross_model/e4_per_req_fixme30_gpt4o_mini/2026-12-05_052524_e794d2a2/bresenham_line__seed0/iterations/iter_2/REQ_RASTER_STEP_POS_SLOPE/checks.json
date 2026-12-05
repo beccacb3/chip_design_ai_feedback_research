@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/REQ_RASTER_STEP_POS_SLOPE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:64: warning: task definition for \"test_pos_slope_x_major\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:90: warning: task definition for \"test_pos_slope_y_major\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:121: FAIL: [REQ_RASTER_STEP_POS_SLOPE] x_major_o mismatch\n       Time: 35000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:121: FAIL: [REQ_RASTER_STEP_POS_SLOPE] x_major_o mismatch\n       Time: 35000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__COV__:bresenham_line.v:40\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\n__FCOV__:REQ_WAIT_STATE:draw_started\n__COV__:bresenham_line.v:45\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:107\n__COV__:bresenham_line.v:108\n__COV__:bresenham_line.v:109\n__COV__:bresenham_line.v:110\n__COV__:bresenham_line.v:111\n__COV__:bresenham_line.v:119\n__COV__:bresenham_line.v:120\n__FCOV__:REQ_LINE_PREP:x_major_selected\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:121: FAIL: [REQ_RASTER_STEP_POS_SLOPE] x_major_o mismatch\n       Time: 35000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.check_outputs\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:47",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__COV__:bresenham_line.v:40\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\n__FCOV__:REQ_WAIT_STATE:draw_started\n__COV__:bresenham_line.v:45\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:107\n__COV__:bresenham_line.v:108\n__COV__:bresenham_line.v:109\n__COV__:bresenham_line.v:110\n__COV__:bresenham_line.v:111\n__COV__:bresenham_line.v:119\n__COV__:bresenham_line.v:120\n__FCOV__:REQ_LINE_PREP:x_major_selected\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:121: FAIL: [REQ_RASTER_STEP_POS_SLOPE] x_major_o mismatch\n       Time: 35000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.check_outputs\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:47",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:51: FAIL: [REQ_PREDICTOR_UPDATE] sample 5 outSamp -32768 expected 32767 (or rounded 32767)
+       Time: 310000 Scope: tb_REQ_PREDICTOR_UPDATE

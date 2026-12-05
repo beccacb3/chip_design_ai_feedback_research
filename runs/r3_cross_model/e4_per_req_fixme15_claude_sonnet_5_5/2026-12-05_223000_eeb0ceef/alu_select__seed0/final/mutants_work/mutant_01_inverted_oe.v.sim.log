@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/alu_select__seed0/final/testbench.sv:34: FAIL: [REQ_OUTPUT_ENABLES] alu_oe mismatch for 000000
+       Time: 1000 Scope: alu_select_combined_tb.u_REQ_OUTPUT_ENABLES.apply_check
+

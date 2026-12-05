@@ -1,0 +1,94 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/ziptimer__seed0/iterations/iter_0/REQ_WB_STALL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_WB_STALL]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 10/10 (exercised: 10/10, 100%).\n  - [REQ_WB_WRITE_DETECTION] (Detects a Wishbone write operation when cycle, strobe, and write-enable are all asserted.\nThis write indication gates all configuration updates and timer value loads.\n): PASS\n  - [REQ_RUNNING_CONTROL] (Controls the running state of the timer. The timer starts running when a write operation\nwrites a non-zero value to the timer data field. It stops running on reset, or when the\ntimer reaches zero and auto-reload is disabled.\n): PASS\n  - [REQ_AUTO_RELOAD_CONFIG] (Configures the auto-reload feature. When RELOADABLE is enabled, the auto-reload flag is\nupdated from the most significant bit of the written data on every write operation.\nThe reload value is captured when a write operation sets the auto-reload flag and writes\na non-zero timer value. When RELOADABLE is disabled, auto-reload is permanently disabled\nand the reload value is zero.\n): PASS\n  - [REQ_TIMER_VALUE_LOAD] (Loads the timer value from the Wishbone write data. On any write operation, the timer\nvalue is set to the lower bits of the written data, regardless of the auto-reload flag.\n): PASS\n  - [REQ_TIMER_COUNTDOWN] (Decrements the timer value by one each clock cycle when the timer is running, clock\nenable is asserted, and no interrupt is pending. The decrement is implemented by adding\nan all-ones vector, which is equivalent to subtracting one.\n): PASS\n  - [REQ_TIMER_RELOAD] (Reloads the timer value from the stored reload value when the timer is running,\nauto-reload is enabled, and an interrupt is pending. This allows periodic interrupt\ngeneration without manual reconfiguration.\n): PASS\n  - [REQ_INTERRUPT_GENERATION] (Generates an interrupt when the running timer reaches its terminal count with clock enable asserted. Reset and disabled clock enable clear the interrupt. The RTL does not directly clear the interrupt on every Wishbone write.): PASS\n  - [REQ_WB_ACKNOWLEDGE] (Generates the Wishbone acknowledge signal. The acknowledge is asserted on the clock\ncycle following a valid bus cycle with strobe asserted, indicating completion of the\nread or write operation.\n): PASS\n  - [REQ_WB_STALL] (The Wishbone stall output is always deasserted, indicating that the module never\nstalls bus operations and is always ready to complete transactions.\n): PASS\n  - [REQ_WB_READ_DATA] (Provides the current timer value and auto-reload status on the Wishbone read data bus.\nThe most significant bit of the read data reflects the auto-reload configuration, and\nthe lower bits reflect the current timer value. When the bit width is less than the\nfull bus width, zero padding is inserted between the auto-reload bit and the timer value.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 10,
+      "exercised_groups": 10,
+      "passing_groups": 10,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_WB_WRITE_DETECTION": {
+          "description": "Detects a Wishbone write operation when cycle, strobe, and write-enable are all asserted.\nThis write indication gates all configuration updates and timer value loads.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RUNNING_CONTROL": {
+          "description": "Controls the running state of the timer. The timer starts running when a write operation\nwrites a non-zero value to the timer data field. It stops running on reset, or when the\ntimer reaches zero and auto-reload is disabled.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_AUTO_RELOAD_CONFIG": {
+          "description": "Configures the auto-reload feature. When RELOADABLE is enabled, the auto-reload flag is\nupdated from the most significant bit of the written data on every write operation.\nThe reload value is captured when a write operation sets the auto-reload flag and writes\na non-zero timer value. When RELOADABLE is disabled, auto-reload is permanently disabled\nand the reload value is zero.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_VALUE_LOAD": {
+          "description": "Loads the timer value from the Wishbone write data. On any write operation, the timer\nvalue is set to the lower bits of the written data, regardless of the auto-reload flag.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_COUNTDOWN": {
+          "description": "Decrements the timer value by one each clock cycle when the timer is running, clock\nenable is asserted, and no interrupt is pending. The decrement is implemented by adding\nan all-ones vector, which is equivalent to subtracting one.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_RELOAD": {
+          "description": "Reloads the timer value from the stored reload value when the timer is running,\nauto-reload is enabled, and an interrupt is pending. This allows periodic interrupt\ngeneration without manual reconfiguration.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_INTERRUPT_GENERATION": {
+          "description": "Generates an interrupt when the running timer reaches its terminal count with clock enable asserted. Reset and disabled clock enable clear the interrupt. The RTL does not directly clear the interrupt on every Wishbone write.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_ACKNOWLEDGE": {
+          "description": "Generates the Wishbone acknowledge signal. The acknowledge is asserted on the clock\ncycle following a valid bus cycle with strobe asserted, indicating completion of the\nread or write operation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_STALL": {
+          "description": "The Wishbone stall output is always deasserted, indicating that the module never\nstalls bus operations and is always ready to complete transactions.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_READ_DATA": {
+          "description": "Provides the current timer value and auto-reload status on the Wishbone read data bus.\nThe most significant bit of the read data reflects the auto-reload configuration, and\nthe lower bits reflect the current timer value. When the bit width is less than the\nfull bus width, zero padding is inserted between the auto-reload bit and the timer value.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]
