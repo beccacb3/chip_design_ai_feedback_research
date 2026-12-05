@@ -94,12 +94,17 @@ def extract_code_block(response: str) -> str:
 MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
     "google/gemini-2.5-flash-lite": (0.10, 0.40),
     "google/gemini-2.5-flash": (0.15, 0.60),
-    "google/gemini-2.5-pro": (1.25, 5.00),
+    "google/gemini-2.5-pro": (1.25, 10.00),
+    "google/gemini-2.5-pro-preview": (1.25, 10.00),
     "deepseek/deepseek-v4-flash-0731": (0.0456, 0.27),
+    "deepseek/deepseek-v4-pro": (0.483, 1.585),
     "deepseek/deepseek-chat": (0.14, 0.28),
     "openai/gpt-4o-2024-08-06": (2.50, 10.00),
     "openai/gpt-4o": (2.50, 10.00),
     "openai/gpt-4o-mini": (0.15, 0.60),
+    "anthropic/claude-sonnet-5.5": (2.00, 10.00),
+    "anthropic/claude-opus-5.5": (4.00, 20.00),
+    "anthropic/claude-sonnet-4.5": (3.00, 15.00),
     "anthropic/claude-3.5-sonnet": (3.00, 15.00),
     "anthropic/claude-3-5-sonnet-20241022": (3.00, 15.00),
 }
@@ -154,11 +159,7 @@ def call_llm(
     log_path = Path(os.environ.get("LLM_USAGE_LOG", "runs/api_usage.jsonl"))
     log_path.parent.mkdir(parents=True, exist_ok=True)
     if budget is not None:
-        supported_models = {
-            "google/gemini-2.5-flash-lite",
-            "deepseek/deepseek-v4-flash-0731",
-        }
-        if model.model_id not in supported_models:
+        if model.model_id not in MODEL_PRICING_PER_M:
             raise RuntimeError(
                 f"Budget estimate not configured for {model.model_id}"
             )
@@ -204,6 +205,16 @@ def call_llm(
             with urllib.request.urlopen(request, timeout=120) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             wall_time_s = round(time.monotonic() - start, 4)
+            _choices = body.get("choices") or []
+            _finish = _choices[0].get("finish_reason") if _choices else None
+            if _finish == "error" and attempt < len(delays):
+                backoff = delays[attempt]
+                print(
+                    f"[WARN] OpenRouter returned finish_reason=error; "
+                    f"retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})..."
+                )
+                time.sleep(backoff)
+                continue
             break
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")

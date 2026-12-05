@@ -1,0 +1,5 @@
+# R3 Cross-Model (Per-Requirement Modular E4): Claude Sonnet 5.5 on FixMe-15.
+extends:
+  - configs/experiments/single_file/e4_functional_coverage.yaml
+  - configs/experiments/profiles/fixme15_per_req_claude_sonnet_5_5.yaml
+name: e4_per_req_fixme15_claude_sonnet_5_5

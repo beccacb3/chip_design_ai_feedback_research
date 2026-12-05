@@ -1,0 +1,4 @@
+# Shared FixMe-15 per-requirement profile on Claude Sonnet 5.5.
+extends: configs/experiments/profiles/fixme30_per_req_deepseek.yaml
+model: configs/models/claude_sonnet_5_5.yaml
+designs: configs/designs/fixme15.yaml

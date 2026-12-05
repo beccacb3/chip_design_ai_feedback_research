@@ -1,0 +1,5 @@
+# R3 Cross-Model (Single-File E1): Claude Sonnet 5.5 on FixMe-15.
+extends: configs/experiments/single_file/e1_monolithic.yaml
+name: e1_single_fixme15_claude_sonnet_5_5
+model: configs/models/claude_sonnet_5_5.yaml
+designs: configs/designs/fixme15.yaml
