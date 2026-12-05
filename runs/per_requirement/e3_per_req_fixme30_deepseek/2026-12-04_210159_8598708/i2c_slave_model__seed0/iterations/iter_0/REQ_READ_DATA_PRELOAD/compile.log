@@ -1,0 +1,6 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:32: warning: task definition for "start_condition" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:46: warning: task definition for "stop_condition" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:92: warning: task definition for "send_ack" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:104: warning: task definition for "send_nack" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:116: warning: task definition for "check_ack" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:163: warning: task definition for "test_read_preload" has an empty port declaration list!

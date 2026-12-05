@@ -1,0 +1,18 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:275: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:548: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:564: warning: task definition for "wait_for_line_state" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:848: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:879: warning: task definition for "wait_for_raster" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:896: warning: task definition for "test_read_inside" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:925: warning: task definition for "test_read_outside" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:948: warning: task definition for "test_prev_outside" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:982: warning: task definition for "test_prev_inside" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:1005: warning: task definition for "test_read_not_requested" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 3 (pixel0_x_i) of bresenham_line expects 32 bits, got 16.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 4 (pixel0_y_i) of bresenham_line expects 32 bits, got 16.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 5 (pixel1_x_i) of bresenham_line expects 32 bits, got 16.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255: warning: Port 6 (pixel1_y_i) of bresenham_line expects 32 bits, got 16.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:255:        : Padding (signed) 16 high bits of the port.

@@ -1,0 +1,4 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_03.sv:55: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_03.sv:91: warning: task definition for "wait_for_buffer_full" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_03.sv:98: error: Cannot "return" from tasks.
+1 error(s) during elaboration.

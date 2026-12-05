@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.sv:47: FAIL: [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] Timeout waiting for ready
+       Time: 1065000 Scope: tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.wait_for_ready

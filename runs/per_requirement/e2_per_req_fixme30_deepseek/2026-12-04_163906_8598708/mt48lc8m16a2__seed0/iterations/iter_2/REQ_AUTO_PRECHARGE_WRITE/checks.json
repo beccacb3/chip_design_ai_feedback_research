@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/REQ_AUTO_PRECHARGE_WRITE/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:78: warning: task definition for \"sdram_init\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting write_auto_precharge_request_bank0\nat time       195 ns ERROR: tRP violation during Auto Refresh\nat time       205 ns ERROR: tRC violation during Auto Refresh\nat time       215 ns ERROR: tRC violation during Auto Refresh\nat time       225 ns ERROR: tRC violation during Auto Refresh\nat time       235 ns ERROR: tRC violation during Auto Refresh\nat time       245 ns ERROR: tRC violation during Auto Refresh\nat time       255 ns ERROR: tRC violation during Auto Refresh\nat time       265 ns ERROR: tRC violation during Auto Refresh\nat time       295 ns ERROR: tRC violation during Auto Refresh\nat time       305 ns ERROR: tRC violation during Auto Refresh\nat time       315 ns ERROR: tRC violation during Auto Refresh\nat time       325 ns ERROR: tRC violation during Auto Refresh\nat time       335 ns ERROR: tRC violation during Auto Refresh\nat time       345 ns ERROR: tRC violation during Auto Refresh\nat time       355 ns ERROR: tRC violation during Auto Refresh\nat time       365 ns ERROR: tRC violation during Auto Refresh\nat time       395 ns ERROR: tRC violation during Load Mode Register\nat time       405 ns ERROR: tRC violation during Load Mode Register\nat time       405 ns ERROR: tMRD violation during Load Mode Register\nat time       415 ns ERROR: tRC violation during Load Mode Register\nat time       415 ns ERROR: tMRD violation during Load Mode Register\nat time       425 ns ERROR: tRC violation during Load Mode Register\nat time       425 ns ERROR: tMRD violation during Load Mode Register\nat time       465 ns ERROR: Bank 0 is not Precharged.\nat time       475 ns ERROR: Bank 0 is not Precharged.\nat time       485 ns ERROR: Bank 0 is not Precharged.\nat time       575 ns ERROR: Bank 0 is not Precharged.\nat time       585 ns ERROR: Bank 0 is not Precharged.\nat time       595 ns ERROR: Bank 0 is not Precharged.\nat time       605 ns ERROR: Bank 0 is not Precharged.\nat time       695 ns ERROR: tRP violation during Activate bank 0\nat time       705 ns ERROR: Bank 0 is not Precharged.\nat time       715 ns ERROR: Bank 0 is not Precharged.\nat time       725 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:207: FAIL: [REQ_AUTO_PRECHARGE_WRITE] write_auto_precharge_request_bank0 - Data mismatch after auto-precharge write. Expected a5a5, got zzzz\n       Time: 766000 Scope: tb_REQ_AUTO_PRECHARGE_WRITE.test_bank_auto_precharge",
+    "details": {
+      "stdout": "Testing write_auto_precharge_request_bank0\nat time       195 ns ERROR: tRP violation during Auto Refresh\nat time       205 ns ERROR: tRC violation during Auto Refresh\nat time       215 ns ERROR: tRC violation during Auto Refresh\nat time       225 ns ERROR: tRC violation during Auto Refresh\nat time       235 ns ERROR: tRC violation during Auto Refresh\nat time       245 ns ERROR: tRC violation during Auto Refresh\nat time       255 ns ERROR: tRC violation during Auto Refresh\nat time       265 ns ERROR: tRC violation during Auto Refresh\nat time       295 ns ERROR: tRC violation during Auto Refresh\nat time       305 ns ERROR: tRC violation during Auto Refresh\nat time       315 ns ERROR: tRC violation during Auto Refresh\nat time       325 ns ERROR: tRC violation during Auto Refresh\nat time       335 ns ERROR: tRC violation during Auto Refresh\nat time       345 ns ERROR: tRC violation during Auto Refresh\nat time       355 ns ERROR: tRC violation during Auto Refresh\nat time       365 ns ERROR: tRC violation during Auto Refresh\nat time       395 ns ERROR: tRC violation during Load Mode Register\nat time       405 ns ERROR: tRC violation during Load Mode Register\nat time       405 ns ERROR: tMRD violation during Load Mode Register\nat time       415 ns ERROR: tRC violation during Load Mode Register\nat time       415 ns ERROR: tMRD violation during Load Mode Register\nat time       425 ns ERROR: tRC violation during Load Mode Register\nat time       425 ns ERROR: tMRD violation during Load Mode Register\nat time       465 ns ERROR: Bank 0 is not Precharged.\nat time       475 ns ERROR: Bank 0 is not Precharged.\nat time       485 ns ERROR: Bank 0 is not Precharged.\nat time       575 ns ERROR: Bank 0 is not Precharged.\nat time       585 ns ERROR: Bank 0 is not Precharged.\nat time       595 ns ERROR: Bank 0 is not Precharged.\nat time       605 ns ERROR: Bank 0 is not Precharged.\nat time       695 ns ERROR: tRP violation during Activate bank 0\nat time       705 ns ERROR: Bank 0 is not Precharged.\nat time       715 ns ERROR: Bank 0 is not Precharged.\nat time       725 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:207: FAIL: [REQ_AUTO_PRECHARGE_WRITE] write_auto_precharge_request_bank0 - Data mismatch after auto-precharge write. Expected a5a5, got zzzz\n       Time: 766000 Scope: tb_REQ_AUTO_PRECHARGE_WRITE.test_bank_auto_precharge",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

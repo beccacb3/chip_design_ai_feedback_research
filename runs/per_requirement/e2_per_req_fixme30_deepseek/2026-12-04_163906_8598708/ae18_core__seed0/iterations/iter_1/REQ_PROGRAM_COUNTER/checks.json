@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/REQ_PROGRAM_COUNTER/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:66: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:82: warning: task definition for \"wait_for_fetch\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:123: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:122: warning: task definition for \"test_pc_increment\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:143: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:142: warning: task definition for \"test_pc_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:167: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:166: warning: task definition for \"test_pc_near_branch\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:182: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:181: warning: task definition for \"test_pc_far_branch\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:196: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:195: warning: task definition for \"test_pc_return\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:215: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:214: warning: task definition for \"test_pc_isrh\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:237: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:236: warning: task definition for \"test_pc_isrl\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:259: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:258: warning: task definition for \"test_pc_bcc\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:279: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:278: warning: task definition for \"test_pc_write_pcl\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:349: FAIL: [REQ_PROGRAM_COUNTER] Testbench timeout\n       Time: 200000000 Scope: tb_REQ_PROGRAM_COUNTER",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:349: FAIL: [REQ_PROGRAM_COUNTER] Testbench timeout\n       Time: 200000000 Scope: tb_REQ_PROGRAM_COUNTER",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

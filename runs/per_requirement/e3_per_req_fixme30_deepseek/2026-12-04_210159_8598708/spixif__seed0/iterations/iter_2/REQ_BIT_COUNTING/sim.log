@@ -1,0 +1,3 @@
+Testing bit_counter_reset...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:383: FAIL: [REQ_BIT_COUNTING] Testbench timeout
+       Time: 100000000 Scope: tb_REQ_BIT_COUNTING

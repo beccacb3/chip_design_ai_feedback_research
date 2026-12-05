@@ -1,0 +1,6 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:44: warning: task definition for "test_reset_asserted" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:66: warning: task definition for "test_reset_with_enable" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:89: warning: task definition for "test_reset_without_enable" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:111: warning: task definition for "test_reset_clears_pipeline" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:138: warning: task definition for "test_reset_different_inputs" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/final/testbench.sv:175: warning: task definition for "test_reset_persists" has an empty port declaration list!

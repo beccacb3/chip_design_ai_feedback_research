@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_OPERATION.sv:47: syntax error",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/REQ_READ_OPERATION/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_OPERATION.sv:47: syntax error"
+    }
+  }
+]

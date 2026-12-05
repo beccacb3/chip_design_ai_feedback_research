@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/REQ_ADDRESS_RECOGNITION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:23: warning: task definition for \"start_condition\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:35: warning: task definition for \"stop_condition\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; start condition detected at               110000\nDEBUG i2c_slave; command byte received (write) at               237000\nDEBUG i2c_slave; stop condition detected at               280000\nDEBUG i2c_slave; start condition detected at               310000\nDEBUG i2c_slave; command byte received (read) at               437000\nDEBUG i2c_slave; data block read xx from address xx (1)\nDEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address xx (2)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:80: FAIL: [REQ_ADDRESS_RECOGNITION] address_mismatch: Expected NACK (SDA high), got SDA=x\n       Time: 655000 Scope: tb_REQ_ADDRESS_RECOGNITION.check_nack",
+    "details": {
+      "stdout": "DEBUG i2c_slave; start condition detected at               110000\nDEBUG i2c_slave; command byte received (write) at               237000\nDEBUG i2c_slave; stop condition detected at               280000\nDEBUG i2c_slave; start condition detected at               310000\nDEBUG i2c_slave; command byte received (read) at               437000\nDEBUG i2c_slave; data block read xx from address xx (1)\nDEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address xx (2)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:80: FAIL: [REQ_ADDRESS_RECOGNITION] address_mismatch: Expected NACK (SDA high), got SDA=x\n       Time: 655000 Scope: tb_REQ_ADDRESS_RECOGNITION.check_nack",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

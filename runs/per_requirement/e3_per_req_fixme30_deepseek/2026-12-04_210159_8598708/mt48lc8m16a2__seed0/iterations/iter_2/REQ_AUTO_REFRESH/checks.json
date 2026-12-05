@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/REQ_AUTO_REFRESH/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nChecking auto-refresh with all banks precharged...\nat time       105 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       155 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       185 ns ERROR: tRC violation during Auto Refresh\nat time       195 ns ERROR: tRC violation during Auto Refresh\nat time       205 ns ERROR: tRC violation during Auto Refresh\nat time       215 ns ERROR: tRC violation during Auto Refresh\nat time       225 ns ERROR: tRC violation during Auto Refresh\nat time       235 ns ERROR: tRC violation during Activate bank = 0\nat time       245 ns ERROR: Bank 0 is not Precharged.\nat time       245 ns ERROR: tRC violation during Activate bank = 0\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: tRC violation during Activate bank = 0\nat time       265 ns ERROR: Bank 0 is not Precharged.\nat time       265 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_REFRESH.sv:163: FAIL: [REQ_AUTO_REFRESH] Data mismatch after refresh with all banks precharged. Expected 0xA5A5, got 0xzzzz\n       Time: 316000 Scope: tb_REQ_AUTO_REFRESH.check_refresh_all_precharged",
+    "details": {
+      "stdout": "Checking auto-refresh with all banks precharged...\nat time       105 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       155 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       185 ns ERROR: tRC violation during Auto Refresh\nat time       195 ns ERROR: tRC violation during Auto Refresh\nat time       205 ns ERROR: tRC violation during Auto Refresh\nat time       215 ns ERROR: tRC violation during Auto Refresh\nat time       225 ns ERROR: tRC violation during Auto Refresh\nat time       235 ns ERROR: tRC violation during Activate bank = 0\nat time       245 ns ERROR: Bank 0 is not Precharged.\nat time       245 ns ERROR: tRC violation during Activate bank = 0\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: tRC violation during Activate bank = 0\nat time       265 ns ERROR: Bank 0 is not Precharged.\nat time       265 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_REFRESH.sv:163: FAIL: [REQ_AUTO_REFRESH] Data mismatch after refresh with all banks precharged. Expected 0xA5A5, got 0xzzzz\n       Time: 316000 Scope: tb_REQ_AUTO_REFRESH.check_refresh_all_precharged",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nChecking auto-refresh with all banks precharged...\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:61\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__FCOV__:REQ_CMD_DECODE:load_mode_register_command\nat time       105 ns ERROR: all banks must be Precharge before Load Mode Register\n__FCOV__:REQ_CMD_DECODE:precharge_command\n__FCOV__:REQ_PRECHARGE:precharge_all_banks\n__COV__:MT48LC8M16A2.v:277\n__COV__:MT48LC8M16A2.v:278\n__COV__:MT48LC8M16A2.v:279\n__COV__:MT48LC8M16A2.v:280\n__FCOV__:REQ_CMD_DECODE:auto_refresh_command\n__FCOV__:REQ_PRECHARGE:precharge_bank0\n__FCOV__:REQ_AUTO_REFRESH:refresh_all_banks_precharged\nat time       155 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       185 ns ERROR: tRC violation during Auto Refresh\nat time       195 ns ERROR: tRC violation during Auto Refresh\nat time       205 ns ERROR: tRC violation during Auto Refresh\nat time       215 ns ERROR: tRC violation during Auto Refresh\nat time       225 ns ERROR: tRC violation during Auto Refresh\n__FCOV__:REQ_CMD_DECODE:activate_command\n__FCOV__:REQ_BANK_ACTIVATE:activate_bank0_precharged\n__COV__:MT48LC8M16A2.v:218\n__COV__:MT48LC8M16A2.v:219\n__COV__:MT48LC8M16A2.v:220\nat time       235 ns ERROR: tRC violation during Activate bank = 0\n__FCOV__:REQ_BANK_ACTIVATE:activate_already_active_bank0\nat time       245 ns ERROR: Bank 0 is not Precharged.\nat time       245 ns ERROR: tRC violation during Activate bank = 0\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: tRC violation during Activate bank = 0\nat time       265 ns ERROR: Bank 0 is not Precharged.\nat time       265 ns ERROR: tRC violation during Activate bank = 0\n__FCOV__:REQ_CMD_DECODE:write_command\n__FCOV__:REQ_WRITE_OPERATION:write_command\n__FCOV__:REQ_WRITE_OPERATION:write_bank0\n__FCOV__:REQ_WRITE_OPERATION:write_without_auto_precharge\n__COV__:MT48LC8M16A2.v:394\n__COV__:MT48LC8M16A2.v:396\n__COV__:MT48LC8M16A2.v:397\n__COV__:MT48LC8M16A2.v:518\n__COV__:MT48LC8M16A2.v:519\n__COV__:MT48LC8M16A2.v:520\n__COV__:MT48LC8M16A2.v:522\n__COV__:MT48LC8M16A2.v:530\n__COV__:MT48LC8M16A2.v:531\n__COV__:MT48LC8M16A2.v:535\n__COV__:MT48LC8M16A2.v:539\n__COV__:MT48LC8M16A2.v:540\n__COV__:MT48LC8M16A2.v:541\n__FCOV__:REQ_WRITE_OPERATION:write_transfer_bank0\n__FCOV__:REQ_WRITE_OPERATION:write_unmasked\n__COV__:MT48LC8M16A2.v:647\n__COV__:MT48LC8M16A2.v:662\n__FCOV__:REQ_CMD_DECODE:read_command\n__FCOV__:REQ_READ_OPERATION:read_bank0\n__FCOV__:REQ_READ_OPERATION:read_without_auto_precharge\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_REFRESH.sv:163: FAIL: [REQ_AUTO_REFRESH] Data mismatch after refresh with all banks precharged. Expected 0xA5A5, got 0xzzzz\n       Time: 316000 Scope: tb_REQ_AUTO_REFRESH.check_refresh_all_precharged",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

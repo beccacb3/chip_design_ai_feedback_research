@@ -1,0 +1,2 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:33: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:47: warning: task definition for "wait_pipeline" has an empty port declaration list!

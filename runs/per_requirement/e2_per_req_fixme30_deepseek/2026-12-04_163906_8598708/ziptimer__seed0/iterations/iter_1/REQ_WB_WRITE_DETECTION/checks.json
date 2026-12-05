@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/REQ_WB_WRITE_DETECTION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:42: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:94: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:129: warning: task definition for \"test_wb_write_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:176: warning: task definition for \"test_wb_write_deasserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:273: warning: task definition for \"test_partial_signals\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:351: warning: task definition for \"test_multiple_writes\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting wb_write_asserted scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:145: FAIL: [REQ_WB_WRITE_DETECTION] Timer value not loaded after write with all signals asserted\n       Time: 66000 Scope: tb_REQ_WB_WRITE_DETECTION.test_wb_write_asserted",
+    "details": {
+      "stdout": "Testing wb_write_asserted scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:145: FAIL: [REQ_WB_WRITE_DETECTION] Timer value not loaded after write with all signals asserted\n       Time: 66000 Scope: tb_REQ_WB_WRITE_DETECTION.test_wb_write_asserted",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

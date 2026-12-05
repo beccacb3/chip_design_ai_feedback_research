@@ -1,0 +1,27 @@
+{
+  "available": true,
+  "total_groups": 3,
+  "exercised_groups": 2,
+  "passing_groups": 2,
+  "req_group_coverage_score": 0.6667,
+  "groups": {
+    "REQ_ASYNC_RESET": {
+      "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_NORMAL_CAPTURE": {
+      "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_SCAN_CAPTURE": {
+      "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    }
+  }
+}

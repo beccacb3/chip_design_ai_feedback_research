@@ -1,0 +1,5 @@
+Testing CPOL=0 (mode=00)
+Test: msb_shift_miso_0
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/final/testbench.sv:132: FAIL: [REQ_07] MSB shift MOSI mismatch at bit 7: expected 1, got x
+       Time: 55000 Scope: spi_master_combined_tb.u_REQ_07.check_msb_shift
+

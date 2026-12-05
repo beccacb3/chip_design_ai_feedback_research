@@ -1,0 +1,3 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/final/testbench.sv:577: FAIL: [REQ_WRITE_STATUS] wfull mismatch: expected 0, got 1 at level 0
+       Time: 31000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_WRITE_STATUS.check_full_status
+

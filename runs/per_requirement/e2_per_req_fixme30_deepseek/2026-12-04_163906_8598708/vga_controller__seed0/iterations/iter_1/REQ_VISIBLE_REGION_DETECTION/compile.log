@@ -1,0 +1,2 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:111: warning: task definition for "test_visible_region" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:142: warning: task definition for "test_non_visible_region" has an empty port declaration list!

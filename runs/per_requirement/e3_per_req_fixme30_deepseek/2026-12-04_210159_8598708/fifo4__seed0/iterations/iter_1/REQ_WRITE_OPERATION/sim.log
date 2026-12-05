@@ -1,0 +1,7 @@
+Test: write_when_empty
+Test: write_to_first_slot
+Test: write_to_last_slot
+Test: write_when_not_full
+Test: write_pointer_wrap_around
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_OPERATION.sv:287: FAIL: [REQ_WRITE_OPERATION] Testbench timeout
+       Time: 1000000 Scope: tb_REQ_WRITE_OPERATION

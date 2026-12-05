@@ -1,0 +1,7 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:55: error: Function tb_REQ_EXPONENT_ALIGNMENT.compute_expected port exp_diff is not an input port.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:55:      : Function arguments must be input ports.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:56: error: Function tb_REQ_EXPONENT_ALIGNMENT.compute_expected port exp_exp is not an input port.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:56:      : Function arguments must be input ports.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:57: error: Function tb_REQ_EXPONENT_ALIGNMENT.compute_expected port exp_sign is not an input port.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:57:      : Function arguments must be input ports.
+3 error(s) during elaboration.

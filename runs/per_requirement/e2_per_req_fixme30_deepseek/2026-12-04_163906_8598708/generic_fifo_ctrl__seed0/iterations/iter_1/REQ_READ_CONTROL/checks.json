@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/REQ_READ_CONTROL/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:81: warning: task definition for \"apply_read_clk_edge\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:89: warning: task definition for \"apply_write_clk_edge\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:97: warning: task definition for \"reset_both_domains\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:115: warning: task definition for \"write_item\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:141: warning: task definition for \"reset_read_side\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:152: warning: task definition for \"test_read_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:185: warning: task definition for \"test_accepted_read\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:228: warning: task definition for \"test_empty_read_request\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:256: warning: task definition for \"test_read_disabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:293: warning: task definition for \"test_read_pointer_wrap\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting read_reset scenario...\nTesting accepted_read scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:66: FAIL: [REQ_READ_CONTROL] accepted_read_final: mem_raddr mismatch. Expected 4, got 3\n       Time: 316000 Scope: tb_REQ_READ_CONTROL.check_read_state",
+    "details": {
+      "stdout": "Testing read_reset scenario...\nTesting accepted_read scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:66: FAIL: [REQ_READ_CONTROL] accepted_read_final: mem_raddr mismatch. Expected 4, got 3\n       Time: 316000 Scope: tb_REQ_READ_CONTROL.check_read_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

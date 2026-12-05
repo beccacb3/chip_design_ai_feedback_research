@@ -1,0 +1,1 @@
+vvp: vvp_net_sig.cc:685: virtual void vvp_fun_signal_string_aa::vec4_value(vvp_vector4_t&) const: Assertion `0' failed.

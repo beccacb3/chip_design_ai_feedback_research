@@ -1,0 +1,28 @@
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing read_first_clock_low
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_low: addr change 0 -> 1 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_low: addr change 2 -> 3 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_low: addr change 15 -> 0 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing read_last_clock_low
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_low: addr change 4 -> 5 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_low: addr change 6 -> 7 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_low: addr change 14 -> 15 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing read_first_clock_high
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_high: addr change 8 -> 9 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_high: addr change 10 -> 11 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_first_clock_high: addr change 13 -> 14 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing read_last_clock_high
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_high: addr change 1 -> 2 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_high: addr change 3 -> 4 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] read_last_clock_high: addr change 12 -> 13 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing rapid address changes
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing read during write
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing boundary addresses
+INFO: [REQ_READ_ADDRESS_CHANGE] boundary_test: addr change 0 -> 15 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] boundary_test: addr change 15 -> 0 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing all addresses sequentially
+INFO: [REQ_READ_ADDRESS_CHANGE] Testing with different data patterns
+INFO: [REQ_READ_ADDRESS_CHANGE] pattern_test: addr change 0 -> 1 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] pattern_test: addr change 2 -> 3 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] pattern_test: addr change 1 -> 2 verified
+INFO: [REQ_READ_ADDRESS_CHANGE] Verifying no clock edge needed
+PASS: [REQ_READ_ADDRESS_CHANGE]

@@ -1,0 +1,9 @@
+Test: msb_shift_miso_0
+Test: msb_shift_miso_1
+Test: lsb_shift_miso_0
+Test: lsb_shift_miso_1
+Test: msb_shift_miso_0_mode1
+Test: lsb_shift_miso_1_mode2
+Test: msb_shift_miso_1_mode3
+Test: lsb_shift_miso_0_mode3
+PASS: [REQ_07]

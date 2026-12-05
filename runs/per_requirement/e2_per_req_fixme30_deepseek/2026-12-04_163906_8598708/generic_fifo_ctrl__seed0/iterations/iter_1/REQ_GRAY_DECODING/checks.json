@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:169: syntax error\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:169: error: Syntax error in task arguments.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:170: syntax error\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:170: error: Syntax error in task arguments.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/REQ_GRAY_DECODING/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:169: syntax error\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:169: error: Syntax error in task arguments.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:170: syntax error\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_DECODING.sv:170: error: Syntax error in task arguments."
+    }
+  }
+]

@@ -1,0 +1,15 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:314: warning: task definition for "do_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:329: warning: task definition for "wait_for_write_sync" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:374: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:373: warning: task definition for "test_write_zero" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:382: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:381: warning: task definition for "test_write_nonzero" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:390: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:389: warning: task definition for "test_write_disabled" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:411: warning: task definition for "test_write_last_address" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1096: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1157: warning: task definition for "test_write_only" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1219: warning: task definition for "test_read_only" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1264: warning: task definition for "test_both_enabled" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1347: warning: task definition for "test_both_disabled" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_1/testbench.sv:1394: warning: task definition for "test_independent_clocks" has an empty port declaration list!

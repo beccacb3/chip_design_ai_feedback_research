@@ -1,0 +1,4 @@
+INFO: [REQ_WRITE_OPERATION] Starting write_opcode_detected test
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/final/testbench.sv:496: FAIL: [REQ_REG_ADDRESS_CAPTURE] reg_addr_shift: Expected 01010, got 0000z
+       Time: 710000 Scope: mdio_slave_combined_tb.u_REQ_REG_ADDRESS_CAPTURE
+

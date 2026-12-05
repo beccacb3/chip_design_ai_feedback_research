@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_XOR_FEEDBACK_UPDATE.sv:60: FAIL: [REQ_XOR_FEEDBACK_UPDATE] enabled_feedback_one_from_msb: Expected CRC = 0001001, got 1000001
+       Time: 320000 Scope: tb_REQ_XOR_FEEDBACK_UPDATE.check_crc

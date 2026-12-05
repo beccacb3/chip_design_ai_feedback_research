@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_0/REQ_OUTPUT_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:110: FAIL: [REQ_OUTPUT_GENERATION] Normal output mismatch, expected 0x1000, got 1001\n       Time: 96000 Scope: tb_REQ_OUTPUT_GENERATION",
+    "details": {
+      "stdout": "FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:110: FAIL: [REQ_OUTPUT_GENERATION] Normal output mismatch, expected 0x1000, got 1001\n       Time: 96000 Scope: tb_REQ_OUTPUT_GENERATION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__FCOV__:REQ_RESET_INIT:reset_asserted\n__COV__:ima_adpcm_dec.v:87\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:117\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:60\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:82\n__COV__:ima_adpcm_dec.v:54\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__FCOV__:REQ_STATE_LOAD:load_positive_predictor\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__COV__:ima_adpcm_dec.v:103\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_normal\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_7\n__FCOV__:REQ_PREDICTION_CORRECTION:add_difference\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_7\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_underflow\n__COV__:ima_adpcm_dec.v:94\n__FCOV__:REQ_PREDICTOR_UPDATE:valid_input_positive_overflow\n__FCOV__:REQ_STEP_INDEX_UPDATE:step_index_normal\n__COV__:ima_adpcm_dec.v:48\n__COV__:ima_adpcm_dec.v:51\n__COV__:ima_adpcm_dec.v:111\n__FCOV__:REQ_INPUT_READY:not_ready_when_predictor_valid\n__FCOV__:REQ_OUTPUT_GENERATION:output_positive_overflow\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\n__COV__:ima_adpcm_dec.v:74\n__COV__:ima_adpcm_dec.v:79\n__FCOV__:REQ_DEQUANTIZATION:magnitude_code_0\n__FCOV__:REQ_STEP_DELTA_LOOKUP:delta_code_0\n__COV__:ima_adpcm_dec.v:50\n__COV__:ima_adpcm_dec.v:107\n__FCOV__:REQ_OUTPUT_GENERATION:output_normal\n__COV__:ima_adpcm_dec.v:78\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:110: FAIL: [REQ_OUTPUT_GENERATION] Normal output mismatch, expected 0x1000, got 1001\n       Time: 96000 Scope: tb_REQ_OUTPUT_GENERATION",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,22 @@
+Starting REQ_MONTH_INCREMENT tests
+Test 1: month_increment
+INFO: [REQ_YEAR_BCD_VALIDATION] year_ones_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_tens_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_hundreds_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_all_digits_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_valid passed
+Test 2: month_tens_increment
+INFO: [REQ_YEAR_BCD_VALIDATION] year_max_valid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_min_valid passed
+Test 3: year_end_reset
+INFO: [REQ_YEAR_BCD_VALIDATION] year_mixed_invalid passed
+PASS: [REQ_YEAR_BCD_VALIDATION]
+Test 4: leap_february
+Test 5: 30day_months
+Test 6: 31day_months
+Test 7: tens_wrap
+Test 8: consecutive_pulses
+Test 9: century_years
+Test 10: century_year_end
+PASS: [REQ_MONTH_INCREMENT]
+ALL TESTS PASSED

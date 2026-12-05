@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/REQ_AUTO_PRECHARGE_READ/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        25 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        25 ns ERROR: tRC violation during Load Mode Register\nat time        35 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        35 ns ERROR: tRC violation during Load Mode Register\nat time        35 ns ERROR: tMRD violation during Load Mode Register\nat time        45 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        45 ns ERROR: tRC violation during Load Mode Register\nat time        45 ns ERROR: tMRD violation during Load Mode Register\nat time        55 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        55 ns ERROR: tRC violation during Load Mode Register\nat time        55 ns ERROR: tMRD violation during Load Mode Register\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tMRD violation during Activate bank = 0\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nat time        75 ns ERROR: Bank 0 is not Precharged.\nat time        85 ns ERROR: Bank 0 is not Precharged.\nat time        95 ns ERROR: Bank 0 is not Precharged.\nat time       155 ns ERROR: tWR violation during Precharge bank 0\nat time       195 ns ERROR: tRP violation during Activate bank 0\nat time       205 ns ERROR: Bank 0 is not Precharged.\nat time       215 ns ERROR: Bank 0 is not Precharged.\nat time       225 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:180: FAIL: [REQ_AUTO_PRECHARGE_READ] Bank 0 read data mismatch: expected a500, got zzzz\n       Time: 266000 Scope: tb_REQ_AUTO_PRECHARGE_READ.$ivl_for_loop0",
+    "details": {
+      "stdout": "at time        25 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        25 ns ERROR: tRC violation during Load Mode Register\nat time        35 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        35 ns ERROR: tRC violation during Load Mode Register\nat time        35 ns ERROR: tMRD violation during Load Mode Register\nat time        45 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        45 ns ERROR: tRC violation during Load Mode Register\nat time        45 ns ERROR: tMRD violation during Load Mode Register\nat time        55 ns ERROR: all banks must be Precharge before Load Mode Register\nat time        55 ns ERROR: tRC violation during Load Mode Register\nat time        55 ns ERROR: tMRD violation during Load Mode Register\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tMRD violation during Activate bank = 0\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nat time        75 ns ERROR: Bank 0 is not Precharged.\nat time        85 ns ERROR: Bank 0 is not Precharged.\nat time        95 ns ERROR: Bank 0 is not Precharged.\nat time       155 ns ERROR: tWR violation during Precharge bank 0\nat time       195 ns ERROR: tRP violation during Activate bank 0\nat time       205 ns ERROR: Bank 0 is not Precharged.\nat time       215 ns ERROR: Bank 0 is not Precharged.\nat time       225 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:180: FAIL: [REQ_AUTO_PRECHARGE_READ] Bank 0 read data mismatch: expected a500, got zzzz\n       Time: 266000 Scope: tb_REQ_AUTO_PRECHARGE_READ.$ivl_for_loop0",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:45: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:125: warning: task definition for \"test_wb_write_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:174: warning: task definition for \"test_wb_write_deasserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:271: warning: task definition for \"test_partial_signals\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:349: warning: task definition for \"test_multiple_writes\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:1297: warning: task definition for \"wb_read\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:1325: warning: task definition for \"check_no_ack_no_strobe\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_RUNNING_CONTROL tests...\n  [TEST] start_with_nonzero\nStarting REQ_INTERRUPT_GENERATION tests...\nTesting wb_write_asserted scenario...\nTest: load_timer_value - Loading 0x12345678\n  Testing interrupt_asserted scenario...\nTesting write acknowledge...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:1278: FAIL: [REQ_WB_ACKNOWLEDGE] Write ack not asserted on clock cycle following valid bus cycle\n       Time: 45000 Scope: ziptimer_combined_tb.u_REQ_WB_ACKNOWLEDGE.wb_write",
+    "details": {
+      "stdout": "Starting REQ_RUNNING_CONTROL tests...\n  [TEST] start_with_nonzero\nStarting REQ_INTERRUPT_GENERATION tests...\nTesting wb_write_asserted scenario...\nTest: load_timer_value - Loading 0x12345678\n  Testing interrupt_asserted scenario...\nTesting write acknowledge...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_2/testbench.sv:1278: FAIL: [REQ_WB_ACKNOWLEDGE] Write ack not asserted on clock cycle following valid bus cycle\n       Time: 45000 Scope: ziptimer_combined_tb.u_REQ_WB_ACKNOWLEDGE.wb_write",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

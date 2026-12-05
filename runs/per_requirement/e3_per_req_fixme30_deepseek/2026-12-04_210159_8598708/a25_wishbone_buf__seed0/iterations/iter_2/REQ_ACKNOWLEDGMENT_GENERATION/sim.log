@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:167: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] Owed ack not asserted after pop
+       Time: 350000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION.check_owed_ack_pop

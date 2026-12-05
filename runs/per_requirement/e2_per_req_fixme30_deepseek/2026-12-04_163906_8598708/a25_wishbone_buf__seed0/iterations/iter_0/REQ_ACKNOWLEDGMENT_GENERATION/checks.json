@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/REQ_ACKNOWLEDGMENT_GENERATION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:55: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:107: warning: task definition for \"bus_accept\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:132: warning: task definition for \"test_ack_direct_write\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:172: warning: task definition for \"test_ack_read_data_valid\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:215: warning: task definition for \"test_ack_owed_pop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting ack_direct_write...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:143: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write: o_ack not asserted for direct write\n       Time: 27000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION.test_ack_direct_write",
+    "details": {
+      "stdout": "Testing ack_direct_write...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:143: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write: o_ack not asserted for direct write\n       Time: 27000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION.test_ack_direct_write",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

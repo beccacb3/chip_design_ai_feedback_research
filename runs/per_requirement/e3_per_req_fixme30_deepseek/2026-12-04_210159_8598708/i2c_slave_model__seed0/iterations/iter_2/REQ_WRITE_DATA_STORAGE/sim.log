@@ -1,0 +1,16 @@
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; command byte received (write) at               277000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a0 to address 00
+DEBUG i2c_slave; stop condition detected at               890000
+DEBUG i2c_slave; start condition detected at               935000
+DEBUG i2c_slave; command byte received (write) at              1192000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; start condition detected at              1530000
+DEBUG i2c_slave; command byte received (read) at              1787000
+DEBUG i2c_slave; data block read a0 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a0, [1]=xx, [2]=xx
+DEBUG i2c_slave; data block read xx from address 01 (2)
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:184: FAIL: [REQ_WRITE_DATA_STORAGE] Write/read mismatch at addr 0: expected a0, got Z0
+       Time: 2150000 Scope: tb_REQ_WRITE_DATA_STORAGE.test_write_data_complete

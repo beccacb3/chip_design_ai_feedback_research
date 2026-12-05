@@ -1,0 +1,8 @@
+Test 1: WDT write enable
+Test 2: WDT enabled
+Test 3: WDT cleared by CLRWDT
+Test 4: WDT disabled
+Test 5: WDT overflow
+Test 6: WDT cleared by sleep mode
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:161: FAIL: [REQ_WATCHDOG_TIMER] PD flag mismatch: expected 1, got 0
+       Time: 315000 Scope: tb_REQ_WATCHDOG_TIMER.check_pd_flag

@@ -1,0 +1,5 @@
+Test 1 (x_major_init) passed
+Test 2 (y_major_init) passed
+Test 3 (left_inside) passed
+Test 4 (left_outside) passed
+PASS: [REQ_LINE_STATE_INIT]

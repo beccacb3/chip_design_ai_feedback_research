@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/REQ_CLOCK_DOMAIN_SYNC/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:54: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:77: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:91: warning: task definition for \"test_read_pointer_pending\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:130: warning: task definition for \"test_read_pointer_aligned\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:173: warning: task definition for \"test_write_pointer_pending\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:210: warning: task definition for \"test_write_pointer_aligned\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:248: warning: task definition for \"test_stress_sync\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_CLOCK_DOMAIN_SYNC tests...\nTesting read_pointer_pending scenario...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:118: FAIL: [REQ_CLOCK_DOMAIN_SYNC] Read data mismatch after pending read sync, expected 0xBB got 0xcc\n       Time: 532000 Scope: tb_REQ_CLOCK_DOMAIN_SYNC.test_read_pointer_pending",
+    "details": {
+      "stdout": "Starting REQ_CLOCK_DOMAIN_SYNC tests...\nTesting read_pointer_pending scenario...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:118: FAIL: [REQ_CLOCK_DOMAIN_SYNC] Read data mismatch after pending read sync, expected 0xBB got 0xcc\n       Time: 532000 Scope: tb_REQ_CLOCK_DOMAIN_SYNC.test_read_pointer_pending",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting REQ_CLOCK_DOMAIN_SYNC tests...\nTesting read_pointer_pending scenario...\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:96\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:98\n__COV__:async_fifo.v:100\n__COV__:async_fifo.v:123\n__FCOV__:REQ_EMPTY_FLAGS:not_almost_empty\n__COV__:async_fifo.v:99\n__COV__:async_fifo.v:122\n__FCOV__:REQ_EMPTY_FLAGS:empty_asserted\n__COV__:async_fifo.v:85\n__COV__:async_fifo.v:86\n__FCOV__:REQ_RESET:both_released\n__COV__:async_fifo.v:138\n__COV__:async_fifo.v:139\n__FCOV__:REQ_WRITE:write_nonzero\n__FCOV__:REQ_INDEPENDENT_OPERATION:write_only\n__COV__:async_fifo.v:58\n__COV__:async_fifo.v:59\n__COV__:async_fifo.v:154\n__COV__:async_fifo.v:74\n__COV__:async_fifo.v:217\n__FCOV__:REQ_POINTER_WRAPAROUND:write_count_normal\n__FCOV__:REQ_CLOCK_DOMAIN_SYNC:write_pointer_pending\n__COV__:async_fifo.v:125\n__COV__:async_fifo.v:129\n__FCOV__:REQ_WRITE:write_disabled\n__FCOV__:REQ_INDEPENDENT_OPERATION:both_disabled\n__COV__:async_fifo.v:154\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__FCOV__:REQ_POINTER_WRAPAROUND:read_count_normal\n__COV__:async_fifo.v:217\n__FCOV__:REQ_EMPTY_FLAGS:almost_empty\n__FCOV__:REQ_EMPTY_FLAGS:empty_deasserted\n__FCOV__:REQ_READ:read_enabled\n__FCOV__:REQ_READ:read_nonzero\n__FCOV__:REQ_INDEPENDENT_OPERATION:read_only\n__COV__:async_fifo.v:109\n__COV__:async_fifo.v:110\n__COV__:async_fifo.v:154\n__COV__:async_fifo.v:217\n__FCOV__:REQ_CLOCK_DOMAIN_SYNC:read_pointer_pending\n__FCOV__:REQ_READ:read_disabled\n__COV__:async_fifo.v:168\n__FCOV__:REQ_CLOCK_DOMAIN_SYNC:write_pointer_aligned\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:168\n__FCOV__:REQ_CLOCK_DOMAIN_SYNC:read_pointer_aligned\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:154\n__COV__:async_fifo.v:217\n__FCOV__:REQ_WRITE:write_last_address\n__COV__:async_fifo.v:154\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:118: FAIL: [REQ_CLOCK_DOMAIN_SYNC] Read data mismatch after pending read sync, expected 0xBB got 0xcc\n       Time: 532000 Scope: tb_REQ_CLOCK_DOMAIN_SYNC.test_read_pointer_pending",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

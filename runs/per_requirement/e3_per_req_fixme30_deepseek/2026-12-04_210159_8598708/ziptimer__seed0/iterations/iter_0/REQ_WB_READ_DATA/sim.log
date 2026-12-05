@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:89: FAIL: [REQ_WB_READ_DATA] read_decremented_timer - Expected 0x1, got 0x0
+       Time: 270000 Scope: tb_REQ_WB_READ_DATA.check_read_data

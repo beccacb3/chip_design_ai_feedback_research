@@ -1,0 +1,7 @@
+Starting REQ_GRAY_BIT_MANAGEMENT tests...
+  [TEST] gray_bit_cleared_on_read
+Test 1: clear_asserted - Clear empty FIFO
+Test 2: clear_asserted - Clear partially filled FIFO
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/final/testbench.sv:329: FAIL: [REQ_READ_OPERATION] read_when_not_empty - Expected empty=0, got 1
+       Time: 40000 Scope: fifo4_combined_tb.u_REQ_READ_OPERATION.check_not_empty
+

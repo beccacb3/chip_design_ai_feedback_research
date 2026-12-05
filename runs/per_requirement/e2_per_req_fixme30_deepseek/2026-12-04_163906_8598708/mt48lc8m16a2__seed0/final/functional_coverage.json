@@ -1,0 +1,344 @@
+{
+  "available": true,
+  "total_coverpoints": 115,
+  "hit_coverpoints_count": 55,
+  "functional_coverage_score": 0.4783,
+  "hit_coverpoints": [
+    "REQ_CMD_DECODE:activate_command",
+    "REQ_CMD_DECODE:auto_refresh_command",
+    "REQ_CMD_DECODE:load_mode_register_command",
+    "REQ_CMD_DECODE:precharge_command",
+    "REQ_CMD_DECODE:read_command",
+    "REQ_CMD_DECODE:write_command",
+    "REQ_CMD_DECODE:chip_deselected",
+    "REQ_MODE_REGISTER_CONFIG:load_mode_register_all_banks_precharged",
+    "REQ_MODE_REGISTER_CONFIG:burst_length_1_configured",
+    "REQ_MODE_REGISTER_CONFIG:cas_latency_2_configured",
+    "REQ_MODE_REGISTER_CONFIG:sequential_burst_configured",
+    "REQ_MODE_REGISTER_CONFIG:write_burst_mode_programmed_length",
+    "REQ_BANK_ACTIVATE:activate_bank0_precharged",
+    "REQ_BANK_ACTIVATE:activate_bank1_precharged",
+    "REQ_BANK_ACTIVATE:activate_bank2_precharged",
+    "REQ_BANK_ACTIVATE:activate_bank3_precharged",
+    "REQ_BANK_ACTIVATE:activate_already_active_bank0",
+    "REQ_BANK_ACTIVATE:activate_already_active_bank1",
+    "REQ_BANK_ACTIVATE:activate_already_active_bank2",
+    "REQ_BANK_ACTIVATE:activate_already_active_bank3",
+    "REQ_PRECHARGE:precharge_all_banks",
+    "REQ_PRECHARGE:precharge_all_with_active_bank",
+    "REQ_READ_OPERATION:read_command_cas_latency_2",
+    "REQ_READ_OPERATION:read_with_auto_precharge",
+    "REQ_READ_OPERATION:read_bank0",
+    "REQ_READ_OPERATION:read_bank1",
+    "REQ_READ_OPERATION:read_bank2",
+    "REQ_READ_OPERATION:read_bank3",
+    "REQ_READ_OPERATION:read_transfer_bank0",
+    "REQ_READ_OPERATION:read_transfer_bank1",
+    "REQ_READ_OPERATION:read_transfer_bank2",
+    "REQ_READ_OPERATION:read_transfer_bank3",
+    "REQ_READ_OPERATION:read_without_auto_precharge",
+    "REQ_WRITE_OPERATION:write_command",
+    "REQ_WRITE_OPERATION:write_with_auto_precharge",
+    "REQ_WRITE_OPERATION:write_bank0",
+    "REQ_WRITE_OPERATION:write_transfer_bank0",
+    "REQ_WRITE_OPERATION:write_transfer_bank1",
+    "REQ_WRITE_OPERATION:write_transfer_bank2",
+    "REQ_WRITE_OPERATION:write_transfer_bank3",
+    "REQ_WRITE_OPERATION:write_without_auto_precharge",
+    "REQ_WRITE_OPERATION:write_unmasked",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_request_bank0",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_request_bank0",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_pending_bank0",
+    "REQ_BURST_OPERATION:sequential_burst",
+    "REQ_BURST_OPERATION:read_burst_length_1",
+    "REQ_BURST_OPERATION:burst_counter_at_1",
+    "REQ_DATA_BUS_CONTROL:read_output_enabled",
+    "REQ_DATA_BUS_CONTROL:output_disabled_driver_released",
+    "REQ_DATA_BUS_CONTROL:read_unmasked",
+    "REQ_CLOCK_ENABLE:external_clock_high_enabled",
+    "REQ_CLOCK_ENABLE:external_clock_high_disabled",
+    "REQ_CLOCK_ENABLE:internal_clock_high",
+    "REQ_AUTO_REFRESH:refresh_all_banks_precharged"
+  ],
+  "missed_coverpoints": [
+    "REQ_CMD_DECODE:burst_terminate_command",
+    "REQ_CMD_DECODE:nop_command",
+    "REQ_MODE_REGISTER_CONFIG:burst_length_2_configured",
+    "REQ_MODE_REGISTER_CONFIG:burst_length_4_configured",
+    "REQ_MODE_REGISTER_CONFIG:burst_length_8_configured",
+    "REQ_MODE_REGISTER_CONFIG:cas_latency_3_configured",
+    "REQ_MODE_REGISTER_CONFIG:write_burst_mode_single_location",
+    "REQ_MODE_REGISTER_CONFIG:interleaved_burst_configured",
+    "REQ_PRECHARGE:precharge_bank0",
+    "REQ_PRECHARGE:precharge_bank1",
+    "REQ_PRECHARGE:precharge_bank2",
+    "REQ_PRECHARGE:precharge_bank3",
+    "REQ_PRECHARGE:precharge_active_bank0",
+    "REQ_PRECHARGE:precharge_active_bank1",
+    "REQ_PRECHARGE:precharge_active_bank2",
+    "REQ_PRECHARGE:precharge_active_bank3",
+    "REQ_READ_OPERATION:read_command_cas_latency_3",
+    "REQ_WRITE_OPERATION:write_bank1",
+    "REQ_WRITE_OPERATION:write_bank2",
+    "REQ_WRITE_OPERATION:write_bank3",
+    "REQ_WRITE_OPERATION:write_low_byte_masked",
+    "REQ_WRITE_OPERATION:write_high_byte_masked",
+    "REQ_WRITE_OPERATION:write_both_bytes_masked",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_pending_bank0",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_request_bank1",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_pending_bank1",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_request_bank2",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_pending_bank2",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_request_bank3",
+    "REQ_AUTO_PRECHARGE_READ:read_auto_precharge_pending_bank3",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_request_bank1",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_pending_bank1",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_request_bank2",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_pending_bank2",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_request_bank3",
+    "REQ_AUTO_PRECHARGE_WRITE:write_auto_precharge_pending_bank3",
+    "REQ_BURST_OPERATION:interleaved_burst",
+    "REQ_BURST_OPERATION:write_burst_single_location",
+    "REQ_BURST_OPERATION:write_burst_length_1",
+    "REQ_BURST_OPERATION:read_burst_length_2",
+    "REQ_BURST_OPERATION:write_burst_length_2",
+    "REQ_BURST_OPERATION:burst_counter_at_2",
+    "REQ_BURST_OPERATION:read_burst_length_4",
+    "REQ_BURST_OPERATION:write_burst_length_4",
+    "REQ_BURST_OPERATION:burst_counter_at_4",
+    "REQ_BURST_OPERATION:read_burst_length_8",
+    "REQ_BURST_OPERATION:write_burst_length_8",
+    "REQ_BURST_OPERATION:burst_counter_at_8",
+    "REQ_BURST_OPERATION:sequential_write_burst",
+    "REQ_BURST_OPERATION:interleaved_write_burst",
+    "REQ_BURST_TERMINATE:burst_terminate_cas_latency_3",
+    "REQ_BURST_TERMINATE:burst_terminate_cas_latency_2",
+    "REQ_BURST_TERMINATE:terminate_active_read",
+    "REQ_BURST_TERMINATE:terminate_active_write",
+    "REQ_DATA_BUS_CONTROL:read_low_byte_masked",
+    "REQ_DATA_BUS_CONTROL:read_high_byte_masked",
+    "REQ_DATA_BUS_CONTROL:read_both_bytes_masked",
+    "REQ_CLOCK_ENABLE:disabled_during_read",
+    "REQ_CLOCK_ENABLE:disabled_during_write",
+    "REQ_AUTO_REFRESH:refresh_with_active_bank"
+  ],
+  "per_requirement_group": {
+    "REQ_CMD_DECODE": {
+      "description": "The module decodes SDRAM commands from the combination of chip select, row address strobe,\ncolumn address strobe, and write enable signals. Each command (activate, auto-refresh,\nburst terminate, load mode register, precharge, read, write) is recognized when the\ncorresponding control signal combination is asserted. This requirement verifies that\ncommand decoding produces the correct internal command enables for each valid command.\n",
+      "hit_coverpoints": [
+        "activate_command",
+        "auto_refresh_command",
+        "load_mode_register_command",
+        "precharge_command",
+        "read_command",
+        "write_command",
+        "chip_deselected"
+      ],
+      "missed_coverpoints": [
+        "burst_terminate_command",
+        "nop_command"
+      ],
+      "functional_coverage_score": 0.7778
+    },
+    "REQ_MODE_REGISTER_CONFIG": {
+      "description": "The mode register is loaded with the address bus value when a load mode register command\nis issued and all banks are precharged. The loaded mode register determines burst length\n(1, 2, 4, or 8), CAS latency (2 or 3), burst type (sequential or interleaved), and write\nburst mode. This requirement verifies that the mode register is updated and that the\nderived burst length, CAS latency, and write burst mode signals reflect the loaded value.\n",
+      "hit_coverpoints": [
+        "load_mode_register_all_banks_precharged",
+        "burst_length_1_configured",
+        "cas_latency_2_configured",
+        "sequential_burst_configured",
+        "write_burst_mode_programmed_length"
+      ],
+      "missed_coverpoints": [
+        "burst_length_2_configured",
+        "burst_length_4_configured",
+        "burst_length_8_configured",
+        "cas_latency_3_configured",
+        "write_burst_mode_single_location",
+        "interleaved_burst_configured"
+      ],
+      "functional_coverage_score": 0.4545
+    },
+    "REQ_BANK_ACTIVATE": {
+      "description": "An activate command selects a bank via the bank address and latches the row address for\nthat bank. The bank transitions from precharged to active state, and timing checkpoints\nfor RAS and RCD are recorded. Activation is only valid when the target bank is precharged.\nThis requirement verifies that the correct bank state and row address are updated for\neach of the four banks.\n",
+      "hit_coverpoints": [
+        "activate_bank0_precharged",
+        "activate_bank1_precharged",
+        "activate_bank2_precharged",
+        "activate_bank3_precharged",
+        "activate_already_active_bank0",
+        "activate_already_active_bank1",
+        "activate_already_active_bank2",
+        "activate_already_active_bank3"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_PRECHARGE": {
+      "description": "A precharge command deactivates the selected bank or all banks. When A10 is high, all\nbanks are precharged; when A10 is low, only the bank selected by the bank address is\nprecharged. The bank state registers are updated to precharged, and timing checkpoints\nfor RP are recorded. This requirement verifies that precharge correctly updates bank\nstates for both single-bank and all-bank precharge operations.\n",
+      "hit_coverpoints": [
+        "precharge_all_banks",
+        "precharge_all_with_active_bank"
+      ],
+      "missed_coverpoints": [
+        "precharge_bank0",
+        "precharge_bank1",
+        "precharge_bank2",
+        "precharge_bank3",
+        "precharge_active_bank0",
+        "precharge_active_bank1",
+        "precharge_active_bank2",
+        "precharge_active_bank3"
+      ],
+      "functional_coverage_score": 0.2
+    },
+    "REQ_READ_OPERATION": {
+      "description": "A read command is issued to an activated bank. The command is placed in the pipeline\nwith the column address and bank address, and the CAS latency determines the pipeline\nstage. When the read command reaches the head of the pipeline, the data from the\naddressed memory location is read and driven onto the DQ bus after the access time.\nData masking via DQM can inhibit output on individual byte lanes. This requirement\nverifies that read commands are correctly pipelined and that data is read from the\ncorrect bank and column.\n",
+      "hit_coverpoints": [
+        "read_command_cas_latency_2",
+        "read_with_auto_precharge",
+        "read_bank0",
+        "read_bank1",
+        "read_bank2",
+        "read_bank3",
+        "read_transfer_bank0",
+        "read_transfer_bank1",
+        "read_transfer_bank2",
+        "read_transfer_bank3",
+        "read_without_auto_precharge"
+      ],
+      "missed_coverpoints": [
+        "read_command_cas_latency_3"
+      ],
+      "functional_coverage_score": 0.9167
+    },
+    "REQ_WRITE_OPERATION": {
+      "description": "A write command is issued to an activated bank. The command is placed in the pipeline\nwith the column address and bank address. When the write command reaches the head of\nthe pipeline, data from the DQ bus is written to the addressed memory location. Data\nmasking via DQM prevents individual byte lanes from being written. This requirement\nverifies that write commands are correctly pipelined and that data is written to the\ncorrect bank and column with proper masking.\n",
+      "hit_coverpoints": [
+        "write_command",
+        "write_with_auto_precharge",
+        "write_bank0",
+        "write_transfer_bank0",
+        "write_transfer_bank1",
+        "write_transfer_bank2",
+        "write_transfer_bank3",
+        "write_without_auto_precharge",
+        "write_unmasked"
+      ],
+      "missed_coverpoints": [
+        "write_bank1",
+        "write_bank2",
+        "write_bank3",
+        "write_low_byte_masked",
+        "write_high_byte_masked",
+        "write_both_bytes_masked"
+      ],
+      "functional_coverage_score": 0.6
+    },
+    "REQ_AUTO_PRECHARGE_READ": {
+      "description": "When a read command with auto-precharge is issued, the bank is automatically precharged\nafter the read burst completes. The precharge occurs when the burst length has been\nsatisfied and the RAS timing constraint is met, or when an interrupt condition occurs.\nThis requirement verifies that the bank state is updated to precharged and the\nauto-precharge flags are cleared after the read burst.\n",
+      "hit_coverpoints": [
+        "read_auto_precharge_request_bank0"
+      ],
+      "missed_coverpoints": [
+        "read_auto_precharge_pending_bank0",
+        "read_auto_precharge_request_bank1",
+        "read_auto_precharge_pending_bank1",
+        "read_auto_precharge_request_bank2",
+        "read_auto_precharge_pending_bank2",
+        "read_auto_precharge_request_bank3",
+        "read_auto_precharge_pending_bank3"
+      ],
+      "functional_coverage_score": 0.125
+    },
+    "REQ_AUTO_PRECHARGE_WRITE": {
+      "description": "When a write command with auto-precharge is issued, the bank is automatically precharged\nafter the write burst completes. The precharge occurs when the burst length has been\nsatisfied and the RAS timing constraint is met, or when an interrupt condition occurs.\nThis requirement verifies that the bank state is updated to precharged and the\nauto-precharge flags are cleared after the write burst.\n",
+      "hit_coverpoints": [
+        "write_auto_precharge_request_bank0",
+        "write_auto_precharge_pending_bank0"
+      ],
+      "missed_coverpoints": [
+        "write_auto_precharge_request_bank1",
+        "write_auto_precharge_pending_bank1",
+        "write_auto_precharge_request_bank2",
+        "write_auto_precharge_pending_bank2",
+        "write_auto_precharge_request_bank3",
+        "write_auto_precharge_pending_bank3"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_BURST_OPERATION": {
+      "description": "Burst operations sequence through consecutive column addresses after an initial read or\nwrite command. The burst length is determined by the mode register, and the column\naddress advances sequentially or interleaved based on the burst type. The burst\nterminates when the burst counter reaches the programmed burst length, disabling data\ninput and output. This requirement verifies that burst addressing and termination\noperate correctly for all supported burst lengths.\n",
+      "hit_coverpoints": [
+        "sequential_burst",
+        "read_burst_length_1",
+        "burst_counter_at_1"
+      ],
+      "missed_coverpoints": [
+        "interleaved_burst",
+        "write_burst_single_location",
+        "write_burst_length_1",
+        "read_burst_length_2",
+        "write_burst_length_2",
+        "burst_counter_at_2",
+        "read_burst_length_4",
+        "write_burst_length_4",
+        "burst_counter_at_4",
+        "read_burst_length_8",
+        "write_burst_length_8",
+        "burst_counter_at_8",
+        "sequential_write_burst",
+        "interleaved_write_burst"
+      ],
+      "functional_coverage_score": 0.1765
+    },
+    "REQ_BURST_TERMINATE": {
+      "description": "A burst terminate command stops an ongoing burst operation. When issued, the data output\nenable is cleared, and the burst terminate command is placed in the pipeline according\nto the CAS latency. This requirement verifies that burst termination correctly disables\ndata output.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "burst_terminate_cas_latency_3",
+        "burst_terminate_cas_latency_2",
+        "terminate_active_read",
+        "terminate_active_write"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_DATA_BUS_CONTROL": {
+      "description": "The bidirectional data bus is driven by the DQ register during read operations and\nreceives data during write operations. When data output is disabled, the DQ bus is\nplaced in high-impedance state. The data bus is also masked according to the DQM\nsignals during both read and write operations. This requirement verifies that the\ndata bus is correctly driven, tri-stated, and masked.\n",
+      "hit_coverpoints": [
+        "read_output_enabled",
+        "output_disabled_driver_released",
+        "read_unmasked"
+      ],
+      "missed_coverpoints": [
+        "read_low_byte_masked",
+        "read_high_byte_masked",
+        "read_both_bytes_masked"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_CLOCK_ENABLE": {
+      "description": "The clock enable signal controls whether the SDRAM responds to clock edges. When CKE is\nhigh, the internal system clock is generated from the external clock. When CKE is low,\nthe internal system clock is disabled, pausing all synchronous operations. This\nrequirement verifies that the internal system clock follows the clock enable signal.\n",
+      "hit_coverpoints": [
+        "external_clock_high_enabled",
+        "external_clock_high_disabled",
+        "internal_clock_high"
+      ],
+      "missed_coverpoints": [
+        "disabled_during_read",
+        "disabled_during_write"
+      ],
+      "functional_coverage_score": 0.6
+    },
+    "REQ_AUTO_REFRESH": {
+      "description": "The SDRAM must recognize auto-refresh commands and support refresh operation subject to bank state and timing constraints.",
+      "hit_coverpoints": [
+        "refresh_all_banks_precharged"
+      ],
+      "missed_coverpoints": [
+        "refresh_with_active_bank"
+      ],
+      "functional_coverage_score": 0.5
+    }
+  }
+}

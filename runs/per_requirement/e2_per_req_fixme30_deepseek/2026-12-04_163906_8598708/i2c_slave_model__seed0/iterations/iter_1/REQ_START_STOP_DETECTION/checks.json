@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/REQ_START_STOP_DETECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_START_STOP_DETECTION tests\n  Test: start_detected\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; stop condition detected at                50000\nDEBUG i2c_slave; start condition detected at                70000\nDEBUG i2c_slave; stop condition detected at                80000\nDEBUG i2c_slave; start condition detected at               160000\nDEBUG i2c_slave; stop condition detected at               170000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:85: FAIL: [REQ_START_STOP_DETECTION] Test 1: Start condition not detected (sta=0)\n       Time: 200000 Scope: tb_REQ_START_STOP_DETECTION.check_start_detected",
+    "details": {
+      "stdout": "Starting REQ_START_STOP_DETECTION tests\n  Test: start_detected\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; stop condition detected at                50000\nDEBUG i2c_slave; start condition detected at                70000\nDEBUG i2c_slave; stop condition detected at                80000\nDEBUG i2c_slave; start condition detected at               160000\nDEBUG i2c_slave; stop condition detected at               170000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_START_STOP_DETECTION.sv:85: FAIL: [REQ_START_STOP_DETECTION] Test 1: Start condition not detected (sta=0)\n       Time: 200000 Scope: tb_REQ_START_STOP_DETECTION.check_start_detected",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

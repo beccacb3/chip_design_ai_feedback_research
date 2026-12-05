@@ -1,0 +1,3 @@
+Testing write_count_normal...
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:123: FAIL: [REQ_POINTER_WRAPAROUND] Data mismatch at normal write count, expected 0 got 1
+       Time: 98000 Scope: tb_REQ_POINTER_WRAPAROUND.test_write_count_normal

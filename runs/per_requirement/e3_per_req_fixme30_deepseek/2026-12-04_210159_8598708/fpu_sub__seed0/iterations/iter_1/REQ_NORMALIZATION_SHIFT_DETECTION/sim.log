@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:62: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION] diff_msb_set: diff_2 mismatch. Expected 40000000000000, got 00000000000000
+       Time: 70000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.apply_and_check

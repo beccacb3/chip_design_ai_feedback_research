@@ -1,0 +1,3 @@
+Testing step_index_zero
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:212: FAIL: [REQ_STEP_SIZE_LOOKUP] Output sample 1 does not match expected 0 for code 0, step size 7
+       Time: 56000 Scope: tb_REQ_STEP_SIZE_LOOKUP.send_sample_and_check

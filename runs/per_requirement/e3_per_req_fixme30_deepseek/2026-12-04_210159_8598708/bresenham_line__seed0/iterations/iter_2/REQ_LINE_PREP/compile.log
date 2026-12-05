@@ -1,0 +1,4 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:207: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:207: error: Syntax error in task arguments.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:212: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:212: error: Syntax error in task arguments.

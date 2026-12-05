@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/REQ_MULTIPLY/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:96: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:161: warning: task definition for \"test_multiply_operation\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:179: warning: task definition for \"test_write_prodh\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:192: warning: task definition for \"test_write_prodl\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:205: warning: task definition for \"test_multiply_zero_operand\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:222: warning: task definition for \"test_multiply_nonzero_operands\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:239: warning: task definition for \"test_multiply_maximum_operands\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:131: warning: returning 'bx for out of bounds array access data_mem[65512].\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:139: warning: ignoring out of bounds l-value array access data_mem[65512].\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:141: warning: ignoring out of bounds l-value array access data_mem[65513].\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:142: warning: ignoring out of bounds l-value array access data_mem[65514].\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:120: warning: ignoring out of bounds l-value array access data_mem[65512]."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:153: FAIL: [REQ_MULTIPLY] multiply_operation: PRODH mismatch. Expected 02, got xx\n       Time: 1655000 Scope: tb_REQ_MULTIPLY.check_multiply_result",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_MULTIPLY.sv:153: FAIL: [REQ_MULTIPLY] multiply_operation: PRODH mismatch. Expected 02, got xx\n       Time: 1655000 Scope: tb_REQ_MULTIPLY.check_multiply_result",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

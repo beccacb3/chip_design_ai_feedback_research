@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:56: FAIL: [REQ_OPERAND_DECOMPOSITION] Timeout waiting for ready low
+       Time: 1266000 Scope: tb_REQ_OPERAND_DECOMPOSITION.drive_and_wait

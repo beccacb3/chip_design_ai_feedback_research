@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/REQ_01/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset_active scenario...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_01.sv:82: FAIL: [REQ_01] reset_active: mosi not low after reset, got 1\n       Time: 16000 Scope: tb_REQ_01.check_reset_state",
+    "details": {
+      "stdout": "Testing reset_active scenario...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_01.sv:82: FAIL: [REQ_01] reset_active: mosi not low after reset, got 1\n       Time: 16000 Scope: tb_REQ_01.check_reset_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_10:read_inactive\n__FCOV__:REQ_01:reset_released\n__COV__:spi_master.v:213\nTesting reset_active scenario...\n__COV__:spi_master.v:66\n__COV__:spi_master.v:67\n__COV__:spi_master.v:68\n__COV__:spi_master.v:116\n__COV__:spi_master.v:117\n__COV__:spi_master.v:118\n__COV__:spi_master.v:119\n__COV__:spi_master.v:120\n__COV__:spi_master.v:121\n__COV__:spi_master.v:122\n__COV__:spi_master.v:123\n__COV__:spi_master.v:124\n__COV__:spi_master.v:125\n__COV__:spi_master.v:126\n__COV__:spi_master.v:127\n__COV__:spi_master.v:128\n__COV__:spi_master.v:208\n__FCOV__:REQ_01:reset_active\n__FCOV__:REQ_12:ss_high\n__COV__:spi_master.v:97\n__FCOV__:REQ_04:prescaler_zero\n__FCOV__:REQ_13:no_char_pending\n__FCOV__:REQ_11:cpol_zero\n__COV__:spi_master.v:215\n__COV__:spi_master.v:216\n__COV__:spi_master.v:214\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_01.sv:82: FAIL: [REQ_01] reset_active: mosi not low after reset, got 1\n       Time: 16000 Scope: tb_REQ_01.check_reset_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

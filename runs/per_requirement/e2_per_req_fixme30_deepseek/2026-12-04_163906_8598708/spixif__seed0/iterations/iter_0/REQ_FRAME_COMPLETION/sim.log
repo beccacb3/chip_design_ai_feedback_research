@@ -1,0 +1,3 @@
+Starting test: frame_complete_with_data
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_FRAME_COMPLETION.sv:89: FAIL: [REQ_FRAME_COMPLETION] FRE not asserted after frame completion
+       Time: 50000 Scope: tb_REQ_FRAME_COMPLETION.check_fre_asserted

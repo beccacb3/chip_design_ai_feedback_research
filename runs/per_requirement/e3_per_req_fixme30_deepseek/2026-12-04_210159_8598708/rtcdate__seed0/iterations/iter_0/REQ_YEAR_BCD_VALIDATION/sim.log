@@ -1,0 +1,9 @@
+INFO: [REQ_YEAR_BCD_VALIDATION] year_ones_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_tens_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_hundreds_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_all_digits_invalid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_valid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_max_valid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_min_valid passed
+INFO: [REQ_YEAR_BCD_VALIDATION] year_mixed_invalid passed
+PASS: [REQ_YEAR_BCD_VALIDATION]

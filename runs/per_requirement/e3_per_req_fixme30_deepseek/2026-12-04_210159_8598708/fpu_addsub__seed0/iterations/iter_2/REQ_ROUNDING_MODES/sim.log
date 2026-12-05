@@ -1,0 +1,3 @@
+Starting REQ_ROUNDING_MODES tests
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_ROUNDING_MODES.sv:61: FAIL: [REQ_ROUNDING_MODES] Timeout waiting for ready
+       Time: 50535000 Scope: tb_REQ_ROUNDING_MODES.wait_ready

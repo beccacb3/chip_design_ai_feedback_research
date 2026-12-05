@@ -1,0 +1,251 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:14:32.713766+00:00'
+requirements:
+- id: REQ_RESET_INIT
+  description: 'When reset is asserted, the decoder must initialize its internal state.
+
+    The predictor sample is cleared to zero, the predictor valid flag is
+
+    deasserted, the output sample is cleared to zero, the output valid flag
+
+    is deasserted, and the step index is cleared to zero.
+
+    '
+  rtl_lines:
+  - 35
+  - 36
+  - 68
+  - 69
+  - 101
+  coverpoints:
+    reset_asserted: reset == 1'b1
+- id: REQ_STATE_LOAD
+  description: 'When inStateLoad is asserted (and reset is not asserted), the decoder
+
+    loads the initial predictor sample and step index from the input ports.
+
+    The predictor sample is loaded with inPredictSamp shifted left by 3 bits,
+
+    the predictor valid flag is cleared, and the step index is loaded with
+
+    inStepIndex.
+
+    '
+  rtl_lines:
+  - 40
+  - 41
+  - 103
+  coverpoints:
+    state_load_asserted: inStateLoad == 1'b1 && reset == 1'b0
+    load_positive_predictor: reset == 1'b0 && inStateLoad == 1'b1 && inPredictSamp[15] == 1'b0 && inPredictSamp
+      != 0
+    load_negative_predictor: reset == 1'b0 && inStateLoad == 1'b1 && inPredictSamp[15] == 1'b1
+    load_zero_predictor: reset == 1'b0 && inStateLoad == 1'b1 && inPredictSamp == 0
+    load_priority_over_valid: reset == 1'b0 && inStateLoad == 1'b1 && inValid == 1'b1
+- id: REQ_PREDICTOR_UPDATE
+  description: 'When inValid is asserted (and reset and inStateLoad are not asserted),
+
+    the decoder updates the predictor sample based on the dequantized
+
+    difference and the current predictor. The predictor sample is saturated
+
+    to the maximum positive or negative value if the corrected prediction
+
+    overflows, otherwise it is set to the corrected prediction. The predictor
+
+    valid flag is set to indicate a new predictor is available.
+
+    '
+  rtl_lines:
+  - 46
+  - 48
+  - 50
+  - 51
+  coverpoints:
+    valid_input_positive_overflow: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && prePredSamp[19]
+      == 1'b0 && prePredSamp[18] == 1'b1
+    valid_input_negative_overflow: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && prePredSamp[19]
+      == 1'b1 && prePredSamp[18] == 1'b0
+    valid_input_normal: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && prePredSamp[19] ==
+      prePredSamp[18]
+- id: REQ_PREDICTOR_INVALID
+  description: 'When no valid input is present and neither reset nor inStateLoad is
+
+    asserted, the predictor valid flag is cleared, indicating that no new
+
+    predictor sample is available for output generation.
+
+    '
+  rtl_lines:
+  - 54
+  coverpoints:
+    no_valid_input: inValid == 1'b0 && reset == 1'b0 && inStateLoad == 1'b0
+- id: REQ_DEQUANTIZATION
+  description: 'The dequantized difference signal is computed combinationally from the
+
+    input ADPCM code and the current step size. The step size is added with
+
+    weights based on the lower three bits of the input code.
+
+    '
+  rtl_lines:
+  - 56
+  coverpoints:
+    magnitude_code_0: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd0
+    magnitude_code_1: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd1
+    magnitude_code_2: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd2
+    magnitude_code_3: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd3
+    magnitude_code_4: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd4
+    magnitude_code_5: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd5
+    magnitude_code_6: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd6
+    magnitude_code_7: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd7
+- id: REQ_PREDICTION_CORRECTION
+  description: 'The corrected prediction is computed combinationally by adding or
+
+    subtracting the dequantized difference from the current predictor,
+
+    depending on the sign bit of the input ADPCM code.
+
+    '
+  rtl_lines:
+  - 60
+  coverpoints:
+    subtract_difference: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[3] == 1'b1
+    add_difference: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[3] == 1'b0
+- id: REQ_INPUT_READY
+  description: 'The inReady output is asserted when the decoder is not holding a valid
+
+    predictor, indicating it is ready to accept new input data.
+
+    '
+  rtl_lines:
+  - 62
+  coverpoints:
+    ready_when_no_predictor: predValid == 1'b0
+    not_ready_when_predictor_valid: predValid == 1'b1
+- id: REQ_OUTPUT_GENERATION
+  description: 'When the predictor valid flag is set (and reset is not asserted), the
+
+    decoder generates the output sample from the predictor. The output is
+
+    saturated to the maximum positive or negative 16-bit value if the
+
+    pre-output overflows, otherwise it is set to the lower 16 bits of the
+
+    pre-output. The output valid flag is set to indicate a new sample is
+
+    available.
+
+    '
+  rtl_lines:
+  - 74
+  - 76
+  - 78
+  - 79
+  coverpoints:
+    output_positive_overflow: predValid == 1'b1 && reset == 1'b0 && preOutSamp[16] == 1'b0 && preOutSamp[15]
+      == 1'b1
+    output_normal: predValid == 1'b1 && reset == 1'b0 && preOutSamp[16] == preOutSamp[15]
+- id: REQ_OUTPUT_INVALID
+  description: 'When the predictor valid flag is not set (and reset is not asserted),
+
+    the output valid flag is cleared, indicating that no new output sample
+
+    is available.
+
+    '
+  rtl_lines:
+  - 82
+  coverpoints:
+    no_predictor_no_output: predValid == 1'b0 && reset == 1'b0
+- id: REQ_STEP_DELTA_LOOKUP
+  description: The step delta is determined by the lower three bits of the ADPCM input. Codes 0 through
+    3 produce a signed delta of -1, encoded as 5'd31. Codes 4 through 7 produce positive deltas of 2,
+    4, 6 and 8 respectively.
+  rtl_lines:
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  coverpoints:
+    delta_code_0: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd0
+    delta_code_1: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd1
+    delta_code_2: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd2
+    delta_code_3: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd3
+    delta_code_4: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd4
+    delta_code_5: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd5
+    delta_code_6: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd6
+    delta_code_7: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && inPCM[2:0] == 3'd7
+- id: REQ_STEP_INDEX_UPDATE
+  description: 'When inValid is asserted (and reset and inStateLoad are not asserted),
+
+    the step index is updated based on the pre-step index. The new index is
+
+    clamped to the range 0 to 88.
+
+    '
+  rtl_lines:
+  - 107
+  - 109
+  - 111
+  coverpoints:
+    step_index_underflow: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && preStepIndex[7] ==
+      1'b1
+    step_index_overflow: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && preStepIndex[7] ==
+      1'b0 && preStepIndex[6:0] > 7'd88
+    step_index_normal: inValid == 1'b1 && reset == 1'b0 && inStateLoad == 1'b0 && preStepIndex[7] == 1'b0
+      && preStepIndex[6:0] <= 7'd88
+- id: REQ_STEP_SIZE_LOOKUP
+  description: 'The step size is updated on every clock edge based on the current step
+
+    index. The step size is looked up from the IMA ADPCM step size table,
+
+    with indices 0 through 88 mapping to the standard table values and any
+
+    out-of-range index defaulting to the maximum step size.
+
+    '
+  rtl_lines:
+  - 117
+  - 205
+  - 206
+  coverpoints:
+    step_index_zero: stepIndex == 7'd0
+    step_index_max: stepIndex == 7'd88
+    step_index_out_of_range: stepIndex > 7'd88
+    step_index_intermediate: stepIndex > 0 && stepIndex < 88
+metadata:
+  excluded_unreachable_coverpoints:
+  - requirement: REQ_OUTPUT_GENERATION
+    name: output_negative_overflow
+    expression: predValid == 1'b1 && reset == 1'b0 && preOutSamp[16] == 1'b1 && preOutSamp[15] == 1'b0
+    reason: Sign-extended predictorSamp[18:3] is in [-32768,32767]. Adding predictorSamp[2] cannot produce
+      a value below -32768.
+  spec_rtl_discrepancies:
+  - The specification describes synchronous reset, but predictor, output and step-index registers use
+    asynchronous active-high reset.
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:24:35.207993+00:00'
+  review_notes:
+  - Corrected reversed predictor overflow conditions.
+  - Covered all eight ADPCM magnitude codes.
+  - Clarified signed step delta encoding.
+  - Added predictor state-load boundary scenarios.
+  - Excluded mathematically unreachable negative output overflow.
+  - Retained the corresponding RTL statement mapping.
+  - Documented reset discrepancy without modifying the specification.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

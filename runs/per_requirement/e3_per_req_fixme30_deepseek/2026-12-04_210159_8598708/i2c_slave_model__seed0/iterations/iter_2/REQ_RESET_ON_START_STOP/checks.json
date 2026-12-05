@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/REQ_RESET_ON_START_STOP/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:33: warning: task definition for \"init_bus\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:42: warning: task definition for \"start_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:53: warning: task definition for \"stop_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:68: warning: task definition for \"put_dut_in_non_idle_state\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                    0\nTesting start condition reset from non-idle...\nStart condition reset from non-idle passed\nTesting stop condition reset from non-idle...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:99: FAIL: [REQ_RESET_ON_START_STOP] ld not asserted after stop condition. ld = 0\n       Time: 210000 Scope: tb_REQ_RESET_ON_START_STOP.check_reset",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                    0\nTesting start condition reset from non-idle...\nStart condition reset from non-idle passed\nTesting stop condition reset from non-idle...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:99: FAIL: [REQ_RESET_ON_START_STOP] ld not asserted after stop condition. ld = 0\n       Time: 210000 Scope: tb_REQ_RESET_ON_START_STOP.check_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                    0\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:35\nTesting start condition reset from non-idle...\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\nStart condition reset from non-idle passed\n__COV__:i2c_slave_model.v:65\nTesting stop condition reset from non-idle...\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:99: FAIL: [REQ_RESET_ON_START_STOP] ld not asserted after stop condition. ld = 0\n       Time: 210000 Scope: tb_REQ_RESET_ON_START_STOP.check_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

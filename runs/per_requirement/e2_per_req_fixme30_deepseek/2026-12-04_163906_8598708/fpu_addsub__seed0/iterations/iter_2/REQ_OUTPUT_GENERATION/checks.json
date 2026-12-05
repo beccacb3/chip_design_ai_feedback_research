@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/REQ_OUTPUT_GENERATION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:38: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:109: warning: task definition for \"test_output_ready\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:120: warning: task definition for \"test_output_not_ready\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:128: warning: task definition for \"test_infinity_output\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:153: warning: task definition for \"test_normal_output\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:85: FAIL: [REQ_OUTPUT_GENERATION] Timeout waiting for ready\n       Time: 296000 Scope: tb_REQ_OUTPUT_GENERATION.apply_op",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:85: FAIL: [REQ_OUTPUT_GENERATION] Timeout waiting for ready\n       Time: 296000 Scope: tb_REQ_OUTPUT_GENERATION.apply_op",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

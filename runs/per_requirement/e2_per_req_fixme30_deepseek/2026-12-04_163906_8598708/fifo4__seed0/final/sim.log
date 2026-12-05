@@ -1,0 +1,10 @@
+Starting test: gray_bit_cleared_on_read
+PASS: gray_bit_cleared_on_read
+Starting test: gray_bit_cleared_on_reset
+PASS: [REQ_ASYNC_RESET]
+Total tests executed: 8
+PASS: gray_bit_cleared_on_reset
+Starting test: gray_bit_cleared_on_clear
+PASS: gray_bit_cleared_on_clear
+PASS: [REQ_GRAY_BIT_MANAGEMENT]
+ALL TESTS PASSED

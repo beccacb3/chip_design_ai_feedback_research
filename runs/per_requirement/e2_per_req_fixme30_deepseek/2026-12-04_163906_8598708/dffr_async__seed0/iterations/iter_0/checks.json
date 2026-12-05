@@ -1,0 +1,52 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:48: warning: task definition for \"setup_non_reset_state\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:68: warning: task definition for \"test_reset_clock_low\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:85: warning: task definition for \"test_reset_clock_high\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:103: warning: task definition for \"test_reset_normal_mode\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:119: warning: task definition for \"test_reset_scan_mode\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:212: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/iterations/iter_0/testbench.sv:364: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Starting REQ_ASYNC_RESET tests...\n  Testing reset with clock low...\n  Testing reset with clock high...\n  Testing reset in normal mode...\n  Testing reset in scan mode...\nPASS: [REQ_ASYNC_RESET]\nPASS: [REQ_NORMAL_CAPTURE]\nPASS: [REQ_SCAN_CAPTURE]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SCAN_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Time=0 sel=0 in0=0x0 in1=0x0 dout=0x0\n  Testing sel_low: basic selection\nPASS: [REQ_DEFAULT_UNEQUAL_INPUTS]\nTime=10000 sel=0 in0=0xa5 in1=0x5a dout=0xa5\n  Testing sel_low_distinct_data: distinct data\nTime=11000 sel=0 in0=0xff in1=0x0 dout=0xff\nTime=12000 sel=0 in0=0x12 in1=0x34 dout=0x12\n  Testing sel_low_same_data: same data\nTime=13000 sel=0 in0=0xab in1=0xab dout=0xab\nTime=14000 sel=0 in0=0x0 in1=0x0 dout=0x0\nTime=15000 sel=0 in0=0xff in1=0xff dout=0xff\n  Testing sel_low: boundary values\nTime=16000 sel=0 in0=0x1 in1=0xfe dout=0x1\nTime=17000 sel=0 in0=0x80 in1=0x7f dout=0x80\n  Testing sel_low: random patterns\nTime=18000 sel=0 in0=0x24 in1=0x81 dout=0x24\nTime=19000 sel=0 in0=0x9 in1=0x63 dout=0x9\nTime=20000 sel=0 in0=0xd in1=0x8d dout=0xd\nTime=21000 sel=0 in0=0x65 in1=0x12 dout=0x65\nTime=22000 sel=0 in0=0x1 in1=0xd dout=0x1\nTime=23000 sel=0 in0=0x76 in1=0x3d dout=0x76\nTime=24000 sel=0 in0=0xed in1=0x8c dout=0xed\nTime=25000 sel=0 in0=0xf9 in1=0xc6 dout=0xf9\nTime=26000 sel=0 in0=0xc5 in1=0xaa dout=0xc5\nTime=27000 sel=0 in0=0xe5 in1=0x77 dout=0xe5\n  Testing sel_low: in0 selection independence\nTime=28000 sel=0 in0=0x12 in1=0xed dout=0x12\nTime=29000 sel=0 in0=0x8f in1=0x70 dout=0x8f\nTime=30000 sel=0 in0=0xf2 in1=0xd dout=0xf2\nTime=31000 sel=0 in0=0xce in1=0x31 dout=0xce\nTime=32000 sel=0 in0=0xe8 in1=0x17 dout=0xe8\n  Testing sel_low: output tracking\nTime=33000 sel=0 in0=0x11 in1=0x22 dout=0x11\nTime=35000 sel=0 in0=0x33 in1=0x22 dout=0x33\nTime=37000 sel=0 in0=0x44 in1=0x22 dout=0x44\n  Testing sel_low: output stability\nTime=39000 sel=0 in0=0x55 in1=0x66 dout=0x55\nPASS: [REQ_SEL_LOW]\nPASS: [REQ_DEFAULT_EQUAL_INPUTS]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 4/4 (exercised: 4/4, 100%).\n  - [REQ_SEL_HIGH] (When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.): PASS\n  - [REQ_SEL_LOW] (When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.): PASS\n  - [REQ_DEFAULT_EQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.): PASS\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 4,
+      "exercised_groups": 4,
+      "passing_groups": 4,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_SEL_HIGH": {
+          "description": "When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SEL_LOW": {
+          "description": "When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEFAULT_EQUAL_INPUTS": {
+          "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEFAULT_UNEQUAL_INPUTS": {
+          "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 4/4 (100%, target 100%).\n  - [REQ_SEL_HIGH] code coverage: 1/1 (100%)\n  - [REQ_SEL_LOW] code coverage: 1/1 (100%)\n  - [REQ_DEFAULT_EQUAL_INPUTS] code coverage: 1/1 (100%)\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] code coverage: 1/1 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 4,
+      "covered_points": 4,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_SEL_HIGH": {
+          "rtl_lines": [
+            12
+          ],
+          "covered_lines": [
+            12
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SEL_LOW": {
+          "rtl_lines": [
+            13
+          ],
+          "covered_lines": [
+            13
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEFAULT_EQUAL_INPUTS": {
+          "rtl_lines": [
+            17
+          ],
+          "covered_lines": [
+            17
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEFAULT_UNEQUAL_INPUTS": {
+          "rtl_lines": [
+            20
+          ],
+          "covered_lines": [
+            20
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

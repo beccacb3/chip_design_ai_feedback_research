@@ -1,0 +1,5 @@
+Test 1: mux_selects_master1
+Test 2: mux_selects_master1_with_strobe
+Test 3: mux_selects_master1_write
+Test 4: distinct_master_data
+PASS: [REQ_OUTPUT_MUX_MASTER1]

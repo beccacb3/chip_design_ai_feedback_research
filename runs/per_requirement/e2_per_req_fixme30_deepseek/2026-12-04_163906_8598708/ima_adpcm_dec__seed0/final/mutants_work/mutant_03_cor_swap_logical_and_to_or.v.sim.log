@@ -1,0 +1,17 @@
+INFO: [REQ_STEP_INDEX_UPDATE] Testing underflow scenario
+PASS: [REQ_INPUT_READY]
+INFO: [REQ_STEP_INDEX_UPDATE] underflow test completed with initial index 0
+INFO: [REQ_STEP_INDEX_UPDATE] Testing overflow scenario
+INFO: [REQ_STEP_INDEX_UPDATE] overflow test completed with initial index 88
+INFO: [REQ_STEP_INDEX_UPDATE] Testing normal scenario
+PASS: [REQ_PREDICTOR_INVALID]
+INFO: [REQ_STEP_INDEX_UPDATE] normal test completed with initial index 40
+INFO: [REQ_STEP_INDEX_UPDATE] Testing boundary conditions
+INFO: [REQ_STEP_INDEX_UPDATE] boundary_low test completed with initial index 1
+INFO: [REQ_STEP_INDEX_UPDATE] boundary_high test completed with initial index 87
+INFO: [REQ_STEP_INDEX_UPDATE] Testing no update when inValid is low
+INFO: [REQ_STEP_INDEX_UPDATE] Testing reset behavior
+INFO: [REQ_STEP_INDEX_UPDATE] Testing state load behavior
+PASS: [REQ_STEP_INDEX_UPDATE]
+ALL TESTS PASSED
+

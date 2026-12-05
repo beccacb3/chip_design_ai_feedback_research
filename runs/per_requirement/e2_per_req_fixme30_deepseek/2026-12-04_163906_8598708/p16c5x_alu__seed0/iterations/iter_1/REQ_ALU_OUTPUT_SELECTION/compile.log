@@ -1,0 +1,1 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_OUTPUT_SELECTION.sv:37: warning: task definition for "apply_reset" has an empty port declaration list!

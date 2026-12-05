@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:89: FAIL: [REQ_PROGRAM_COUNTER] Timeout waiting for instruction fetch strobe
+       Time: 1045000 Scope: tb_REQ_PROGRAM_COUNTER.wait_for_fetch

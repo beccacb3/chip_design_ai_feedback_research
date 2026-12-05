@@ -1,0 +1,15 @@
+Starting REQ_MEMORY_ADDRESS_RECEPTION tests...
+Test 1: Implemented memory address (write to address 0)
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; stop condition detected at               156000
+DEBUG i2c_slave; start condition detected at               190000
+DEBUG i2c_slave; start condition detected at               206000
+DEBUG i2c_slave; stop condition detected at               230000
+DEBUG i2c_slave; start condition detected at               240000
+DEBUG i2c_slave; stop condition detected at               244000
+DEBUG i2c_slave; stop condition detected at               270000
+DEBUG i2c_slave; start condition detected at               410000
+DEBUG i2c_slave; start condition detected at               440000
+DEBUG i2c_slave; stop condition detected at               568000
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:216: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Read data mismatch: expected 0xAA, got 0xzz
+       Time: 570000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.test_implemented_memory_address

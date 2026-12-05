@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_1/REQ_PIXEL_OUTPUT_VISIBLE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:214: FAIL: [REQ_PIXEL_OUTPUT_VISIBLE] Monitor detected RGB mismatch at hc=0, vc=0: expected R=0 G=0 B=0, got R=x G=x B=x\n       Time: 110000 Scope: tb_REQ_PIXEL_OUTPUT_VISIBLE",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:214: FAIL: [REQ_PIXEL_OUTPUT_VISIBLE] Monitor detected RGB mismatch at hc=0, vc=0: expected R=0 G=0 B=0, got R=x G=x B=x\n       Time: 110000 Scope: tb_REQ_PIXEL_OUTPUT_VISIBLE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:674: warning: task definition for \"wait_for_we_rhr\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:690: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:944: warning: task definition for \"reset_dut\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: sampling_enabled\nStarting REQ_STOP_BITS tests\nTest: one_stop_mode with valid stop\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1328: FAIL: [REQ_STOP_BITS] DUT not idle before frame\n       Time: 26000 Scope: uart_rxsm_combined_tb.u_REQ_STOP_BITS.send_frame",
+    "details": {
+      "stdout": "Test: sampling_enabled\nStarting REQ_STOP_BITS tests\nTest: one_stop_mode with valid stop\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1328: FAIL: [REQ_STOP_BITS] DUT not idle before frame\n       Time: 26000 Scope: uart_rxsm_combined_tb.u_REQ_STOP_BITS.send_frame",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTest: sampling_enabled\nStarting REQ_STOP_BITS tests\nTest: one_stop_mode with valid stop\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:70\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RESET:reset_released\n__FCOV__:REQ_RESET:reset_released\n__FCOV__:REQ_RESET:reset_released\n__FCOV__:REQ_RESET:reset_released\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\n__COV__:UART_RXSM.v:114\n__COV__:UART_RXSM.v:114\n__COV__:UART_RXSM.v:114\n__COV__:UART_RXSM.v:114\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/testbench.sv:1328: FAIL: [REQ_STOP_BITS] DUT not idle before frame\n       Time: 26000 Scope: uart_rxsm_combined_tb.u_REQ_STOP_BITS.send_frame\n__FCOV__:REQ_ERROR_RECOVERY:waiting_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

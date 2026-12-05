@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_0/testbench.sv:44: FAIL: [REQ_RESET] Test 1: RD not reset to 0, got xxxxxxxxx
+       Time: 6000 Scope: uart_rxsm_combined_tb.u_REQ_RESET.check_reset_state

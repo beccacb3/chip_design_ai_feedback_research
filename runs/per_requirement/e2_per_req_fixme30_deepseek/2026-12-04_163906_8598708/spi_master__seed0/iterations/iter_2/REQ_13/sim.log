@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_13.sv:110: FAIL: [REQ_13] char_pending_prescaler4 - charreceived = 0, expected 1
+       Time: 18810000 Scope: tb_REQ_13.check_charreceived

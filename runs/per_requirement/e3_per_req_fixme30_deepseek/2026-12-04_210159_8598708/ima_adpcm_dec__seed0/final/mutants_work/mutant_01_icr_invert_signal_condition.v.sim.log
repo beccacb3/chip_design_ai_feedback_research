@@ -1,0 +1,3 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/final/testbench.sv:180: FAIL: [REQ_STATE_LOAD] state_load_asserted: predictorSamp mismatch. Expected 37280, got 0
+       Time: 60000 Scope: ima_adpcm_dec_combined_tb.u_REQ_STATE_LOAD.check_state
+

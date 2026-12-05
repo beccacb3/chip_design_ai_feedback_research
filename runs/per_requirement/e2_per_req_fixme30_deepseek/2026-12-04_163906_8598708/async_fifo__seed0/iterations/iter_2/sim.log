@@ -1,0 +1,8 @@
+Testing write_count_normal...
+Starting REQ_INDEPENDENT_OPERATION tests
+Starting write_only test
+Test 1: Write reset only
+Test 2: Read reset only
+Testing write_zero...
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_2/testbench.sv:1008: FAIL: [REQ_POINTER_WRAPAROUND] Data mismatch at normal write count, expected 0 got 1
+       Time: 182000 Scope: async_fifo_combined_tb.u_REQ_POINTER_WRAPAROUND.test_write_count_normal

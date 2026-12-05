@@ -1,0 +1,3 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/final/testbench.sv:471: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/final/testbench.sv:637: warning: task definition for "release_mdio" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mdio_slave__seed0/final/testbench.sv:760: warning: task definition for "reset_dut" has an empty port declaration list!

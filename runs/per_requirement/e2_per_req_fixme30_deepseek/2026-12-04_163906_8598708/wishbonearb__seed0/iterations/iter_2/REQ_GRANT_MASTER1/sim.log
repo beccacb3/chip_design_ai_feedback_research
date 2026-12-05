@@ -1,0 +1,7 @@
+Starting REQ_GRANT_MASTER1 tests
+  [TEST] master1_granted_with_request
+  [TEST] master1_granted_request_released
+  [TEST] grant_acquisition
+  [TEST] grant_retention_under_contention
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER1.sv:204: FAIL: [REQ_GRANT_MASTER1] master0 did not get grant after master1 release
+       Time: 206000 Scope: tb_REQ_GRANT_MASTER1.test_grant_retention_under_contention

@@ -1,0 +1,3 @@
+Checking rate_zero_reload...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:111: FAIL: [REQ_CLOCK_DIVIDER] SCK not toggling with Rate=0
+       Time: 127000 Scope: tb_REQ_CLOCK_DIVIDER.check_rate_zero_reload

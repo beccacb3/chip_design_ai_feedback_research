@@ -1,0 +1,3 @@
+at time        75 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BANK_ACTIVATE.sv:91: FAIL: [REQ_BANK_ACTIVATE] Bank 0 not active after activate command
+       Time: 116000 Scope: tb_REQ_BANK_ACTIVATE.check_bank_active

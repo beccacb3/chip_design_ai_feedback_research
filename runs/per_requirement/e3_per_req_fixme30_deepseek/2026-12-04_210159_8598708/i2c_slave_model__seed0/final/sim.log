@@ -1,0 +1,9 @@
+DEBUG i2c_slave; start condition detected at                20000
+  start_detected: PASS
+DEBUG i2c_slave; stop condition detected at                60000
+  stop_detected: PASS
+  low_clock_data_zero: PASS
+  low_clock_data_one: PASS
+DEBUG i2c_slave; start condition detected at               210000
+DEBUG i2c_slave; stop condition detected at               250000
+PASS: [REQ_START_STOP_DETECTION]

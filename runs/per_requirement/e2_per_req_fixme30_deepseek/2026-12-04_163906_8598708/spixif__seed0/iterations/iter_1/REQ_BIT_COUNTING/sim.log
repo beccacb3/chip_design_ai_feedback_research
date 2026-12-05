@@ -1,0 +1,4 @@
+Starting REQ_BIT_COUNTING tests
+Test 1: bit_counter_reset
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_BIT_COUNTING.sv:75: FAIL: [REQ_BIT_COUNTING] FWE not asserted within 100 cycles
+       Time: 1026000 Scope: tb_REQ_BIT_COUNTING.wait_for_fwe

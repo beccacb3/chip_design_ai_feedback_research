@@ -1,0 +1,6 @@
+Starting REQ_BITWISE_AND tests...
+  Testing and_operands_nonzero...
+Testing carry_in = 0
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/alu_adder__seed0/final/testbench.sv:826: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate: carry_out=xxX, expected=6
+       Time: 1000 Scope: alu_adder_combined_tb.u_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_carry
+

@@ -1,0 +1,2 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:42: warning: task definition for "init_step_table" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:71: warning: task definition for "apply_reset" has an empty port declaration list!

@@ -1,0 +1,3 @@
+Test: write_when_empty
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:88: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected a5, got xx
+       Time: 60000 Scope: tb_REQ_WRITE_OPERATION.check_write

@@ -1,0 +1,10 @@
+Testing AW handshake...
+Test: w_handshake
+Test: filling_active
+Starting REQ_WB_TRANSACTION_START tests...
+  Testing wb_start_condition...
+Starting REQ_WB_TRANSACTION_PROGRESS tests
+  Test wb_ack_received
+Starting test: b_handshake
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:97: FAIL: [REQ_RESET] reset_asserted: o_axi_awready not cleared after reset
+       Time: 16000 Scope: aximwr2wbsp_combined_tb.u_REQ_RESET.check_reset_state

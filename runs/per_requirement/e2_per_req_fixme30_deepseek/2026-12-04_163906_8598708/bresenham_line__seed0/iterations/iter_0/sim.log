@@ -1,0 +1,7 @@
+Running scenario 1: x_major_init_left_inside
+Starting test: neg_slope_y_major
+Starting REQ_RASTER_DONE tests...
+  Testing line_complete scenario...
+Running test 1: x_major_selected_horizontal
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:587: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: major_o mismatch. Expected 1, got 0
+       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state_init

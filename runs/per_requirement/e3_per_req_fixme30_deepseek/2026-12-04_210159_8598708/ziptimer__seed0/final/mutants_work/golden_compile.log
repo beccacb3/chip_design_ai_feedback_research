@@ -1,0 +1,8 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:96: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:105: warning: task definition for "test_reload_enabled_write" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:139: warning: task definition for "test_reload_disabled_write" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:232: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:784: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:815: warning: task definition for "check_no_ack_no_strobe" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:840: warning: task definition for "check_no_ack_no_cyc" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/final/testbench.sv:1024: warning: task definition for "wb_read" has an empty port declaration list!

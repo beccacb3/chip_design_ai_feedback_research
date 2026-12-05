@@ -1,0 +1,4 @@
+  read_domain_reset: PASS
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/final/testbench.sv:589: FAIL: [REQ_WRITE_STATUS] walmost_full mismatch: expected 1, got 0 at level 2
+       Time: 72000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_WRITE_STATUS.check_almost_full_status
+

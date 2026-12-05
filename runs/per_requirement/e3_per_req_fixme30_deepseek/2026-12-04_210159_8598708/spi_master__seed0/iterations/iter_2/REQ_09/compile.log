@@ -1,0 +1,6 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:54: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:91: warning: task definition for "read_data" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:104: warning: task definition for "wait_for_completion" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:128: warning: task definition for "test_char_received_toggle" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:159: warning: task definition for "test_completion_with_unread_character" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:187: warning: task definition for "test_read_clears_char" has an empty port declaration list!

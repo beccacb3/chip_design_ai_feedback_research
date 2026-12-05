@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_FINAL_RESULT_COMPOSITION.sv:61: FAIL: [REQ_FINAL_RESULT_COMPOSITION] normal_output: diff_2 mismatch. Expected 80000000000000, got 0
+       Time: 80000 Scope: tb_REQ_FINAL_RESULT_COMPOSITION.check_result

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:107: warning: task definition for \"initialize_inputs\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:130: warning: task definition for \"check_reset_state\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:151: warning: task definition for \"check_ready_after_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:161: warning: task definition for \"test_reset_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:174: warning: task definition for \"test_reset_release\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:190: warning: task definition for \"test_reset_with_concurrent_ops\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1185: warning: extra digits given for sized hex constant.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1224: warning: extra digits given for sized hex constant.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1264: warning: extra digits given for sized hex constant.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1304: warning: extra digits given for sized hex constant.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:3073: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:3139: warning: task definition for \"wb_complete\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: aw_handshake\nTest: w_handshake\nTesting filling_active...\nStarting test: wb_ack_received\nTesting b_handshake...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1926: FAIL: [REQ_WB_TRANSACTION_PROGRESS] Wishbone address mismatch: expected 0001000, got 0000000\n       Time: 55000 Scope: aximwr2wbsp_combined_tb.u_REQ_WB_TRANSACTION_PROGRESS.wait_for_wb_start",
+    "details": {
+      "stdout": "Test: aw_handshake\nTest: w_handshake\nTesting filling_active...\nStarting test: wb_ack_received\nTesting b_handshake...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:1926: FAIL: [REQ_WB_TRANSACTION_PROGRESS] Wishbone address mismatch: expected 0001000, got 0000000\n       Time: 55000 Scope: aximwr2wbsp_combined_tb.u_REQ_WB_TRANSACTION_PROGRESS.wait_for_wb_start",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

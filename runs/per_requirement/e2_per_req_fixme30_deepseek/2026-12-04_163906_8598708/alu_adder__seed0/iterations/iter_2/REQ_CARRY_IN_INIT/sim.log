@@ -1,0 +1,4 @@
+Starting REQ_CARRY_IN_INIT tests
+  carry_in_zero: carry_in=0 initialized correctly
+  carry_in_one: carry_in=1 initialized correctly
+PASS: [REQ_CARRY_IN_INIT]

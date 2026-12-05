@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:81: FAIL: [REQ_AUTO_RELOAD_CONFIG] reload_enabled_write_zero_value: reload value mismatch. Expected 42, got 0
+       Time: 165000 Scope: tb_REQ_AUTO_RELOAD_CONFIG.check_auto_reload

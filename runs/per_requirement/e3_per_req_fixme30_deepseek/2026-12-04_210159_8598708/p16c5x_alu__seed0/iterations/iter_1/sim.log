@@ -1,0 +1,3 @@
+Starting REQ_ALU_OUTPUT_SELECTION tests...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:1711: FAIL: [REQ_ALU_DIGIT_CARRY_FLAG] Reset did not clear DC
+       Time: 16000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_DIGIT_CARRY_FLAG.apply_reset

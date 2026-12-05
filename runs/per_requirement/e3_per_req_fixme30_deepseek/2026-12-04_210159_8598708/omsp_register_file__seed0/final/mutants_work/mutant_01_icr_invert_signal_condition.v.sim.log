@@ -1,0 +1,4 @@
+Testing sp_write_active...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/omsp_register_file__seed0/final/testbench.sv:596: FAIL: [REQ_STACK_POINTER_WRITE] sp_write_active: r1 source mismatch. Expected 1234, got 0000
+       Time: 50000 Scope: omsp_register_file_combined_tb.u_REQ_STACK_POINTER_WRITE.check_r1_src
+

@@ -1,0 +1,7 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:48: warning: task definition for "setup_non_reset_state" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:68: warning: task definition for "test_reset_clock_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:85: warning: task definition for "test_reset_clock_high" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:103: warning: task definition for "test_reset_normal_mode" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:119: warning: task definition for "test_reset_scan_mode" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:212: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dffr_async__seed0/final/testbench.sv:364: warning: task definition for "apply_reset" has an empty port declaration list!

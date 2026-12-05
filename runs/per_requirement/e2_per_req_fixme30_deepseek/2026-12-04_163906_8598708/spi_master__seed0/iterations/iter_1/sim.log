@@ -1,0 +1,20 @@
+Testing CPOL=0 (mode=00)
+Test: msb_shift_miso_0
+CPOL=0 check passed
+Testing CPOL=1 (mode=10)
+CPOL=1 check passed
+Testing SCK toggling with prescaler
+Test: msb_shift_miso_1
+Test: lsb_shift_miso_0
+SCK toggled 18 times during transmission
+Test: lsb_shift_miso_1
+Test: msb_shift_miso_0_mode1
+SCK toggled 18 times during transmission (CPOL=1)
+Testing prescaler effect on SCK
+Test: lsb_shift_miso_1_mode2
+Test: msb_shift_miso_1_mode3
+Test: lsb_shift_miso_0_mode3
+Prescaler effect verified: toggles with pres=1: 12, pres=2: 6
+PASS: [REQ_11]
+PASS: [REQ_07]
+ALL TESTS PASSED

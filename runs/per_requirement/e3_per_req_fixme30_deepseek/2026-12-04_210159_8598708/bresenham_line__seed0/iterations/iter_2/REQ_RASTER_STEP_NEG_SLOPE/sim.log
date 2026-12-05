@@ -1,0 +1,4 @@
+Starting REQ_RASTER_STEP_NEG_SLOPE tests
+Starting test 1: neg_slope_y_major
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:116: FAIL: [REQ_RASTER_STEP_NEG_SLOPE] valid_o mismatch: expected 1, got 0
+       Time: 86000 Scope: tb_REQ_RASTER_STEP_NEG_SLOPE.check_output

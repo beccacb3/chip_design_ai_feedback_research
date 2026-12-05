@@ -1,0 +1,11 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:76: warning: task definition for "apply_ppd" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:108: warning: task definition for "test_month_increment" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:136: warning: task definition for "test_month_tens_increment" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:155: warning: task definition for "test_year_end_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:177: warning: task definition for "test_leap_february" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:197: warning: task definition for "test_30day_months" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:229: warning: task definition for "test_31day_months" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:273: warning: task definition for "test_tens_wrap" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:293: warning: task definition for "test_consecutive_pulses" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:313: warning: task definition for "test_century_years" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/testbench.sv:333: warning: task definition for "test_century_year_end" has an empty port declaration list!

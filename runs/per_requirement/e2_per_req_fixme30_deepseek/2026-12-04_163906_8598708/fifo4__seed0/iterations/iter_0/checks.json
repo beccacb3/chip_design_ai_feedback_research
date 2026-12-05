@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:330: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:365: warning: task definition for \"test_clear_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:393: warning: task definition for \"test_clear_asserted_with_we\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:417: warning: task definition for \"test_clear_asserted_with_re\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:498: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:510: warning: task definition for \"clear_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:528: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:798: warning: task definition for \"reset_fifo\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1026: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1049: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1763: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1776: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1801: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1811: warning: task definition for \"test_gray_bit_cleared_on_read\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1862: warning: task definition for \"test_gray_bit_cleared_on_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:1893: warning: task definition for \"test_gray_bit_cleared_on_clear\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting clear_asserted scenario\nStarting test: gray_bit_cleared_on_read\nTesting read_when_not_empty...\nTest 1: fifo_is_full - Fill FIFO to full state\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:550: FAIL: [REQ_WRITE_OPERATION] write_when_empty: Data mismatch at slot 0. Expected a5, got xx\n       Time: 60000 Scope: fifo4_combined_tb.u_REQ_WRITE_OPERATION.check_write\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:826: FAIL: [REQ_READ_OPERATION] read_when_not_empty - Expected a5, got xx\n       Time: 60000 Scope: fifo4_combined_tb.u_REQ_READ_OPERATION.read_and_check",
+    "details": {
+      "stdout": "Testing clear_asserted scenario\nStarting test: gray_bit_cleared_on_read\nTesting read_when_not_empty...\nTest 1: fifo_is_full - Fill FIFO to full state\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:550: FAIL: [REQ_WRITE_OPERATION] write_when_empty: Data mismatch at slot 0. Expected a5, got xx\n       Time: 60000 Scope: fifo4_combined_tb.u_REQ_WRITE_OPERATION.check_write\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:826: FAIL: [REQ_READ_OPERATION] read_when_not_empty - Expected a5, got xx\n       Time: 60000 Scope: fifo4_combined_tb.u_REQ_READ_OPERATION.read_and_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

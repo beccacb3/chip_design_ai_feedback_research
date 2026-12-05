@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/REQ_LINE_PREP/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:38: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 3 (pixel0_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 4 (pixel0_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 5 (pixel1_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 6 (pixel1_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

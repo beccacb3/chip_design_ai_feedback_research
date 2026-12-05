@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:74: FAIL: [REQ_SPECIAL_CASE_INFINITY] opa_infinity_add_neg: expected fff0000000000000, got 7ff0000000000000
+       Time: 326000 Scope: tb_REQ_SPECIAL_CASE_INFINITY.check_case

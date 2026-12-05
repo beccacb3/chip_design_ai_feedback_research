@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_ENCODING.sv:74: FAIL: [REQ_GRAY_ENCODING] Write pointer Gray encoding mismatch in write_pointer_nonzero: expected 2, got 3
+       Time: 86000 Scope: tb_REQ_GRAY_ENCODING.check_write_gray

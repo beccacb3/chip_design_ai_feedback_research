@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/REQ_LINE_PREP/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:38: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 3 (pixel0_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 4 (pixel0_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 5 (pixel1_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18: warning: Port 6 (pixel1_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:18:        : Padding (signed) 16 high bits of the port."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test 1: x_major_selected_horizontal\n  x_major_o = 1 (expected 1) - PASS\nRunning test 2: x_major_selected_steep_x\n  x_major_o = 1 (expected 1) - PASS\nRunning test 3: x_major_selected_negative_slope\n  x_major_o = 1 (expected 1) - PASS\nRunning test 4: y_major_selected_vertical\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:130: FAIL: [REQ_LINE_PREP] y_major_selected_vertical: x_major_o = 1, expected 0\n       Time: 106000 Scope: tb_REQ_LINE_PREP.check_y_major",
+    "details": {
+      "stdout": "Running test 1: x_major_selected_horizontal\n  x_major_o = 1 (expected 1) - PASS\nRunning test 2: x_major_selected_steep_x\n  x_major_o = 1 (expected 1) - PASS\nRunning test 3: x_major_selected_negative_slope\n  x_major_o = 1 (expected 1) - PASS\nRunning test 4: y_major_selected_vertical\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:130: FAIL: [REQ_LINE_PREP] y_major_selected_vertical: x_major_o = 1, expected 0\n       Time: 106000 Scope: tb_REQ_LINE_PREP.check_y_major",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

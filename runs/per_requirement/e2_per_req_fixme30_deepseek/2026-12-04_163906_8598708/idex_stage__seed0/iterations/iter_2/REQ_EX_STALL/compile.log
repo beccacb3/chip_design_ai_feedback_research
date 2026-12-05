@@ -1,0 +1,5 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:162: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:377: warning: task definition for "test_ex_stall_active" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:447: warning: task definition for "test_ex_stall_with_id_stall" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:519: warning: task definition for "test_ex_stall_with_flush" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:591: warning: task definition for "test_stall_with_changed_operand" has an empty port declaration list!
