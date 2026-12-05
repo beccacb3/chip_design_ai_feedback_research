@@ -94,12 +94,15 @@ def extract_code_block(response: str) -> str:
 MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
     "google/gemini-2.5-flash-lite": (0.10, 0.40),
     "google/gemini-2.5-flash": (0.15, 0.60),
-    "google/gemini-2.5-pro": (1.25, 5.00),
+    "google/gemini-2.5-pro": (1.25, 10.00),
+    "google/gemini-2.5-pro-preview": (1.25, 10.00),
     "deepseek/deepseek-v4-flash-0731": (0.0456, 0.27),
+    "deepseek/deepseek-v4-pro": (0.483, 1.585),
     "deepseek/deepseek-chat": (0.14, 0.28),
     "openai/gpt-4o-2024-08-06": (2.50, 10.00),
     "openai/gpt-4o": (2.50, 10.00),
     "openai/gpt-4o-mini": (0.15, 0.60),
+    "anthropic/claude-sonnet-4.5": (3.00, 15.00),
     "anthropic/claude-3.5-sonnet": (3.00, 15.00),
     "anthropic/claude-3-5-sonnet-20241022": (3.00, 15.00),
 }

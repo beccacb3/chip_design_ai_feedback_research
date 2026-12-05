@@ -1,0 +1,4 @@
+extends: configs/models/base.yaml
+name: deepseek_v4_pro
+model_id: deepseek/deepseek-v4-pro
+max_tokens: 16384
