@@ -1,0 +1,5 @@
+# R3 Cross-Model (Per-Requirement Modular E3): gpt4o_mini on FixMe-30.
+extends:
+  - configs/experiments/single_file/e3_req_code_coverage.yaml
+  - configs/experiments/profiles/fixme30_per_req_gpt4o_mini.yaml
+name: e3_per_req_fixme30_gpt4o_mini

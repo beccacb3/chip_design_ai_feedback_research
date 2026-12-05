@@ -1,0 +1,22 @@
+# Stratified 15-design subset of FixMe-30 (5 L1, 5 L2, 5 L3) for R3 frontier-model evaluation.
+# Balances clean designs (7) and audited spec-RTL issue designs (8) across all IP categories.
+name: fixme15
+paths:
+  # Level 1 (5 designs: 3 clean, 2 audited)
+  - designs/fixme/dffr_async
+  - designs/fixme/dp_mux2es
+  - designs/fixme/alu_select
+  - designs/fixme/crc_7
+  - designs/fixme/ziptimer
+  # Level 2 (5 designs: 2 clean, 3 audited)
+  - designs/fixme/idex_stage
+  - designs/fixme/fpu_sub
+  - designs/fixme/wishbonearb
+  - designs/fixme/generic_fifo_ctrl
+  - designs/fixme/uart_rxsm
+  # Level 3 (5 designs: 2 clean, 3 audited)
+  - designs/fixme/omsp_register_file
+  - designs/fixme/bresenham_line
+  - designs/fixme/ima_adpcm_dec
+  - designs/fixme/mdio_slave
+  - designs/fixme/async_fifo

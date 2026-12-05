@@ -102,6 +102,8 @@ MODEL_PRICING_PER_M: dict[str, tuple[float, float]] = {
     "openai/gpt-4o-2024-08-06": (2.50, 10.00),
     "openai/gpt-4o": (2.50, 10.00),
     "openai/gpt-4o-mini": (0.15, 0.60),
+    "anthropic/claude-sonnet-5.5": (2.00, 10.00),
+    "anthropic/claude-opus-5.5": (4.00, 20.00),
     "anthropic/claude-sonnet-4.5": (3.00, 15.00),
     "anthropic/claude-3.5-sonnet": (3.00, 15.00),
     "anthropic/claude-3-5-sonnet-20241022": (3.00, 15.00),
@@ -203,6 +205,16 @@ def call_llm(
             with urllib.request.urlopen(request, timeout=120) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             wall_time_s = round(time.monotonic() - start, 4)
+            _choices = body.get("choices") or []
+            _finish = _choices[0].get("finish_reason") if _choices else None
+            if _finish == "error" and attempt < len(delays):
+                backoff = delays[attempt]
+                print(
+                    f"[WARN] OpenRouter returned finish_reason=error; "
+                    f"retrying in {backoff:.1f}s (attempt {attempt + 1}/{len(delays)})..."
+                )
+                time.sleep(backoff)
+                continue
             break
         except urllib.error.HTTPError as exc:
             err_body = exc.read().decode("utf-8", errors="replace")
