@@ -80,8 +80,8 @@ def test_incomplete_tb_triggers_e2_e3_e4_feedback():
       - fails E4 (req_functional_coverage: increment, hold, wrap coverpoints missed).
     """
     design = load_design(Path("designs/examples/counter4"))
-    e1 = load_experiment("configs/experiments/e1_monolithic.yaml")
-    e4 = load_experiment("configs/experiments/e4_functional_coverage.yaml")
+    e1 = load_experiment("configs/experiments/single_file/e1_monolithic.yaml")
+    e4 = load_experiment("configs/experiments/single_file/e4_functional_coverage.yaml")
 
     with TemporaryDirectory() as tmp:
         iter_dir = Path(tmp) / "iter_0"

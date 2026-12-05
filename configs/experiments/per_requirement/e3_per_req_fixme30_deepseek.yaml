@@ -1,5 +1,5 @@
 # Full FixMe-30 run: E3 code coverage with shared per-requirement-files profile.
 extends:
-  - configs/experiments/e3_req_code_coverage.yaml
+  - configs/experiments/single_file/e3_req_code_coverage.yaml
   - configs/experiments/profiles/fixme30_per_req_deepseek.yaml
 name: e3_per_req_fixme30_deepseek

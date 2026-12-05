@@ -1,5 +1,5 @@
 # Full FixMe-30 run: E4 functional coverage with shared per-requirement-files profile.
 extends:
-  - configs/experiments/e4_functional_coverage.yaml
+  - configs/experiments/single_file/e4_functional_coverage.yaml
   - configs/experiments/profiles/fixme30_per_req_deepseek.yaml
 name: e4_per_req_fixme30_deepseek

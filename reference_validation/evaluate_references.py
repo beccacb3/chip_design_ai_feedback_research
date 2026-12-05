@@ -53,7 +53,7 @@ DESIGNS = [
 ]
 
 sim = load_experiment(
-    "configs/experiments/e1_monolithic_deepseek.yaml"
+    "configs/experiments/single_file/e1_monolithic_deepseek.yaml"
 ).simulation
 
 timestamp = datetime.now(timezone.utc).strftime(

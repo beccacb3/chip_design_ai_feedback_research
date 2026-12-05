@@ -73,9 +73,9 @@ endmodule
 class ComposableMutationFeedbackTests(unittest.TestCase):
     def test_e5_yaml_configs_compose_req_mutation_testing(self):
         for cfg_path in (
-            "configs/experiments/e5_mutation_feedback.yaml",
-            "configs/experiments/e5_mutation_feedback_deepseek.yaml",
-            "configs/experiments/pilot_e5_mutation_feedback_deepseek.yaml",
+            "configs/experiments/exploratory_e5/e5_mutation_feedback.yaml",
+            "configs/experiments/exploratory_e5/e5_mutation_feedback_deepseek.yaml",
+            "configs/experiments/exploratory_e5/pilot_e5_mutation_feedback_deepseek.yaml",
         ):
             cfg = load_experiment(cfg_path)
             check_names = [t.name for t in cfg.testing]
@@ -143,7 +143,7 @@ class ComposableMutationFeedbackTests(unittest.TestCase):
             self.assertTrue(affected_reqs, "At least one requirement group should map to a surviving mutant")
             for req in affected_reqs:
                 self.assertFalse(is_requirement_passing([res], req.id))
-                fb = format_requirement_feedback([res], req, load_experiment("configs/experiments/e5_mutation_feedback.yaml").feedback)
+                fb = format_requirement_feedback([res], req, load_experiment("configs/experiments/exploratory_e5/e5_mutation_feedback.yaml").feedback)
                 self.assertIn("Requirement mutation testing", fb)
                 for p in design.feedback_mutants + design.golden_mutants:
                     self.assertNotIn(Path(p).name, fb)
@@ -157,7 +157,7 @@ class ComposableMutationFeedbackTests(unittest.TestCase):
 
     def test_e5_control_loop_repairs_weak_assertions_and_kills_held_out_golden_mutants(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/e5_mutation_feedback_deepseek.yaml")
+        config = load_experiment("configs/experiments/exploratory_e5/e5_mutation_feedback_deepseek.yaml")
         config.max_iterations = 2
 
         calls = {"count": 0}

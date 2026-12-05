@@ -39,9 +39,9 @@ class TestConfigProfiles(unittest.TestCase):
                 load_yaml(a)
 
     def test_per_req_fixme30_ladder_shares_profile_and_isolates_testing(self):
-        e2 = load_experiment("configs/experiments/e2_per_req_fixme30_deepseek.yaml")
-        e3 = load_experiment("configs/experiments/e3_per_req_fixme30_deepseek.yaml")
-        e4 = load_experiment("configs/experiments/e4_per_req_fixme30_deepseek.yaml")
+        e2 = load_experiment("configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml")
+        e3 = load_experiment("configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml")
+        e4 = load_experiment("configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml")
 
         # All shared profile settings are identical across E2, E3, and E4.
         for cfg in (e2, e3, e4):
@@ -79,7 +79,10 @@ class TestConfigProfiles(unittest.TestCase):
         )
 
     def test_all_experiment_configs_load_cleanly(self):
-        exp_files = sorted((REPO_ROOT / "configs" / "experiments").glob("*.yaml"))
+        exp_root = REPO_ROOT / "configs" / "experiments"
+        exp_files = sorted(
+            p for p in exp_root.rglob("*.yaml") if "profiles" not in p.relative_to(exp_root).parts
+        )
         self.assertGreater(len(exp_files), 0)
         for path in exp_files:
             cfg = load_experiment(str(path.relative_to(REPO_ROOT)))

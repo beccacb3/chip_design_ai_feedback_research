@@ -16,7 +16,7 @@ design = load_design(
 
 config = replace(
     load_experiment(
-        "configs/experiments/e2_requirement_groups.yaml"
+        "configs/experiments/single_file/e2_requirement_groups.yaml"
     ),
     max_iterations=2,
 )

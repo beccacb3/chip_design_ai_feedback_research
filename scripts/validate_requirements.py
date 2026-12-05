@@ -16,7 +16,7 @@ from evaluation.simulation import compile_verilog
 
 
 def main():
-    config = load_experiment("configs/experiments/e1_monolithic.yaml")
+    config = load_experiment("configs/experiments/single_file/e1_monolithic.yaml")
     paths = yaml.safe_load(Path("configs/designs/fixme30.yaml").read_text())["paths"]
     selected = set(sys.argv[1:])
     if selected - {Path(p).name for p in paths}:

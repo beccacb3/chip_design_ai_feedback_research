@@ -145,7 +145,7 @@ class PerRequirementFilesTests(unittest.TestCase):
 
     def test_run_design_per_requirement_files_only_repairs_failures(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/e4_functional_coverage.yaml")
+        config = load_experiment("configs/experiments/single_file/e4_functional_coverage.yaml")
         config.feedback.per_requirement_files = True
         config.max_iterations = 2
 
@@ -228,19 +228,19 @@ endmodule
             self.assertFalse((Path.cwd() / "isolated_test_artifact.vcd").exists())
 
     def test_yaml_preset_loads_opt_in_flags(self):
-        cfg = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        cfg = load_experiment("configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml")
         self.assertTrue(cfg.feedback.decompose_requirements)
         self.assertTrue(cfg.feedback.per_requirement_files)
         self.assertTrue(cfg.simulation.isolate_cwd)
 
-        baseline = load_experiment("configs/experiments/e4_functional_coverage_deepseek.yaml")
+        baseline = load_experiment("configs/experiments/single_file/e4_functional_coverage_deepseek.yaml")
         self.assertTrue(baseline.feedback.decompose_requirements)
         self.assertFalse(baseline.feedback.per_requirement_files)
         self.assertFalse(baseline.simulation.isolate_cwd)
 
     def test_per_requirement_regression_rollback_preserves_valid_file(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config = load_experiment("configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml")
         config.max_iterations = 2
 
         def fake_llm(model, messages, seed=None):
@@ -361,7 +361,7 @@ endmodule
         from framework.control_loop import reevaluate_run
 
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config = load_experiment("configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml")
 
         with TemporaryDirectory() as tmp:
             run_root = Path(tmp) / "run"
@@ -455,7 +455,7 @@ endmodule
 
     def test_per_req_truncation_recovers_with_conciseness_nudge(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config = load_experiment("configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml")
         config.max_iterations = 1
 
         req_attempts = {"REQ_RESET": 0}
@@ -495,7 +495,7 @@ endmodule
 
     def test_per_req_persistent_truncation_does_not_abort_design(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/smoke_e4_per_req_deepseek.yaml")
+        config = load_experiment("configs/experiments/smoke/smoke_e4_per_req_deepseek.yaml")
         config.max_iterations = 2
 
         def fake_llm(model, messages, seed=None):

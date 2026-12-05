@@ -16,7 +16,7 @@ experiments = [
 
 for experiment in experiments:
     config = load_experiment(
-        f"configs/experiments/{experiment}.yaml"
+        f"configs/experiments/pilots/{experiment}.yaml"
     )
 
     design = load_design(Path("designs/fixme/raminfr"))
