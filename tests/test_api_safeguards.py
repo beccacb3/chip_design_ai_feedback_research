@@ -123,6 +123,30 @@ class TestAPISafeguards(unittest.TestCase):
             record["requested_reasoning"], {"enabled": False}
         )
 
+    def test_deepseek_pro_disables_reasoning(self):
+        model = ModelConfig(
+            name="deepseek_v4_pro",
+            model_id="deepseek/deepseek-v4-pro",
+            max_tokens=16384,
+        )
+        self.response()
+        call_llm(model, "offline prompt", seed=0)
+        payload = json.loads(self.urlopen.call_args.args[0].data)
+        self.assertEqual(payload["reasoning"], {"enabled": False})
+        self.assertEqual(self.records()[0]["requested_reasoning"], {"enabled": False})
+
+    def test_claude_sonnet_5_5_caps_reasoning_low(self):
+        model = ModelConfig(
+            name="claude_sonnet_5_5",
+            model_id="anthropic/claude-sonnet-5.5",
+            max_tokens=16384,
+        )
+        self.response()
+        call_llm(model, "offline prompt", seed=0)
+        payload = json.loads(self.urlopen.call_args.args[0].data)
+        self.assertEqual(payload["reasoning"], {"effort": "low"})
+        self.assertEqual(self.records()[0]["requested_reasoning"], {"effort": "low"})
+
     def test_deepseek_pricing(self):
         model = ModelConfig(
             name="deepseek_v4_flash",

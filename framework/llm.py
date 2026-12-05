@@ -147,8 +147,18 @@ def call_llm(
     }
     if model.model_id == "google/gemini-2.5-flash-lite":
         payload["reasoning"] = {"max_tokens": 0}
-    elif model.model_id == "deepseek/deepseek-v4-flash-0731":
+    elif model.model_id in {
+        "deepseek/deepseek-v4-flash-0731",
+        "deepseek/deepseek-v4-pro",
+    }:
         payload["reasoning"] = {"enabled": False}
+    elif model.model_id in {
+        "anthropic/claude-sonnet-5.5",
+        "anthropic/claude-opus-5.5",
+    }:
+        # OpenRouter enforces mandatory reasoning on Claude 5.5 endpoints;
+        # cap to low effort so reasoning cannot starve output tokens.
+        payload["reasoning"] = {"effort": "low"}
 
     if seed is not None:
         payload["seed"] = seed
