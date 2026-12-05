@@ -1,0 +1,9 @@
+Starting REQ_CLOCK_DOMAIN_SYNC tests...
+Testing read_pointer_pending scenario...
+Test 1: Write reset only
+Test 1: Fill to almost full
+Testing write_zero...
+Test 1: read_enabled
+Test 2: Fill to full
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:887: FAIL: [REQ_FULL_FLAGS] afull flag mismatch in full_condition: expected 1, got 0
+       Time: 97000 Scope: async_fifo_combined_tb.u_REQ_FULL_FLAGS.check_afull

@@ -1,0 +1,8 @@
+Testing clear_asserted scenario
+Starting test: gray_bit_cleared_on_read
+Testing read_when_not_empty...
+Test 1: fifo_is_full - Fill FIFO to full state
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:550: FAIL: [REQ_WRITE_OPERATION] write_when_empty: Data mismatch at slot 0. Expected a5, got xx
+       Time: 60000 Scope: fifo4_combined_tb.u_REQ_WRITE_OPERATION.check_write
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/fifo4__seed0/iterations/iter_0/testbench.sv:826: FAIL: [REQ_READ_OPERATION] read_when_not_empty - Expected a5, got xx
+       Time: 60000 Scope: fifo4_combined_tb.u_REQ_READ_OPERATION.read_and_check

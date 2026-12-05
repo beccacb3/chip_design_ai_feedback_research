@@ -1,0 +1,178 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mix_columns__seed0/iterations/iter_0/REQ_ENC_MIXCOLUMNS/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running test: byte0_input_nonzero\nRunning test: byte3_input_nonzero\nRunning test: all_bytes_distinct\nRunning test: all_zero\nRunning test: all_FF\nRunning test: alternating\nRunning test: random_pattern\nRunning test: random_pattern2\nPASS: [REQ_ENC_MIXCOLUMNS]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_BYTE_EXTRACTION] (The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n): PASS\n  - [REQ_GF_MULT_02] (The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n): PASS\n  - [REQ_GF_MULT_04] (The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n): PASS\n  - [REQ_ENC_SUM_PARTIAL] (For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n): PASS\n  - [REQ_ENC_MIXCOLUMNS] (The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n): PASS\n  - [REQ_DEC_Y0_Y1] (The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n): PASS\n  - [REQ_DEC_Y2] (The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n): PASS\n  - [REQ_DEC_MIXCOLUMNS] (Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 8,
+      "passing_groups": 8,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_BYTE_EXTRACTION": {
+          "description": "The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GF_MULT_02": {
+          "description": "The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GF_MULT_04": {
+          "description": "The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ENC_SUM_PARTIAL": {
+          "description": "For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ENC_MIXCOLUMNS": {
+          "description": "The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_Y0_Y1": {
+          "description": "The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_Y2": {
+          "description": "The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_MIXCOLUMNS": {
+          "description": "Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 9/9 (100%, target 100%).\n  - [REQ_BYTE_EXTRACTION] code coverage: 1/1 (100%)\n  - [REQ_GF_MULT_02] code coverage: 1/1 (100%)\n  - [REQ_GF_MULT_04] code coverage: 1/1 (100%)\n  - [REQ_ENC_SUM_PARTIAL] code coverage: 1/1 (100%)\n  - [REQ_ENC_MIXCOLUMNS] code coverage: 1/1 (100%)\n  - [REQ_DEC_Y0_Y1] code coverage: 2/2 (100%)\n  - [REQ_DEC_Y2] code coverage: 1/1 (100%)\n  - [REQ_DEC_MIXCOLUMNS] code coverage: 1/1 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 9,
+      "covered_points": 9,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_BYTE_EXTRACTION": {
+          "rtl_lines": [
+            30
+          ],
+          "covered_lines": [
+            30
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_GF_MULT_02": {
+          "rtl_lines": [
+            17
+          ],
+          "covered_lines": [
+            17
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_GF_MULT_04": {
+          "rtl_lines": [
+            23
+          ],
+          "covered_lines": [
+            23
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ENC_SUM_PARTIAL": {
+          "rtl_lines": [
+            37
+          ],
+          "covered_lines": [
+            37
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ENC_MIXCOLUMNS": {
+          "rtl_lines": [
+            38
+          ],
+          "covered_lines": [
+            38
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEC_Y0_Y1": {
+          "rtl_lines": [
+            41,
+            42
+          ],
+          "covered_lines": [
+            41,
+            42
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEC_Y2": {
+          "rtl_lines": [
+            43
+          ],
+          "covered_lines": [
+            43
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEC_MIXCOLUMNS": {
+          "rtl_lines": [
+            44
+          ],
+          "covered_lines": [
+            44
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

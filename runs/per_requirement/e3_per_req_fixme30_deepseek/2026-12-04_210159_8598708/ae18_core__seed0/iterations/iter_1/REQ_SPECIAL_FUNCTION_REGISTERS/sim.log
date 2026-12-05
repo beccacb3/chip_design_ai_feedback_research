@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:151: FAIL: [REQ_SPECIAL_FUNCTION_REGISTERS] WDTCON read mismatch: expected 5a, got xx
+       Time: 90000 Scope: tb_REQ_SPECIAL_FUNCTION_REGISTERS.check_sfr_read

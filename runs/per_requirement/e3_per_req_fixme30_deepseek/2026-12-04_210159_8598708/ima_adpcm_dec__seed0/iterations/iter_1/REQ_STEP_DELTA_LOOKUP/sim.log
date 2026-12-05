@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_DELTA_LOOKUP.sv:174: FAIL: [REQ_STEP_DELTA_LOOKUP] outSamp mismatch for code 0: expected 32768, got 1042
+       Time: 80000 Scope: tb_REQ_STEP_DELTA_LOOKUP.send_code_and_check

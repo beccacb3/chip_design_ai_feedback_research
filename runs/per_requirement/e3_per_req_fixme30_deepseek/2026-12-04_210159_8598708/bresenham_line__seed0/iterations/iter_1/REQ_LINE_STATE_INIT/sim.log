@@ -1,0 +1,5 @@
+Test 1 (x_major_init) passed
+Test 2 (y_major_init) passed
+Test 3 (left_inside) passed
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_STATE_INIT.sv:109: FAIL: [REQ_LINE_STATE_INIT] scenario 4: major_o = -6, expected 65531
+       Time: 196000 Scope: tb_REQ_LINE_STATE_INIT.check_line_state

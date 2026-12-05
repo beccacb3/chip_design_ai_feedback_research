@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/REQ_INSTRUCTION_FETCH/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:66: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:94: warning: task definition for \"check_fetch_q3\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:137: warning: task definition for \"check_fetch_q1\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:168: warning: task definition for \"check_fetch_high_isr\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:196: warning: task definition for \"check_fetch_low_isr\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:224: warning: task definition for \"check_fetch_table_read\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nChecking fetch_q3 (normal fetch)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:274: FAIL: [REQ_INSTRUCTION_FETCH] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_INSTRUCTION_FETCH",
+    "details": {
+      "stdout": "Checking fetch_q3 (normal fetch)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:274: FAIL: [REQ_INSTRUCTION_FETCH] Testbench timeout\n       Time: 10000000 Scope: tb_REQ_INSTRUCTION_FETCH",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

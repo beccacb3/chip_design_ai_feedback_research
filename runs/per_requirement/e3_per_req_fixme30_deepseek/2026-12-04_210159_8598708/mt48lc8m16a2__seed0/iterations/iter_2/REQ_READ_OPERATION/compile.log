@@ -1,0 +1,4 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:108: error: automatically allocated variables may not be referenced in procedural continuous assignments.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:111: error: Dq is not a valid l-value in tb_REQ_READ_OPERATION.write_data.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:5:      : Dq is declared here as wire.
+2 error(s) during elaboration.

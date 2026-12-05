@@ -1,0 +1,7 @@
+Test 1: Write first, read last
+Test 2: Read first, write last
+Test 3: Simultaneous read/write at different addresses
+Test 4: Read independence during write
+Test 5: Read independence from write enable
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_WRITE_INDEPENDENCE.sv:63: FAIL: [REQ_READ_WRITE_INDEPENDENCE] Read mismatch at address 13: expected 0, got xx
+       Time: 251000 Scope: tb_REQ_READ_WRITE_INDEPENDENCE.check_read

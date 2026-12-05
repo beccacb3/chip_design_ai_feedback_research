@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/REQ_CMD_DECODE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nat time        75 ns ERROR: Bank 0 is not Precharged.\nat time       105 ns ERROR: tRP violation during Activate bank 0\nat time       115 ns ERROR: Bank 0 is not Precharged.\nat time       145 ns ERROR: Bank 0 is not Precharged.\nat time       155 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:191: FAIL: [REQ_CMD_DECODE] Write command not properly decoded - Dq should be high-Z\n       Time: 180000 Scope: tb_REQ_CMD_DECODE.check_write_behavior",
+    "details": {
+      "stdout": "at time        65 ns ERROR: Bank 0 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 0\nat time        75 ns ERROR: Bank 0 is not Precharged.\nat time       105 ns ERROR: tRP violation during Activate bank 0\nat time       115 ns ERROR: Bank 0 is not Precharged.\nat time       145 ns ERROR: Bank 0 is not Precharged.\nat time       155 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CMD_DECODE.sv:191: FAIL: [REQ_CMD_DECODE] Write command not properly decoded - Dq should be high-Z\n       Time: 180000 Scope: tb_REQ_CMD_DECODE.check_write_behavior",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

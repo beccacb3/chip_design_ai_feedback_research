@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/REQ_SDA_OUTPUT_CONTROL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_SDA_OUTPUT_CONTROL tests\n  Testing SDA released in idle state\nDEBUG i2c_slave; stop condition detected at                    0\nDEBUG i2c_slave; start condition detected at                15000\nDEBUG i2c_slave; stop condition detected at                20000\n  Testing SDA driven low (ACK)\nDEBUG i2c_slave; start condition detected at                36000\nDEBUG i2c_slave; command byte received (write) at                72000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:183: FAIL: [REQ_SDA_OUTPUT_CONTROL] SDA not driven low during ACK\n       Time: 80000 Scope: tb_REQ_SDA_OUTPUT_CONTROL.test_sda_driven_low_ack",
+    "details": {
+      "stdout": "Starting REQ_SDA_OUTPUT_CONTROL tests\n  Testing SDA released in idle state\nDEBUG i2c_slave; stop condition detected at                    0\nDEBUG i2c_slave; start condition detected at                15000\nDEBUG i2c_slave; stop condition detected at                20000\n  Testing SDA driven low (ACK)\nDEBUG i2c_slave; start condition detected at                36000\nDEBUG i2c_slave; command byte received (write) at                72000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:183: FAIL: [REQ_SDA_OUTPUT_CONTROL] SDA not driven low during ACK\n       Time: 80000 Scope: tb_REQ_SDA_OUTPUT_CONTROL.test_sda_driven_low_ack",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

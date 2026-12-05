@@ -1,0 +1,11 @@
+### Requirement Group `[REQ_PREDICTION_CORRECTION]`
+Requirement: The corrected prediction is computed combinationally by adding or
+subtracting the dequantized difference from the current predictor,
+depending on the sign bit of the input ADPCM code.
+
+
+### compile feedback
+Compilation failed:
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_PREDICTION_CORRECTION.sv:18: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_PREDICTION_CORRECTION.sv:20: error: invalid module item.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_PREDICTION_CORRECTION.sv:43: warning: task definition for "apply_reset" has an empty port declaration list!

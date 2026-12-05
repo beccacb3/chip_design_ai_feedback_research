@@ -1,0 +1,8 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:46: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:98: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:133: warning: task definition for "test_wb_write_asserted" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:180: warning: task definition for "test_wb_write_deasserted" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:277: warning: task definition for "test_partial_signals" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:355: warning: task definition for "test_multiple_writes" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:1247: warning: task definition for "wb_read" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_1/testbench.sv:1278: warning: task definition for "check_no_ack_no_strobe" has an empty port declaration list!

@@ -1,0 +1,36 @@
+INFO: [REQ_WRITE_OPERATION] Starting write_opcode_detected test
+INFO: [REQ_WRITE_OPERATION] write_opcode_detected passed
+INFO: [REQ_WRITE_OPERATION] Starting write_data_shift test
+INFO: [REQ_WRITE_OPERATION] write_data_shift passed
+INFO: [REQ_WRITE_OPERATION] Starting write_data_shift_zero test
+PASS: [REQ_PHY_ADDRESS_CAPTURE] read_address_mismatch
+ALL TESTS PASSED
+INFO: [REQ_WRITE_OPERATION] write_data_shift_zero passed
+PASS: [REQ_PHY_ADDRESS_CAPTURE] write_address_mismatch
+INFO: [REQ_WRITE_OPERATION] Starting write_complete test
+INFO: [REQ_WRITE_OPERATION] write_complete passed
+INFO: [REQ_WRITE_OPERATION] Starting write_signal_asserted test
+INFO: [REQ_WRITE_OPERATION] write_signal_asserted passed
+INFO: [REQ_WRITE_OPERATION] Starting write_turnaround_first_bit test
+INFO: [REQ_WRITE_OPERATION] write_turnaround_first_bit passed
+INFO: [REQ_WRITE_OPERATION] Starting write_turnaround_second_bit test
+INFO: [REQ_WRITE_OPERATION] write_turnaround_second_bit passed
+INFO: [REQ_WRITE_OPERATION] Starting invalid_first_turnaround_bit test
+INFO: [REQ_WRITE_OPERATION] invalid_first_turnaround_bit passed
+INFO: [REQ_WRITE_OPERATION] Starting invalid_second_turnaround_bit test
+INFO: [REQ_WRITE_OPERATION] invalid_second_turnaround_bit passed
+INFO: [REQ_WRITE_OPERATION] Starting write_complete_zero test
+PASS: [REQ_REG_ADDRESS_CAPTURE]
+INFO: [REQ_WRITE_OPERATION] write_complete_zero passed
+INFO: [REQ_WRITE_OPERATION] Starting write_complete_ones test
+INFO: [REQ_WRITE_OPERATION] write_complete_ones passed
+INFO: [REQ_WRITE_OPERATION] Starting write_complete_mixed test
+INFO: [REQ_WRITE_OPERATION] write_complete_mixed passed
+INFO: [REQ_WRITE_OPERATION] Starting write_driver_disabled test
+INFO: [REQ_WRITE_OPERATION] write_driver_disabled passed
+INFO: [REQ_WRITE_OPERATION] write_driver_disabled passed
+INFO: [REQ_WRITE_OPERATION] Testing non-matching address
+INFO: [REQ_WRITE_OPERATION] non_matching_address passed
+PASS: [REQ_WRITE_OPERATION]
+ALL TESTS PASSED
+

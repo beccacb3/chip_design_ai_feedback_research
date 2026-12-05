@@ -1,0 +1,3 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/final/testbench.sv:390: FAIL: [REQ_LINE_STATE_INIT] scenario 1: major_o = 0, expected 1
+       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state
+

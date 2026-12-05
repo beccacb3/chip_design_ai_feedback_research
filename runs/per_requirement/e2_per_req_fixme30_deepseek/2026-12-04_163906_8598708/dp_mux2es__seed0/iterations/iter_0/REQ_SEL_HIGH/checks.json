@@ -1,0 +1,58 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/dp_mux2es__seed0/iterations/iter_0/REQ_SEL_HIGH/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running test: sel_high\nRunning test: sel_high_distinct_data\nRunning test: sel_high_same_data\nRunning additional edge cases\nRunning sanity check with sel=0\nPASS: [REQ_SEL_HIGH]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 2/4 (exercised: 2/4, 50%).\n  - [REQ_SEL_HIGH] (When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.): PASS\n  - [REQ_SEL_LOW] (When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.): PASS\n  - [REQ_DEFAULT_EQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.): NOT EXERCISED\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.): NOT EXERCISED",
+    "details": {
+      "available": true,
+      "total_groups": 4,
+      "exercised_groups": 2,
+      "passing_groups": 2,
+      "req_group_coverage_score": 0.5,
+      "groups": {
+        "REQ_SEL_HIGH": {
+          "description": "When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SEL_LOW": {
+          "description": "When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEFAULT_EQUAL_INPUTS": {
+          "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_DEFAULT_UNEQUAL_INPUTS": {
+          "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

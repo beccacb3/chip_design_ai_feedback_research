@@ -1,0 +1,8 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:92: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:248: warning: extra digits given for sized hex constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:228: warning: task definition for "test_stack_push" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:255: warning: task definition for "test_stack_pop" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:279: warning: task definition for "test_stack_write_stkptr" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:295: warning: task definition for "test_stack_write_tos" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:311: warning: task definition for "test_stack_overflow" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_STACK_OPERATIONS.sv:338: warning: task definition for "test_stack_underflow" has an empty port declaration list!

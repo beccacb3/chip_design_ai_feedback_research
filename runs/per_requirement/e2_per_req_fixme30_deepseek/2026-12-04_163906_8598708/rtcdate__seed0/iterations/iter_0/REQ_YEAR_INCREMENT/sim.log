@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_YEAR_INCREMENT.sv:76: FAIL: [REQ_YEAR_INCREMENT] year_ones_increment - Expected year 8201, got 0009
+       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year

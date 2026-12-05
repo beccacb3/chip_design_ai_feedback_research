@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/REQ_INDEPENDENT_OPERATION/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:56: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:107: warning: task definition for \"test_write_only\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:148: warning: task definition for \"test_read_only\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:181: warning: task definition for \"test_both_enabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:225: warning: task definition for \"test_both_disabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:253: warning: task definition for \"test_independent_rates\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:294: warning: task definition for \"test_boundary_conditions\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_INDEPENDENT_OPERATION tests\nStarting write_only test\n                 335tb_REQ_INDEPENDENT_OPERATION.dut Error! afifo overflow!",
+    "details": {
+      "stdout": "Starting REQ_INDEPENDENT_OPERATION tests\nStarting write_only test\n                 335tb_REQ_INDEPENDENT_OPERATION.dut Error! afifo overflow!",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

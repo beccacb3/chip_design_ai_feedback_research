@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_PREDICTOR_UPDATE.sv:181: FAIL: [REQ_PREDICTOR_UPDATE] valid_input_positive_overflow: outSamp mismatch. Expected 0, got 32767
+       Time: 56000 Scope: tb_REQ_PREDICTOR_UPDATE.send_sample_and_check

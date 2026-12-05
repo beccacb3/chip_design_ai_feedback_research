@@ -1,0 +1,4 @@
+PASS: [REQ_RESET_INIT]
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/final/testbench.sv:649: FAIL: [REQ_OUTPUT_GENERATION] Normal output mismatch, expected 0x1001, got 8000
+       Time: 96000 Scope: ima_adpcm_dec_combined_tb.u_REQ_OUTPUT_GENERATION
+

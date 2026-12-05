@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:128: FAIL: [REQ_RESET] o_axi_awready not cleared after reset
+       Time: 35000 Scope: tb_REQ_RESET.check_reset_state

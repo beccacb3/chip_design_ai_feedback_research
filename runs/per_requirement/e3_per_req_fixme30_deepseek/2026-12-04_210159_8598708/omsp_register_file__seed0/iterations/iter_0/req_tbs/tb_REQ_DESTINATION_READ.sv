@@ -1,0 +1,230 @@
+module tb_REQ_DESTINATION_READ;
+    // DUT signals
+    logic        cpuoff, gie, oscoff, scg1;
+    logic [15:0] pc_sw;
+    logic        pc_sw_wr;
+    logic [15:0] reg_dest, reg_src;
+    logic  [3:0] status;
+    
+    logic  [3:0] alu_stat;
+    logic  [3:0] alu_stat_wr;
+    logic        inst_bw;
+    logic [15:0] inst_dest;
+    logic [15:0] inst_src;
+    logic        mclk;
+    logic [15:0] pc;
+    logic        puc;
+    logic [15:0] reg_dest_val;
+    logic        reg_dest_wr;
+    logic        reg_pc_call;
+    logic [15:0] reg_sp_val;
+    logic        reg_sp_wr;
+    logic        reg_sr_wr;
+    logic        reg_sr_clr;
+    logic        reg_incr;
+    
+    // DUT instantiation
+    omsp_register_file dut (
+        .cpuoff(cpuoff),
+        .gie(gie),
+        .oscoff(oscoff),
+        .pc_sw(pc_sw),
+        .pc_sw_wr(pc_sw_wr),
+        .reg_dest(reg_dest),
+        .reg_src(reg_src),
+        .scg1(scg1),
+        .status(status),
+        .alu_stat(alu_stat),
+        .alu_stat_wr(alu_stat_wr),
+        .inst_bw(inst_bw),
+        .inst_dest(inst_dest),
+        .inst_src(inst_src),
+        .mclk(mclk),
+        .pc(pc),
+        .puc(puc),
+        .reg_dest_val(reg_dest_val),
+        .reg_dest_wr(reg_dest_wr),
+        .reg_pc_call(reg_pc_call),
+        .reg_sp_val(reg_sp_val),
+        .reg_sp_wr(reg_sp_wr),
+        .reg_sr_wr(reg_sr_wr),
+        .reg_sr_clr(reg_sr_clr),
+        .reg_incr(reg_incr)
+    );
+    
+    // Clock generation
+    initial begin
+        mclk = 0;
+        forever #5 mclk = ~mclk;
+    end
+    
+    // Test variables
+    logic [15:0] expected_regs [0:15];
+    logic [15:0] test_value;
+    int test_num;
+    
+    // Task to write a register
+    task write_register(input int reg_num, input logic [15:0] value);
+        begin
+            @(negedge mclk);
+            inst_dest = 16'h0001 << reg_num;
+            reg_dest_val = value;
+            reg_dest_wr = 1;
+            inst_bw = 0;
+            @(posedge mclk);
+            #1;
+            reg_dest_wr = 0;
+            inst_dest = 16'h0000;
+            expected_regs[reg_num] = value;
+        end
+    endtask
+    
+    // Task to check reg_dest output
+    task check_reg_dest(input int reg_num, input string reg_name);
+        begin
+            @(negedge mclk);
+            inst_dest = 16'h0001 << reg_num;
+            inst_src = 16'h0000;
+            #1;
+            if (reg_dest !== expected_regs[reg_num]) begin
+                $fatal(1, "FAIL: [REQ_DESTINATION_READ] reg_dest mismatch for %s: expected %04h, got %04h", 
+                       reg_name, expected_regs[reg_num], reg_dest);
+            end
+        end
+    endtask
+    
+    // Main test sequence
+    initial begin
+        // Initialize signals
+        puc = 1;
+        inst_dest = 16'h0000;
+        inst_src = 16'h0000;
+        reg_dest_val = 16'h0000;
+        reg_dest_wr = 0;
+        reg_pc_call = 0;
+        reg_sp_val = 16'h0000;
+        reg_sp_wr = 0;
+        reg_sr_wr = 0;
+        reg_sr_clr = 0;
+        reg_incr = 0;
+        inst_bw = 0;
+        alu_stat = 4'h0;
+        alu_stat_wr = 4'h0;
+        pc = 16'h0000;
+        
+        // Reset
+        @(negedge mclk);
+        puc = 1;
+        @(posedge mclk);
+        #1;
+        puc = 0;
+        
+        // Initialize expected registers
+        for (int i = 0; i < 16; i++) begin
+            expected_regs[i] = 16'h0000;
+        end
+        
+        // Test r0 (PC) - should always reflect pc input
+        test_num = 0;
+        @(negedge mclk);
+        pc = 16'h1234;
+        #1;
+        check_reg_dest(0, "r0");
+        
+        // Test r1
+        test_num = 1;
+        write_register(1, 16'h1111);
+        check_reg_dest(1, "r1");
+        
+        // Test r2 (status register)
+        test_num = 2;
+        write_register(2, 16'h2222);
+        check_reg_dest(2, "r2");
+        
+        // Test r3
+        test_num = 3;
+        write_register(3, 16'h3333);
+        check_reg_dest(3, "r3");
+        
+        // Test r4
+        test_num = 4;
+        write_register(4, 16'h4444);
+        check_reg_dest(4, "r4");
+        
+        // Test r5
+        test_num = 5;
+        write_register(5, 16'h5555);
+        check_reg_dest(5, "r5");
+        
+        // Test r6
+        test_num = 6;
+        write_register(6, 16'h6666);
+        check_reg_dest(6, "r6");
+        
+        // Test r7
+        test_num = 7;
+        write_register(7, 16'h7777);
+        check_reg_dest(7, "r7");
+        
+        // Test r8
+        test_num = 8;
+        write_register(8, 16'h8888);
+        check_reg_dest(8, "r8");
+        
+        // Test r9
+        test_num = 9;
+        write_register(9, 16'h9999);
+        check_reg_dest(9, "r9");
+        
+        // Test r10
+        test_num = 10;
+        write_register(10, 16'hAAAA);
+        check_reg_dest(10, "r10");
+        
+        // Test r11
+        test_num = 11;
+        write_register(11, 16'hBBBB);
+        check_reg_dest(11, "r11");
+        
+        // Test r12
+        test_num = 12;
+        write_register(12, 16'hCCCC);
+        check_reg_dest(12, "r12");
+        
+        // Test r13
+        test_num = 13;
+        write_register(13, 16'hDDDD);
+        check_reg_dest(13, "r13");
+        
+        // Test r14
+        test_num = 14;
+        write_register(14, 16'hEEEE);
+        check_reg_dest(14, "r14");
+        
+        // Test r15
+        test_num = 15;
+        write_register(15, 16'hFFFF);
+        check_reg_dest(15, "r15");
+        
+        // Verify r0 still reflects pc after other writes
+        @(negedge mclk);
+        pc = 16'hABCD;
+        #1;
+        check_reg_dest(0, "r0");
+        
+        // Test with different pc values
+        @(negedge mclk);
+        pc = 16'h0000;
+        #1;
+        check_reg_dest(0, "r0");
+        
+        @(negedge mclk);
+        pc = 16'hFFFF;
+        #1;
+        check_reg_dest(0, "r0");
+        
+        $display("PASS: [REQ_DESTINATION_READ]");
+        $finish;
+    end
+    
+endmodule

@@ -1,0 +1,5 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:49: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:67: warning: task definition for "move_to_req0" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:80: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:86: syntax error
+I give up.

@@ -1,0 +1,10 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:193: warning: task definition for "apply_cycle" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:201: warning: task definition for "init_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:234: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:233: warning: task definition for "test_enabled_feedback_zero" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:256: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:255: warning: task definition for "test_enabled_feedback_one" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:278: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:277: warning: task definition for "test_enabled_feedback_one_from_msb" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:300: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_1/testbench.sv:299: warning: task definition for "test_enabled_feedback_zero_from_both_one" has an empty port declaration list!

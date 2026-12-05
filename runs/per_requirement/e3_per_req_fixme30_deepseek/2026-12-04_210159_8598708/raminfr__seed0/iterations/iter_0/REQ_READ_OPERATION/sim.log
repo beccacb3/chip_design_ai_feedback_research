@@ -1,0 +1,9 @@
+INFO: [REQ_READ_OPERATION] read_first_address check passed
+INFO: [REQ_READ_OPERATION] read_last_address check passed
+INFO: [REQ_READ_OPERATION] read_zero_data check passed
+INFO: [REQ_READ_OPERATION] read_nonzero_data check passed
+INFO: [REQ_READ_OPERATION] continuous read check passed
+INFO: [REQ_READ_OPERATION] read/write independence check passed
+INFO: [REQ_READ_OPERATION] asynchronous read check passed
+INFO: [REQ_READ_OPERATION] full memory read-back check passed
+PASS: [REQ_READ_OPERATION]

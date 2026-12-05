@@ -1,0 +1,3 @@
+Running test: reset_behavior
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:73: FAIL: [REQ_START_DETECTION] reset_active: RxWait expected 0 got 1
+       Time: 6000 Scope: tb_REQ_START_DETECTION.check_state

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/REQ_INPUT_READY/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:37: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:83: warning: task definition for \"test_ready_when_no_predictor\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:116: warning: task definition for \"test_not_ready_when_predictor_valid\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:152: warning: task definition for \"test_ready_after_reset\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:177: warning: task definition for \"test_ready_toggle_with_state_load\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_INPUT_READY tests...\n  [REQ_INPUT_READY] Testing ready_when_no_predictor...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:100: FAIL: [REQ_INPUT_READY] inReady asserted after state load (got 1)\n       Time: 36000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+    "details": {
+      "stdout": "Starting REQ_INPUT_READY tests...\n  [REQ_INPUT_READY] Testing ready_when_no_predictor...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:100: FAIL: [REQ_INPUT_READY] inReady asserted after state load (got 1)\n       Time: 36000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting REQ_INPUT_READY tests...\n  [REQ_INPUT_READY] Testing ready_when_no_predictor...\n__FCOV__:REQ_RESET_INIT:reset_asserted\n__COV__:ima_adpcm_dec.v:87\n__COV__:ima_adpcm_dec.v:101\n__COV__:ima_adpcm_dec.v:68\n__COV__:ima_adpcm_dec.v:69\n__COV__:ima_adpcm_dec.v:35\n__COV__:ima_adpcm_dec.v:36\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_zero\n__FCOV__:REQ_INPUT_READY:ready_when_no_predictor\n__COV__:ima_adpcm_dec.v:62\n__COV__:ima_adpcm_dec.v:117\n__COV__:ima_adpcm_dec.v:56\n__COV__:ima_adpcm_dec.v:60\n__FCOV__:REQ_PREDICTOR_INVALID:no_valid_input\n__FCOV__:REQ_OUTPUT_INVALID:no_predictor_no_output\n__COV__:ima_adpcm_dec.v:82\n__COV__:ima_adpcm_dec.v:54\n__FCOV__:REQ_STATE_LOAD:load_positive_predictor\n__FCOV__:REQ_STATE_LOAD:state_load_asserted\n__COV__:ima_adpcm_dec.v:40\n__COV__:ima_adpcm_dec.v:41\n__COV__:ima_adpcm_dec.v:103\n__FCOV__:REQ_STEP_SIZE_LOOKUP:step_index_intermediate\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_INPUT_READY.sv:100: FAIL: [REQ_INPUT_READY] inReady asserted after state load (got 1)\n       Time: 36000 Scope: tb_REQ_INPUT_READY.test_ready_when_no_predictor",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

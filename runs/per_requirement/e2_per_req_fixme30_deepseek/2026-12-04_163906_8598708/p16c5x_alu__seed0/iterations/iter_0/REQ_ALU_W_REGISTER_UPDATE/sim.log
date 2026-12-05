@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_W_REGISTER_UPDATE.sv:89: FAIL: [REQ_ALU_W_REGISTER_UPDATE] reset_active: W = xx, expected 00
+       Time: 26000 Scope: tb_REQ_ALU_W_REGISTER_UPDATE.check_reset

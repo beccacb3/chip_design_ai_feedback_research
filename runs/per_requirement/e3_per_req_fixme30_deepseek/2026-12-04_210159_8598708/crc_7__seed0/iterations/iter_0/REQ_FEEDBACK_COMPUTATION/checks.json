@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:214: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:214: error: malformed statement\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:215: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:215: error: malformed statement\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:216: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:216: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/REQ_FEEDBACK_COMPUTATION/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:214: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:214: error: malformed statement\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:215: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:215: error: malformed statement\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:216: syntax error\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:216: error: malformed statement"
+    }
+  }
+]

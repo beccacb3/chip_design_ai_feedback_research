@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_ENC_SUM_PARTIAL.sv:67: FAIL: [REQ_ENC_SUM_PARTIAL] mix_out_enc mismatch for input 01020304: expected 0f00050e, got 0304090a
+       Time: 1000 Scope: tb_REQ_ENC_SUM_PARTIAL.check_enc

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_WRITE.sv:69: FAIL: [REQ_WISHBONE_WRITE] init - Day mismatch: expected 15, got 1
+       Time: 70000 Scope: tb_REQ_WISHBONE_WRITE.check_date

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:248: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:547: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:563: warning: task definition for \"wait_for_line_state\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228: warning: Port 3 (pixel0_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228: warning: Port 4 (pixel0_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228: warning: Port 5 (pixel1_x_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228:        : Padding (signed) 16 high bits of the port.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228: warning: Port 6 (pixel1_y_i) of bresenham_line expects 32 bits, got 16.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:228:        : Padding (signed) 16 high bits of the port."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning scenario 1: x_major_init_left_inside\nStarting test: neg_slope_y_major\nStarting REQ_RASTER_DONE tests...\n  Testing line_complete scenario...\nRunning test 1: x_major_selected_horizontal\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:587: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: major_o mismatch. Expected 1, got 0\n       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state_init",
+    "details": {
+      "stdout": "Running scenario 1: x_major_init_left_inside\nStarting test: neg_slope_y_major\nStarting REQ_RASTER_DONE tests...\n  Testing line_complete scenario...\nRunning test 1: x_major_selected_horizontal\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/bresenham_line__seed0/iterations/iter_0/testbench.sv:587: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: major_o mismatch. Expected 1, got 0\n       Time: 46000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.check_line_state_init",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

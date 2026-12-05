@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_SIMULTANEOUS_PUSH_POP.sv:156: FAIL: [REQ_SIMULTANEOUS_PUSH_POP] Third write not acknowledged, buffer may be full
+       Time: 125000 Scope: tb_REQ_SIMULTANEOUS_PUSH_POP

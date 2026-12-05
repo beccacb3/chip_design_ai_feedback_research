@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mix_columns__seed0/iterations/iter_0/REQ_DEC_MIXCOLUMNS/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_MIXCOLUMNS.sv:67: FAIL: [REQ_DEC_MIXCOLUMNS] dec_input_nonzero: mix_out_dec mismatch. Input=01020304 Expected=27382d36 Got=2b3c2132\n       Time: 2000 Scope: tb_REQ_DEC_MIXCOLUMNS.check_dec",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_MIXCOLUMNS.sv:67: FAIL: [REQ_DEC_MIXCOLUMNS] dec_input_nonzero: mix_out_dec mismatch. Input=01020304 Expected=27382d36 Got=2b3c2132\n       Time: 2000 Scope: tb_REQ_DEC_MIXCOLUMNS.check_dec",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

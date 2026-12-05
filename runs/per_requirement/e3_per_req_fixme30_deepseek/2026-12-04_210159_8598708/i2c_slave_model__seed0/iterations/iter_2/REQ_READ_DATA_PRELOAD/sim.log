@@ -1,0 +1,17 @@
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; command byte received (write) at               187000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at               730000
+DEBUG i2c_slave; start condition detected at               850000
+DEBUG i2c_slave; command byte received (write) at              1017000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; start condition detected at              1380000
+DEBUG i2c_slave; command byte received (read) at              1547000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx
+DEBUG i2c_slave; data block read xx from address 01 (2)
+DEBUG i2c_slave; stop condition detected at              1920000
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:180: FAIL: [REQ_READ_DATA_PRELOAD] Write verification failed at addr 00: expected a5, got ZZ
+       Time: 2030000 Scope: tb_REQ_READ_DATA_PRELOAD.verify_write

@@ -1,0 +1,6 @@
+Testing read inactive: data should be high-impedance
+Testing read active: data should drive output buffer
+Testing read active with received data
+Testing multiple read cycles
+PASS: [REQ_10]
+

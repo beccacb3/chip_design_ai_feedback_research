@@ -1,0 +1,4 @@
+Starting REQ_RUNNING_CONTROL tests...
+  Test: start_with_nonzero
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:126: FAIL: [REQ_RUNNING_CONTROL] start_with_nonzero: Timer did not decrement, expected 9, got 7
+       Time: 110000 Scope: tb_REQ_RUNNING_CONTROL.test_start_with_nonzero

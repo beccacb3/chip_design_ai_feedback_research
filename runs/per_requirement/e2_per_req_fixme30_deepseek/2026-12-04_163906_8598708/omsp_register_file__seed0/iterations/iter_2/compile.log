@@ -1,0 +1,6 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:62: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:464: warning: task definition for "apply_stimulus" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:644: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:716: warning: task definition for "clear_sr" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:729: warning: task definition for "check_status_outputs" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_2/testbench.sv:916: warning: task definition for "reset_dut" has an empty port declaration list!

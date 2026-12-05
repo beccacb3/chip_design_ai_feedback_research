@@ -1,0 +1,7 @@
+### Requirement Group `[REQ_05]`
+Requirement: When the module is idle and the input buffer contains data, the module transitions to busy, asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the shift register, also setting the first MOSI bit based on mode and bit order.
+
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_05.sv:131: FAIL: [REQ_05] Shift register not loaded with input data
+       Time: 67000 Scope: tb_REQ_05.check_idle_to_busy

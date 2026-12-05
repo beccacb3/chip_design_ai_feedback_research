@@ -1,0 +1,68 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:421: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:495: warning: task definition for "complete_transfer" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:512: warning: task definition for "test_new_data_available" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:533: warning: task definition for "test_load_with_read_bit" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:557: warning: task definition for "test_load_with_write_bit" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:581: warning: task definition for "test_idle_without_data" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:607: warning: task definition for "test_lsb_first_load" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:631: warning: task definition for "test_different_modes" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:653: warning: task definition for "test_different_rates" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:675: warning: task definition for "test_no_reload_during_transfer" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1001: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1122: warning: task definition for "test_sck_idle_level" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1151: warning: task definition for "test_sck_inverted_idle" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1188: warning: task definition for "test_sck_toggle_event" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1214: warning: task definition for "test_osr_clock_active" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1296: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1314: warning: task definition for "wait_for_ss_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1322: warning: task definition for "wait_for_ss_high" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1476: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1496: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1495: warning: task definition for "wait_for_fwe" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1508: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1507: warning: task definition for "wait_for_fwe_clear" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1520: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1519: warning: task definition for "wait_for_ss_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1534: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1620: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1621: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1613: warning: task definition for "test_lsb_first_capture" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1660: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1661: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1653: warning: task definition for "test_msb_first_capture" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1695: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1690: warning: task definition for "test_miso_captured_high" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1729: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1724: warning: task definition for "test_miso_captured_low" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1765: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1766: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1758: warning: task definition for "test_lsb_first_pattern" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1801: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1802: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1794: warning: task definition for "test_msb_first_pattern" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1835: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1836: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1851: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1883: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1884: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1899: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1931: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1932: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1947: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1830: warning: task definition for "test_spi_modes" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1984: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1985: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2000: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2032: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2033: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2048: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:1979: warning: task definition for "test_rates" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2080: warning: task definition for "test_random_patterns" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2220: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2298: warning: task definition for "test_bit_counter_reset" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2321: warning: task definition for "test_bit_counter_decrement" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2347: warning: task definition for "test_terminal_count_reached" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2375: warning: task definition for "test_counter_reset_on_terminal" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2394: warning: task definition for "test_bit_counter_rates" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2422: warning: task definition for "test_bit_counter_modes" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spixif__seed0/iterations/iter_2/testbench.sv:2723: warning: Static variable initialization requires explicit lifetime in this context.

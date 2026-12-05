@@ -1,0 +1,22 @@
+at time        15 ns ERROR: all banks must be Precharge before Load Mode Register
+at time        15 ns ERROR: tRC violation during Load Mode Register
+at time        15 ns ERROR: tMRD violation during Load Mode Register
+Test: precharge_all_banks
+Test: precharge_bank0
+Test: precharge_bank1
+Test: precharge_bank2
+Test: precharge_bank3
+Test: precharge_active_bank0
+at time       205 ns ERROR: tRAS violation during Precharge bank 0
+Test: precharge_active_bank1
+at time       245 ns ERROR: tRAS violation during Precharge bank 1
+Test: precharge_active_bank2
+at time       285 ns ERROR: tRAS violation during Precharge bank 2
+Test: precharge_active_bank3
+at time       325 ns ERROR: tRAS violation during Precharge bank 3
+Test: precharge_all_with_active_bank
+at time       365 ns ERROR: tRAS violation during Precharge bank 0
+Test: precharge_single_bank_only
+at time       405 ns ERROR: tRRD violation during Activate bank = 1
+at time       415 ns ERROR: tRAS violation during Precharge bank 0
+PASS: [REQ_PRECHARGE]

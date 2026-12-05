@@ -1,0 +1,7 @@
+Test: aw_handshake
+Test: w_handshake
+Testing filling_active...
+Starting test: wb_ack_received
+Testing b_handshake...
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:1712: FAIL: [REQ_WB_TRANSACTION_PROGRESS] Wishbone address mismatch: expected 0001000, got 0000000
+       Time: 45000 Scope: aximwr2wbsp_combined_tb.u_REQ_WB_TRANSACTION_PROGRESS.wait_for_wb_start

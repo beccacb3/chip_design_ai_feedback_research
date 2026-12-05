@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/REQ_RASTER_DONE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_RASTER_DONE tests...\n  Running line_complete test...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_DONE.sv:119: FAIL: [REQ_RASTER_DONE] valid_o should be high while busy and reading pixels\n       Time: 36000 Scope: tb_REQ_RASTER_DONE.test_line_complete",
+    "details": {
+      "stdout": "Starting REQ_RASTER_DONE tests...\n  Running line_complete test...\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_DONE.sv:119: FAIL: [REQ_RASTER_DONE] valid_o should be high while busy and reading pixels\n       Time: 36000 Scope: tb_REQ_RASTER_DONE.test_line_complete",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting REQ_RASTER_DONE tests...\n  Running line_complete test...\n__COV__:bresenham_line.v:60\n__COV__:bresenham_line.v:61\n__COV__:bresenham_line.v:62\n__COV__:bresenham_line.v:63\n__COV__:bresenham_line.v:64\n__COV__:bresenham_line.v:65\n__COV__:bresenham_line.v:66\n__COV__:bresenham_line.v:67\n__COV__:bresenham_line.v:68\n__COV__:bresenham_line.v:69\n__COV__:bresenham_line.v:70\n__COV__:bresenham_line.v:71\n__COV__:bresenham_line.v:72\n__COV__:bresenham_line.v:73\n__COV__:bresenham_line.v:74\n__COV__:bresenham_line.v:75\n__COV__:bresenham_line.v:76\n__COV__:bresenham_line.v:40\n__FCOV__:REQ_RESET:reset_active\n__FCOV__:REQ_RESET:reset_release\n__FCOV__:REQ_WAIT_STATE:x_normal\n__FCOV__:REQ_WAIT_STATE:y_normal\n__FCOV__:REQ_WAIT_STATE:horizontal_line\n__FCOV__:REQ_WAIT_STATE:draw_started\n__COV__:bresenham_line.v:45\n__COV__:bresenham_line.v:84\n__COV__:bresenham_line.v:85\n__COV__:bresenham_line.v:86\n__COV__:bresenham_line.v:107\n__COV__:bresenham_line.v:108\n__COV__:bresenham_line.v:109\n__COV__:bresenham_line.v:110\n__COV__:bresenham_line.v:111\n__COV__:bresenham_line.v:119\n__COV__:bresenham_line.v:120\n__FCOV__:REQ_LINE_PREP:x_major_selected\n__COV__:bresenham_line.v:128\n__COV__:bresenham_line.v:129\n__COV__:bresenham_line.v:130\n__COV__:bresenham_line.v:47\n__FCOV__:REQ_LINE_STATE_INIT:x_major_init\n__FCOV__:REQ_LINE_STATE_INIT:left_inside\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_DONE.sv:119: FAIL: [REQ_RASTER_DONE] valid_o should be high while busy and reading pixels\n       Time: 36000 Scope: tb_REQ_RASTER_DONE.test_line_complete",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_EXECUTION.sv:393: FAIL: [REQ_ALU_EXECUTION] Testbench timeout
+       Time: 100000000 Scope: tb_REQ_ALU_EXECUTION

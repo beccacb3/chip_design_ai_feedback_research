@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20: error: reg mdio; cannot be driven by primitives or continuous assignment.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20: error: Inout port expression must support continuous assignment.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20:      : Port 3 (mdio) of mdio_slave is connected to mdio\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/REQ_FRAME_COUNTER/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20: error: reg mdio; cannot be driven by primitives or continuous assignment.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20: error: Inout port expression must support continuous assignment.\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COUNTER.sv:20:      : Port 3 (mdio) of mdio_slave is connected to mdio\n2 error(s) during elaboration."
+    }
+  }
+]

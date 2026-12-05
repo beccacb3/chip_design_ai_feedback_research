@@ -1,0 +1,3 @@
+Test: wdt_cleared
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:270: FAIL: [REQ_WATCHDOG_TIMER] Testbench timeout
+       Time: 10000000 Scope: tb_REQ_WATCHDOG_TIMER

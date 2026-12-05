@@ -1,0 +1,7 @@
+Starting REQ_ENABLE_GATING tests...
+Testing reset_asserted...
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/crc_7__seed0/final/testbench.sv:210: FAIL: [REQ_ENABLE_GATING] Reset did not clear CRC
+       Time: 6000 Scope: crc_7_combined_tb.u_REQ_ENABLE_GATING.init_dut
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/crc_7__seed0/final/testbench.sv:379: FAIL: [REQ_SHIFT_OPERATION] Reset: Expected CRC = 0000000, got xxxxxxx
+       Time: 6000 Scope: crc_7_combined_tb.u_REQ_SHIFT_OPERATION.check_crc
+

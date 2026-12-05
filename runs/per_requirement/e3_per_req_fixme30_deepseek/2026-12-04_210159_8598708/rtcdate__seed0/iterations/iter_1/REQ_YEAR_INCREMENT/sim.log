@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:91: FAIL: [REQ_YEAR_INCREMENT] setup year 9999 - Expected year 9999, got 1999
+       Time: 430000 Scope: tb_REQ_YEAR_INCREMENT.check_year

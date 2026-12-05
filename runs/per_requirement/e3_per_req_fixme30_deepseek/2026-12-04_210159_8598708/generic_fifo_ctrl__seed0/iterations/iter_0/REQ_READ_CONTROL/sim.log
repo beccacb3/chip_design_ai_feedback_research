@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_CONTROL.sv:71: FAIL: [REQ_READ_CONTROL] accepted_read_before: mem_ren mismatch. Expected 1, got 0
+       Time: 302000 Scope: tb_REQ_READ_CONTROL.check_read_state

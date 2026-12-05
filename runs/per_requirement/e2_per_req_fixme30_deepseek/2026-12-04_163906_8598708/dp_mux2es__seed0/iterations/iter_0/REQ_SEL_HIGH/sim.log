@@ -1,0 +1,6 @@
+Running test: sel_high
+Running test: sel_high_distinct_data
+Running test: sel_high_same_data
+Running additional edge cases
+Running sanity check with sel=0
+PASS: [REQ_SEL_HIGH]

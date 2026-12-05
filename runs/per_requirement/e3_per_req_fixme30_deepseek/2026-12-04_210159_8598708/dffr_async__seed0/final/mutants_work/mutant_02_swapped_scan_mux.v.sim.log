@@ -1,0 +1,4 @@
+Testing reset_clock_low scenario...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dffr_async__seed0/final/testbench.sv:70: FAIL: [REQ_ASYNC_RESET] setup: Failed to capture data, q=0
+       Time: 16000 Scope: dffr_async_combined_tb.u_REQ_ASYNC_RESET.setup_nonzero_state
+

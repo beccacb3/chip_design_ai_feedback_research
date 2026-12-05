@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_07.sv:137: FAIL: [REQ_07] MSB shift MOSI mismatch at bit 0, expected 1 got z
+       Time: 70000 Scope: tb_REQ_07.test_msb_shift_miso_0

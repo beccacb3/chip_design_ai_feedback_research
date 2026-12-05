@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/REQ_01/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset_active scenario...\nTesting reset_released scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:196: FAIL: [REQ_01] reset_released: buffempty not low after write (got 1)\n       Time: 71000 Scope: tb_REQ_01.test_reset_released",
+    "details": {
+      "stdout": "Testing reset_active scenario...\nTesting reset_released scenario...\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:196: FAIL: [REQ_01] reset_released: buffempty not low after write (got 1)\n       Time: 71000 Scope: tb_REQ_01.test_reset_released",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

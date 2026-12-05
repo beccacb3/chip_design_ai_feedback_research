@@ -1,0 +1,3 @@
+PASS: [REQ_WRITE_CONTROL] Write reset test
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_CONTROL.sv:99: FAIL: [REQ_WRITE_CONTROL] Write address mismatch, expected 0 got 1
+       Time: 30000 Scope: tb_REQ_WRITE_CONTROL.check_accepted_write

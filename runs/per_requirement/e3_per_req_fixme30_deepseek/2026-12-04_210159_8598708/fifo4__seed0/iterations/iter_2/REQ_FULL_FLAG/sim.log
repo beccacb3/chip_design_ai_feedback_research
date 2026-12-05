@@ -1,0 +1,4 @@
+Test 1: fifo_is_full - Fill FIFO and check full flag
+Test 2: fifo_full_with_write_attempt - Attempt write when full
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:100: FAIL: [REQ_FULL_FLAG] First read data: dout = 22, expected 11
+       Time: 166000 Scope: tb_REQ_FULL_FLAG.check_dout

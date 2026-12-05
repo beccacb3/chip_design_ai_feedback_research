@@ -1,0 +1,4 @@
+Test 1: Visible region at (0,0)
+Test 2: Visible region at (320,240)
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:57: FAIL: [REQ_VISIBLE_REGION_DETECTION] Timeout waiting for position hc=320, vc=240
+       Time: 2032090000 Scope: tb_REQ_VISIBLE_REGION_DETECTION.wait_for_position

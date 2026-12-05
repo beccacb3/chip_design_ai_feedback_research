@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_0/REQ_TIMER_VALUE_LOAD/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: load_timer_value - Loading 0x12345678\nTest: load_timer_value - Loading 0xDEADBEEF\nTest: load_timer_value - Loading 0x80000001\nTest: load_zero_value - Loading 0x00000000\nTest: load_timer_value - Loading 0xFFFFFFFF\nTest: load_zero_value - Loading 0x00000000 again\nTest: load_timer_value - Loading 0x80000000 (auto_reload set)\nTest: load_timer_value - Loading 0x7FFFFFFF (auto_reload clear)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:180: FAIL: [REQ_TIMER_VALUE_LOAD] load_timer_value - Timer value not loaded while running\n       Time: 685000 Scope: tb_REQ_TIMER_VALUE_LOAD",
+    "details": {
+      "stdout": "Test: load_timer_value - Loading 0x12345678\nTest: load_timer_value - Loading 0xDEADBEEF\nTest: load_timer_value - Loading 0x80000001\nTest: load_zero_value - Loading 0x00000000\nTest: load_timer_value - Loading 0xFFFFFFFF\nTest: load_zero_value - Loading 0x00000000 again\nTest: load_timer_value - Loading 0x80000000 (auto_reload set)\nTest: load_timer_value - Loading 0x7FFFFFFF (auto_reload clear)\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_TIMER_VALUE_LOAD.sv:180: FAIL: [REQ_TIMER_VALUE_LOAD] load_timer_value - Timer value not loaded while running\n       Time: 685000 Scope: tb_REQ_TIMER_VALUE_LOAD",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

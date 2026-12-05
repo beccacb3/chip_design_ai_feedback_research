@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:963: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:974: warning: task definition for \"check_empty_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:987: warning: task definition for \"check_empty_deasserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:998: warning: task definition for \"check_almost_empty\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1009: warning: task definition for \"check_not_almost_empty\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1628: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1679: warning: task definition for \"test_write_only\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1720: warning: task definition for \"test_read_only\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1753: warning: task definition for \"test_both_enabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1797: warning: task definition for \"test_both_disabled\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1825: warning: task definition for \"test_independent_rates\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:1866: warning: task definition for \"test_boundary_conditions\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_READ tests...\nTesting read_enabled...\nTesting write_count_normal...\nStarting REQ_INDEPENDENT_OPERATION tests\nStarting write_only test\nTest 1: Write reset only\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:80: FAIL: [REQ_RESET] aempty not asserted after write reset\n       Time: 49000 Scope: async_fifo_combined_tb.u_REQ_RESET\nTesting write_zero...",
+    "details": {
+      "stdout": "Starting REQ_READ tests...\nTesting read_enabled...\nTesting write_count_normal...\nStarting REQ_INDEPENDENT_OPERATION tests\nStarting write_only test\nTest 1: Write reset only\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_0/testbench.sv:80: FAIL: [REQ_RESET] aempty not asserted after write reset\n       Time: 49000 Scope: async_fifo_combined_tb.u_REQ_RESET\nTesting write_zero...",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

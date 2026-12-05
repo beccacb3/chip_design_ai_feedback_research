@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SIGN_DETERMINATION.sv:54: FAIL: [REQ_SIGN_DETERMINATION] a_less_than_b_subtraction: Expected sign=1, got 0
+       Time: 100000 Scope: tb_REQ_SIGN_DETERMINATION.check_sign

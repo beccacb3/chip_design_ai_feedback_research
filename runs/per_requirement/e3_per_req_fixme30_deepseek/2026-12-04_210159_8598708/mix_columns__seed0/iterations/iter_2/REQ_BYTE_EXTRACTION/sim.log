@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_BYTE_EXTRACTION.sv:121: FAIL: [REQ_BYTE_EXTRACTION] byte0_distinct: encryption output mismatch
+       Time: 1000 Scope: tb_REQ_BYTE_EXTRACTION.check_byte_extraction

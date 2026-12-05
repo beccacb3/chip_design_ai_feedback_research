@@ -1,0 +1,4 @@
+Starting REQ_ALU_OPERAND_SELECTION tests
+PASS: reset_active
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:997: FAIL: [REQ_ALU_BIT_MANIPULATION] DO mismatch for bit 0   set: expected 01, got 00
+       Time: 26000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_MANIPULATION.do_bit_op

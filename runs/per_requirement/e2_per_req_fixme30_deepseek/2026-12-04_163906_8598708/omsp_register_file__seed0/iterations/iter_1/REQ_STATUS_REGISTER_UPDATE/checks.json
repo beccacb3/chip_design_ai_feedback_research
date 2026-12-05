@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_1/REQ_STATUS_REGISTER_UPDATE/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:65: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:132: warning: task definition for \"clear_sr\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:92: FAIL: [REQ_STATUS_REGISTER_UPDATE] write_r2_setup: status mismatch. Expected 1111, got 0111\n       Time: 60000 Scope: tb_REQ_STATUS_REGISTER_UPDATE.check_status",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:92: FAIL: [REQ_STATUS_REGISTER_UPDATE] write_r2_setup: status mismatch. Expected 1111, got 0111\n       Time: 60000 Scope: tb_REQ_STATUS_REGISTER_UPDATE.check_status",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

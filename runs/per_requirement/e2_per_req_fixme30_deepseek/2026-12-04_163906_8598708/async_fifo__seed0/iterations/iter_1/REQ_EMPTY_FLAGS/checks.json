@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/REQ_EMPTY_FLAGS/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:129: warning: task definition for \"read_data\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:140: warning: task definition for \"check_empty_asserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:156: warning: task definition for \"check_empty_deasserted\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:167: warning: task definition for \"check_almost_empty\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:178: warning: task definition for \"check_not_almost_empty\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:151: FAIL: [REQ_EMPTY_FLAGS] aempty not asserted when FIFO is empty\n       Time: 480500 Scope: tb_REQ_EMPTY_FLAGS.check_empty_asserted",
+    "details": {
+      "stdout": "FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_EMPTY_FLAGS.sv:151: FAIL: [REQ_EMPTY_FLAGS] aempty not asserted when FIFO is empty\n       Time: 480500 Scope: tb_REQ_EMPTY_FLAGS.check_empty_asserted",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

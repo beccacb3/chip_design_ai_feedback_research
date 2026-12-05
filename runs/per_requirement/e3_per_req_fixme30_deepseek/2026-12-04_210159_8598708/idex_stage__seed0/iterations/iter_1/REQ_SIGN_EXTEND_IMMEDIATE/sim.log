@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:199: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] positive_max: Expected EX_Rd = 00, got 0f
+       Time: 56000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE.test_sign_extend

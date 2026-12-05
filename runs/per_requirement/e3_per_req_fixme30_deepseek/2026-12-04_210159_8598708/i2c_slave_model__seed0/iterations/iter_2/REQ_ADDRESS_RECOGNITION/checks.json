@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/REQ_ADDRESS_RECOGNITION/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:26: warning: task definition for \"init_bus\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:32: warning: task definition for \"start_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:39: warning: task definition for \"stop_condition\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:66: warning: task definition for \"check_ack\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:79: warning: task definition for \"check_nack\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:91: warning: task definition for \"test_address_match_read\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:115: warning: task definition for \"test_address_match_write\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:139: warning: task definition for \"test_address_mismatch\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:159: warning: task definition for \"test_address_mismatch_read\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:179: warning: task definition for \"test_address_boundary\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:198: warning: task definition for \"test_shift_register\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:218: warning: task definition for \"test_repeated_start\" has an empty port declaration list!\n/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:240: warning: task definition for \"test_ack_drive\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_ADDRESS_RECOGNITION tests...\nTesting address match with read operation...\nDEBUG i2c_slave; start condition detected at                20000\nDEBUG i2c_slave; command byte received (read) at               187000\nDEBUG i2c_slave; data block read xx from address xx (1)\nDEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:105: FAIL: [REQ_ADDRESS_RECOGNITION] FSM not in slave_ack state after address match\n       Time: 220000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match_read",
+    "details": {
+      "stdout": "Starting REQ_ADDRESS_RECOGNITION tests...\nTesting address match with read operation...\nDEBUG i2c_slave; start condition detected at                20000\nDEBUG i2c_slave; command byte received (read) at               187000\nDEBUG i2c_slave; data block read xx from address xx (1)\nDEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:105: FAIL: [REQ_ADDRESS_RECOGNITION] FSM not in slave_ack state after address match\n       Time: 220000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match_read",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting REQ_ADDRESS_RECOGNITION tests...\nTesting address match with read operation...\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                20000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_read\n__FCOV__:REQ_READ_DATA_PRELOAD:read_preload\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:read_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (read) at               187000\n__COV__:i2c_slave_model.v:92\nDEBUG i2c_slave; data block read xx from address xx (1)\nDEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx\n__COV__:i2c_slave_model.v:104\n__COV__:i2c_slave_model.v:105\n__COV__:i2c_slave_model.v:109\n__FCOV__:REQ_READ_DATA_SHIFT_OUT:read_data_shift\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:105: FAIL: [REQ_ADDRESS_RECOGNITION] FSM not in slave_ack state after address match\n       Time: 220000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match_read",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

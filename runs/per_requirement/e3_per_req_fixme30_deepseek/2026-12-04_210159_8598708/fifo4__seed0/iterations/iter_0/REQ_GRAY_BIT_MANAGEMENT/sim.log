@@ -1,0 +1,5 @@
+Starting REQ_GRAY_BIT_MANAGEMENT tests...
+  [TEST] gray_bit_cleared_on_read
+  [TEST] gray_bit_cleared_on_reset
+  [TEST] gray_bit_cleared_on_clear
+PASS: [REQ_GRAY_BIT_MANAGEMENT]

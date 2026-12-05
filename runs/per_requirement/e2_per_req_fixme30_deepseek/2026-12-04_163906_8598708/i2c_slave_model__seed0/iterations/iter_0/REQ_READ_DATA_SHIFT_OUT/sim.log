@@ -1,0 +1,18 @@
+Testing read_data_shift scenario...
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; command byte received (write) at               147000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at               445000
+DEBUG i2c_slave; start condition detected at               465000
+DEBUG i2c_slave; command byte received (write) at               592000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write 5a to address 01
+DEBUG i2c_slave; stop condition detected at               890000
+DEBUG i2c_slave; start condition detected at               910000
+DEBUG i2c_slave; command byte received (read) at              1037000
+DEBUG i2c_slave; data block read xx from address 02 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=5a, [2]=xx
+DEBUG i2c_slave; data block read xx from address 03 (2)
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:114: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK from slave
+       Time: 1185000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.read_ack

@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_ERROR_HANDLING.sv:174: FAIL: [REQ_WB_ERROR_HANDLING] o_wb_cyc not deasserted after error
+       Time: 105000 Scope: tb_REQ_WB_ERROR_HANDLING.wb_err_during_stb

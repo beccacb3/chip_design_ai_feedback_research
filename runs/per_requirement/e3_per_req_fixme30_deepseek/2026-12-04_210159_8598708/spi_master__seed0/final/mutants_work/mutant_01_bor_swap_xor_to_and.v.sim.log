@@ -1,0 +1,7 @@
+Testing read inactive: data should be high-impedance
+Testing read active: data should drive output buffer
+Testing read active with received data
+Testing multiple read cycles
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/final/testbench.sv:102: FAIL: [REQ_10] Transmission timeout
+       Time: 5076000 Scope: tb_REQ_10.wait_for_transmission
+

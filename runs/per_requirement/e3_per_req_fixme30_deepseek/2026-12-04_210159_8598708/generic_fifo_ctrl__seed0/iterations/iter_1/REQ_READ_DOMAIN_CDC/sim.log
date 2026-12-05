@@ -1,0 +1,4 @@
+Read domain reset check passed
+Write pointer crossing check passed
+Write pointer settled check passed
+PASS: [REQ_READ_DOMAIN_CDC]

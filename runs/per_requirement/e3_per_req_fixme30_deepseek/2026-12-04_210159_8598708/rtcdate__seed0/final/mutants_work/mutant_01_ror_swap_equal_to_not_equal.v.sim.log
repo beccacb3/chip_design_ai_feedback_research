@@ -1,0 +1,6 @@
+Starting REQ_MONTH_INCREMENT tests
+Test 1: month_increment
+INFO: [REQ_YEAR_BCD_VALIDATION] year_ones_invalid passed
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/final/testbench.sv:92: FAIL: [REQ_MONTH_INCREMENT] Date mismatch. Expected: 20230201, Actual: 20240101
+       Time: 90000 Scope: rtcdate_combined_tb.u_REQ_MONTH_INCREMENT.check_date
+

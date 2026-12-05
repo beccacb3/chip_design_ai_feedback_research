@@ -1,0 +1,3 @@
+at time        35 ns ERROR: tRAS violation during Precharge all bank
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BURST_TERMINATE.sv:198: FAIL: [REQ_BURST_TERMINATE] burst_terminate_cas_latency_3 first data: Expected a5a5, got zzzz
+       Time: 336000 Scope: tb_REQ_BURST_TERMINATE.check_dq_data

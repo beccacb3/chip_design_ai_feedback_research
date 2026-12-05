@@ -1,0 +1,3 @@
+Starting read_continue test
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:118: FAIL: [REQ_DATA_ACK_STATE] Address ACK expected - Expected SDA=0, got 1
+       Time: 127000 Scope: tb_REQ_DATA_ACK_STATE.check_sda

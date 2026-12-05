@@ -1,0 +1,6 @@
+Test 1: Write reset only
+Test 2: Read reset only
+Test 3: Both resets released
+Test 4: Reset during operation
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:70: FAIL: [REQ_RESET] write reset during operation - empty not asserted
+       Time: 3269000 Scope: tb_REQ_RESET.check_reset_state

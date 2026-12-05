@@ -1,0 +1,8 @@
+Starting REQ_RASTER_STEP_NEG_SLOPE tests
+Starting test 1: neg_slope_y_major
+Starting REQ_RASTER_DONE tests...
+  Running line_complete test...
+Running test: draw_started
+Test 1 (x_major_init) passed
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_1/testbench.sv:950: FAIL: [REQ_RASTER_VALIDITY] valid_o mismatch: expected 1, got 0 (read=1, prev_out=0, inside=1)
+       Time: 56000 Scope: bresenham_line_combined_tb.u_REQ_RASTER_VALIDITY.check_raster_behavior

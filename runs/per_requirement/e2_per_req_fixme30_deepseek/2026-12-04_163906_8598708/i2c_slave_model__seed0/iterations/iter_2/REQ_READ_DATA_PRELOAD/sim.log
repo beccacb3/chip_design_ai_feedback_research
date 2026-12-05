@@ -1,0 +1,33 @@
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; start condition detected at                15000
+DEBUG i2c_slave; command byte received (write) at                94000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a0 to address 00
+DEBUG i2c_slave; stop condition detected at               272000
+DEBUG i2c_slave; start condition detected at               292000
+DEBUG i2c_slave; command byte received (write) at               371000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write a1 to address 01
+DEBUG i2c_slave; stop condition detected at               549000
+DEBUG i2c_slave; start condition detected at               569000
+DEBUG i2c_slave; command byte received (write) at               648000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write a2 to address 02
+DEBUG i2c_slave; stop condition detected at               826000
+DEBUG i2c_slave; start condition detected at               846000
+DEBUG i2c_slave; command byte received (write) at               925000
+DEBUG i2c_slave; address received. adr=03, ack=1
+DEBUG i2c_slave; data block write a3 to address 03
+DEBUG i2c_slave; stop condition detected at              1103000
+DEBUG i2c_slave; start condition detected at              1123000
+DEBUG i2c_slave; command byte received (write) at              1202000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at              1292000
+DEBUG i2c_slave; start condition detected at              1297000
+DEBUG i2c_slave; command byte received (read) at              1376000
+DEBUG i2c_slave; data block read a0 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a0, [1]=a1, [2]=a2
+DEBUG i2c_slave; data block read a1 from address 01 (2)
+DEBUG i2c_slave; stop condition detected at              1473000
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:200: FAIL: [REQ_READ_DATA_PRELOAD] Read data mismatch at address 0: expected a0, got Z0
+       Time: 1488000 Scope: tb_REQ_READ_DATA_PRELOAD.$unm_blk_34

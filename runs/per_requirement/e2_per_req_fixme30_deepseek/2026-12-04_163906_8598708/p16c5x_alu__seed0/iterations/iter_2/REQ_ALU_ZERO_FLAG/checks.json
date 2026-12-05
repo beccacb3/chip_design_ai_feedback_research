@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/REQ_ALU_ZERO_FLAG/sim.out",
+      "diagnostics": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:39: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:54: warning: task definition for \"wait_clk\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nPASS: reset_active\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:70: FAIL: [REQ_ALU_ZERO_FLAG] set_do_value: Expected DO=04, got DO=00\n       Time: 26000 Scope: tb_REQ_ALU_ZERO_FLAG.set_do_value",
+    "details": {
+      "stdout": "PASS: reset_active\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:70: FAIL: [REQ_ALU_ZERO_FLAG] set_do_value: Expected DO=04, got DO=00\n       Time: 26000 Scope: tb_REQ_ALU_ZERO_FLAG.set_do_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

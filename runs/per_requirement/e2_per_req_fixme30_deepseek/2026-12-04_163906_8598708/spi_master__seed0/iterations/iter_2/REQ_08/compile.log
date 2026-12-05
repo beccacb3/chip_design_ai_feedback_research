@@ -1,0 +1,7 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:59: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:91: warning: task definition for "wait_for_completion" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:129: warning: task definition for "test_msb_mosi_phase" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:161: warning: task definition for "test_lsb_mosi_phase" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:193: warning: task definition for "test_word_complete" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:238: warning: task definition for "test_word_complete_no_more_data" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:276: warning: task definition for "test_word_complete_queued_data" has an empty port declaration list!

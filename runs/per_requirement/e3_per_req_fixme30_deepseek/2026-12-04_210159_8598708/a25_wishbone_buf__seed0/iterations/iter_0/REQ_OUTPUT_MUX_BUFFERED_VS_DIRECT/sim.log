@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.sv:135: FAIL: [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] Direct read: o_write not low
+       Time: 36000 Scope: tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.test_direct_read

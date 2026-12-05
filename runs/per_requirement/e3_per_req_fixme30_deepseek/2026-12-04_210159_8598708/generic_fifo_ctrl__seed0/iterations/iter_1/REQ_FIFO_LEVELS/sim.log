@@ -1,0 +1,4 @@
+Test 1: write_level_zero
+Test 2: write_level_nonzero
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_FIFO_LEVELS.sv:125: FAIL: [REQ_FIFO_LEVELS] write_level_nonzero: Expected not almost full, got almost full
+       Time: 287000 Scope: tb_REQ_FIFO_LEVELS.check_write_level

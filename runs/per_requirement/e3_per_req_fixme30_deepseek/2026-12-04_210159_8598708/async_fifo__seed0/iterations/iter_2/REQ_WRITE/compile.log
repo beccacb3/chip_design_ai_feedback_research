@@ -1,0 +1,11 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:57: warning: task definition for "do_reset" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:80: warning: task definition for "wait_for_write_sync" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:110: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:110: Syntax in assignment statement l-value.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:133: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:132: warning: task definition for "test_write_zero" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:141: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:140: warning: task definition for "test_write_nonzero" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:149: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:148: warning: task definition for "test_write_disabled" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE.sv:169: warning: task definition for "test_write_last_address" has an empty port declaration list!

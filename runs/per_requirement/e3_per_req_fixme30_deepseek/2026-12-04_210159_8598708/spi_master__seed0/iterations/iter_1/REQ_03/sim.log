@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_03.sv:96: FAIL: [REQ_03] write when full - senderr = 0, expected 1
+       Time: 76000 Scope: tb_REQ_03.check_senderr

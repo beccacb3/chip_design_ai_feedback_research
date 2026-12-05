@@ -1,0 +1,4 @@
+Running test: byte0_input_nonzero
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mix_columns__seed0/final/testbench.sv:72: FAIL: [REQ_ENC_MIXCOLUMNS] Test 1 byte 0 mismatch: expected 51, got bf
+       Time: 1000 Scope: tb_REQ_ENC_MIXCOLUMNS.check_enc_output
+

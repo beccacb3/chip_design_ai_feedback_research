@@ -1,0 +1,8 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:112: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:113: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:113: error: Syntax error in task arguments.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:112: error: Incomprehensible for loop.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:117: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:118: syntax error
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:118: error: Syntax error in task arguments.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dp_mux2es__seed0/iterations/iter_2/req_tbs/tb_REQ_SEL_HIGH.sv:117: error: Incomprehensible for loop.

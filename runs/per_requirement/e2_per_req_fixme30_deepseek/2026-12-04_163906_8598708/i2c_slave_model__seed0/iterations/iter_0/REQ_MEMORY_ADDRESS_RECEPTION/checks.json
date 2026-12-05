@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_0/REQ_MEMORY_ADDRESS_RECEPTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting implemented memory address (0-15)\nDEBUG i2c_slave; start condition detected at                20000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:94: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 165000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.send_addr_write",
+    "details": {
+      "stdout": "Testing implemented memory address (0-15)\nDEBUG i2c_slave; start condition detected at                20000\nFATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:94: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Address not acknowledged\n       Time: 165000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.send_addr_write",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

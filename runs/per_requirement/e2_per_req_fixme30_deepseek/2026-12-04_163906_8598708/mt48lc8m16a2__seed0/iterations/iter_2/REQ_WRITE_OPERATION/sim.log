@@ -1,0 +1,15 @@
+Testing write_command...
+at time        35 ns ERROR: tRAS violation during Precharge all bank
+at time        45 ns ERROR: tRC violation during Load Mode Register
+at time        55 ns ERROR: tRC violation during Load Mode Register
+at time        55 ns ERROR: tMRD violation during Load Mode Register
+at time        65 ns ERROR: tMRD violation during Activate bank = 0
+at time        65 ns ERROR: tRC violation during Activate bank = 0
+at time        75 ns ERROR: Bank 0 is not Precharged.
+Testing write_with_auto_precharge...
+at time       175 ns ERROR: tRP violation during Activate bank 1
+at time       185 ns ERROR: Bank 1 is not Precharged.
+at time       295 ns ERROR: Bank 1 is not Precharged.
+at time       305 ns ERROR: Bank 1 is not Precharged.
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:189: FAIL: [REQ_WRITE_OPERATION] write_with_auto_precharge: expected 16'h1234, got zzzz
+       Time: 336000 Scope: tb_REQ_WRITE_OPERATION.test_write_with_auto_precharge

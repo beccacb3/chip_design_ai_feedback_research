@@ -1,0 +1,13 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:243: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:261: warning: task definition for "wait_clk" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:288: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:301: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:300: warning: task definition for "test_master2_granted_with_request" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:327: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:326: warning: task definition for "test_master2_granted_request_released" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:354: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:353: warning: task definition for "test_grant_acquisition" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:379: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:378: warning: task definition for "test_grant_retention_under_contention" has an empty port declaration list!
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:416: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/wishbonearb__seed0/final/testbench.sv:415: warning: task definition for "test_grant_release" has an empty port declaration list!

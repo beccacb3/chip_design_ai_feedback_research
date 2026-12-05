@@ -1,0 +1,3 @@
+Test: aw_handshake
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:344: FAIL: [REQ_AXI_AW_CHANNEL] Simulation timeout
+       Time: 100000000 Scope: tb_REQ_AXI_AW_CHANNEL

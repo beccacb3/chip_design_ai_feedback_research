@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:103: FAIL: [REQ_DEC_Y0_Y1] y0_input_nonzero: mix_out_enc mismatch. Expected 03010102, got 01010302
+       Time: 10000 Scope: tb_REQ_DEC_Y0_Y1.check_dec_output

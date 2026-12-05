@@ -1,0 +1,4 @@
+Testing reset_clock_low scenario...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/dffr_async__seed0/final/testbench.sv:420: FAIL: [REQ_SCAN_CAPTURE] Reset failed: q=f, so=f
+       Time: 11000 Scope: dffr_async_combined_tb.u_REQ_SCAN_CAPTURE.apply_reset
+

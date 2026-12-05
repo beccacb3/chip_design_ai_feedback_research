@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\nCompilation timed out.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ae18_core__seed0/iterations/iter_2/REQ_INSTRUCTION_FETCH/sim.out",
+      "diagnostics": "Compilation timed out."
+    }
+  }
+]

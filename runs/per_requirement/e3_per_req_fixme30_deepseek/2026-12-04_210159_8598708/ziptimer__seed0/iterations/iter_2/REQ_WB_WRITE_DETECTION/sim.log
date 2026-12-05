@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:332: FAIL: [REQ_WB_WRITE_DETECTION] Write while running not detected. Expected 0x20, got 0x1d
+       Time: 1570000 Scope: tb_REQ_WB_WRITE_DETECTION

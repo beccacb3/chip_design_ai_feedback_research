@@ -1,0 +1,7 @@
+Test: aw_handshake
+Testing filling_active...
+Starting test: wb_ack_received
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:132: FAIL: [REQ_RESET] o_axi_awready not cleared after reset
+       Time: 35000 Scope: aximwr2wbsp_combined_tb.u_REQ_RESET.check_reset_state
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:447: FAIL: [REQ_AXI_AW_CHANNEL] awready not asserted during handshake
+       Time: 35000 Scope: aximwr2wbsp_combined_tb.u_REQ_AXI_AW_CHANNEL.test_aw_handshake

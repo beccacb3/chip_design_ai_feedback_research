@@ -1,0 +1,6 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_CLK_DIV_RESET.sv:155: error: Could not find variable ``addr_after_reset'' in ``tb_REQ_CLK_DIV_RESET''
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_CLK_DIV_RESET.sv:157: error: Unable to bind wire/reg/memory `addr_after_reset' in `tb_REQ_CLK_DIV_RESET'
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_CLK_DIV_RESET.sv:157: error: Unable to elaborate condition expression.
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_CLK_DIV_RESET.sv:165: error: Unable to bind wire/reg/memory `addr_after_reset' in `tb_REQ_CLK_DIV_RESET'
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_CLK_DIV_RESET.sv:165: error: Unable to elaborate condition expression.
+5 error(s) during elaboration.

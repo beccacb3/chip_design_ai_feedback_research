@@ -1,0 +1,27 @@
+Starting REQ_START_STOP_DETECTION tests
+Starting REQ_RESET_ON_START_STOP tests...
+Testing start condition reset...
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                    0
+Testing implemented memory address (0-15)
+Test 1: Write operation - checking gma_ack transition
+Test 1: Write data to memory and verify storage
+Testing read_data_shift scenario...
+Testing read_continue scenario...
+DEBUG i2c_slave; start condition detected at                10000
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; start condition detected at                10000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                12000
+DEBUG i2c_slave; start condition detected at                15000
+  Test: start_detected
+DEBUG i2c_slave; stop condition detected at                20000
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; start condition detected at                30000
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:592: FAIL: [REQ_RESET_ON_START_STOP] start_reset: bit_cnt not reset, bit_cnt = x
+       Time: 35000 Scope: i2c_slave_model_combined_tb.u_REQ_RESET_ON_START_STOP.check_reset_behavior
+DEBUG i2c_slave; stop condition detected at                35000

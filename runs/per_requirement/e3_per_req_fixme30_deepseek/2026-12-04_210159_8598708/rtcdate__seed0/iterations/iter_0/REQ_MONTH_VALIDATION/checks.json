@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/REQ_MONTH_VALIDATION/sim.out",
+      "diagnostics": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:36: warning: task definition for \"init_wb\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: month_zero\nTest 2: month_overflow (13)\nTest 3: month_overflow (255)\nTest 4: month_bcd_invalid (0x0A)\nTest 5: month_bcd_invalid (0x1F)\nTest 6: valid month 5\nTest 7: valid month 12\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:80: FAIL: [REQ_MONTH_VALIDATION] valid_month_12: Expected month 0xc, got 0x1\n       Time: 290000 Scope: tb_REQ_MONTH_VALIDATION.check_month_after_write",
+    "details": {
+      "stdout": "Test 1: month_zero\nTest 2: month_overflow (13)\nTest 3: month_overflow (255)\nTest 4: month_bcd_invalid (0x0A)\nTest 5: month_bcd_invalid (0x1F)\nTest 6: valid month 5\nTest 7: valid month 12\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:80: FAIL: [REQ_MONTH_VALIDATION] valid_month_12: Expected month 0xc, got 0x1\n       Time: 290000 Scope: tb_REQ_MONTH_VALIDATION.check_month_after_write",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\nTest 1: month_zero\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:109\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:61\n__FCOV__:REQ_LAST_DAY_OF_MONTH:invalid_month\n__FCOV__:REQ_MONTH_VALIDATION:month_zero\n__FCOV__:REQ_DAY_VALIDATION:day_zero\n__COV__:rtcdate.v:33\n__COV__:rtcdate.v:50\n__COV__:rtcdate.v:67\n__FCOV__:REQ_WISHBONE_READ:read_operation\nTest 2: month_overflow (13)\nTest 3: month_overflow (255)\n__FCOV__:REQ_WISHBONE_WRITE:write_month_disabled\nTest 4: month_bcd_invalid (0x0A)\n__FCOV__:REQ_MONTH_VALIDATION:month_bcd_invalid\nTest 5: month_bcd_invalid (0x1F)\nTest 6: valid month 5\n__COV__:rtcdate.v:25\nTest 7: valid month 12\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:80: FAIL: [REQ_MONTH_VALIDATION] valid_month_12: Expected month 0xc, got 0x1\n       Time: 290000 Scope: tb_REQ_MONTH_VALIDATION.check_month_after_write",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

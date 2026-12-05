@@ -1,0 +1,347 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/bresenham_line__seed0/iterations/iter_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1 (x_major_init) passed\nTest 2 (y_major_init) passed\nTest 3 (left_inside) passed\nTest 4 (left_outside) passed\nPASS: [REQ_LINE_STATE_INIT]\nPASS: [REQ_RESET]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 7/8 (exercised: 7/8, 88%).\n  - [REQ_RESET] (When rst_i is asserted, the module must reset all internal state and outputs to their\ndefault values. This includes clearing the FSM state to wait_state, clearing all\nline-drawing registers, and deasserting busy_o, valid_o, and x_major_o.\n): PASS\n  - [REQ_WAIT_STATE] (In wait_state, the module must remain idle until draw_line_i is asserted. When\ndraw_line_i is asserted, the module must transition to line_prep_state, set busy_o\nhigh, clear valid_o, and clear previously_outside_screen. It must also capture the\nendpoint coordinates, reordering them so that the leftmost (or bottommost) point is\nstored as the left pixel and the other as the right pixel, and compute the absolute\nx and y differences and the minor slope direction.\n): PASS\n  - [REQ_LINE_PREP] (In line_prep_state, the module must determine the major axis of the line. If the\nabsolute x difference is greater than the absolute y difference, the major axis is\nX (x_major_o = 1) and delta_major/delta_minor are set to xdiff/ydiff. Otherwise,\nthe major axis is Y (x_major_o = 0) and delta_major/delta_minor are set to\nydiff/xdiff. The module then transitions to line_state.\n): PASS\n  - [REQ_LINE_STATE_INIT] (In line_state, the module must initialize the output coordinates and the major\ngoal. If x_major_o is set, major_o is initialized to the integer part of\nleft_pixel_x, minor_o to the integer part of left_pixel_y, and major_goal to the\ninteger part of right_pixel_x. Otherwise, major_o is initialized to the integer\npart of left_pixel_y, minor_o to the integer part of left_pixel_x, and major_goal\nto the integer part of right_pixel_y. The error term eps is cleared, busy_o is set\nhigh, and valid_o is set based on whether the left pixel is inside the screen.\nThe module then transitions to raster_state.\n): PASS\n  - [REQ_RASTER_VALIDITY] (In raster_state, the module must update valid_o based on whether the current point\nis inside the screen and whether a read was requested or the previous point was\noutside. The previously_outside_screen flag must be updated to reflect the current\npoint's screen status.\n): PASS\n  - [REQ_RASTER_STEP_POS_SLOPE] (In raster_state, when the minor slope is positive and the major coordinate has not\nreached its goal, the module must increment the major coordinate. If the doubled\nerror term plus delta_minor is at least delta_major, the minor coordinate must be\nincremented and the error term adjusted; otherwise, only the error term is updated.\nThis applies for both x-major and y-major lines.\n): PASS\n  - [REQ_RASTER_STEP_NEG_SLOPE] (In raster_state, when the minor slope is negative, the module must handle the\nmajor coordinate direction based on the major axis. For y-major lines, the major\ncoordinate is decremented; for x-major lines, it is incremented. The minor\ncoordinate is decremented when the error condition is met, and the error term is\nupdated accordingly.\n): NOT EXERCISED\n  - [REQ_RASTER_DONE] (In raster_state, when the major coordinate has reached its goal and the module is\nbusy, the module must deassert busy_o and clear valid_o, indicating the line\ndrawing is complete. The FSM then transitions back to wait_state.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 7,
+      "passing_groups": 7,
+      "req_group_coverage_score": 0.875,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When rst_i is asserted, the module must reset all internal state and outputs to their\ndefault values. This includes clearing the FSM state to wait_state, clearing all\nline-drawing registers, and deasserting busy_o, valid_o, and x_major_o.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WAIT_STATE": {
+          "description": "In wait_state, the module must remain idle until draw_line_i is asserted. When\ndraw_line_i is asserted, the module must transition to line_prep_state, set busy_o\nhigh, clear valid_o, and clear previously_outside_screen. It must also capture the\nendpoint coordinates, reordering them so that the leftmost (or bottommost) point is\nstored as the left pixel and the other as the right pixel, and compute the absolute\nx and y differences and the minor slope direction.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LINE_PREP": {
+          "description": "In line_prep_state, the module must determine the major axis of the line. If the\nabsolute x difference is greater than the absolute y difference, the major axis is\nX (x_major_o = 1) and delta_major/delta_minor are set to xdiff/ydiff. Otherwise,\nthe major axis is Y (x_major_o = 0) and delta_major/delta_minor are set to\nydiff/xdiff. The module then transitions to line_state.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LINE_STATE_INIT": {
+          "description": "In line_state, the module must initialize the output coordinates and the major\ngoal. If x_major_o is set, major_o is initialized to the integer part of\nleft_pixel_x, minor_o to the integer part of left_pixel_y, and major_goal to the\ninteger part of right_pixel_x. Otherwise, major_o is initialized to the integer\npart of left_pixel_y, minor_o to the integer part of left_pixel_x, and major_goal\nto the integer part of right_pixel_y. The error term eps is cleared, busy_o is set\nhigh, and valid_o is set based on whether the left pixel is inside the screen.\nThe module then transitions to raster_state.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RASTER_VALIDITY": {
+          "description": "In raster_state, the module must update valid_o based on whether the current point\nis inside the screen and whether a read was requested or the previous point was\noutside. The previously_outside_screen flag must be updated to reflect the current\npoint's screen status.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RASTER_STEP_POS_SLOPE": {
+          "description": "In raster_state, when the minor slope is positive and the major coordinate has not\nreached its goal, the module must increment the major coordinate. If the doubled\nerror term plus delta_minor is at least delta_major, the minor coordinate must be\nincremented and the error term adjusted; otherwise, only the error term is updated.\nThis applies for both x-major and y-major lines.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RASTER_STEP_NEG_SLOPE": {
+          "description": "In raster_state, when the minor slope is negative, the module must handle the\nmajor coordinate direction based on the major axis. For y-major lines, the major\ncoordinate is decremented; for x-major lines, it is incremented. The minor\ncoordinate is decremented when the error condition is met, and the error term is\nupdated accordingly.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_RASTER_DONE": {
+          "description": "In raster_state, when the major coordinate has reached its goal and the module is\nbusy, the module must deassert busy_o and clear valid_o, indicating the line\ndrawing is complete. The FSM then transitions back to wait_state.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 53/79 (67%, target 100%).\n  - [REQ_RESET] code coverage: 18/18 (100%)\n  - [REQ_WAIT_STATE] code coverage: 11/22 (50%) -- uncovered RTL lines: [89, 90, 91, 92, 93, 96, 97, 101, 102, 114, 115]\n  - [REQ_LINE_PREP] code coverage: 7/7 (100%)\n  - [REQ_LINE_STATE_INIT] code coverage: 11/11 (100%)\n  - [REQ_RASTER_VALIDITY] code coverage: 2/2 (100%)\n  - [REQ_RASTER_STEP_POS_SLOPE] code coverage: 4/8 (50%) -- uncovered RTL lines: [177, 180, 181, 184]\n  - [REQ_RASTER_STEP_NEG_SLOPE] code coverage: 0/8 (0%) -- uncovered RTL lines: [188, 191, 192, 195, 199, 202, 203, 206]\n  - [REQ_RASTER_DONE] code coverage: 0/3 (0%) -- uncovered RTL lines: [52, 210, 211]\nUncovered RTL statements:\n  - bresenham_line.v:52: state <= wait_state;\n  - bresenham_line.v:89: xdiff         <= pixel0_x_i - pixel1_x_i;\n  - bresenham_line.v:90: left_pixel_x  <= pixel1_x_i;\n  - bresenham_line.v:91: left_pixel_y  <= pixel1_y_i;\n  - bresenham_line.v:92: right_pixel_x <= pixel0_x_i;\n  - bresenham_line.v:93: right_pixel_y <= pixel0_y_i;\n  - bresenham_line.v:96: ydiff                <= pixel1_y_i - pixel0_y_i;\n  - bresenham_line.v:97: minor_slope_positive <= 1'b0;\n  - bresenham_line.v:101: ydiff                <= pixel0_y_i - pixel1_y_i;\n  - bresenham_line.v:102: minor_slope_positive <= 1'b1;\n  - bresenham_line.v:114: ydiff                <= pixel0_y_i - pixel1_y_i;\n  - bresenham_line.v:115: minor_slope_positive <= 1'b0;\n  - bresenham_line.v:177: major_o   <=  major_o + 1'b1;\n  - bresenham_line.v:180: eps     <=  eps_delta_minor - delta_major;\n  - bresenham_line.v:181: minor_o <=  minor_o + 1'b1;\n  - bresenham_line.v:184: eps     <=  eps_delta_minor;\n  - bresenham_line.v:188: major_o   <=  major_o - 1'b1;\n  - bresenham_line.v:191: eps     <=  eps_delta_minor - delta_major;\n  - bresenham_line.v:192: minor_o <=  minor_o + 1'b1;\n  - bresenham_line.v:195: eps     <=  eps_delta_minor;\n  - bresenham_line.v:199: major_o   <=  major_o + 1'b1;\n  - bresenham_line.v:202: eps     <=  eps_delta_minor - delta_major;\n  - bresenham_line.v:203: minor_o <=  minor_o - 1'b1;\n  - bresenham_line.v:206: eps     <=  eps_delta_minor;\n  - bresenham_line.v:210: busy_o <=  1'b0;\n  - bresenham_line.v:211: valid_o <= 1'b0;",
+    "details": {
+      "available": true,
+      "total_points": 79,
+      "covered_points": 53,
+      "coverage_score": 0.6709,
+      "uncovered_lines": [
+        "bresenham_line.v:52: state <= wait_state;",
+        "bresenham_line.v:89: xdiff         <= pixel0_x_i - pixel1_x_i;",
+        "bresenham_line.v:90: left_pixel_x  <= pixel1_x_i;",
+        "bresenham_line.v:91: left_pixel_y  <= pixel1_y_i;",
+        "bresenham_line.v:92: right_pixel_x <= pixel0_x_i;",
+        "bresenham_line.v:93: right_pixel_y <= pixel0_y_i;",
+        "bresenham_line.v:96: ydiff                <= pixel1_y_i - pixel0_y_i;",
+        "bresenham_line.v:97: minor_slope_positive <= 1'b0;",
+        "bresenham_line.v:101: ydiff                <= pixel0_y_i - pixel1_y_i;",
+        "bresenham_line.v:102: minor_slope_positive <= 1'b1;",
+        "bresenham_line.v:114: ydiff                <= pixel0_y_i - pixel1_y_i;",
+        "bresenham_line.v:115: minor_slope_positive <= 1'b0;",
+        "bresenham_line.v:177: major_o   <=  major_o + 1'b1;",
+        "bresenham_line.v:180: eps     <=  eps_delta_minor - delta_major;",
+        "bresenham_line.v:181: minor_o <=  minor_o + 1'b1;",
+        "bresenham_line.v:184: eps     <=  eps_delta_minor;",
+        "bresenham_line.v:188: major_o   <=  major_o - 1'b1;",
+        "bresenham_line.v:191: eps     <=  eps_delta_minor - delta_major;",
+        "bresenham_line.v:192: minor_o <=  minor_o + 1'b1;",
+        "bresenham_line.v:195: eps     <=  eps_delta_minor;",
+        "bresenham_line.v:199: major_o   <=  major_o + 1'b1;",
+        "bresenham_line.v:202: eps     <=  eps_delta_minor - delta_major;",
+        "bresenham_line.v:203: minor_o <=  minor_o - 1'b1;",
+        "bresenham_line.v:206: eps     <=  eps_delta_minor;",
+        "bresenham_line.v:210: busy_o <=  1'b0;",
+        "bresenham_line.v:211: valid_o <= 1'b0;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            40,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "covered_lines": [
+            40,
+            60,
+            61,
+            62,
+            63,
+            64,
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75,
+            76
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_WAIT_STATE": {
+          "rtl_lines": [
+            45,
+            84,
+            85,
+            86,
+            89,
+            90,
+            91,
+            92,
+            93,
+            96,
+            97,
+            101,
+            102,
+            107,
+            108,
+            109,
+            110,
+            111,
+            114,
+            115,
+            119,
+            120
+          ],
+          "covered_lines": [
+            45,
+            84,
+            85,
+            86,
+            107,
+            108,
+            109,
+            110,
+            111,
+            119,
+            120
+          ],
+          "uncovered_lines": [
+            89,
+            90,
+            91,
+            92,
+            93,
+            96,
+            97,
+            101,
+            102,
+            114,
+            115
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_LINE_PREP": {
+          "rtl_lines": [
+            47,
+            128,
+            129,
+            130,
+            134,
+            135,
+            136
+          ],
+          "covered_lines": [
+            47,
+            128,
+            129,
+            130,
+            134,
+            135,
+            136
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_LINE_STATE_INIT": {
+          "rtl_lines": [
+            49,
+            143,
+            144,
+            145,
+            149,
+            150,
+            151,
+            153,
+            154,
+            155,
+            156
+          ],
+          "covered_lines": [
+            49,
+            143,
+            144,
+            145,
+            149,
+            150,
+            151,
+            153,
+            154,
+            155,
+            156
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RASTER_VALIDITY": {
+          "rtl_lines": [
+            160,
+            161
+          ],
+          "covered_lines": [
+            160,
+            161
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RASTER_STEP_POS_SLOPE": {
+          "rtl_lines": [
+            166,
+            169,
+            170,
+            173,
+            177,
+            180,
+            181,
+            184
+          ],
+          "covered_lines": [
+            166,
+            169,
+            170,
+            173
+          ],
+          "uncovered_lines": [
+            177,
+            180,
+            181,
+            184
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_RASTER_STEP_NEG_SLOPE": {
+          "rtl_lines": [
+            188,
+            191,
+            192,
+            195,
+            199,
+            202,
+            203,
+            206
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            188,
+            191,
+            192,
+            195,
+            199,
+            202,
+            203,
+            206
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_RASTER_DONE": {
+          "rtl_lines": [
+            52,
+            210,
+            211
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            52,
+            210,
+            211
+          ],
+          "coverage_score": 0.0
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,3 @@
+Checking fetch_q3 (normal fetch)
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:89: FAIL: [REQ_INSTRUCTION_FETCH] Timeout waiting for fetch strobe
+       Time: 1130000 Scope: tb_REQ_INSTRUCTION_FETCH.wait_for_fetch

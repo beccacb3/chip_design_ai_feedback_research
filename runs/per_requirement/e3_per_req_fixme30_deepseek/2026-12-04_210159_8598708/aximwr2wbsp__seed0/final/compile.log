@@ -1,0 +1,7 @@
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:1879: warning: extra digits given for sized hex constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:1883: warning: extra digits given for sized hex constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:2692: warning: extra digits given for sized binary constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:2700: warning: extra digits given for sized binary constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:2708: warning: extra digits given for sized binary constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:2712: warning: extra digits given for sized binary constant.
+/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/final/testbench.sv:2725: warning: extra digits given for sized binary constant.

@@ -1,0 +1,3 @@
+Testing write_count_normal...
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:86: FAIL: [REQ_POINTER_WRAPAROUND] Gray code transition error for write_count_normal at value 3
+       Time: 177000 Scope: tb_REQ_POINTER_WRAPAROUND.check_gray_conversion

@@ -1,0 +1,8 @@
+Starting REQ_ADDRESS_RECOGNITION tests...
+Testing address match with read operation...
+DEBUG i2c_slave; start condition detected at                20000
+DEBUG i2c_slave; command byte received (read) at               187000
+DEBUG i2c_slave; data block read xx from address xx (1)
+DEBUG i2c_slave; memcheck [0]=xx, [1]=xx, [2]=xx
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:105: FAIL: [REQ_ADDRESS_RECOGNITION] FSM not in slave_ack state after address match
+       Time: 220000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match_read

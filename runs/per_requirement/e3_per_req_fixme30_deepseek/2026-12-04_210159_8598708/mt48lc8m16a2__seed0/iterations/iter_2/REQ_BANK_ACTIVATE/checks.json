@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/REQ_BANK_ACTIVATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        85 ns ERROR: Bank 0 is not Precharged.\nat time        95 ns ERROR: Bank 0 is not Precharged.\nat time       105 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:111: FAIL: [REQ_BANK_ACTIVATE] Bank 0 not active after activate command\n       Time: 136000 Scope: tb_REQ_BANK_ACTIVATE.check_bank_active",
+    "details": {
+      "stdout": "at time        85 ns ERROR: Bank 0 is not Precharged.\nat time        95 ns ERROR: Bank 0 is not Precharged.\nat time       105 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:111: FAIL: [REQ_BANK_ACTIVATE] Bank 0 not active after activate command\n       Time: 136000 Scope: tb_REQ_BANK_ACTIVATE.check_bank_active",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__FCOV__:REQ_CMD_DECODE:burst_terminate_command\n__FCOV__:REQ_CMD_DECODE:activate_command\nat time        85 ns ERROR: Bank 0 is not Precharged.\nat time        95 ns ERROR: Bank 0 is not Precharged.\nat time       105 ns ERROR: Bank 0 is not Precharged.\n__FCOV__:REQ_CMD_DECODE:read_command\n__FCOV__:REQ_READ_OPERATION:read_without_auto_precharge\nFATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:111: FAIL: [REQ_BANK_ACTIVATE] Bank 0 not active after activate command\n       Time: 136000 Scope: tb_REQ_BANK_ACTIVATE.check_bank_active",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,6 @@
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:65: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:106: warning: task definition for "check_fetch_q3" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:142: warning: task definition for "check_fetch_q1" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:176: warning: task definition for "check_fetch_high_isr" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:207: warning: task definition for "check_fetch_low_isr" has an empty port declaration list!
+/work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:238: warning: task definition for "check_fetch_table_read" has an empty port declaration list!

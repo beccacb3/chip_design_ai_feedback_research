@@ -1,0 +1,3 @@
+Read domain reset check passed
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:116: FAIL: [REQ_READ_DOMAIN_CDC] wr_gray_meta not updated after write
+       Time: 96000 Scope: tb_REQ_READ_DOMAIN_CDC.check_write_pointer_crossing
