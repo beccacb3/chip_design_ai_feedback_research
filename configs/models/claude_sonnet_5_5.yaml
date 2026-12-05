@@ -1,0 +1,4 @@
+extends: configs/models/base.yaml
+name: claude_sonnet_5_5
+model_id: anthropic/claude-sonnet-5.5
+max_tokens: 16384

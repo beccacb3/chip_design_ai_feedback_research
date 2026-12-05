@@ -1,0 +1,3 @@
+# Shared FixMe-30 per-requirement profile on DeepSeek V4 Pro.
+extends: configs/experiments/profiles/fixme30_per_req_deepseek.yaml
+model: configs/models/deepseek_v4_pro.yaml

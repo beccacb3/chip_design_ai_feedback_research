@@ -72,10 +72,29 @@ class TestAPISafeguards(unittest.TestCase):
         self.assertEqual(self.records()[0]['cost_usd'], 0.001)
 
     def test_unsupported_model_blocked(self):
-        model = ModelConfig(name='other', model_id='openai/gpt-4o')
+        model = ModelConfig(name='other', model_id='unknown/unpriced-model')
         with self.assertRaisesRegex(RuntimeError, 'Budget estimate not configured'):
             call_llm(model, 'offline prompt')
         self.urlopen.assert_not_called()
+
+    def test_finish_reason_error_retried_and_recovers(self):
+        err_body = {
+            'id': 'offline-err',
+            'usage': {'prompt_tokens': 10, 'completion_tokens': 0, 'cost': 0.0},
+            'choices': [{'finish_reason': 'error', 'message': {'content': ''}}],
+        }
+        ok_body = {
+            'id': 'offline-ok',
+            'usage': {'prompt_tokens': 100, 'completion_tokens': 50, 'cost': 0.001},
+            'choices': [{'finish_reason': 'stop', 'message': {'content': 'module tb; endmodule'}}],
+        }
+        self.urlopen.return_value.__enter__.return_value.read.side_effect = [
+            json.dumps(err_body).encode(),
+            json.dumps(ok_body).encode(),
+        ]
+        result = call_llm(self.model, 'offline prompt', retry_delays=(0.0,))
+        self.assertEqual(result.cost_usd, 0.001)
+        self.assertEqual(self.urlopen.call_count, 2)
 
 
     def test_deepseek_success_and_reasoning(self):
@@ -103,6 +122,30 @@ class TestAPISafeguards(unittest.TestCase):
         self.assertEqual(
             record["requested_reasoning"], {"enabled": False}
         )
+
+    def test_deepseek_pro_disables_reasoning(self):
+        model = ModelConfig(
+            name="deepseek_v4_pro",
+            model_id="deepseek/deepseek-v4-pro",
+            max_tokens=16384,
+        )
+        self.response()
+        call_llm(model, "offline prompt", seed=0)
+        payload = json.loads(self.urlopen.call_args.args[0].data)
+        self.assertEqual(payload["reasoning"], {"enabled": False})
+        self.assertEqual(self.records()[0]["requested_reasoning"], {"enabled": False})
+
+    def test_claude_sonnet_5_5_caps_reasoning_low(self):
+        model = ModelConfig(
+            name="claude_sonnet_5_5",
+            model_id="anthropic/claude-sonnet-5.5",
+            max_tokens=16384,
+        )
+        self.response()
+        call_llm(model, "offline prompt", seed=0)
+        payload = json.loads(self.urlopen.call_args.args[0].data)
+        self.assertEqual(payload["reasoning"], {"effort": "low"})
+        self.assertEqual(self.records()[0]["requested_reasoning"], {"effort": "low"})
 
     def test_deepseek_pricing(self):
         model = ModelConfig(
