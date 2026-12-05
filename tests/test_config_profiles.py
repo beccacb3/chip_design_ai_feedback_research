@@ -88,6 +88,59 @@ class TestConfigProfiles(unittest.TestCase):
             cfg = load_experiment(str(path.relative_to(REPO_ROOT)))
             self.assertTrue(cfg.name)
 
+    def test_run_group_mirrors_experiment_subfolder(self):
+        from framework.control_loop import _run_group_from_config_path
+
+        self.assertEqual(
+            _run_group_from_config_path("configs/experiments/single_file/e1_monolithic.yaml"),
+            Path("single_file"),
+        )
+        self.assertEqual(
+            _run_group_from_config_path("configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml"),
+            Path("per_requirement"),
+        )
+        self.assertIsNone(
+            _run_group_from_config_path("configs/experiments/profiles/fixme30_per_req_deepseek.yaml")
+        )
+        self.assertIsNone(_run_group_from_config_path("/tmp/external_config.yaml"))
+
+    def test_build_report_discovers_nested_run_subfolders(self):
+        import json
+        from evaluation.report import build_report
+
+        with tempfile.TemporaryDirectory() as tmp:
+            nested = Path(tmp) / "per_requirement" / "e4_demo" / "2026-12-04_000000_abc1234"
+            nested.mkdir(parents=True)
+            (nested / "summary.json").write_text(
+                json.dumps(
+                    {
+                        "experiment": "e4_demo",
+                        "model": "deepseek/deepseek-v4-flash-0731",
+                        "num_trials": 1,
+                        "golden_rtl_acceptance_rate": 1.0,
+                        "false_positive_rate": 0.0,
+                        "false_positive_trials": 1,
+                        "avg_mutation_score": 1.0,
+                        "mutation_trials": 1,
+                        "avg_code_coverage": 1.0,
+                        "code_coverage_trials": 1,
+                        "avg_req_group_coverage": 1.0,
+                        "req_group_coverage_trials": 1,
+                        "avg_functional_coverage": 1.0,
+                        "functional_coverage_trials": 1,
+                        "avg_missed_scenarios_vs_golden": 0.0,
+                        "reference_comparison_trials": 1,
+                        "avg_turns": 1.0,
+                        "total_llm_calls": 2,
+                        "total_tokens": 1000,
+                        "total_cost_usd": 0.001,
+                        "total_sim_wall_time_s": 0.5,
+                    }
+                )
+            )
+            table = build_report(Path(tmp))
+            self.assertIn("| e4_demo |", table)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -17,7 +17,7 @@ def _fmt(value, spec):
 def build_report(runs_root: Path) -> str:
     """Read summary.json from every run folder under runs_root and return a Markdown table."""
     summaries = []
-    for p in sorted(Path(runs_root).glob("*/*/summary.json")):
+    for p in sorted(Path(runs_root).rglob("summary.json")):
         data = json.loads(p.read_text())
         if isinstance(data, dict) and "experiment" in data:
             summaries.append(data)

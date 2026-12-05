@@ -57,11 +57,11 @@ python3 -m framework.control_loop configs/experiments/smoke/smoke_e4_per_req_dee
 python3 -m framework.control_loop configs/experiments/exploratory_e5/e5_mutation_feedback_deepseek.yaml
 
 # Resume an interrupted run (strict by default; add --auto-archive to archive incomplete trials automatically)
-python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha>
-python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<exp>/<ts>_<sha> --auto-archive
+python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<group>/<exp>/<ts>_<sha>
+python3 -m framework.control_loop --resume configs/experiments/single_file/e4_functional_coverage.yaml runs/<group>/<exp>/<ts>_<sha> --auto-archive
 
 # Re-run only the Section 4.1 final evaluation stage on a saved run
-python3 -m framework.control_loop --eval-only runs/<exp>/<ts>_<sha>
+python3 -m framework.control_loop --eval-only runs/<group>/<exp>/<ts>_<sha>
 ```
 
 ## Optional Framework Flags
