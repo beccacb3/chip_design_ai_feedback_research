@@ -19,11 +19,8 @@ check:              ## Check design folders and experiment configs
 show-config:        ## Print the resolved ExperimentConfig for CONFIG
 	python3 -m framework.config $(CONFIG)
 
-test:               ## Run infrastructure unit/integration tests in Docker
-	$(DOCKER) python3 tests/test_simulation.py
-	$(DOCKER) python3 tests/test_testing_and_feedback.py
-	$(DOCKER) python3 tests/test_control_loop_and_final.py
-	$(DOCKER) python3 tests/test_llm.py
+test:               ## Run full Python unittest suite in Docker
+	$(DOCKER) python3 -m unittest discover -s tests -v
 
 run:                ## Run an experiment into a new folder in runs/
 	$(DOCKER) python3 -m framework.control_loop $(CONFIG)

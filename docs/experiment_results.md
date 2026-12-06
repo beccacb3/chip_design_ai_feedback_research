@@ -1,8 +1,8 @@
 # FixMe-30 Experimentation Results
 
-Consolidated experimental results across the 30-design [`fixme30`](../configs/designs/fixme30.yaml) benchmark suite (10 Level 1, 10 Level 2, 10 Level 3), comparing single-file feedback configurations (**E1–E4**) against modular per-requirement decomposition (**Modular E2–E4**), reference testbenches, and exploratory pilots.
+Consolidated experimental results aligned to the Research Ideation Report (§2.3 & §4.1) across the 30-design [`fixme30`](../configs/designs/fixme30.yaml) benchmark suite (10 Level 1, 10 Level 2, 10 Level 3) and the stratified 15-design subset [`fixme15`](../configs/designs/fixme15.yaml): **R1** single-file feedback (**E1–E4**), **R2** modular per-requirement decomposition (**Modular E2–E4**), and **R3** cross-model comparisons across four model tiers (`deepseek/deepseek-v4-flash-0731`, `openai/gpt-4o-mini`, `deepseek/deepseek-v4-pro`, and `anthropic/claude-sonnet-5.5`).
 
-> **Model & Reproducibility**: All full 30-design FixMe-30 runs used `deepseek/deepseek-v4-flash-0731` via OpenRouter at `temperature=0` with `seed=0`, evaluated against the same 30 golden RTL designs and 86 held-out rule-based RTL mutants (`golden/mutants/`). For spec–RTL discrepancies affecting golden acceptance, see [`docs/fixme30_issues.md`](fixme30_issues.md).
+> **Reproducibility**: All experiments ran via OpenRouter at `temperature=0` with `seed=0`, evaluated against the same golden RTL designs and held-out rule-based RTL mutants (`golden/mutants/`: 86 across `fixme30`, 43 across `fixme15`). Reasoning tokens were disabled for `deepseek/deepseek-v4-flash-0731` and `deepseek/deepseek-v4-pro` (`reasoning.enabled=false`) and capped to `reasoning.effort="low"` for `anthropic/claude-sonnet-5.5` (OpenRouter mandatory-reasoning endpoint). For spec–RTL discrepancies affecting golden acceptance, see [`docs/fixme30_issues.md`](fixme30_issues.md).
 
 ## Key Takeaways
 
@@ -143,20 +143,7 @@ Slicing the 30-design runs to the exact 15 designs in [`fixme15`](../configs/des
 
 ---
 
-## 6. Pilot, A/B, and Exploratory Runs
-
-| Run | Scope / Description | Model | Trials | Compile Pass | Golden Accept | Avg Mutation | Total Tokens | API Cost (USD) |
-| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A/B Clean-3 E4 Baseline** | Single-file E4 on 3 clean designs | `deepseek/deepseek-v4-flash-0731` | 3 | 3/3 (100.0%) | 1/3 (33.3%) | 100.0% | 244,806 | $0.0316 |
-| **A/B Clean-3 E4 Modular** | Per-req E4 on same 3 clean designs | `deepseek/deepseek-v4-flash-0731` | 3 | 3/3 (100.0%) | 2/3 (66.7%) | 100.0% | 407,302 | $0.0558 |
-| **E5 Pilot (Mutation Feedback)** | Black-box `feedback_mutants/` on 3 designs (`raminfr`, `uart_rxsm`, `async_fifo`) | `deepseek/deepseek-v4-flash-0731` | 3 | 3/3 (100.0%) | 1/3 (33.3%) | 100.0% | 198,224 | $0.0215 |
-| **E5 Case Study (`ziptimer`)** | Diagnostic E5 single-design run | `deepseek/deepseek-v4-flash-0731` | 1 | 1/1 (100.0%) | 0/1 (0.0%) | N/A | 100,386 | $0.0108 |
-| **Early E1 (GPT-4o)** | Initial 4-design validation (`openai/gpt-4o-2024-08-06`) | `openai/gpt-4o-2024-08-06` | 4 | 4/4 (100.0%) | 3/4 (75.0%) | 75.0% | 108,292 | $0.3026 |
-| **Early E4 (GPT-4o)** | Initial 4-design validation (`openai/gpt-4o-2024-08-06`) | `openai/gpt-4o-2024-08-06` | 4 | 4/4 (100.0%) | 4/4 (100.0%) | 87.5% | 30,220 | $0.1072 |
-
----
-
-## 7. Reproducibility & Artifact Provenance
+## 6. Reproducibility & Artifact Provenance
 
 | Configuration | Run Folder | Git Status |
 | :--- | :--- | :--- |

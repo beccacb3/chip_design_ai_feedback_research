@@ -1,3 +1,0 @@
-extends: configs/models/base.yaml
-name: claude_sonnet
-model_id: anthropic/claude-3.5-sonnet

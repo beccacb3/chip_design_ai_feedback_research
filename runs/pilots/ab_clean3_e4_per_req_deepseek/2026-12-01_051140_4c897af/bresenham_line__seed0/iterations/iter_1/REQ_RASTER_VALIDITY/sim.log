@@ -1,2 +1,0 @@
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_VALIDITY.sv:103: FAIL: [REQ_RASTER_VALIDITY] read_inside - DUT not in raster_state
-       Time: 56000 Scope: tb_REQ_RASTER_VALIDITY.check_raster_validity

@@ -1,5 +1,0 @@
-INFO: [REQ_READ_OPERATION] read_first_address passed
-INFO: [REQ_READ_OPERATION] read_last_address passed
-INFO: [REQ_READ_OPERATION] read_zero_data passed
-INFO: [REQ_READ_OPERATION] read_nonzero_data passed
-PASS: [REQ_READ_OPERATION]

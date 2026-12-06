@@ -1,2 +1,0 @@
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_CONTROL.sv:70: FAIL: [REQ_WRITE_CONTROL] write_reset: mem_wen = 1, expected 0
-       Time: 70000 Scope: tb_REQ_WRITE_CONTROL.check_write_state

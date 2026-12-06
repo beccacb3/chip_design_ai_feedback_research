@@ -5,11 +5,9 @@ Run directories mirror [`configs/experiments/`](../configs/experiments/). New ru
 ### Folder Map
 | Subfolder | Maps to Proposal Section | Contents |
 | :--- | :--- | :--- |
-| [`single_file/`](single_file/) | **R1 (§2.3.1)** | Monolithic single-file E1–E4 runs (`deepseek-v4-flash`, 30 designs) + early GPT-4o 4-design validation |
+| [`single_file/`](single_file/) | **R1 (§2.3.1)** | Monolithic single-file E1–E4 runs (`deepseek-v4-flash`, 30 designs) |
 | [`per_requirement/`](per_requirement/) | **R2 (§2.3.2)** | Modular per-requirement-group E2–E4 runs (`deepseek-v4-flash`, 30 designs) |
-| [`r3_cross_model/`](r3_cross_model/) | **R3 (§2.3.3)** | Cross-model E1–E4 R1+R2 runs (`gpt-4o-mini` & `deepseek-v4-pro` on 30 designs; `claude-sonnet-5.5` on 15-design subset `fixme15`) |
-| [`pilots/`](pilots/) | Preliminary validation | 3-design `fixme_pilot` and head-to-head A/B modularity runs |
-| [`smoke/`](smoke/) | Infrastructure CI | 1-design smoke runs (`counter4`) |
+| [`r3_cross_model/`](r3_cross_model/) | **R3 (§2.3.3)** | Cross-model E1–E4 single-file + E2–E4 modular runs (`gpt-4o-mini` & `deepseek-v4-pro` on `fixme30`; `claude-sonnet-5.5` on `fixme15`) |
 | [`reference_validation/`](reference_validation/) | **§4.1.1 Reference TBs** | Validation of all 30 `golden/tb/` reference testbenches (30/30 pass; 96.4% code / 98.8% req / 95.3% func cov) |
 
 ---
@@ -91,12 +89,8 @@ To stay within budget while evaluating the full E1–E4 single-file and E2–E4 
 
 ---
 
-## Supporting Validation, Pilot & Early Runs
+## §4.1.1 Reference Validation
 
 | Run | Folder | Scope / Purpose | Summary |
 | :--- | :--- | :--- | :--- |
-| **Reference Validation** | [`reference_validation/20261201_041002_689861`](reference_validation/20261201_041002_689861/) | All 30 `golden/tb/` reference testbenches | 30/30 compile & golden pass; 96.4% code / 98.8% req / 95.3% func cov |
-| **A/B Clean-3 Baseline vs. Modular** | [`pilots/ab_clean3_e4_baseline_deepseek/`](pilots/ab_clean3_e4_baseline_deepseek/), [`pilots/ab_clean3_e4_per_req_deepseek/`](pilots/ab_clean3_e4_per_req_deepseek/) | 3-design head-to-head E4 modularity check | Single-file 1/3 (33.3%) → Modular 2/3 (66.7%) |
-| **3-Design Pilot (E4)** | [`pilots/pilot_e4_functional_coverage_deepseek/`](pilots/pilot_e4_functional_coverage_deepseek/), [`pilots/ab_pilot_e4_per_req_deepseek/`](pilots/ab_pilot_e4_per_req_deepseek/) | `fixme_pilot` (`raminfr`, `uart_rxsm`, `async_fifo`) | 1/3 golden accept (`raminfr` 100% mutation/cov) |
-| **Smoke Test (Modular E4)** | [`smoke/smoke_e4_per_req_deepseek/`](smoke/smoke_e4_per_req_deepseek/) | 1-design `counter4` sanity check | 1/1 compile & golden pass, 100% mutation/cov ($0.003) |
-| **Early GPT-4o Validation** | [`single_file/e1_monolithic/`](single_file/e1_monolithic/), [`single_file/e4_functional_coverage/`](single_file/e4_functional_coverage/) | Nov 22 initial 4-design pipeline check (`gpt-4o`) | E1: 3/4 (75%) accept; E4: 4/4 (100%) accept |
+| **Reference Validation** | [`reference_validation/20261201_041002_689861`](reference_validation/20261201_041002_689861/) | All 30 `golden/tb/` reference testbenches | 30/30 compile & golden pass; 75/86 mutants killed; 96.4% code / 98.8% req / 95.3% func cov |

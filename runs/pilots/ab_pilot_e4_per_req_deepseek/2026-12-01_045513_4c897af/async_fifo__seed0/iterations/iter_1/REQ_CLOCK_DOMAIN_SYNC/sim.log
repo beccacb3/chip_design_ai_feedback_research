@@ -1,3 +1,0 @@
-Starting REQ_CLOCK_DOMAIN_SYNC tests...
-FATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DOMAIN_SYNC.sv:92: FAIL: [REQ_CLOCK_DOMAIN_SYNC] read_pointer_pending: Expected 0xaa, got 0xbb
-       Time: 406000 Scope: tb_REQ_CLOCK_DOMAIN_SYNC.read_and_check

@@ -8,7 +8,7 @@ agent-generated hardware testbenches.
 ## Feedback Experiments (Section 2.3: `E1` → `E4`)
 
 Every experiment uses the same single-agent architecture, model (`configs/models/gpt4o.yaml`),
-benchmark designs (`configs/designs/fixme.yaml`), iteration limit (`max_iterations: 5`),
+benchmark designs (`configs/designs/fixme30.yaml`), iteration limit (`max_iterations: 5`),
 and Section 4.1 final evaluation suite (`configs/final_eval/standard.yaml`). Each
 experiment extends the previous one:
 

@@ -1,9 +1,0 @@
-Testing write to first address (0)
-Testing write to last address (15)
-Testing write of zero data
-Testing write of nonzero data
-Testing write with we=0 (should not write)
-Testing multiple writes to different addresses
-Testing overwrite of same address
-Testing write to all addresses
-PASS: [REQ_WRITE_OPERATION]

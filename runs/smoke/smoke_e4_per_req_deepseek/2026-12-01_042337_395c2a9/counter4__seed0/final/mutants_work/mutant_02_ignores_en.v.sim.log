@@ -1,3 +1,0 @@
-FATAL: /work/runs/smoke_e4_per_req_deepseek/2026-12-01_042337_395c2a9/counter4__seed0/final/testbench.sv:601: [REQ_HOLD] FAIL: hold at 0 - q=1, expected=0
-       Time: 16000 Scope: counter4_combined_tb.u_REQ_HOLD.check_q
-

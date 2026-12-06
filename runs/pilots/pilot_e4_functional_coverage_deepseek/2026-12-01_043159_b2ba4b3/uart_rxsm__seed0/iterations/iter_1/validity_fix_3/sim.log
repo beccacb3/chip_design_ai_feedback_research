@@ -1,5 +1,0 @@
-Starting UART_RXSM testbench
-Test 1: Reset behavior
-Test 2: Start bit detection
-FATAL: /work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/uart_rxsm__seed0/iterations/iter_1/testbench.sv:228: [REQ_START_DETECTION] FAIL: start_low - RxStart expected 1 got 0
-       Time: 196000 Scope: tb_UART_RXSM.test_start_detection

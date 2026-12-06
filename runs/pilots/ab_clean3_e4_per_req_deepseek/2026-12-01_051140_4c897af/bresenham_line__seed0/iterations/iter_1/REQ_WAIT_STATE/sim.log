@@ -1,3 +1,0 @@
-Starting REQ_WAIT_STATE tests...
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_WAIT_STATE.sv:111: FAIL: [REQ_WAIT_STATE] x_major_o mismatch: expected 1, got 0
-       Time: 26000 Scope: tb_REQ_WAIT_STATE.check_wait_state
