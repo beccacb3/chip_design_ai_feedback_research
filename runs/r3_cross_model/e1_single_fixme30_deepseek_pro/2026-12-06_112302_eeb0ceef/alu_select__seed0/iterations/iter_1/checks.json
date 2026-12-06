@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/alu_select__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1: All inputs zero\nTest 2: All inputs one\nTest 3: Individual input toggles\nTest 4: Walking ones pattern\nTest 5: Walking zeros pattern\nTest 6: Independence check (others high)\nTest 7: Independence check (others low)\nTest 8: Random pattern\nTest 9: Complementary random pattern\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,6 @@
+Test: fifo_is_full - Fill FIFO and verify full flag
+Test: fifo_full_with_write_attempt - Write to full FIFO
+Write to full FIFO advanced pointer (full deasserted to 0)
+Reading FIFO contents to verify state
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:196: FAIL: [REQ_FULL_FLAG] FIFO empty before reading all expected elements at read 1
+       Time: 155000 Scope: tb_REQ_FULL_FLAG

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_2/REQ_VERTICAL_SYNC_TIMING/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting visible_region (vc < 480)\nTesting front_porch (480 <= vc < 491)\nTesting sync_pulse (491 <= vc < 493)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VERTICAL_SYNC_TIMING.sv:101: FAIL: [REQ_VERTICAL_SYNC_TIMING] Scenario sync_pulse_start: VGA_VS mismatch at line=491. Expected 0, got 1\n       Time: 15712790000 Scope: tb_REQ_VERTICAL_SYNC_TIMING.check_vga_vs",
+    "details": {
+      "stdout": "Testing visible_region (vc < 480)\nTesting front_porch (480 <= vc < 491)\nTesting sync_pulse (491 <= vc < 493)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VERTICAL_SYNC_TIMING.sv:101: FAIL: [REQ_VERTICAL_SYNC_TIMING] Scenario sync_pulse_start: VGA_VS mismatch at line=491. Expected 0, got 1\n       Time: 15712790000 Scope: tb_REQ_VERTICAL_SYNC_TIMING.check_vga_vs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/REQ_PREAMBLE_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:54: warning: task definition for \"release_mdio\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:60: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:70: warning: task definition for \"send_preamble_and_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:174: warning: task definition for \"check_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:181: warning: task definition for \"check_write_done\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:191: warning: task definition for \"check_read_done\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: preamble_start\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:183: FAIL: [REQ_PREAMBLE_DETECTION] Write operation not detected\n       Time: 666000 Scope: tb_REQ_PREAMBLE_DETECTION.check_write_done",
+    "details": {
+      "stdout": "Test: preamble_start\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:183: FAIL: [REQ_PREAMBLE_DETECTION] Write operation not detected\n       Time: 666000 Scope: tb_REQ_PREAMBLE_DETECTION.check_write_done",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

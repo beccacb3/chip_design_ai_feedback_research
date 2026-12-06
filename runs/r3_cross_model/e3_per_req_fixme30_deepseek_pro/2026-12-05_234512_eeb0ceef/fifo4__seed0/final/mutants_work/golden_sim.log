@@ -1,0 +1,7 @@
+Running scenario: clear_asserted
+Running scenario: clear_asserted_with_we
+Running scenario: clear_asserted_with_re
+Running scenario: clear_when_full
+Running scenario: post_clear_operation
+ALL TESTS PASSED
+

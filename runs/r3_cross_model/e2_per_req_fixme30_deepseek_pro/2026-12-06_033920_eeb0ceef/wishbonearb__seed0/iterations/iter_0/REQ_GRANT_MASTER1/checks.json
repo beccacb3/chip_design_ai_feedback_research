@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_0/REQ_GRANT_MASTER1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:49: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:57: warning: task definition for \"init_masters\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning: master1_granted_with_request\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:98: FAIL: [REQ_GRANT_MASTER1] addr_o mismatch. Expected a1, got 00\n       Time: 25000 Scope: tb_REQ_GRANT_MASTER1.check_outputs",
+    "details": {
+      "stdout": "Running: master1_granted_with_request\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:98: FAIL: [REQ_GRANT_MASTER1] addr_o mismatch. Expected a1, got 00\n       Time: 25000 Scope: tb_REQ_GRANT_MASTER1.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

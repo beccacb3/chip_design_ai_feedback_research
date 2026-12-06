@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:271: warning: task definition for "test_reset_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:354: warning: task definition for "test_back_to_back" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:399: warning: task definition for "test_dav_held_high" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:429: warning: task definition for "test_ss_behavior" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:464: warning: task definition for "test_fre_behavior" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:498: warning: task definition for "test_td8_bit" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:540: warning: task definition for "test_multiple_modes" has an empty port declaration list!

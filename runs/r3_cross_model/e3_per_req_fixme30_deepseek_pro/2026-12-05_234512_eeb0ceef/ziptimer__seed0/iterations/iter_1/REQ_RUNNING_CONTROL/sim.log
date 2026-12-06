@@ -1,0 +1,5 @@
+Running: start_with_nonzero
+Running: start_with_zero
+Running: stop_on_zero_no_reload
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_RUNNING_CONTROL.sv:163: FAIL: [REQ_RUNNING_CONTROL] stop_on_zero_no_reload: o_int not asserted when timer reached zero.
+       Time: 340000 Scope: tb_REQ_RUNNING_CONTROL

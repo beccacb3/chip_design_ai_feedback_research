@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_START_STOP_DETECTION.sv:29: warning: task definition for "check_start_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_START_STOP_DETECTION.sv:37: warning: task definition for "check_stop_condition" has an empty port declaration list!

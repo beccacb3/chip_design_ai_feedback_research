@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/REQ_CARRY_PROPAGATION_WITH_ORSEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:156: warning: task definition for \"test_normal_carry_scenarios\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:217: warning: task definition for \"test_or_mode_scenarios\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:263: warning: task definition for \"test_randomized\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:292: warning: task definition for \"test_edge_cases\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_CARRY_PROPAGATION_WITH_ORSEL tests...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:144: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate_with_carry_in: carry_out mismatch. Expected 1ff, got 1fe\n       Time: 12000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_carry_propagation",
+    "details": {
+      "stdout": "Starting REQ_CARRY_PROPAGATION_WITH_ORSEL tests...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:144: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate_with_carry_in: carry_out mismatch. Expected 1ff, got 1fe\n       Time: 12000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_carry_propagation",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VISIBLE_REGION_DETECTION.sv:77: FAIL: [REQ_VISIBLE_REGION_DETECTION] vidon should be asserted in visible region (hc: 628, vc: 1)
+       Time: 25600000 Scope: tb_REQ_VISIBLE_REGION_DETECTION.test_visible_region

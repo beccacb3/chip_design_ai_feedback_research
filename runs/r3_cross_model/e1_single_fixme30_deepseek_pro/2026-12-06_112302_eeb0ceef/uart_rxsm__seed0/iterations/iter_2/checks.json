@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:69: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:252: warning: task definition for \"check_reset_state\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:257: FAIL: Test 1 - RxIdle not low after reset\n       Time: 675000 Scope: tb_UART_RXSM.check_reset_state",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:257: FAIL: Test 1 - RxIdle not low after reset\n       Time: 675000 Scope: tb_UART_RXSM.check_reset_state",
+      "stderr": ""
+    }
+  }
+]

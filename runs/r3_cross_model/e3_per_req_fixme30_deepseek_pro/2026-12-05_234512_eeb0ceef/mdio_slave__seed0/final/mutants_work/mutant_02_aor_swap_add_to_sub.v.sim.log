@@ -1,0 +1,34 @@
+Test: preamble_start
+Test 1: reset_active
+PASS: [REQ_RESET] reset_active: All outputs in reset state
+Test 2: reset_active_mdio_high
+Test: preamble_ones
+PASS: [REQ_RESET] reset_active_mdio_high: All outputs in reset state
+Test 3: reset_active_mdio_low
+PASS: [REQ_RESET] reset_active_mdio_low: All outputs in reset state
+Test 4: Verify DUT responds correctly after reset (state machine in idle)
+Test: start_bit_zero
+Test: start_bit_one
+Test: opcode_first_bit
+Test 5: Reset after active operations
+PASS: [REQ_RESET] reset_after_operations: All outputs in reset state
+Test 6: Check mdio high-impedance after reset
+PASS: [REQ_RESET] mdio is high-impedance after reset
+Test 7: Reset during write frame
+PASS: [REQ_RESET] reset_during_write_frame: All outputs in reset state
+Test: opcode_second_bit
+Test 8: Reset during read frame
+PASS: [REQ_RESET] reset_during_read_frame: All outputs in reset state
+PASS: [REQ_RESET]
+Test: preamble_complete
+Test: interrupted_preamble
+Test: invalid_second_start_bit
+Test: write_opcode_first_bit
+Test: write_opcode_second_bit
+Test: invalid_read_opcode
+Test: invalid_write_opcode
+Test: preamble_counter_reset_on_zero
+Test: back_to_back_frames
+PASS: [REQ_PREAMBLE_DETECTION]
+ALL TESTS PASSED
+

@@ -1,0 +1,17 @@
+INFO: Reset verified, starting scan capture tests
+PASS: [REQ_SCAN_CAPTURE] scan_zero check passed (si=00, q=00, so=00)
+PASS: [REQ_SCAN_CAPTURE] scan_nonzero check passed (si=a5, q=a5, so=a5)
+PASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_FF_vs_00 check passed (si=ff, q=ff, so=ff)
+PASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_00_vs_FF check passed (si=00, q=00, so=00)
+PASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_33_vs_CC check passed (si=33, q=33, so=33)
+PASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_CC_vs_33 check passed (si=cc, q=cc, so=cc)
+PASS: [REQ_SCAN_CAPTURE] scan_after_normal_op check passed (si=cd, q=cd, so=cd)
+PASS: [REQ_SCAN_CAPTURE] scan_consecutive_first check passed (si=11, q=11, so=11)
+PASS: [REQ_SCAN_CAPTURE] scan_consecutive_second check passed (si=22, q=22, so=22)
+PASS: [REQ_SCAN_CAPTURE] scan_all_ones check passed (si=ff, q=ff, so=ff)
+PASS: [REQ_SCAN_CAPTURE] scan_all_zeros check passed (si=00, q=00, so=00)
+PASS: [REQ_SCAN_CAPTURE] scan_alternating_55 check passed (si=55, q=55, so=55)
+PASS: [REQ_SCAN_CAPTURE] scan_alternating_AA check passed (si=aa, q=aa, so=aa)
+PASS: [REQ_SCAN_CAPTURE] scan_boundary_01 check passed (si=01, q=01, so=01)
+PASS: [REQ_SCAN_CAPTURE] scan_boundary_80 check passed (si=80, q=80, so=80)
+PASS: [REQ_SCAN_CAPTURE]

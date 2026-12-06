@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:85: warning: task definition for \"init_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:192: warning: task definition for \"precharge_all\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:277: sorry: Net data_vec expects 1, but got 0.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:277: error: The expression 'data_vec' cannot be implicitly cast to the target type.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/REQ_AUTO_PRECHARGE_WRITE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:85: warning: task definition for \"init_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:192: warning: task definition for \"precharge_all\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:277: sorry: Net data_vec expects 1, but got 0.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:277: error: The expression 'data_vec' cannot be implicitly cast to the target type.\n2 error(s) during elaboration."
+    }
+  }
+]

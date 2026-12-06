@@ -1,0 +1,8 @@
+Running test_write_auto_precharge_request_bank0
+at time      4115 ns ERROR: tRC violation during Auto Refresh
+at time      4285 ns ERROR: tRC violation during Auto Refresh
+at time      4455 ns ERROR: tMRD violation during Load Mode Register
+at time      4505 ns ERROR: Bank 0 is not Precharged.
+at time      4725 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_AUTO_PRECHARGE_WRITE.sv:233: FAIL: [REQ_AUTO_PRECHARGE_WRITE] Bank 0 data mismatch at row=0x200 col=0x10. Expected 0xdead, got 0xzzzz
+       Time: 4830000 Scope: tb_REQ_AUTO_PRECHARGE_WRITE.verify_bank_precharged_and_data

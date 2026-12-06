@@ -1,0 +1,6 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:101: FAIL: [REQ_RESET_INIT] SS is not initialized to 1
+       Time: 40000 Scope: spixif_combined_tb.u_REQ_RESET_INIT.check_initial_state
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:203: FAIL: [REQ_LOAD_AND_START] FRE should be asserted when data is loaded.
+       Time: 40000 Scope: spixif_combined_tb.u_REQ_LOAD_AND_START.test_new_data_available
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:401: FAIL: [REQ_SCK_GENERATION] SCK idle level should be high in mode 2.
+       Time: 40000 Scope: spixif_combined_tb.u_REQ_SCK_GENERATION.check_sck_inverted_idle

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/REQ_DATA_SHIFT_IN/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:54: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:85: warning: task definition for \"wait_for_fwe\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:105: warning: task definition for \"test_lsb_first_capture\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:162: warning: task definition for \"test_msb_first_capture\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:201: warning: task definition for \"test_miso_captured_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:236: warning: task definition for \"test_miso_captured_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:271: warning: task definition for \"test_lsb_first_alternating\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:304: warning: task definition for \"test_msb_first_alternating\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:337: warning: task definition for \"test_rd_holds_value\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:377: warning: task definition for \"test_multiple_transactions\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:429: warning: task definition for \"test_lsb_first_mode1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:464: warning: task definition for \"test_msb_first_mode2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:499: warning: task definition for \"test_lsb_first_mode3\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:534: warning: task definition for \"test_fre_during_capture\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,478 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/testbench.sv:41: warning: task definition for \"check_reset_init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/testbench.sv:108: warning: task definition for \"check_reset_after_activity\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running check_reset_init...\nPASS: [REQ_RESET_INIT] All outputs at correct reset values.\nRunning check_reset_after_activity...\nPASS: [REQ_RESET_INIT] All outputs return to correct reset values after activity.\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 7/10 (exercised: 7/10, 70%).\n  - [REQ_RESET_INIT] (Upon assertion of the active-high reset signal Rst, all internal state registers and counters must be initialized to their reset values. This includes clearing the direction, clock configuration, rate, load, counter, shift registers, slave select, read enable, and FIFO flags.\n): PASS\n  - [REQ_CONFIG_CAPTURE] (While the slave select signal SS is deasserted (high), the module must capture the configuration inputs: LSB for data direction, Mode for clock polarity/phase, and Rate for the clock divider. These captured values are used during the subsequent SPI transfer.\n): PASS\n  - [REQ_LOAD_AND_START] (When DAV is asserted and the module is not currently in a transfer (SS high), the load signal Ld is asserted. This causes the transmit data TD to be loaded into the output shift register OSR, the slave select SS to be asserted (low), and the read enable RdEn to capture the direction bit TD[8]. The bit counter is reset to 7.\n): PASS\n  - [REQ_CLOCK_DIVIDER] (The clock enable counter CE_Cntr divides the system clock to generate the SPI clock rate. When CE is asserted, the counter is reloaded with a value based on the configured rate rRate. When SS is asserted (low), the counter decrements each clock cycle, and CE is asserted when the counter reaches zero or Ld is set.\n): PASS\n  - [REQ_SCK_GENERATION] (The SPI clock SCK is generated based on the configured mode and rate. SCK is set to the idle level (SCK_Lvl) or inverted level (SCK_Inv) when reset by Rst_SCK, and toggles on each CE_SCK event. The clock enable for the output shift register CE_OSR is derived from SCK and the inversion flag.\n): PASS\n  - [REQ_DATA_SHIFT_OUT] (The output shift register OSR shifts out data on the MOSI line. On each CE_OSR event, OSR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The MOSI output is driven from the appropriate bit of OSR while SS is asserted (low).\n): PASS\n  - [REQ_DATA_SHIFT_IN] (The input shift register ISR captures data from the MISO line. On each CE_ISR event, ISR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The received data is available on RD.\n): NOT EXERCISED\n  - [REQ_BIT_COUNTING] (The bit counter BitCnt tracks the progress of the SPI transfer. It is reset to 7 when a new transfer starts (Ld) or when the terminal count is reached. It decrements on each CE_BitCnt event. The terminal count TC_BitCnt is asserted when the counter reaches zero.\n): PASS\n  - [REQ_FRAME_COMPLETION] (When a full byte has been transmitted and received (TC_BitCnt and CE_OSR), the frame end flag FRE is asserted if DAV is high, indicating the frame is complete. The slave select SS is deasserted (high) when the load signal Ld_OSR is asserted, ending the transfer.\n): NOT EXERCISED\n  - [REQ_FIFO_WRITE_ENABLE] (The FIFO write enable FWE is asserted when the read enable RdEn is set and the terminal count is reached on the input shift clock (TC_BitCnt and CE_ISR), indicating that a full byte has been received and is ready to be written to the FIFO.\n): NOT EXERCISED",
+    "details": {
+      "available": true,
+      "total_groups": 10,
+      "exercised_groups": 7,
+      "passing_groups": 7,
+      "req_group_coverage_score": 0.7,
+      "groups": {
+        "REQ_RESET_INIT": {
+          "description": "Upon assertion of the active-high reset signal Rst, all internal state registers and counters must be initialized to their reset values. This includes clearing the direction, clock configuration, rate, load, counter, shift registers, slave select, read enable, and FIFO flags.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CONFIG_CAPTURE": {
+          "description": "While the slave select signal SS is deasserted (high), the module must capture the configuration inputs: LSB for data direction, Mode for clock polarity/phase, and Rate for the clock divider. These captured values are used during the subsequent SPI transfer.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LOAD_AND_START": {
+          "description": "When DAV is asserted and the module is not currently in a transfer (SS high), the load signal Ld is asserted. This causes the transmit data TD to be loaded into the output shift register OSR, the slave select SS to be asserted (low), and the read enable RdEn to capture the direction bit TD[8]. The bit counter is reset to 7.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CLOCK_DIVIDER": {
+          "description": "The clock enable counter CE_Cntr divides the system clock to generate the SPI clock rate. When CE is asserted, the counter is reloaded with a value based on the configured rate rRate. When SS is asserted (low), the counter decrements each clock cycle, and CE is asserted when the counter reaches zero or Ld is set.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SCK_GENERATION": {
+          "description": "The SPI clock SCK is generated based on the configured mode and rate. SCK is set to the idle level (SCK_Lvl) or inverted level (SCK_Inv) when reset by Rst_SCK, and toggles on each CE_SCK event. The clock enable for the output shift register CE_OSR is derived from SCK and the inversion flag.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DATA_SHIFT_OUT": {
+          "description": "The output shift register OSR shifts out data on the MOSI line. On each CE_OSR event, OSR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The MOSI output is driven from the appropriate bit of OSR while SS is asserted (low).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DATA_SHIFT_IN": {
+          "description": "The input shift register ISR captures data from the MISO line. On each CE_ISR event, ISR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The received data is available on RD.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_BIT_COUNTING": {
+          "description": "The bit counter BitCnt tracks the progress of the SPI transfer. It is reset to 7 when a new transfer starts (Ld) or when the terminal count is reached. It decrements on each CE_BitCnt event. The terminal count TC_BitCnt is asserted when the counter reaches zero.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FRAME_COMPLETION": {
+          "description": "When a full byte has been transmitted and received (TC_BitCnt and CE_OSR), the frame end flag FRE is asserted if DAV is high, indicating the frame is complete. The slave select SS is deasserted (high) when the load signal Ld_OSR is asserted, ending the transfer.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_FIFO_WRITE_ENABLE": {
+          "description": "The FIFO write enable FWE is asserted when the read enable RdEn is set and the terminal count is reached on the input shift clock (TC_BitCnt and CE_ISR), indicating that a full byte has been received and is ready to be written to the FIFO.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 37/48 (77%, target 100%).\n  - [REQ_RESET_INIT] code coverage: 14/14 (100%)\n  - [REQ_CONFIG_CAPTURE] code coverage: 5/5 (100%)\n  - [REQ_LOAD_AND_START] code coverage: 5/6 (83%) -- uncovered RTL lines: [68]\n  - [REQ_CLOCK_DIVIDER] code coverage: 3/10 (30%) -- uncovered RTL lines: [76, 77, 78, 79, 80, 81, 82]\n  - [REQ_SCK_GENERATION] code coverage: 3/3 (100%)\n  - [REQ_DATA_SHIFT_OUT] code coverage: 1/2 (50%) -- uncovered RTL lines: [107]\n  - [REQ_DATA_SHIFT_IN] code coverage: 1/2 (50%) -- uncovered RTL lines: [118]\n  - [REQ_BIT_COUNTING] code coverage: 4/5 (80%) -- uncovered RTL lines: [127]\n  - [REQ_FRAME_COMPLETION] code coverage: 3/3 (100%)\n  - [REQ_FIFO_WRITE_ENABLE] code coverage: 1/1 (100%)\nUncovered RTL statements:\n  - SPIxIF.v:68: Ld <= #1 0;\n  - SPIxIF.v:76: 3'b000  : CE_Cntr <= #1 0;\n  - SPIxIF.v:77: 3'b001  : CE_Cntr <= #1 1;\n  - SPIxIF.v:78: 3'b010  : CE_Cntr <= #1 3;\n  - SPIxIF.v:79: 3'b011  : CE_Cntr <= #1 7;\n  - SPIxIF.v:80: 3'b100  : CE_Cntr <= #1 15;\n  - SPIxIF.v:81: 3'b101  : CE_Cntr <= #1 31;\n  - SPIxIF.v:82: 3'b110  : CE_Cntr <= #1 63;\n  - SPIxIF.v:107: OSR <= #1 ((Dir) ? {SCK_Lvl, OSR[7:1]} : {OSR[6:0], SCK_Lvl});\n  - SPIxIF.v:118: ISR <= #1 ((Dir) ? {MISO, ISR[7:1]} : {ISR[6:0], MISO});\n  - SPIxIF.v:127: BitCnt <= #1 (BitCnt - 1);",
+    "details": {
+      "available": true,
+      "total_points": 48,
+      "covered_points": 37,
+      "coverage_score": 0.7708,
+      "uncovered_lines": [
+        "SPIxIF.v:68: Ld <= #1 0;",
+        "SPIxIF.v:76: 3'b000  : CE_Cntr <= #1 0;",
+        "SPIxIF.v:77: 3'b001  : CE_Cntr <= #1 1;",
+        "SPIxIF.v:78: 3'b010  : CE_Cntr <= #1 3;",
+        "SPIxIF.v:79: 3'b011  : CE_Cntr <= #1 7;",
+        "SPIxIF.v:80: 3'b100  : CE_Cntr <= #1 15;",
+        "SPIxIF.v:81: 3'b101  : CE_Cntr <= #1 31;",
+        "SPIxIF.v:82: 3'b110  : CE_Cntr <= #1 63;",
+        "SPIxIF.v:107: OSR <= #1 ((Dir) ? {SCK_Lvl, OSR[7:1]} : {OSR[6:0], SCK_Lvl});",
+        "SPIxIF.v:118: ISR <= #1 ((Dir) ? {MISO, ISR[7:1]} : {ISR[6:0], MISO});",
+        "SPIxIF.v:127: BitCnt <= #1 (BitCnt - 1);"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET_INIT": {
+          "rtl_lines": [
+            33,
+            40,
+            41,
+            50,
+            57,
+            64,
+            73,
+            103,
+            114,
+            125,
+            133,
+            140,
+            147,
+            154
+          ],
+          "covered_lines": [
+            33,
+            40,
+            41,
+            50,
+            57,
+            64,
+            73,
+            103,
+            114,
+            125,
+            133,
+            140,
+            147,
+            154
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_CONFIG_CAPTURE": {
+          "rtl_lines": [
+            35,
+            43,
+            44,
+            52,
+            59
+          ],
+          "covered_lines": [
+            35,
+            43,
+            44,
+            52,
+            59
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_LOAD_AND_START": {
+          "rtl_lines": [
+            66,
+            68,
+            105,
+            135,
+            142,
+            125
+          ],
+          "covered_lines": [
+            66,
+            105,
+            135,
+            142,
+            125
+          ],
+          "uncovered_lines": [
+            68
+          ],
+          "coverage_score": 0.8333
+        },
+        "REQ_CLOCK_DIVIDER": {
+          "rtl_lines": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            86,
+            88
+          ],
+          "covered_lines": [
+            83,
+            86,
+            88
+          ],
+          "uncovered_lines": [
+            76,
+            77,
+            78,
+            79,
+            80,
+            81,
+            82
+          ],
+          "coverage_score": 0.3
+        },
+        "REQ_SCK_GENERATION": {
+          "rtl_lines": [
+            98,
+            89,
+            90
+          ],
+          "covered_lines": [
+            98,
+            89,
+            90
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DATA_SHIFT_OUT": {
+          "rtl_lines": [
+            107,
+            109
+          ],
+          "covered_lines": [
+            109
+          ],
+          "uncovered_lines": [
+            107
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_DATA_SHIFT_IN": {
+          "rtl_lines": [
+            118,
+            158
+          ],
+          "covered_lines": [
+            158
+          ],
+          "uncovered_lines": [
+            118
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_BIT_COUNTING": {
+          "rtl_lines": [
+            125,
+            127,
+            129,
+            120,
+            121
+          ],
+          "covered_lines": [
+            125,
+            129,
+            120,
+            121
+          ],
+          "uncovered_lines": [
+            127
+          ],
+          "coverage_score": 0.8
+        },
+        "REQ_FRAME_COMPLETION": {
+          "rtl_lines": [
+            149,
+            135,
+            99
+          ],
+          "covered_lines": [
+            149,
+            135,
+            99
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_FIFO_WRITE_ENABLE": {
+          "rtl_lines": [
+            156
+          ],
+          "covered_lines": [
+            156
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 13/39 (33%, target 100%).\n  - [REQ_RESET_INIT] functional coverage: 1/1 (100%)\n  - [REQ_CONFIG_CAPTURE] functional coverage: 5/8 (62%) -- missed scenarios: ['mode_zero', 'mode_one', 'mode_two']\n  - [REQ_LOAD_AND_START] functional coverage: 2/4 (50%) -- missed scenarios: ['load_with_write_bit', 'idle_without_data']\n  - [REQ_CLOCK_DIVIDER] functional coverage: 2/4 (50%) -- missed scenarios: ['rate_zero_reload', 'counter_reached_zero']\n  - [REQ_SCK_GENERATION] functional coverage: 1/4 (25%) -- missed scenarios: ['sck_inverted_idle', 'sck_toggle_event', 'osr_clock_active']\n  - [REQ_DATA_SHIFT_OUT] functional coverage: 1/6 (17%) -- missed scenarios: ['lsb_first_shift', 'msb_first_shift', 'mosi_msb_output', 'mosi_lsb_zero', 'mosi_msb_zero']\n  - [REQ_DATA_SHIFT_IN] functional coverage: 0/4 (0%) -- missed scenarios: ['lsb_first_capture', 'msb_first_capture', 'miso_captured_high', 'miso_captured_low']\n  - [REQ_BIT_COUNTING] functional coverage: 1/3 (33%) -- missed scenarios: ['bit_counter_decrement', 'terminal_count_reached']\n  - [REQ_FRAME_COMPLETION] functional coverage: 0/3 (0%) -- missed scenarios: ['frame_complete_with_data', 'frame_complete_no_data', 'ss_deasserted']\n  - [REQ_FIFO_WRITE_ENABLE] functional coverage: 0/2 (0%) -- missed scenarios: ['fifo_write_ready', 'fifo_write_not_ready']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 39,
+      "hit_coverpoints_count": 13,
+      "functional_coverage_score": 0.3333,
+      "hit_coverpoints": [
+        "REQ_RESET_INIT:reset_active",
+        "REQ_CONFIG_CAPTURE:config_capture_active",
+        "REQ_CONFIG_CAPTURE:lsb_first_selected",
+        "REQ_CONFIG_CAPTURE:msb_first_selected",
+        "REQ_CONFIG_CAPTURE:mode_three",
+        "REQ_CONFIG_CAPTURE:rate_max",
+        "REQ_LOAD_AND_START:new_data_available",
+        "REQ_LOAD_AND_START:load_with_read_bit",
+        "REQ_CLOCK_DIVIDER:rate_max_reload",
+        "REQ_CLOCK_DIVIDER:counter_decrementing",
+        "REQ_SCK_GENERATION:sck_idle_level",
+        "REQ_DATA_SHIFT_OUT:mosi_lsb_output",
+        "REQ_BIT_COUNTING:bit_counter_reset"
+      ],
+      "missed_coverpoints": [
+        "REQ_CONFIG_CAPTURE:mode_zero",
+        "REQ_CONFIG_CAPTURE:mode_one",
+        "REQ_CONFIG_CAPTURE:mode_two",
+        "REQ_LOAD_AND_START:load_with_write_bit",
+        "REQ_LOAD_AND_START:idle_without_data",
+        "REQ_CLOCK_DIVIDER:rate_zero_reload",
+        "REQ_CLOCK_DIVIDER:counter_reached_zero",
+        "REQ_SCK_GENERATION:sck_inverted_idle",
+        "REQ_SCK_GENERATION:sck_toggle_event",
+        "REQ_SCK_GENERATION:osr_clock_active",
+        "REQ_DATA_SHIFT_OUT:lsb_first_shift",
+        "REQ_DATA_SHIFT_OUT:msb_first_shift",
+        "REQ_DATA_SHIFT_OUT:mosi_msb_output",
+        "REQ_DATA_SHIFT_OUT:mosi_lsb_zero",
+        "REQ_DATA_SHIFT_OUT:mosi_msb_zero",
+        "REQ_DATA_SHIFT_IN:lsb_first_capture",
+        "REQ_DATA_SHIFT_IN:msb_first_capture",
+        "REQ_DATA_SHIFT_IN:miso_captured_high",
+        "REQ_DATA_SHIFT_IN:miso_captured_low",
+        "REQ_BIT_COUNTING:bit_counter_decrement",
+        "REQ_BIT_COUNTING:terminal_count_reached",
+        "REQ_FRAME_COMPLETION:frame_complete_with_data",
+        "REQ_FRAME_COMPLETION:frame_complete_no_data",
+        "REQ_FRAME_COMPLETION:ss_deasserted",
+        "REQ_FIFO_WRITE_ENABLE:fifo_write_ready",
+        "REQ_FIFO_WRITE_ENABLE:fifo_write_not_ready"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET_INIT": {
+          "description": "Upon assertion of the active-high reset signal Rst, all internal state registers and counters must be initialized to their reset values. This includes clearing the direction, clock configuration, rate, load, counter, shift registers, slave select, read enable, and FIFO flags.\n",
+          "hit_coverpoints": [
+            "reset_active"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_CONFIG_CAPTURE": {
+          "description": "While the slave select signal SS is deasserted (high), the module must capture the configuration inputs: LSB for data direction, Mode for clock polarity/phase, and Rate for the clock divider. These captured values are used during the subsequent SPI transfer.\n",
+          "hit_coverpoints": [
+            "config_capture_active",
+            "lsb_first_selected",
+            "msb_first_selected",
+            "mode_three",
+            "rate_max"
+          ],
+          "missed_coverpoints": [
+            "mode_zero",
+            "mode_one",
+            "mode_two"
+          ],
+          "functional_coverage_score": 0.625
+        },
+        "REQ_LOAD_AND_START": {
+          "description": "When DAV is asserted and the module is not currently in a transfer (SS high), the load signal Ld is asserted. This causes the transmit data TD to be loaded into the output shift register OSR, the slave select SS to be asserted (low), and the read enable RdEn to capture the direction bit TD[8]. The bit counter is reset to 7.\n",
+          "hit_coverpoints": [
+            "new_data_available",
+            "load_with_read_bit"
+          ],
+          "missed_coverpoints": [
+            "load_with_write_bit",
+            "idle_without_data"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_CLOCK_DIVIDER": {
+          "description": "The clock enable counter CE_Cntr divides the system clock to generate the SPI clock rate. When CE is asserted, the counter is reloaded with a value based on the configured rate rRate. When SS is asserted (low), the counter decrements each clock cycle, and CE is asserted when the counter reaches zero or Ld is set.\n",
+          "hit_coverpoints": [
+            "rate_max_reload",
+            "counter_decrementing"
+          ],
+          "missed_coverpoints": [
+            "rate_zero_reload",
+            "counter_reached_zero"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_SCK_GENERATION": {
+          "description": "The SPI clock SCK is generated based on the configured mode and rate. SCK is set to the idle level (SCK_Lvl) or inverted level (SCK_Inv) when reset by Rst_SCK, and toggles on each CE_SCK event. The clock enable for the output shift register CE_OSR is derived from SCK and the inversion flag.\n",
+          "hit_coverpoints": [
+            "sck_idle_level"
+          ],
+          "missed_coverpoints": [
+            "sck_inverted_idle",
+            "sck_toggle_event",
+            "osr_clock_active"
+          ],
+          "functional_coverage_score": 0.25
+        },
+        "REQ_DATA_SHIFT_OUT": {
+          "description": "The output shift register OSR shifts out data on the MOSI line. On each CE_OSR event, OSR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The MOSI output is driven from the appropriate bit of OSR while SS is asserted (low).\n",
+          "hit_coverpoints": [
+            "mosi_lsb_output"
+          ],
+          "missed_coverpoints": [
+            "lsb_first_shift",
+            "msb_first_shift",
+            "mosi_msb_output",
+            "mosi_lsb_zero",
+            "mosi_msb_zero"
+          ],
+          "functional_coverage_score": 0.1667
+        },
+        "REQ_DATA_SHIFT_IN": {
+          "description": "The input shift register ISR captures data from the MISO line. On each CE_ISR event, ISR shifts right (LSB-first) or left (MSB-first) based on the direction flag Dir. The received data is available on RD.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "lsb_first_capture",
+            "msb_first_capture",
+            "miso_captured_high",
+            "miso_captured_low"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_BIT_COUNTING": {
+          "description": "The bit counter BitCnt tracks the progress of the SPI transfer. It is reset to 7 when a new transfer starts (Ld) or when the terminal count is reached. It decrements on each CE_BitCnt event. The terminal count TC_BitCnt is asserted when the counter reaches zero.\n",
+          "hit_coverpoints": [
+            "bit_counter_reset"
+          ],
+          "missed_coverpoints": [
+            "bit_counter_decrement",
+            "terminal_count_reached"
+          ],
+          "functional_coverage_score": 0.3333
+        },
+        "REQ_FRAME_COMPLETION": {
+          "description": "When a full byte has been transmitted and received (TC_BitCnt and CE_OSR), the frame end flag FRE is asserted if DAV is high, indicating the frame is complete. The slave select SS is deasserted (high) when the load signal Ld_OSR is asserted, ending the transfer.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "frame_complete_with_data",
+            "frame_complete_no_data",
+            "ss_deasserted"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_FIFO_WRITE_ENABLE": {
+          "description": "The FIFO write enable FWE is asserted when the read enable RdEn is set and the terminal count is reached on the input shift clock (TC_BitCnt and CE_ISR), indicating that a full byte has been received and is ready to be written to the FIFO.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "fifo_write_ready",
+            "fifo_write_not_ready"
+          ],
+          "functional_coverage_score": 0.0
+        }
+      }
+    }
+  }
+]

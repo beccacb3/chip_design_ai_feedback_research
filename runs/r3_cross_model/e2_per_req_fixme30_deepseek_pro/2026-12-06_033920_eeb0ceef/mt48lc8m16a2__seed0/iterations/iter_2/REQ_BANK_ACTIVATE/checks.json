@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/REQ_BANK_ACTIVATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:102: warning: task definition for \"precharge_all\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:149: warning: task definition for \"set_mode_register\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:159: warning: task definition for \"auto_refresh\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:167: warning: task definition for \"initialize_dut\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time       235 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       315 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       425 ns ERROR: all banks must be Precharge before Load Mode Register\nStarting REQ_BANK_ACTIVATE tests...\nTest: activate_bank0_precharged\nat time       545 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:250: FAIL: [REQ_BANK_ACTIVATE] Bank 0 activation did not restore original row data (expected aaaa, got zzzz)\n       Time: 725000 Scope: tb_REQ_BANK_ACTIVATE.test_activate_precharged",
+    "details": {
+      "stdout": "at time       235 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       315 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       425 ns ERROR: all banks must be Precharge before Load Mode Register\nStarting REQ_BANK_ACTIVATE tests...\nTest: activate_bank0_precharged\nat time       545 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:250: FAIL: [REQ_BANK_ACTIVATE] Bank 0 activation did not restore original row data (expected aaaa, got zzzz)\n       Time: 725000 Scope: tb_REQ_BANK_ACTIVATE.test_activate_precharged",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

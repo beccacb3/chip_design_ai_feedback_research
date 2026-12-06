@@ -1,0 +1,22 @@
+Starting REQ_BANK_ACTIVATE tests...
+Test: activate_bank0_precharged
+PASS: activate_bank0_precharged
+Test: activate_bank1_precharged
+PASS: activate_bank1_precharged
+Test: activate_bank2_precharged
+PASS: activate_bank2_precharged
+Test: activate_bank3_precharged
+PASS: activate_bank3_precharged
+Test: activate_already_active_bank0
+at time      1795 ns ERROR: Bank 0 is not Precharged.
+PASS: activate_already_active_bank0
+Test: activate_already_active_bank1
+at time      2165 ns ERROR: Bank 1 is not Precharged.
+PASS: activate_already_active_bank1
+Test: activate_already_active_bank2
+at time      2535 ns ERROR: Bank 2 is not Precharged.
+PASS: activate_already_active_bank2
+Test: activate_already_active_bank3
+at time      2905 ns ERROR: Bank 3 is not Precharged.
+PASS: activate_already_active_bank3
+PASS: [REQ_BANK_ACTIVATE]

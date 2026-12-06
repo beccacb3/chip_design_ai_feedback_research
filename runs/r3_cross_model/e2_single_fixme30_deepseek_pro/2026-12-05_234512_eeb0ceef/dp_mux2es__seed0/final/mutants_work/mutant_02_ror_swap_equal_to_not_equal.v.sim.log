@@ -1,0 +1,10 @@
+Starting dp_mux2es testbench with SIZE=8
+PASS [REQ_SEL_LOW_distinct]: dout=0xa5 matches expected=0xa5
+PASS [REQ_SEL_LOW_same]: dout=0xff matches expected=0xff
+PASS [REQ_SEL_LOW_zero]: dout=0x00 matches expected=0x00
+PASS [REQ_SEL_HIGH_distinct]: dout=0x5a matches expected=0x5a
+PASS [REQ_SEL_HIGH_same]: dout=0xff matches expected=0xff
+PASS [REQ_SEL_HIGH_zero]: dout=0x00 matches expected=0x00
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:32: FAIL [REQ_DEFAULT_EQUAL_X]: Expected dout=0x3c, Got dout=0xxx
+       Time: 8000 Scope: tb_dp_mux2es.check_output
+

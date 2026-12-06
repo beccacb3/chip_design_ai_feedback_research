@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_PREDICTOR_INVALID.sv:36: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_PREDICTOR_INVALID.sv:77: warning: task definition for "send_no_valid_input" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_PREDICTOR_INVALID.sv:92: warning: task definition for "check_pred_valid_cleared" has an empty port declaration list!

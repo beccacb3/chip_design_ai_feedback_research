@@ -1,0 +1,9 @@
+Running Test 1: wait_rdata_set
+Running test: valid_zero_read_data
+Test 1 PASSED
+Running Test 2: wait_rdata_clear
+Running test: valid_nonzero_read_data
+Test 2 PASSED
+PASS: [REQ_WAIT_RDATA_VALID_STATE]
+PASS: [REQ_READ_DATA_FORWARDING]
+ALL TESTS PASSED

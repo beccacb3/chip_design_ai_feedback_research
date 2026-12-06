@@ -1,0 +1,3 @@
+Running check_reset_init...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:70: FAIL: [REQ_RESET_INIT] FRE not cleared after reset. Expected 0, got x
+       Time: 56000 Scope: tb_REQ_RESET_INIT.check_reset_init

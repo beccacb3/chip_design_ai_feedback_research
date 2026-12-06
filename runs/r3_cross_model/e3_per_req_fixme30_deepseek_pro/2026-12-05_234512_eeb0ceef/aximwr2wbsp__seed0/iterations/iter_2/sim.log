@@ -1,0 +1,12 @@
+TEST: b_handshake
+Test 1: wb_ack_received
+Running test: filling_active
+Test: wb_start_condition
+Running test_wb_err_during_stb...
+Test 1 PASSED: awready is high when FIFO has space
+Test 2 PASSED: wready is high when FIFO has space
+Test 1: Checking reset asserted state
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:153: FAIL: [REQ_RESET] awready not 0 during reset, got 1
+       Time: 95000 Scope: aximwr2wbsp_combined_tb.u_REQ_RESET.check_reset_state
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/testbench.sv:2010: FAIL: [REQ_WB_TRANSACTION_START] wb_data mismatch: expected 0xdeadbeef, got 0x00000000
+       Time: 95000 Scope: aximwr2wbsp_combined_tb.u_REQ_WB_TRANSACTION_START.check_wb_signals

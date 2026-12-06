@@ -1,0 +1,4 @@
+Test: fifo_is_full - Fill FIFO and verify full flag
+Test: fifo_full_with_write_attempt - Write to full FIFO
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_FULL_FLAG.sv:123: FAIL: [REQ_FULL_FLAG] After write attempt to full FIFO, full should remain 1, got 0
+       Time: 140000 Scope: tb_REQ_FULL_FLAG

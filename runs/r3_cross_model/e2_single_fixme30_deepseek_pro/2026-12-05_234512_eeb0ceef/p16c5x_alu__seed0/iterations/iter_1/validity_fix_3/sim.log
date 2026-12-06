@@ -1,0 +1,3 @@
+Testing REQ_ALU_OPERAND_SELECTION
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:308: FAIL [REQ_ALU_OUTPUT_SELECTION]: DO mismatch. Expected ff, got 00
+       Time: 46000 Scope: tb_P16C5x_ALU.apply_and_check

@@ -1,0 +1,15 @@
+Running ex_stall_active test...
+Running test: reset_active
+Running ex_stall_with_id_stall test...
+Running ex_stall_with_flush test...
+Running stall_with_changed_operand test...
+PASS: reset_active
+Running test: reset_with_stall
+PASS: [REQ_EX_STALL]
+PASS: [REQ_EXTRACT_FIELDS]
+PASS: reset_with_stall
+Running test: reset_with_flush
+PASS: [REQ_LINK_REG_DST]
+PASS: reset_with_flush
+PASS: [REQ_RESET]
+ALL TESTS PASSED

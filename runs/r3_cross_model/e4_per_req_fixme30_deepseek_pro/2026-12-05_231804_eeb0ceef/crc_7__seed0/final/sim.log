@@ -1,0 +1,9 @@
+Running scenario: reset_asserted
+Running scenario: reset_asserted_with_enable
+Running scenario: reset_asserted_with_bitval
+Running corner: reset with enable=0, bitval=0
+Running corner: reset with enable=0, bitval=1
+Running corner: reset with enable=1, bitval=0
+Running corner: asynchronous reset between clock edges
+Running corner: reset de-assertion and operation
+PASS: [REQ_ASYNC_RESET]

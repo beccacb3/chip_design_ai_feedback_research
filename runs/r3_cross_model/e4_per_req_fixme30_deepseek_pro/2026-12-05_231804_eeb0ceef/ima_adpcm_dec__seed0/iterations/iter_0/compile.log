@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/testbench.sv:39: warning: task definition for "check_reset_initialization" has an empty port declaration list!

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/REQ_WRITE_DISABLED/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:51: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: tb_REQ_WRITE_DISABLED",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:51: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: tb_REQ_WRITE_DISABLED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_DISABLED.sv:51: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: tb_REQ_WRITE_DISABLED",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

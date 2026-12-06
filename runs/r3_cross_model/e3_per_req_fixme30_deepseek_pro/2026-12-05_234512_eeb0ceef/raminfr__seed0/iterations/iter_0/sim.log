@@ -1,0 +1,4 @@
+Starting REQ_READ_WRITE_INDEPENDENCE tests...
+Test: write_first_read_last
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/raminfr__seed0/iterations/iter_0/testbench.sv:237: FAIL: [REQ_READ_WRITE_INDEPENDENCE] Read mismatch at address 1. Expected: 00, Got: xx
+       Time: 31000 Scope: raminfr_combined_tb.u_REQ_READ_WRITE_INDEPENDENCE.check_read

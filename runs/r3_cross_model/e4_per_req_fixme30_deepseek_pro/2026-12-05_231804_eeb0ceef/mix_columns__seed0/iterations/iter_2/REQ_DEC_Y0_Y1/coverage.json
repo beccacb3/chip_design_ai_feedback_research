@@ -1,0 +1,91 @@
+{
+  "available": true,
+  "total_points": 9,
+  "covered_points": 9,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_BYTE_EXTRACTION": {
+      "rtl_lines": [
+        30
+      ],
+      "covered_lines": [
+        30
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_GF_MULT_02": {
+      "rtl_lines": [
+        17
+      ],
+      "covered_lines": [
+        17
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_GF_MULT_04": {
+      "rtl_lines": [
+        23
+      ],
+      "covered_lines": [
+        23
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ENC_SUM_PARTIAL": {
+      "rtl_lines": [
+        37
+      ],
+      "covered_lines": [
+        37
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ENC_MIXCOLUMNS": {
+      "rtl_lines": [
+        38
+      ],
+      "covered_lines": [
+        38
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DEC_Y0_Y1": {
+      "rtl_lines": [
+        41,
+        42
+      ],
+      "covered_lines": [
+        41,
+        42
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DEC_Y2": {
+      "rtl_lines": [
+        43
+      ],
+      "covered_lines": [
+        43
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DEC_MIXCOLUMNS": {
+      "rtl_lines": [
+        44
+      ],
+      "covered_lines": [
+        44
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

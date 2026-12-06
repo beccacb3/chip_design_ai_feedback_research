@@ -1,0 +1,23 @@
+Starting REQ_DATA_ACK_STATE tests...
+DEBUG i2c_slave; start condition detected at              5750000
+DEBUG i2c_slave; command byte received (write) at             14802000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write aa to address 00
+DEBUG i2c_slave; stop condition detected at             36950000
+DEBUG i2c_slave; start condition detected at             40950000
+DEBUG i2c_slave; command byte received (write) at             50002000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write 55 to address 01
+DEBUG i2c_slave; stop condition detected at             72150000
+Test 1: read_continue - Master sends ACK after read, expects DUT to continue
+DEBUG i2c_slave; start condition detected at             76150000
+DEBUG i2c_slave; command byte received (write) at             85202000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at             97450000
+DEBUG i2c_slave; start condition detected at            101450000
+DEBUG i2c_slave; command byte received (read) at            110502000
+DEBUG i2c_slave; data block read aa from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=aa, [1]=55, [2]=xx
+DEBUG i2c_slave; data block read 55 from address 01 (2)
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:234: FAIL: [REQ_DATA_ACK_STATE] read_continue: Expected first byte 0xAA, got 0xZZ
+       Time: 121200000 Scope: tb_REQ_DATA_ACK_STATE.$unm_blk_32

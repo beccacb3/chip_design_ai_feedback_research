@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_LEAP_YEAR_CALCULATION.sv:98: FAIL: [REQ_LEAP_YEAR_CALCULATION] Date write/read mismatch: expected 2000-1-1, got 1792-1-1
+       Time: 280000 Scope: tb_REQ_LEAP_YEAR_CALCULATION.verify_date

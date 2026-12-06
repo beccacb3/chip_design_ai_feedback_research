@@ -1,0 +1,33 @@
+========================================
+Starting REQ_WRITE tests for async_fifo
+========================================
+Running test_write_zero...
+Reset state verified.
+Test: read_pointer_pending
+read_pointer_pending scenario passed.
+Test: read_pointer_aligned
+PASS: test_write_zero
+Running test_write_nonzero...
+read_pointer_aligned scenario passed.
+Test: write_pointer_pending
+write_pointer_pending scenario passed.
+Test: Full FIFO pointer synchronization
+PASS: test_write_nonzero
+Running test_write_disabled...
+Full FIFO synchronization passed.
+Test: Empty FIFO pointer synchronization
+Empty FIFO synchronization passed.
+Test: Wrap-around pointer synchronization
+PASS: test_write_disabled
+Running test_write_last_address...
+Wrap-around synchronization passed.
+Test: Almost full/empty with pointer synchronization
+Almost full/empty synchronization passed.
+ALL TESTS PASSED
+PASS: [REQ_CLOCK_DOMAIN_SYNC]
+PASS: test_write_last_address
+========================================
+PASS: [REQ_WRITE]
+ALL TESTS PASSED
+========================================
+ALL TESTS PASSED

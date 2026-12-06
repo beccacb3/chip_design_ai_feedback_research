@@ -1,0 +1,4 @@
+Starting REQ_WRITE_OPERATION tests...
+Test 1: write_when_not_full
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:96: FAIL: [REQ_WRITE_OPERATION] Empty flag asserted after write operation
+       Time: 36000 Scope: tb_REQ_WRITE_OPERATION.write_check

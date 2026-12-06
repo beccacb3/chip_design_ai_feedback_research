@@ -1,0 +1,24 @@
+==============================================
+Starting dp_mux2es Testbench (SIZE=8)
+==============================================
+Test 1: sel=0 selects in0
+Test 2: sel=1 selects in1
+Test 3: All zeros
+Test 4: All ones
+Test 5: Walking ones on in0 (sel=0)
+Test 6: Walking ones on in1 (sel=1)
+Test 7: Walking zeros on in0 (sel=0)
+Test 8: Walking zeros on in1 (sel=1)
+Test 9: Alternating patterns
+Test 10: Same inputs, toggle sel
+Test 11: Dynamic sel toggling
+Test 12: Dynamic input changes
+Test 13: sel = X (unknown) - default case
+Test 14: sel = Z (high impedance) - default case
+Test 15: Inputs with X values
+Test 16: Random testing (100 iterations)
+Test 17: Maximum and minimum values
+Test 18: Rapid sel toggling
+==============================================
+ALL TESTS PASSED
+==============================================

@@ -1,0 +1,14 @@
+Running state_load_asserted test
+state_load_asserted passed
+Running load_positive_predictor test
+load_positive_predictor passed
+Running load_negative_predictor test
+load_negative_predictor passed
+Running load_zero_predictor test
+PASS: [REQ_PREDICTOR_INVALID]
+load_zero_predictor passed
+Running load_priority_over_valid test
+load_priority_over_valid passed
+PASS: [REQ_STATE_LOAD]
+PASS: [REQ_STEP_DELTA_LOOKUP]
+ALL TESTS PASSED

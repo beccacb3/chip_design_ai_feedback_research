@@ -1,0 +1,13 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:32: warning: task definition for "check_start_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:39: warning: task definition for "check_stop_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:113: warning: task definition for "start_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:123: warning: task definition for "stop_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:236: warning: task definition for "test_address_mismatch" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:450: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:577: error: Syntax error in task/function port declaration.
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:577: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:582: error: malformed statement
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:603: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:680: warning: task definition for "check_ack" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:1056: syntax error
+I give up.

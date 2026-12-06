@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/REQ_09/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: char_received_toggle\n  charreceived toggled after first transaction (count=1)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:71: FAIL: [REQ_09] Timeout waiting for charreceived to change\n       Time: 1000825000 Scope: tb_REQ_09.wait_charreceived_change",
+    "details": {
+      "stdout": "Test 1: char_received_toggle\n  charreceived toggled after first transaction (count=1)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:71: FAIL: [REQ_09] Timeout waiting for charreceived to change\n       Time: 1000825000 Scope: tb_REQ_09.wait_charreceived_change",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

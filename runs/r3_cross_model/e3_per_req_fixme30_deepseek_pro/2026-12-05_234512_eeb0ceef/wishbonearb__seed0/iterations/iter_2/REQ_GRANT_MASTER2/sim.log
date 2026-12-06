@@ -1,0 +1,3 @@
+Running: master2_granted_with_request
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER2.sv:132: FAIL: [REQ_GRANT_MASTER2] Outputs not idle after master2 releases bus
+       Time: 105000 Scope: tb_REQ_GRANT_MASTER2.release_master2_and_check

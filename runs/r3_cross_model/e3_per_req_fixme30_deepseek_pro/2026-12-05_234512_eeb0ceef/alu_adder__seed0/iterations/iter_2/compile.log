@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_2/testbench.sv:800: warning: task definition for "test_xorsel_disabled" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_2/testbench.sv:829: warning: task definition for "test_xorsel_enabled" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_2/testbench.sv:860: warning: task definition for "test_xorsel_enabled_with_carry" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_2/testbench.sv:912: warning: task definition for "test_xorsel_disabled_with_carry" has an empty port declaration list!

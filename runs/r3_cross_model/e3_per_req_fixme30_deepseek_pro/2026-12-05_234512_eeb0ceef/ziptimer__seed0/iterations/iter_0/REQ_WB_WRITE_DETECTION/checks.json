@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/REQ_WB_WRITE_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:45: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:105: warning: task definition for \"check_nonwrite_does_not_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:142: warning: task definition for \"check_partial_signals_no_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: wb_write_asserted - checking write detection with all signals asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:100: FAIL: [REQ_WB_WRITE_DETECTION] Write value 0x12345678 not reflected in readback (got 0x12345675)\n       Time: 90000 Scope: tb_REQ_WB_WRITE_DETECTION.check_write_updates_value",
+    "details": {
+      "stdout": "Test 1: wb_write_asserted - checking write detection with all signals asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:100: FAIL: [REQ_WB_WRITE_DETECTION] Write value 0x12345678 not reflected in readback (got 0x12345675)\n       Time: 90000 Scope: tb_REQ_WB_WRITE_DETECTION.check_write_updates_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:61\n__COV__:ziptimer.v:59\nTest 1: wb_write_asserted - checking write detection with all signals asserted\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:49\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:35\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:51\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:100: FAIL: [REQ_WB_WRITE_DETECTION] Write value 0x12345678 not reflected in readback (got 0x12345675)\n       Time: 90000 Scope: tb_REQ_WB_WRITE_DETECTION.check_write_updates_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

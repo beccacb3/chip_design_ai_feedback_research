@@ -1,0 +1,22 @@
+Test 1: reset_active
+PASS: [REQ_RESET] reset_active: All outputs in reset state
+Test 2: reset_active_mdio_high
+PASS: [REQ_RESET] reset_active_mdio_high: All outputs in reset state
+Test 3: reset_active_mdio_low
+PASS: [REQ_RESET] reset_active_mdio_low: All outputs in reset state
+Test 4: Reset during active write operation
+PASS: [REQ_RESET] reset_during_write_frame: All outputs in reset state
+Test 5: Reset during active read operation
+PASS: [REQ_RESET] reset_during_read_frame: All outputs in reset state
+Test 6: Reset after complete write operation
+PASS: [REQ_RESET] reset_after_write: All outputs in reset state
+Test 7: Reset after complete read operation
+PASS: [REQ_RESET] reset_after_read: All outputs in reset state
+Test 8: Reset while DUT is driving mdio
+PASS: [REQ_RESET] reset_while_dut_driving_mdio: All outputs in reset state
+Test 9: Single cycle reset pulse
+PASS: [REQ_RESET] single_cycle_reset: All outputs in reset state
+Test 10: Reset with non-matching address frame in progress
+PASS: [REQ_RESET] reset_with_non_matching_addr: All outputs in reset state
+ALL TESTS PASSED
+PASS: [REQ_RESET]

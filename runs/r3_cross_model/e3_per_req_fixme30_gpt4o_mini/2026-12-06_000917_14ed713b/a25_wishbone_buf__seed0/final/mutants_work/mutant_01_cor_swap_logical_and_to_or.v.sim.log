@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:111: FAIL: [REQ_SIMULTANEOUS_PUSH_POP] Acknowledgment signal should be high after processing.
+       Time: 65000 Scope: a25_wishbone_buf_combined_tb.u_REQ_SIMULTANEOUS_PUSH_POP
+

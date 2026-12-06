@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/REQ_AXI_B_CHANNEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:102: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:110: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:222: warning: task definition for \"test_b_handshake\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:234: warning: task definition for \"test_b_valid_pending\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:263: warning: task definition for \"test_b_success\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:275: warning: task definition for \"test_b_error\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:287: warning: task definition for \"test_b_id_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:300: warning: task definition for \"test_b_backpressure\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:312: warning: task definition for \"test_multiple_transactions\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:335: warning: task definition for \"test_back_to_back\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:353: warning: task definition for \"test_id_preservation\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTEST: b_handshake\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:199: FAIL: [REQ_AXI_B_CHANNEL] BID mismatch. Expected 1, got 0\n       Time: 125000 Scope: tb_REQ_AXI_B_CHANNEL.check_b_response",
+    "details": {
+      "stdout": "TEST: b_handshake\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:199: FAIL: [REQ_AXI_B_CHANNEL] BID mismatch. Expected 1, got 0\n       Time: 125000 Scope: tb_REQ_AXI_B_CHANNEL.check_b_response",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTEST: b_handshake\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__COV__:aximwr2wbsp.v:184\n__COV__:aximwr2wbsp.v:183\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180\n__FCOV__:REQ_RESET:reset_release\n__COV__:aximwr2wbsp.v:177\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_handshake\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_burst_len_zero\n__FCOV__:REQ_AXI_AW_CHANNEL:aw_fifo_not_full\n__COV__:aximwr2wbsp.v:97\n__COV__:aximwr2wbsp.v:98\n__COV__:aximwr2wbsp.v:99\n__FCOV__:REQ_AXI_W_CHANNEL:w_data_nonzero\n__FCOV__:REQ_AXI_W_CHANNEL:w_handshake\n__FCOV__:REQ_AXI_W_CHANNEL:w_fifo_not_full\n__COV__:aximwr2wbsp.v:116\n__FCOV__:REQ_WB_TRANSACTION_START:wb_start_condition\n__COV__:aximwr2wbsp.v:168\n__COV__:aximwr2wbsp.v:169\n__FCOV__:REQ_WB_TRANSACTION_START:wb_cyc_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_no_stall\n__FCOV__:REQ_WB_TRANSACTION_START:wb_stb_asserted\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_neck_advance\n__FCOV__:REQ_WB_TRANSACTION_START:wb_data_nonzero\n__COV__:aximwr2wbsp.v:145\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_ack_after_strobe\n__FCOV__:REQ_WB_ERROR_HANDLING:err_state_clear\n__FCOV__:REQ_WB_TRANSACTION_PROGRESS:wb_ack_received\n__COV__:aximwr2wbsp.v:162\n__COV__:aximwr2wbsp.v:164\n__FCOV__:REQ_AXI_B_CHANNEL:b_valid_pending\n__FCOV__:REQ_AXI_B_CHANNEL:b_success\n__FCOV__:REQ_AXI_B_CHANNEL:b_backpressure\n__FCOV__:REQ_WB_TRANSACTION_START:wb_addr_nonzero\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:199: FAIL: [REQ_AXI_B_CHANNEL] BID mismatch. Expected 1, got 0\n       Time: 125000 Scope: tb_REQ_AXI_B_CHANNEL.check_b_response",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

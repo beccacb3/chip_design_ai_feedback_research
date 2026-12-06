@@ -1,0 +1,18 @@
+==============================================
+Starting REQ_ADDITION_WITH_XORSEL testbench
+==============================================
+Starting REQ_CARRY_IN_INIT tests...
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel01: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel10: carry_out[0] = 0 matches carry_in = 0
+Testing XORsel disabled (XORsel=0) with various ORsel and carry_in...
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_BITWISE_AND]
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel01: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel10: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel11: carry_out[0] = 0 matches carry_in = 0
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/final/testbench.sv:793: FAIL: [REQ_ADDITION_WITH_XORSEL] z mismatch: x=0, y=0, carry_in=0, ORsel=0, XORsel=0, got=x, expected=0
+       Time: 10000 Scope: alu_adder_combined_tb.u_REQ_ADDITION_WITH_XORSEL.test_single
+PASS: [REQ_CARRY_IN_INIT] cin0_00_01_sel00: carry_out[0] = 0 matches carry_in = 0
+

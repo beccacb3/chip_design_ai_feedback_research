@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:51: warning: task definition for "check_reset_asserted" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for "check_reset_released" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:208: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:243: warning: task definition for "check_fsm_stall" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:577: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:598: warning: task definition for "pulse_ce" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/testbench.sv:794: warning: task definition for "apply_reset" has an empty port declaration list!

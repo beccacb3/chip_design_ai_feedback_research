@@ -1,0 +1,161 @@
+{
+  "available": true,
+  "total_points": 37,
+  "covered_points": 37,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        65,
+        74,
+        105,
+        112,
+        119
+      ],
+      "covered_lines": [
+        65,
+        74,
+        105,
+        112,
+        119
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RECEIVE_TIMING": {
+      "rtl_lines": [
+        61,
+        65,
+        67,
+        69,
+        70
+      ],
+      "covered_lines": [
+        61,
+        65,
+        67,
+        69,
+        70
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_START_DETECTION": {
+      "rtl_lines": [
+        43,
+        47,
+        48,
+        49,
+        77
+      ],
+      "covered_lines": [
+        43,
+        47,
+        48,
+        49,
+        77
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DATA_RECEPTION": {
+      "rtl_lines": [
+        50,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "covered_lines": [
+        50,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_PARITY": {
+      "rtl_lines": [
+        58,
+        89,
+        90,
+        94,
+        95,
+        96,
+        97,
+        100
+      ],
+      "covered_lines": [
+        58,
+        89,
+        90,
+        94,
+        95,
+        96,
+        97,
+        100
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_STOP_BITS": {
+      "rtl_lines": [
+        59,
+        60,
+        101
+      ],
+      "covered_lines": [
+        59,
+        60,
+        101
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ERROR_RECOVERY": {
+      "rtl_lines": [
+        60,
+        100,
+        107,
+        148
+      ],
+      "covered_lines": [
+        60,
+        100,
+        107,
+        148
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RECEIVE_OUTPUT": {
+      "rtl_lines": [
+        101,
+        105,
+        107,
+        112,
+        114
+      ],
+      "covered_lines": [
+        101,
+        105,
+        107,
+        112,
+        114
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

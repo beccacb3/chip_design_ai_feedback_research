@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:61: warning: task definition for \"update_expected_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:72: warning: task definition for \"compute_expected_flags\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:78: warning: task definition for \"init_expected_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:90: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:103: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:129: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:160: warning: task definition for \"check_outputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================\nStarting FIFO4 Self-Checking Testbench\n============================================\nTest 1: Reset behavior\nTest 1 PASSED\nTest 2: Clear behavior\nTest 2 PASSED\nTest 3: Basic write and read\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:174: FAIL: dout mismatch. DUT=xx, Expected=00 at time               215000\n       Time: 215000 Scope: tb_fifo4.check_outputs",
+    "details": {
+      "stdout": "============================================\nStarting FIFO4 Self-Checking Testbench\n============================================\nTest 1: Reset behavior\nTest 1 PASSED\nTest 2: Clear behavior\nTest 2 PASSED\nTest 3: Basic write and read\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_3/testbench.sv:174: FAIL: dout mismatch. DUT=xx, Expected=00 at time               215000\n       Time: 215000 Scope: tb_fifo4.check_outputs",
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,4 @@
+Test: write_first_read_last
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/raminfr__seed0/final/testbench.sv:59: FAIL: [REQ_READ_OPERATION] read_last_address - Address 15: Expected b4, Got xx
+       Time: 342000 Scope: raminfr_combined_tb.u_REQ_READ_OPERATION.check_read
+

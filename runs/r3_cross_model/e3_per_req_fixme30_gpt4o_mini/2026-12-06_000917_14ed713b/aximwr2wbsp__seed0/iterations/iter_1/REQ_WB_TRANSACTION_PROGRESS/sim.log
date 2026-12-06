@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_TRANSACTION_PROGRESS.sv:148: FAIL: [REQ_WB_TRANSACTION_PROGRESS] o_axi_bvalid should be high after ACK
+       Time: 45000 Scope: tb_REQ_WB_TRANSACTION_PROGRESS.test_wb_ack_received

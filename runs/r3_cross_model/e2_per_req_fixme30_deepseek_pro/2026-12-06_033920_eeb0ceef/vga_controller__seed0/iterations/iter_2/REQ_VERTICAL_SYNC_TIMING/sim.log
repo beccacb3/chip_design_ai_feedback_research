@@ -1,0 +1,5 @@
+Testing visible_region (vc < 480)
+Testing front_porch (480 <= vc < 491)
+Testing sync_pulse (491 <= vc < 493)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VERTICAL_SYNC_TIMING.sv:101: FAIL: [REQ_VERTICAL_SYNC_TIMING] Scenario sync_pulse_start: VGA_VS mismatch at line=491. Expected 0, got 1
+       Time: 15712790000 Scope: tb_REQ_VERTICAL_SYNC_TIMING.check_vga_vs

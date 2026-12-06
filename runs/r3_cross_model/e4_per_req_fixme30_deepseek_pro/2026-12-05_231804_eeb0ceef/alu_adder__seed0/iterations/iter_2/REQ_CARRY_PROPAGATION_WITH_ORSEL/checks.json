@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_2/REQ_CARRY_PROPAGATION_WITH_ORSEL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:132: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] Scenario 'or_mode_nonzero': carry_out mismatch. Got 111111110, expected 111111111\n       Time: 5000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:132: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] Scenario 'or_mode_nonzero': carry_out mismatch. Got 111111110, expected 111111111\n       Time: 5000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operand_zero\n__FCOV__:REQ_BITWISE_OR:or_operand_zero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_equal\n__FCOV__:REQ_BITWISE_XOR:xor_operand_zero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_disabled\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_enabled\n__FCOV__:REQ_BITWISE_XOR:xor_operands_different\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_propagate\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_one\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_enabled_with_carry\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_nonzero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_without_incoming_carry\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:132: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] Scenario 'or_mode_nonzero': carry_out mismatch. Got 111111110, expected 111111111\n       Time: 5000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operand_zero\n__FCOV__:REQ_BITWISE_OR:or_operand_zero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_equal\n__FCOV__:REQ_BITWISE_XOR:xor_operand_zero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_disabled\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_enabled\n__FCOV__:REQ_BITWISE_XOR:xor_operands_different\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_propagate\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_one\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_enabled_with_carry\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_nonzero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_without_incoming_carry\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:132: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] Scenario 'or_mode_nonzero': carry_out mismatch. Got 111111110, expected 111111111\n       Time: 5000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,7 @@
+Test 1: Checking state after reset
+Test 2: Verifying module operational after reset release
+Test 3: Reset during active transaction
+Test 4: Reset clears buffers and flags
+Test 5: Reset with mode=3
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:255: FAIL: [REQ_01] After reset with mode=3, sck expected 1, got 0
+       Time: 1025000 Scope: tb_REQ_01.$unm_blk_37

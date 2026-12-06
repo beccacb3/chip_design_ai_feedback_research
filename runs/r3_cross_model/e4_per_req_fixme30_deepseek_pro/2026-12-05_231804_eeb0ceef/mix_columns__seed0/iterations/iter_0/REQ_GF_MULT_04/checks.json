@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/REQ_GF_MULT_04/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:89: FAIL: [REQ_GF_MULT_04] Scenario y0_upper_bits_01: Decryption output mismatch. Input=40000000, Expected=6d76766d, Got=ad766df6\n       Time: 12000 Scope: tb_REQ_GF_MULT_04.test_scenario",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:89: FAIL: [REQ_GF_MULT_04] Scenario y0_upper_bits_01: Decryption output mismatch. Input=40000000, Expected=6d76766d, Got=ad766df6\n       Time: 12000 Scope: tb_REQ_GF_MULT_04.test_scenario",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__FCOV__:REQ_GF_MULT_02:operand_msb_clear\n__FCOV__:REQ_GF_MULT_04:y0_upper_bits_00\n__FCOV__:REQ_GF_MULT_04:y1_upper_bits_00\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p0_zero\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p3_zero\n__FCOV__:REQ_DEC_Y2:y0_y1_same\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_zero_input\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:42\n__COV__:mix_columns.v:41\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:43\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:44\n__FCOV__:REQ_BYTE_EXTRACTION:byte3_distinct\n__FCOV__:REQ_GF_MULT_04:y1_upper_bits_01\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p0_nonzero\n__FCOV__:REQ_ENC_MIXCOLUMNS:byte3_input_nonzero\n__FCOV__:REQ_DEC_Y0_Y1:y1_input_nonzero\n__FCOV__:REQ_DEC_Y2:y0_y1_distinct\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_input_nonzero\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:89: FAIL: [REQ_GF_MULT_04] Scenario y0_upper_bits_01: Decryption output mismatch. Input=40000000, Expected=6d76766d, Got=ad766df6\n       Time: 12000 Scope: tb_REQ_GF_MULT_04.test_scenario",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__FCOV__:REQ_GF_MULT_02:operand_msb_clear\n__FCOV__:REQ_GF_MULT_04:y0_upper_bits_00\n__FCOV__:REQ_GF_MULT_04:y1_upper_bits_00\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p0_zero\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p3_zero\n__FCOV__:REQ_DEC_Y2:y0_y1_same\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_zero_input\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:42\n__COV__:mix_columns.v:41\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:43\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:44\n__FCOV__:REQ_BYTE_EXTRACTION:byte3_distinct\n__FCOV__:REQ_GF_MULT_04:y1_upper_bits_01\n__FCOV__:REQ_ENC_SUM_PARTIAL:sum_p0_nonzero\n__FCOV__:REQ_ENC_MIXCOLUMNS:byte3_input_nonzero\n__FCOV__:REQ_DEC_Y0_Y1:y1_input_nonzero\n__FCOV__:REQ_DEC_Y2:y0_y1_distinct\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_input_nonzero\n__FCOV__:REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct\n__COV__:mix_columns.v:30\n__COV__:mix_columns.v:23\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:37\n__COV__:mix_columns.v:17\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\n__COV__:mix_columns.v:38\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:89: FAIL: [REQ_GF_MULT_04] Scenario y0_upper_bits_01: Decryption output mismatch. Input=40000000, Expected=6d76766d, Got=ad766df6\n       Time: 12000 Scope: tb_REQ_GF_MULT_04.test_scenario",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

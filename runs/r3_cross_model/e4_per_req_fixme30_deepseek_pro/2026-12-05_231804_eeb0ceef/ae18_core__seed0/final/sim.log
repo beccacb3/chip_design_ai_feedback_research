@@ -1,0 +1,23 @@
+==============================================
+Starting REQ_ALU_EXECUTION Testbench
+==============================================
+========================================
+Starting REQ_PROGRAM_COUNTER Testbench
+========================================
+[TEST] PC Reset
+========================================
+Starting REQ_BRANCH_SKIP tests...
+========================================
+==============================================
+Starting REQ_INTERRUPT_HANDLING tests
+==============================================
+TEST: High priority interrupt pending
+========================================
+Starting REQ_CLOCK_QUARTERS tests
+========================================
+[REQ_RESET] Scenario 1: reset_asserted - checking wb_rst_o assertion
+==============================================
+Starting REQ_WISHBONE_SYNC tests
+==============================================
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/final/testbench.sv:163: FAIL: [REQ_RESET] wb_rst_o not asserted during reset (expected 1, got 0)
+       Time: 96000 Scope: ae18_core_combined_tb.u_REQ_RESET.$unm_blk_84

@@ -1,0 +1,6 @@
+Test 1: Asynchronous reset assertion
+  Async reset test passed
+Test 2: Normal data capture
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/dffr_async__seed0/final/testbench.sv:136: FAIL: Normal capture failed. Expected 12, got 5
+       Time: 37000 Scope: tb_dffr_async.test_normal_capture
+

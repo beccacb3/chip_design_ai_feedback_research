@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_READ_OPERATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:43: warning: task definition for \"init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:139: warning: task definition for \"fill_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:148: warning: task definition for \"empty_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:158: warning: task definition for \"test_read_when_not_empty\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:179: warning: task definition for \"test_read_from_first_slot\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:195: warning: task definition for \"test_read_from_last_slot\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:216: warning: task definition for \"test_read_when_full\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:239: warning: task definition for \"test_read_pointer_wraparound\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:263: warning: task definition for \"test_read_after_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:297: warning: task definition for \"test_consecutive_reads\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:317: warning: task definition for \"test_read_multiple_cycles\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting tb_REQ_READ_OPERATION...\nRunning test_read_when_not_empty...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:111: FAIL: [REQ_READ_OPERATION] dout mismatch. Expected aa, got xx\n       Time: 100000 Scope: tb_REQ_READ_OPERATION.read_word",
+    "details": {
+      "stdout": "Starting tb_REQ_READ_OPERATION...\nRunning test_read_when_not_empty...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:111: FAIL: [REQ_READ_OPERATION] dout mismatch. Expected aa, got xx\n       Time: 100000 Scope: tb_REQ_READ_OPERATION.read_word",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting tb_REQ_READ_OPERATION...\nRunning test_read_when_not_empty...\n__COV__:fifo4.v:20\n__COV__:fifo4.v:28\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:25\n__COV__:fifo4.v:33\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\n__FCOV__:REQ_READ_OPERATION:read_when_not_empty\n__FCOV__:REQ_READ_OPERATION:read_from_first_slot\n__COV__:fifo4.v:32\n__COV__:fifo4.v:46\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:111: FAIL: [REQ_READ_OPERATION] dout mismatch. Expected aa, got xx\n       Time: 100000 Scope: tb_REQ_READ_OPERATION.read_word",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

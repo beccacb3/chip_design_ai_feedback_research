@@ -1,0 +1,7 @@
+Starting REQ_WRITE_OPERATION tests...
+Running: read_when_not_empty
+Running scenario: fifo_is_empty
+Test 1: Fill FIFO and verify full flag assertion
+Test 1: write_when_not_full
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/final/testbench.sv:981: FAIL: [REQ_READ_OPERATION] read_when_not_empty: First read data mismatch. Expected a5, got xx
+       Time: 55000 Scope: fifo4_combined_tb.u_REQ_READ_OPERATION.test_read_when_not_empty

@@ -1,0 +1,6 @@
+Starting REQ_CLOCK_DOMAIN_SYNC tests...
+Test: read_pointer_pending
+Starting REQ_POINTER_WRAPAROUND tests...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/final/testbench.sv:180: FAIL: [REQ_CLOCK_DOMAIN_SYNC] read_pointer_pending: After reset, full should be low
+       Time: 198000 Scope: async_fifo_combined_tb.u_REQ_CLOCK_DOMAIN_SYNC.$unm_blk_43
+

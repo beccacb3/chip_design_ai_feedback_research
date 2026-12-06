@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_WITH_XORSEL.sv:38: FAIL: [REQ_ADDITION_WITH_XORSEL] Unexpected z value: got 00010000, expected 00001110
+       Time: 10000 Scope: tb_REQ_ADDITION_WITH_XORSEL.check_output

@@ -1,0 +1,6 @@
+========================================
+Starting REQ_FRAME_COMPLETION tests
+========================================
+Running test_frame_complete_with_data...
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COMPLETION.sv:121: FAIL: [REQ_FRAME_COMPLETION] Timeout waiting for SCK to start toggling
+       Time: 1000195000 Scope: tb_REQ_FRAME_COMPLETION.wait_sck_active

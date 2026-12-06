@@ -1,0 +1,102 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:108: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:123: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:138: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:158: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:178: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:204: warning: Static variable initialization requires explicit lifetime in this context.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/testbench.sv:220: warning: Static variable initialization requires explicit lifetime in this context."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_ASYNC_RESET]\nPASS: [REQ_SCAN_CAPTURE]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SCAN_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 2/2 (100%)\n  - [REQ_NORMAL_CAPTURE] code coverage: 2/2 (100%)\n  - [REQ_SCAN_CAPTURE] code coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 2,
+      "covered_points": 2,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_ASYNC_RESET": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SCAN_CAPTURE": {
+          "rtl_lines": [
+            17,
+            18
+          ],
+          "covered_lines": [
+            17,
+            18
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

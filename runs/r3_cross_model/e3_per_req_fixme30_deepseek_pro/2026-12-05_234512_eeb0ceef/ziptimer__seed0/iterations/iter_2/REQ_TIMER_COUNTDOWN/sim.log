@@ -1,0 +1,7 @@
+Starting countdown_active test
+countdown_active test passed
+Starting countdown_paused test
+countdown_paused test passed
+Starting countdown_suspended_on_int test
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:234: FAIL: [REQ_TIMER_COUNTDOWN] Interrupt deasserted while timer suspended at 0
+       Time: 860000 Scope: tb_REQ_TIMER_COUNTDOWN.$unm_blk_8

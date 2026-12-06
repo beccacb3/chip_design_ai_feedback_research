@@ -1,0 +1,6 @@
+Running reload_enabled_write test...
+PASS: reload_disabled_write (RELOADABLE=0)
+PASS: reload_enabled_write
+Running reload_disabled_write test (via DUT2 with RELOADABLE=0)...
+ALL TESTS PASSED
+PASS: [REQ_AUTO_RELOAD_CONFIG]

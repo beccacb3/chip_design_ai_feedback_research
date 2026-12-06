@@ -1,0 +1,6 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:32: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_GF_MULT_02.check_aes_mult_02
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:154: FAIL: [REQ_ENC_SUM_PARTIAL] Expected mix_out_enc = 02030104, got 0304090a
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.check_sum_p
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:202: FAIL: [REQ_DEC_MIXCOLUMNS] Encryption output mismatch. Expected: 016b9fc5, Got: 45ef01ab
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_MIXCOLUMNS.check_output

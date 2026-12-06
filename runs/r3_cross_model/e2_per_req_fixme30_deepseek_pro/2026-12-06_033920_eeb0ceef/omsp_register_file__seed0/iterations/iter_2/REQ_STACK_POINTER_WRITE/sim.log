@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_POINTER_WRITE.sv:129: FAIL: [REQ_STACK_POINTER_WRITE] reset_clears_r1: r1 mismatch. Expected 0x0000, got 0xbeee
+       Time: 276000 Scope: tb_REQ_STACK_POINTER_WRITE.check_r1

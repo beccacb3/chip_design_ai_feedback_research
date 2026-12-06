@@ -1,0 +1,30 @@
+Starting REQ_CLOCK_DOMAIN_SYNC tests...
+Test: read_pointer_pending
+Starting REQ_POINTER_WRAPAROUND tests...
+Test: write_count_normal
+Test: read_count_normal
+Test: write_count_wrapped
+Test: read_count_wrapped
+Test: multiple wraparounds
+Test: afull/aempty during wraparound
+Test: full/empty consistency after wraparound
+PASS: read_pointer_pending
+Test: read_pointer_aligned
+PASS: [REQ_POINTER_WRAPAROUND]
+PASS: read_pointer_aligned
+Test: write_pointer_pending
+PASS: write_pointer_pending
+Test: write_pointer_aligned
+PASS: write_pointer_aligned
+Test: pointer_wraparound
+PASS: pointer_wraparound
+Test: almost_full_empty_sync
+PASS: almost_full_empty_sync
+Test: continuous_async_stress
+PASS: continuous_async_stress
+Test: multi_wraparound_sync
+PASS: multi_wraparound_sync
+ALL TESTS PASSED
+PASS: [REQ_CLOCK_DOMAIN_SYNC]
+ALL TESTS PASSED
+

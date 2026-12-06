@@ -1,0 +1,6 @@
+Test: year_ones_increment (2019 -> 2020)
+Test: year_tens_increment (2099 -> 2100)
+Test: year_hundreds_increment (2999 -> 3000)
+Test: year_thousands_increment (9999 -> 0000)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_YEAR_INCREMENT.sv:89: FAIL: [REQ_YEAR_INCREMENT] Year mismatch. Expected 0x9999, got 0x1999
+       Time: 470000 Scope: tb_REQ_YEAR_INCREMENT.check_year

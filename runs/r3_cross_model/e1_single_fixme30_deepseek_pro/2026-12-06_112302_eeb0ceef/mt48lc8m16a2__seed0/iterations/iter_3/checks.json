@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nmt48lc8m16a2 SDRAM Self-Checking Testbench\n========================================\nTest 1: Basic write and read\nat time    200515 ns ERROR: Bank 0 is not Precharged.\nat time    200525 ns ERROR: Bank 0 is not Precharged.\nat time    200535 ns ERROR: Bank 0 is not Precharged.\nat time    200545 ns ERROR: Bank 0 is not Precharged.\nat time    200605 ns ERROR: tWR violation during Precharge bank 0\nat time    200655 ns ERROR: tRP violation during Activate bank 0\nat time    200665 ns ERROR: Bank 0 is not Precharged.\nat time    200675 ns ERROR: Bank 0 is not Precharged.\nat time    200685 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_3/testbench.sv:202: FAIL: Test 1, Cycle 1 - DQ mismatch. Expected 0xa5a5, got 0xzzzz\n       Time: 200721000 Scope: tb_mt48lc8m16a2.check_dq_output",
+    "details": {
+      "stdout": "========================================\nmt48lc8m16a2 SDRAM Self-Checking Testbench\n========================================\nTest 1: Basic write and read\nat time    200515 ns ERROR: Bank 0 is not Precharged.\nat time    200525 ns ERROR: Bank 0 is not Precharged.\nat time    200535 ns ERROR: Bank 0 is not Precharged.\nat time    200545 ns ERROR: Bank 0 is not Precharged.\nat time    200605 ns ERROR: tWR violation during Precharge bank 0\nat time    200655 ns ERROR: tRP violation during Activate bank 0\nat time    200665 ns ERROR: Bank 0 is not Precharged.\nat time    200675 ns ERROR: Bank 0 is not Precharged.\nat time    200685 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_3/testbench.sv:202: FAIL: Test 1, Cycle 1 - DQ mismatch. Expected 0xa5a5, got 0xzzzz\n       Time: 200721000 Scope: tb_mt48lc8m16a2.check_dq_output",
+      "stderr": ""
+    }
+  }
+]

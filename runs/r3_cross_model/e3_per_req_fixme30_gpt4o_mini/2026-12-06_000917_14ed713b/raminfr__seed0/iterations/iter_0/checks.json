@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/testbench.sv:303: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: raminfr_combined_tb.u_REQ_WRITE_DISABLED",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/testbench.sv:303: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: raminfr_combined_tb.u_REQ_WRITE_DISABLED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_low\n__FCOV__:REQ_WRITE_OPERATION:write_first_address\n__FCOV__:REQ_WRITE_OPERATION:write_nonzero_data\n__FCOV__:REQ_READ_OPERATION:read_first_address\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__FCOV__:REQ_READ_ADDRESS_CHANGE:read_first_clock_high\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_WRITE_DISABLED:disabled_nonzero_data\n__FCOV__:REQ_WRITE_OPERATION:write_last_address\n__FCOV__:REQ_READ_WRITE_INDEPENDENCE:write_last_read_first\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_0/testbench.sv:303: FAIL: [REQ_WRITE_DISABLED] disabled_zero_data: Expected dpo = 00, got dpo = xx\n       Time: 10000 Scope: raminfr_combined_tb.u_REQ_WRITE_DISABLED",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

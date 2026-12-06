@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:73: warning: task definition for "test_operand_selection" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:671: warning: task definition for "test_set_bit_present" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:684: warning: task definition for "test_set_bit_absent" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:697: warning: task definition for "test_clear_bit_present" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:710: warning: task definition for "test_clear_bit_absent" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/final/testbench.sv:723: warning: task definition for "test_no_test" has an empty port declaration list!

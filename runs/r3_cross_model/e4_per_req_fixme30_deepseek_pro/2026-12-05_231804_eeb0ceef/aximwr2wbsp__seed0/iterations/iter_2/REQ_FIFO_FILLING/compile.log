@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FILLING.sv:115: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FILLING.sv:192: warning: task definition for "wb_acknowledge" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_FILLING.sv:260: warning: task definition for "accept_bresp" has an empty port declaration list!

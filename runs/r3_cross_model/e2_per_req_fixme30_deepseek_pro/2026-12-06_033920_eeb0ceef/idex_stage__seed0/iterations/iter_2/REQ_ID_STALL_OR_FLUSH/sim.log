@@ -1,0 +1,3 @@
+Running: id_stall_active
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_ID_STALL_OR_FLUSH.sv:259: FAIL: [REQ_ID_STALL_OR_FLUSH] EX_TrapCond not zero, got 1
+       Time: 26000 Scope: tb_REQ_ID_STALL_OR_FLUSH.check_cleared_signals_zero

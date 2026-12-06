@@ -1,0 +1,31 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:25: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:198: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:198: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:198: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:201: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:201: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:201: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:210: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:210: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:210: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:211: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:211: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:211: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:233: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:233: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:233: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:242: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:242: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:242: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:251: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:251: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:251: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:260: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:260: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:260: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:269: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:269: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:269: error: Invalid event control.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:276: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:276: error: Malformed event control expression.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:276: error: Invalid event control.

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INTERRUPT_HANDLING.sv:117: FAIL: [REQ_INTERRUPT_HANDLING] High interrupt pending not handled
+       Time: 40000 Scope: tb_REQ_INTERRUPT_HANDLING.check_state

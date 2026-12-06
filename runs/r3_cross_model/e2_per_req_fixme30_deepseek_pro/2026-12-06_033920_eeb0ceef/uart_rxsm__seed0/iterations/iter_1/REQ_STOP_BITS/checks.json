@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/REQ_STOP_BITS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:81: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:177: warning: task definition for \"wait_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:190: warning: task definition for \"wait_we_rhr\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: one_stop_mode (NumStop=0)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:198: FAIL: [REQ_STOP_BITS] Timeout waiting for WE_RHR\n       Time: 225985000 Scope: tb_REQ_STOP_BITS.wait_we_rhr",
+    "details": {
+      "stdout": "Test 1: one_stop_mode (NumStop=0)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:198: FAIL: [REQ_STOP_BITS] Timeout waiting for WE_RHR\n       Time: 225985000 Scope: tb_REQ_STOP_BITS.wait_we_rhr",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

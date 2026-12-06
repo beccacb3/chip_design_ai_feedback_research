@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:83: FAIL: [REQ_OUTPUT_GENERATION] Expected output to be saturated to MAX_POSITIVE_16BIT
+       Time: 40000 Scope: tb_REQ_OUTPUT_GENERATION.test_output_positive_overflow

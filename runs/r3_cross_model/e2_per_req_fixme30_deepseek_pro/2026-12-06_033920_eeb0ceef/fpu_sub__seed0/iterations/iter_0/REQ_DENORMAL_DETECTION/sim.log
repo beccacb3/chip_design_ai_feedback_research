@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_DENORMAL_DETECTION.sv:87: FAIL: [REQ_DENORMAL_DETECTION] small_operand_denormal: large_is_denorm mismatch. Expected 0, got 1
+       Time: 40000 Scope: tb_REQ_DENORMAL_DETECTION.check_denorm_flags

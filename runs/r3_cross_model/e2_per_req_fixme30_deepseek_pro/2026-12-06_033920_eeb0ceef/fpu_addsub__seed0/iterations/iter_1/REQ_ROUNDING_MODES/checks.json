@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/REQ_ROUNDING_MODES/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting round-to-nearest-even (00)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_ROUNDING_MODES.sv:140: FAIL: [REQ_ROUNDING_MODES] rne_add_simple: opa=3ff0000000000000 opb=4000000000000000 op=0 rm=00 expected=4008000000000000 got=xxxxxxxxxxxxxxxx\n       Time: 35000 Scope: tb_REQ_ROUNDING_MODES.check_operation",
+    "details": {
+      "stdout": "Testing round-to-nearest-even (00)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_ROUNDING_MODES.sv:140: FAIL: [REQ_ROUNDING_MODES] rne_add_simple: opa=3ff0000000000000 opb=4000000000000000 op=0 rm=00 expected=4008000000000000 got=xxxxxxxxxxxxxxxx\n       Time: 35000 Scope: tb_REQ_ROUNDING_MODES.check_operation",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

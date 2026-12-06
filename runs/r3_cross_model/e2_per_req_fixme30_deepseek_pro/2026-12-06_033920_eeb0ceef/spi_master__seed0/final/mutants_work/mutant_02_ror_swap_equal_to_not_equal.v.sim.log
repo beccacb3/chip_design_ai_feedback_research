@@ -1,0 +1,7 @@
+Starting tb_REQ_07 tests...
+Running test_msb_shift_miso_0...
+Test 1: Check MOSI high when SS is deasserted
+Test 2: Check MOSI with Mode 0, MSB first, data 0xA5
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/final/testbench.sv:667: FAIL: [REQ_12] MOSI bit 0 expected 1, got x (data=0xa5, lsb_first=0, mode=00)
+       Time: 85000 Scope: spi_master_combined_tb.u_REQ_12.verify_mosi_byte
+

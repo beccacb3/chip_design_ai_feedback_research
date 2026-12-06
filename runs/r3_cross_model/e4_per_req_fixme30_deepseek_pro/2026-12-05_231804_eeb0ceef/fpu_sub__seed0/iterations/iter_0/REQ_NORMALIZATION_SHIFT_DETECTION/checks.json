@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/REQ_NORMALIZATION_SHIFT_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:43: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:88: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION]                     diff_msb_set: diff_shift mismatch. Expected 0, got x\n       Time: 55000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_diff_shift",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:88: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION]                     diff_msb_set: diff_shift mismatch. Expected 0, got x\n       Time: 55000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_diff_shift",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fpu_sub.v:36\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_OPERAND_DECOMPOSITION:pipeline_disabled\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_with_nonzero_operands\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_operation\n__FCOV__:REQ_SUBTRACTION:subtraction_performed\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:88: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION]                     diff_msb_set: diff_shift mismatch. Expected 0, got x\n       Time: 55000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_diff_shift",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:fpu_sub.v:36\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_OPERAND_DECOMPOSITION:pipeline_disabled\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_with_nonzero_operands\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_operation\n__FCOV__:REQ_SUBTRACTION:subtraction_performed\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:88: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION]                     diff_msb_set: diff_shift mismatch. Expected 0, got x\n       Time: 55000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_diff_shift",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/crc_7__seed0/iterations/iter_1/REQ_XOR_FEEDBACK_UPDATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting Test: enabled_feedback_zero\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_XOR_FEEDBACK_UPDATE.sv:72: FAIL: [REQ_XOR_FEEDBACK_UPDATE] After enabled cycle with BITVAL=1, CRC=0x0, expected 0x9\n       Time: 35000 Scope: tb_REQ_XOR_FEEDBACK_UPDATE.apply_enabled_cycle",
+    "details": {
+      "stdout": "Starting Test: enabled_feedback_zero\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_XOR_FEEDBACK_UPDATE.sv:72: FAIL: [REQ_XOR_FEEDBACK_UPDATE] After enabled cycle with BITVAL=1, CRC=0x0, expected 0x9\n       Time: 35000 Scope: tb_REQ_XOR_FEEDBACK_UPDATE.apply_enabled_cycle",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

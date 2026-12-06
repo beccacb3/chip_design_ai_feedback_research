@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:40: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:87: error: Return from tb_REQ_NORMALIZATION_SHIFT_DETECTION.count_leading_zeros requires a return value expression.
+1 error(s) during elaboration.

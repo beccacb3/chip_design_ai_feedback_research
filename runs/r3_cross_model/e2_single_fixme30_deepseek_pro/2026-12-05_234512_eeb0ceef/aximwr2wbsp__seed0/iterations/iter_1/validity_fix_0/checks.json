@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:432: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:460: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:481: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:496: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:511: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:556: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:563: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:582: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:617: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:648: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:678: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:724: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:753: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:768: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:793: warning: Numeric constant truncated to 6 bits."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== [REQ_RESET] Reset Tests ===\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:194: [REQ_RESET] FAIL: o_axi_awready not 0 after reset\n       Time: 45000 Scope: tb_aximwr2wbsp.check_reset_values",
+    "details": {
+      "stdout": "=== [REQ_RESET] Reset Tests ===\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:194: [REQ_RESET] FAIL: o_axi_awready not 0 after reset\n       Time: 45000 Scope: tb_aximwr2wbsp.check_reset_values",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

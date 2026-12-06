@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_OUTPUT_SELECTION.sv:91: FAIL: [REQ_ALU_OUTPUT_SELECTION]                 W_initialization: W expected 0x55, got 0x00
+       Time: 100000 Scope: tb_REQ_ALU_OUTPUT_SELECTION.check_w

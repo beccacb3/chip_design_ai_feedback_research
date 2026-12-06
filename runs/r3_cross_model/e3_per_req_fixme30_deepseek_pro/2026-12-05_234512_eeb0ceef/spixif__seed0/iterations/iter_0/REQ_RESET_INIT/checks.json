@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/REQ_RESET_INIT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:41: warning: task definition for \"check_reset_init\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Basic reset initialization\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:74: FAIL: [REQ_RESET_INIT] SS not 1 after reset. Got 0\n       Time: 65000 Scope: tb_REQ_RESET_INIT.check_reset_init",
+    "details": {
+      "stdout": "Test 1: Basic reset initialization\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:74: FAIL: [REQ_RESET_INIT] SS not 1 after reset. Got 0\n       Time: 65000 Scope: tb_REQ_RESET_INIT.check_reset_init",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:SPIxIF.v:156\n__COV__:SPIxIF.v:149\n__COV__:SPIxIF.v:52\nTest 1: Basic reset initialization\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__FCOV__:REQ_CONFIG_CAPTURE:msb_first_selected\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:74: FAIL: [REQ_RESET_INIT] SS not 1 after reset. Got 0\n       Time: 65000 Scope: tb_REQ_RESET_INIT.check_reset_init",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

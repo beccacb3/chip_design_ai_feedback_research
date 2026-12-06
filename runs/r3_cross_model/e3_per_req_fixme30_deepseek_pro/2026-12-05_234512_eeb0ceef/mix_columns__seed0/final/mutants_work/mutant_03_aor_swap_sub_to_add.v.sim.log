@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:319: FAIL: [REQ_ENC_SUM_PARTIAL] sum_p0_nonzero - Encryption byte 0 mismatch: expected 0x05, got 0x0X
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.test_pattern
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:435: FAIL: [REQ_ENC_MIXCOLUMNS] byte0_input_nonzero: input=0x01000000, expected=0x02010103, got=0x0X0X0X03
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_MIXCOLUMNS.check_enc
+

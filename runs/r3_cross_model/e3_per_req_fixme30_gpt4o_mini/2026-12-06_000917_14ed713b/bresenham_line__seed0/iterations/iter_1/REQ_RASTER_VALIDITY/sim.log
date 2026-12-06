@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_VALIDITY.sv:97: FAIL: [REQ_RASTER_VALIDITY] valid_o should be low when previous point is outside and read is requested.
+       Time: 50000 Scope: tb_REQ_RASTER_VALIDITY.test_raster_validity

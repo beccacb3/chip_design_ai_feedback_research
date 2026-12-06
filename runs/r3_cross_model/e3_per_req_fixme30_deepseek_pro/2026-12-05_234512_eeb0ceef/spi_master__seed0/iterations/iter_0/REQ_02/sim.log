@@ -1,0 +1,4 @@
+Starting REQ_02 test: Write when buffer empty
+Test 1: Basic write when buffer empty
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_02.sv:148: FAIL: [REQ_02] After write, buffempty should be 0, got 1
+       Time: 35000 Scope: tb_REQ_02

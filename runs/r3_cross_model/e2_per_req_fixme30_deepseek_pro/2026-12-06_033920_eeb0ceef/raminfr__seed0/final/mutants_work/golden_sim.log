@@ -1,0 +1,15 @@
+Test: write_first_read_last
+Test: write_last_read_first
+Test: simultaneous write to addr2, read from addr1
+Test: simultaneous write to addr3, read from addr2
+Test: combinational read from addr3
+Test: read independence from 'we'
+PASS: [REQ_READ_ADDRESS_CHANGE]
+Test: read independence from clock
+Test: read from address being written (same address)
+PASS: [REQ_READ_OPERATION]
+Test: max address values
+Test: write disabled (we=0)
+PASS: [REQ_READ_WRITE_INDEPENDENCE]
+ALL TESTS PASSED
+

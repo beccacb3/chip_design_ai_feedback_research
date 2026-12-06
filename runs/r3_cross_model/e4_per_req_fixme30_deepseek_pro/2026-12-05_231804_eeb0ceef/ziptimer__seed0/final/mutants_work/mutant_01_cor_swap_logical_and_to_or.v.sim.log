@@ -1,0 +1,9 @@
+Running reload_enabled_write test...
+Test: ack_cycle_strobe - Write
+Test: start_with_nonzero
+Test: ack_cycle_strobe - Read
+Test: no_ack_no_strobe - Idle bus
+Test: no_ack_no_strobe - cyc without stb
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/final/testbench.sv:340: FAIL: [REQ_RUNNING_CONTROL] Timer value did not decrement while running: 10 -> 10
+       Time: 150000 Scope: ziptimer_combined_tb.u_REQ_RUNNING_CONTROL.check_running
+

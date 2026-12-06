@@ -1,0 +1,3 @@
+Running: test_reset_active
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_CARRY_FLAG.sv:62: FAIL: [REQ_ALU_CARRY_FLAG] Reset did not clear C. Expected 0, got x
+       Time: 16000 Scope: tb_REQ_ALU_CARRY_FLAG.apply_reset

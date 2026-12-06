@@ -1,0 +1,3 @@
+Running test_ack_direct_write...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_ACKNOWLEDGMENT_GENERATION.sv:106: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write: o_ack not asserted after direct write acceptance
+       Time: 85000 Scope: tb_REQ_ACKNOWLEDGMENT_GENERATION.test_ack_direct_write

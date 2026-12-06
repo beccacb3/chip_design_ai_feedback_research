@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:149: warning: task definition for "init_mem" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:155: warning: task definition for "handle_iwb" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:167: warning: task definition for "handle_dwb" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:198: warning: task definition for "service_buses" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:223: warning: task definition for "reset_dut" has an empty port declaration list!

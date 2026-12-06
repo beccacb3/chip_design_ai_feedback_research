@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_2/testbench.sv:95: warning: task definition for \"do_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1 PASSED: Reset state check\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_2/testbench.sv:321: FAIL: Test 2 - buffempty should be 0 after write, got 1\n       Time: 90000 Scope: tb_spi_master",
+    "details": {
+      "stdout": "Test 1 PASSED: Reset state check\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_2/testbench.sv:321: FAIL: Test 2 - buffempty should be 0 after write, got 1\n       Time: 90000 Scope: tb_spi_master",
+      "stderr": ""
+    }
+  }
+]

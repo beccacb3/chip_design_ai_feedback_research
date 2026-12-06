@@ -1,0 +1,202 @@
+{
+  "available": true,
+  "total_points": 39,
+  "covered_points": 23,
+  "coverage_score": 0.5897,
+  "uncovered_lines": [
+    "P16C5x_ALU.v:44: 2'b01 : V <=  A | B;",
+    "P16C5x_ALU.v:45: 2'b10 : V <=  A & B;",
+    "P16C5x_ALU.v:46: 2'b11 : V <=  A ^ B;",
+    "P16C5x_ALU.v:54: 2'b01 : S <= {A[3:0], A[7:4]};",
+    "P16C5x_ALU.v:55: 2'b10 : S <= {C, A[7:1]};",
+    "P16C5x_ALU.v:56: 2'b11 : S <= {A[6:0], C};",
+    "P16C5x_ALU.v:66: 3'b001  : Msk <= 8'b0000_0010;",
+    "P16C5x_ALU.v:67: 3'b010  : Msk <= 8'b0000_0100;",
+    "P16C5x_ALU.v:68: 3'b011  : Msk <= 8'b0000_1000;",
+    "P16C5x_ALU.v:69: 3'b100  : Msk <= 8'b0001_0000;",
+    "P16C5x_ALU.v:70: 3'b101  : Msk <= 8'b0010_0000;",
+    "P16C5x_ALU.v:71: 3'b110  : Msk <= 8'b0100_0000;",
+    "P16C5x_ALU.v:72: 3'b111  : Msk <= 8'b1000_0000;",
+    "P16C5x_ALU.v:87: 2'b01 : DO <= #1 V;",
+    "P16C5x_ALU.v:88: 2'b10 : DO <= #1 S;",
+    "P16C5x_ALU.v:89: 2'b11 : DO <= #1 U;"
+  ],
+  "per_requirement_group": {
+    "REQ_ALU_OPERAND_SELECTION": {
+      "rtl_lines": [
+        34,
+        35,
+        36
+      ],
+      "covered_lines": [
+        34,
+        35,
+        36
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_ADDITION": {
+      "rtl_lines": [
+        30,
+        34,
+        36,
+        86
+      ],
+      "covered_lines": [
+        30,
+        34,
+        36,
+        86
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_LOGICAL_OPERATIONS": {
+      "rtl_lines": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "covered_lines": [
+        43
+      ],
+      "uncovered_lines": [
+        44,
+        45,
+        46
+      ],
+      "coverage_score": 0.25
+    },
+    "REQ_ALU_SHIFT_ROTATE": {
+      "rtl_lines": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "covered_lines": [
+        53
+      ],
+      "uncovered_lines": [
+        54,
+        55,
+        56
+      ],
+      "coverage_score": 0.25
+    },
+    "REQ_ALU_BIT_MANIPULATION": {
+      "rtl_lines": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76
+      ],
+      "covered_lines": [
+        65,
+        75,
+        76
+      ],
+      "uncovered_lines": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "coverage_score": 0.3
+    },
+    "REQ_ALU_BIT_TEST": {
+      "rtl_lines": [
+        77
+      ],
+      "covered_lines": [
+        77
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_OUTPUT_SELECTION": {
+      "rtl_lines": [
+        83,
+        86,
+        87,
+        88,
+        89
+      ],
+      "covered_lines": [
+        83,
+        86
+      ],
+      "uncovered_lines": [
+        87,
+        88,
+        89
+      ],
+      "coverage_score": 0.4
+    },
+    "REQ_ALU_W_REGISTER_UPDATE": {
+      "rtl_lines": [
+        96,
+        98
+      ],
+      "covered_lines": [
+        96,
+        98
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_ZERO_FLAG": {
+      "rtl_lines": [
+        100,
+        101,
+        105
+      ],
+      "covered_lines": [
+        100,
+        101,
+        105
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_DIGIT_CARRY_FLAG": {
+      "rtl_lines": [
+        110,
+        114
+      ],
+      "covered_lines": [
+        110,
+        114
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_CARRY_FLAG": {
+      "rtl_lines": [
+        119,
+        120,
+        121,
+        126
+      ],
+      "covered_lines": [
+        119,
+        120,
+        121,
+        126
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

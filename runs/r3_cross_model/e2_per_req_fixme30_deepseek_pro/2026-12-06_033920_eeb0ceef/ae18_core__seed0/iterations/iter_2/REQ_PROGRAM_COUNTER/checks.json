@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/REQ_PROGRAM_COUNTER/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Starting REQ_PROGRAM_COUNTER Tests ===\n  Test: PC Reset\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:174: FAIL: [REQ_PROGRAM_COUNTER] pc_reset - No instruction fetch detected within timeout (200 cycles)\n       Time: 2155000 Scope: tb_REQ_PROGRAM_COUNTER.check_pc_fetch",
+    "details": {
+      "stdout": "=== Starting REQ_PROGRAM_COUNTER Tests ===\n  Test: PC Reset\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_PROGRAM_COUNTER.sv:174: FAIL: [REQ_PROGRAM_COUNTER] pc_reset - No instruction fetch detected within timeout (200 cycles)\n       Time: 2155000 Scope: tb_REQ_PROGRAM_COUNTER.check_pc_fetch",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

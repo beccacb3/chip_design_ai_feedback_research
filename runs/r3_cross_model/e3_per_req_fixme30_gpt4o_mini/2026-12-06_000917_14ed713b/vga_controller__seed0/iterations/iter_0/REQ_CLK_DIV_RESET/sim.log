@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_CLK_DIV_RESET.sv:83: FAIL: [REQ_CLK_DIV_RESET] clk_25 did not toggle correctly after reset
+       Time: 110000 Scope: tb_REQ_CLK_DIV_RESET.check_clk_div

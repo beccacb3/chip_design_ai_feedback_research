@@ -1,0 +1,82 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:47: warning: task definition for \"check_reset_asserted\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/testbench.sv:88: warning: task definition for \"check_reset_released\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running check_reset_asserted...\nRunning check_reset_released...\nPASS: [REQ_RESET]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 4/8 (exercised: 4/8, 50%).\n  - [REQ_RESET] (Reset initializes the receiver state, bit counter, receive register, output data and write enable.): PASS\n  - [REQ_RECEIVE_TIMING] (The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.): PASS\n  - [REQ_START_DETECTION] (The receiver waits for a start bit and validates the start condition before receiving data.): PASS\n  - [REQ_DATA_RECEPTION] (Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.): NOT EXERCISED\n  - [REQ_PARITY] (Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.): NOT EXERCISED\n  - [REQ_STOP_BITS] (Validate the configured number of stop bits and detect invalid stop-bit values.): NOT EXERCISED\n  - [REQ_ERROR_RECOVERY] (Report parity or framing errors and recover to the waiting state for subsequent reception.): NOT EXERCISED\n  - [REQ_RECEIVE_OUTPUT] (Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 4,
+      "passing_groups": 4,
+      "req_group_coverage_score": 0.5,
+      "groups": {
+        "REQ_RESET": {
+          "description": "Reset initializes the receiver state, bit counter, receive register, output data and write enable.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_TIMING": {
+          "description": "The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_START_DETECTION": {
+          "description": "The receiver waits for a start bit and validates the start condition before receiving data.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DATA_RECEPTION": {
+          "description": "Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_PARITY": {
+          "description": "Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_STOP_BITS": {
+          "description": "Validate the configured number of stop bits and detect invalid stop-bit values.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ERROR_RECOVERY": {
+          "description": "Report parity or framing errors and recover to the waiting state for subsequent reception.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "description": "Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

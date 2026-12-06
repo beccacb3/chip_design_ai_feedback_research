@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:227: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] Input=17'h00001, Expected=32'h00000001, Got=32'h00000000
+       Time: 35000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE.check_sign_extend

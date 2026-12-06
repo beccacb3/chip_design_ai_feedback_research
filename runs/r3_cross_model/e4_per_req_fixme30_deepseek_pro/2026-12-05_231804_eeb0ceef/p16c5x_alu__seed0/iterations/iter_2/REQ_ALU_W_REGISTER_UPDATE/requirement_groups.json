@@ -1,0 +1,75 @@
+{
+  "available": true,
+  "total_groups": 11,
+  "exercised_groups": 7,
+  "passing_groups": 7,
+  "req_group_coverage_score": 0.6364,
+  "groups": {
+    "REQ_ALU_OPERAND_SELECTION": {
+      "description": "The ALU selects operand A between KI and DI based on A_Sel, and operand B between W and 0 based on B_Sel.\nOperand B is optionally inverted based on B_Inv. This selection occurs combinationally and feeds all subsequent\narithmetic and logical operations.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_ADDITION": {
+      "description": "The ALU performs addition of A, Y (B or inverted B), and carry-in C_In. The addition is split into lower nibble\n(bits 3:0) and upper nibble (bits 7:4). The lower nibble produces digit carry C3, and the upper nibble produces\ncarry C7. The full 8-bit sum is available in X.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_ALU_LOGICAL_OPERATIONS": {
+      "description": "The ALU performs bitwise logical operations based on LU_Op (ALU_Op[1:0]): NOT A (00), A OR B (01),\nA AND B (10), and A XOR B (11). The result is stored in V.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_ALU_SHIFT_ROTATE": {
+      "description": "The ALU performs operand manipulation based on S_Sel (ALU_Op[1:0]): pass B (00), swap nibbles of A (01),\nshift right with carry (10), and shift left with carry (11). The result is stored in S.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_ALU_BIT_MANIPULATION": {
+      "description": "The ALU generates a bit mask Msk based on Bit (ALU_Op[2:0]). The mask is used to set or clear a specific bit\nin DI based on Set (ALU_Op[3]). The result is stored in U. The masked bit is also available in T.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_ALU_BIT_TEST": {
+      "description": "The ALU tests a specific bit of DI using the mask Msk. When Tst (ALU_Op[8]) is set, the output g indicates\nwhether the tested bit is set (if Set is high) or clear (if Set is low). When Tst is low, g is zero.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_OUTPUT_SELECTION": {
+      "description": "The ALU output DO is updated on the rising clock edge. On reset, DO is cleared. Otherwise, DO selects from\nX (addition result), V (logical result), S (shift/rotate result), or U (bit manipulation result) based on\nD_Sel (ALU_Op[7:6]).\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_W_REGISTER_UPDATE": {
+      "description": "The W register is updated on the rising clock edge. On reset, W is cleared. When CE is high, W is updated\nto DO if WE_W (ALU_Op[9]) is set; otherwise W retains its value. When CE is low, W retains its value.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_ZERO_FLAG": {
+      "description": "The zero flag Z is updated on the rising clock edge. On reset, Z is cleared. When CE is high, if Z_Sel\n(ALU_Op[5]) is set, Z is set to Z_Tst (whether DO is zero). Otherwise, if WE_PSW is set, Z is set to DO[2];\notherwise Z retains its value. When CE is low, Z retains its value.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_DIGIT_CARRY_FLAG": {
+      "description": "The digit carry flag DC is updated on the rising clock edge. On reset, DC is cleared. When CE is high, if\nDC_Sel (ALU_Op[5] & ALU_Op[4]) is set, DC is set to C3 (carry from lower nibble addition). Otherwise, if\nWE_PSW is set, DC is set to DO[1]; otherwise DC retains its value. When CE is low, DC retains its value.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ALU_CARRY_FLAG": {
+      "description": "On a rising clock edge, reset clears C. Otherwise, when CE is high and C_Sel is set, C receives C7 for addition or the selected operand bit for other output modes. S_Dir selects A[7] when high and A[0] when low. For shift operations these correspond to left and right shifts respectively. When C_Sel is low, WE_PSW enables loading DO[0]; otherwise C holds. C also holds when CE is low.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

@@ -1,0 +1,16 @@
+Running: mux_selects_master1
+Running: mux_selects_master2
+Running: mux_selects_master1_with_strobe
+PASS: mux_selects_master2
+Running: mux_selects_master2_with_strobe
+Running: mux_selects_master1_write
+PASS: mux_selects_master2_with_strobe
+Running: mux_selects_master2_write
+Running: distinct_master_data
+PASS: mux_selects_master2_write
+Running: distinct_master_data
+PASS: distinct_master_data
+PASS: [REQ_OUTPUT_MUX_MASTER2]
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/final/testbench.sv:136: FAIL: [REQ_OUTPUT_MUX_MASTER1] Timeout waiting for gnt0 assertion
+       Time: 1255000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER1.wait_for_gnt0
+

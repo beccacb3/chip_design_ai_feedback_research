@@ -1,0 +1,5 @@
+==============================================
+Starting REQ_INDEPENDENT_OPERATION testbench
+==============================================
+Starting write_only test...
+                 615tb_REQ_INDEPENDENT_OPERATION.dut Error! afifo overflow!

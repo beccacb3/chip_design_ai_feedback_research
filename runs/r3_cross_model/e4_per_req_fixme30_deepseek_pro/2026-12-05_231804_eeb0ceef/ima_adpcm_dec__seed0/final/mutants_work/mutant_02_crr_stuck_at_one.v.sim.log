@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:253: FAIL: [REQ_STATE_LOAD] inReady expected 1, got 0
+       Time: 15000 Scope: ima_adpcm_dec_combined_tb.u_REQ_STATE_LOAD.check_inReady_high
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:711: FAIL: [REQ_INPUT_READY] After reset, inReady should be 1 (ready_when_no_predictor). Got: 0
+       Time: 15000 Scope: ima_adpcm_dec_combined_tb.u_REQ_INPUT_READY
+

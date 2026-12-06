@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:40: warning: task definition for \"wait_cycle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:47: warning: task definition for \"apply_and_sample\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning scenario: reset_asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:225: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 46000 Scope: tb_REQ_ASYNC_RESET",
+    "details": {
+      "stdout": "Running scenario: reset_asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:225: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 46000 Scope: tb_REQ_ASYNC_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nRunning scenario: reset_asserted\n__COV__:fifo4.v:36\n__COV__:fifo4.v:24\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:225: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 46000 Scope: tb_REQ_ASYNC_RESET",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

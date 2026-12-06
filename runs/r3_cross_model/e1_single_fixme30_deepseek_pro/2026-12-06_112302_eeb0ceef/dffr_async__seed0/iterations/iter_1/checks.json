@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/dffr_async__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1: Asynchronous reset assertion\n  Async reset test passed\nTest 2: Normal data capture\n  Normal capture test passed\nTest 3: Scan mode data capture\n  Scan capture test passed\nTest 4: Reset priority over clock\n  Reset priority test passed\nTest 5: Mode switching\n  Mode switching test passed\nTest 6: Corner case data values\n  Corner data values test passed\nTest 7: Reset during scan mode\n  Reset during scan test passed\nTest 8: Multiple clock edges\n  Multiple clock edges test passed\nTest 9: Reset release and capture\n  Reset release and capture test passed\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  }
+]

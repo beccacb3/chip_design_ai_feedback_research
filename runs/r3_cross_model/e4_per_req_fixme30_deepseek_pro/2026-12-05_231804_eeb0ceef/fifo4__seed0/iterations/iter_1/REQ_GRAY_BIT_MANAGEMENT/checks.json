@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/REQ_GRAY_BIT_MANAGEMENT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:34: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:46: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:65: warning: task definition for \"read_word\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:88: FAIL: [REQ_GRAY_BIT_MANAGEMENT] full flag mismatch. Expected 0, got x\n       Time: 15000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT.check_flags",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:88: FAIL: [REQ_GRAY_BIT_MANAGEMENT] full flag mismatch. Expected 0, got x\n       Time: 15000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT.check_flags",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:88: FAIL: [REQ_GRAY_BIT_MANAGEMENT] full flag mismatch. Expected 0, got x\n       Time: 15000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT.check_flags",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:88: FAIL: [REQ_GRAY_BIT_MANAGEMENT] full flag mismatch. Expected 0, got x\n       Time: 15000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT.check_flags",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

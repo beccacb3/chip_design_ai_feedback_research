@@ -1,0 +1,36 @@
+Starting REQ_GRAY_ENCODING tests...
+Running test_write_gray_zero...
+Test 1: write_domain_reset
+=== Scenario: read_reset ===
+PASS: write_gray_zero
+Running test_write_gray_nonzero...
+Test 1: Write pointer zero
+Test 2: Write pointer nonzero
+Test 1 PASSED
+Test 2: read_pointer_crossing
+PASS: read_reset scenario
+=== Scenario: accepted_read ===
+Test 3: Read pointer zero
+Test 4: Read pointer nonzero
+Test 2 PASSED
+Test 3: read_pointer_settled
+PASS: write_gray_nonzero
+Running test_read_gray_zero...
+PASS: read_gray_zero
+Running test_read_gray_nonzero...
+PASS: accepted_read scenario
+=== Scenario: empty_read_request ===
+Test 3 PASSED
+PASS: [REQ_WRITE_DOMAIN_CDC]
+Test 5: CDC integrity check
+PASS: read_gray_nonzero
+PASS: [REQ_GRAY_DECODING]
+PASS: empty_read_request scenario
+=== Scenario: read_disabled ===
+PASS: [REQ_READ_STATUS]
+PASS: [REQ_GRAY_ENCODING]
+PASS: read_disabled scenario
+=== Scenario: read_pointer_wrap ===
+PASS: read_pointer_wrap scenario
+PASS: [REQ_READ_CONTROL]
+ALL TESTS PASSED

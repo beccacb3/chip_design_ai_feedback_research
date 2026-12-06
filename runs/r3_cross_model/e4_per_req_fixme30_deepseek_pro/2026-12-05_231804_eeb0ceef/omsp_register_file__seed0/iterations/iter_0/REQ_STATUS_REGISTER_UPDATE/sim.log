@@ -1,0 +1,4 @@
+Test: sr_clear_active
+Test: sr_write_update
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_REGISTER_UPDATE.sv:101: FAIL: [REQ_STATUS_REGISTER_UPDATE] Status mismatch. Expected: 0101, Got: 1101
+       Time: 36000 Scope: tb_REQ_STATUS_REGISTER_UPDATE.check_status_after_cycle

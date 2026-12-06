@@ -1,0 +1,374 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_1/REQ_10/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Starting REQ_10 tests...\nTest 1: Read inactive (rd=0) - check high-impedance\n  PASS: Data bus is high-impedance when rd=0\nTest 2: Read active (rd=1) - check output buffer driven\n  PASS: Data bus is driven when rd=1 (value = 0x00)\nTest 3: Read deassertion - bus returns to high-impedance\n  PASS: Data bus returns to high-impedance after rd deassertion\nTest 4: Verify output buffer value on data bus during read\n  PASS: Output buffer value 0xFF correctly driven on data bus\nTest 5: Read active with simultaneous write attempt\n  PASS: Data bus stable during read operation\nTest 6: Multiple consecutive read cycles\n  PASS: Multiple read cycles work correctly\nTest 7: Read after reset (output buffer should be 0)\n  PASS: Output buffer is 0x00 after reset\nTest 8: Read when buffer empty (should still drive output buffer)\n  PASS: Data bus driven when rd=1 even with empty buffer (value = 0x00)\nALL TESTS PASSED\nPASS: [REQ_10]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 13/13 (exercised: 13/13, 100%).\n  - [REQ_01] (Reset initializes all internal state, including buffer flags, SPI control signals, shift registers, counters, and output signals.): PASS\n  - [REQ_02] (When a write is requested and the input buffer is empty, the data is captured into the input buffer and the buffer-full flag is toggled, along with storing the prescaler value.): PASS\n  - [REQ_03] (A send error is asserted when a write is attempted while the input buffer is not empty, and is cleared on reset or when res_senderr is asserted.): PASS\n  - [REQ_04] (The prescaler demultiplexer maps values 0 through 7 to terminal counts 1, 3, 7, 15, 31, 63, 127 and 255. The counter advances from zero to the terminal count before advancing the SPI clock counter. The fallback terminal count is one.): PASS\n  - [REQ_05] (When the module is idle and the input buffer contains data, the module transitions to busy, asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the shift register, also setting the first MOSI bit based on mode and bit order.): PASS\n  - [REQ_06] (During busy state, the prescaler counter increments until it reaches the demultiplexed prescaler value, then resets and increments the SPI clock counter.): PASS\n  - [REQ_07] (During busy state, on the appropriate SPI clock phase, data is shifted in from MISO and shifted out through the shift register, with the bit order determining the direction of shifting.): PASS\n  - [REQ_08] (During busy state, on the opposite SPI clock phase, the next MOSI bit is driven from the shift register, and when the word length is complete, the received data is captured, slave select is deasserted if no more data, and the module returns to idle.): PASS\n  - [REQ_09] (On word completion, the producer flag toggles only if no previous character is pending. A read event acknowledges a pending character by toggling the consumer flag.): PASS\n  - [REQ_10] (The data output port drives the output buffer when read is asserted, otherwise it is high-impedance.): PASS\n  - [REQ_11] (The SPI clock output is generated from the internal clock counter, inverted when the clock polarity bit of the mode is set.): PASS\n  - [REQ_12] (The MOSI output is driven high when slave select is deasserted, otherwise it reflects the internal MOSI signal.): PASS\n  - [REQ_13] (The character received output is the XOR of the two character received flags, indicating a pending received character.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 13,
+      "exercised_groups": 13,
+      "passing_groups": 13,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_01": {
+          "description": "Reset initializes all internal state, including buffer flags, SPI control signals, shift registers, counters, and output signals.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_02": {
+          "description": "When a write is requested and the input buffer is empty, the data is captured into the input buffer and the buffer-full flag is toggled, along with storing the prescaler value.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_03": {
+          "description": "A send error is asserted when a write is attempted while the input buffer is not empty, and is cleared on reset or when res_senderr is asserted.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_04": {
+          "description": "The prescaler demultiplexer maps values 0 through 7 to terminal counts 1, 3, 7, 15, 31, 63, 127 and 255. The counter advances from zero to the terminal count before advancing the SPI clock counter. The fallback terminal count is one.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_05": {
+          "description": "When the module is idle and the input buffer contains data, the module transitions to busy, asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the shift register, also setting the first MOSI bit based on mode and bit order.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_06": {
+          "description": "During busy state, the prescaler counter increments until it reaches the demultiplexed prescaler value, then resets and increments the SPI clock counter.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_07": {
+          "description": "During busy state, on the appropriate SPI clock phase, data is shifted in from MISO and shifted out through the shift register, with the bit order determining the direction of shifting.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_08": {
+          "description": "During busy state, on the opposite SPI clock phase, the next MOSI bit is driven from the shift register, and when the word length is complete, the received data is captured, slave select is deasserted if no more data, and the module returns to idle.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_09": {
+          "description": "On word completion, the producer flag toggles only if no previous character is pending. A read event acknowledges a pending character by toggling the consumer flag.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_10": {
+          "description": "The data output port drives the output buffer when read is asserted, otherwise it is high-impedance.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_11": {
+          "description": "The SPI clock output is generated from the internal clock counter, inverted when the clock polarity bit of the mode is set.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_12": {
+          "description": "The MOSI output is driven high when slave select is deasserted, otherwise it reflects the internal MOSI signal.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_13": {
+          "description": "The character received output is the XOR of the two character received flags, indicating a pending received character.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 46/60 (77%, target 100%).\n  - [REQ_01] code coverage: 17/17 (100%)\n  - [REQ_02] code coverage: 3/3 (100%)\n  - [REQ_03] code coverage: 1/3 (33%) -- uncovered RTL lines: [72, 81]\n  - [REQ_04] code coverage: 1/9 (11%) -- uncovered RTL lines: [98, 99, 100, 101, 102, 103, 104, 108]\n  - [REQ_05] code coverage: 9/10 (90%) -- uncovered RTL lines: [150]\n  - [REQ_06] code coverage: 3/3 (100%)\n  - [REQ_07] code coverage: 2/4 (50%) -- uncovered RTL lines: [173, 174]\n  - [REQ_08] code coverage: 6/7 (86%) -- uncovered RTL lines: [182]\n  - [REQ_09] code coverage: 2/2 (100%)\n  - [REQ_10] code coverage: 1/1 (100%)\n  - [REQ_11] code coverage: 1/1 (100%)\n  - [REQ_12] code coverage: 1/1 (100%)\n  - [REQ_13] code coverage: 1/1 (100%)\nUncovered RTL statements:\n  - spi_master.v:72: senderr <= 1'b0;\n  - spi_master.v:81: senderr <= 1'b1;\n  - spi_master.v:98: 3'b001: prescdemux <= 8'b00000011;\n  - spi_master.v:99: 3'b010: prescdemux <= 8'b00000111;\n  - spi_master.v:100: 3'b011: prescdemux <= 8'b00001111;\n  - spi_master.v:101: 3'b100: prescdemux <= 8'b00011111;\n  - spi_master.v:102: 3'b101: prescdemux <= 8'b00111111;\n  - spi_master.v:103: 3'b110: prescdemux <= 8'b01111111;\n  - spi_master.v:104: 3'b111: prescdemux <= 8'b11111111;\n  - spi_master.v:108: prescdemux <= 8'b00000001;\n  - spi_master.v:150: _mosi <= input_buffer[0];\n  - spi_master.v:173: shift_reg_in <= {shift_reg_in[6:0], miso};\n  - spi_master.v:174: shift_reg_out <= {1'b1, shift_reg_out[7:1]};\n  - spi_master.v:182: _mosi <= shift_reg_out[0];",
+    "details": {
+      "available": true,
+      "total_points": 60,
+      "covered_points": 46,
+      "coverage_score": 0.7667,
+      "uncovered_lines": [
+        "spi_master.v:72: senderr <= 1'b0;",
+        "spi_master.v:81: senderr <= 1'b1;",
+        "spi_master.v:98: 3'b001: prescdemux <= 8'b00000011;",
+        "spi_master.v:99: 3'b010: prescdemux <= 8'b00000111;",
+        "spi_master.v:100: 3'b011: prescdemux <= 8'b00001111;",
+        "spi_master.v:101: 3'b100: prescdemux <= 8'b00011111;",
+        "spi_master.v:102: 3'b101: prescdemux <= 8'b00111111;",
+        "spi_master.v:103: 3'b110: prescdemux <= 8'b01111111;",
+        "spi_master.v:104: 3'b111: prescdemux <= 8'b11111111;",
+        "spi_master.v:108: prescdemux <= 8'b00000001;",
+        "spi_master.v:150: _mosi <= input_buffer[0];",
+        "spi_master.v:173: shift_reg_in <= {shift_reg_in[6:0], miso};",
+        "spi_master.v:174: shift_reg_out <= {1'b1, shift_reg_out[7:1]};",
+        "spi_master.v:182: _mosi <= shift_reg_out[0];"
+      ],
+      "per_requirement_group": {
+        "REQ_01": {
+          "rtl_lines": [
+            66,
+            67,
+            68,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            208
+          ],
+          "covered_lines": [
+            66,
+            67,
+            68,
+            116,
+            117,
+            118,
+            119,
+            120,
+            121,
+            122,
+            123,
+            124,
+            125,
+            126,
+            127,
+            128,
+            208
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_02": {
+          "rtl_lines": [
+            55,
+            76,
+            77
+          ],
+          "covered_lines": [
+            55,
+            76,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_03": {
+          "rtl_lines": [
+            67,
+            72,
+            81
+          ],
+          "covered_lines": [
+            67
+          ],
+          "uncovered_lines": [
+            72,
+            81
+          ],
+          "coverage_score": 0.3333
+        },
+        "REQ_04": {
+          "rtl_lines": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            108
+          ],
+          "covered_lines": [
+            97
+          ],
+          "uncovered_lines": [
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            108
+          ],
+          "coverage_score": 0.1111
+        },
+        "REQ_05": {
+          "rtl_lines": [
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            148,
+            150
+          ],
+          "covered_lines": [
+            137,
+            138,
+            139,
+            140,
+            141,
+            142,
+            143,
+            144,
+            148
+          ],
+          "uncovered_lines": [
+            150
+          ],
+          "coverage_score": 0.9
+        },
+        "REQ_06": {
+          "rtl_lines": [
+            158,
+            162,
+            163
+          ],
+          "covered_lines": [
+            158,
+            162,
+            163
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_07": {
+          "rtl_lines": [
+            168,
+            169,
+            173,
+            174
+          ],
+          "covered_lines": [
+            168,
+            169
+          ],
+          "uncovered_lines": [
+            173,
+            174
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_08": {
+          "rtl_lines": [
+            180,
+            182,
+            185,
+            188,
+            190,
+            192,
+            193
+          ],
+          "covered_lines": [
+            180,
+            185,
+            188,
+            190,
+            192,
+            193
+          ],
+          "uncovered_lines": [
+            182
+          ],
+          "coverage_score": 0.8571
+        },
+        "REQ_09": {
+          "rtl_lines": [
+            192,
+            211
+          ],
+          "covered_lines": [
+            192,
+            211
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_10": {
+          "rtl_lines": [
+            213
+          ],
+          "covered_lines": [
+            213
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_11": {
+          "rtl_lines": [
+            214
+          ],
+          "covered_lines": [
+            214
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_12": {
+          "rtl_lines": [
+            215
+          ],
+          "covered_lines": [
+            215
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_13": {
+          "rtl_lines": [
+            216
+          ],
+          "covered_lines": [
+            216
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

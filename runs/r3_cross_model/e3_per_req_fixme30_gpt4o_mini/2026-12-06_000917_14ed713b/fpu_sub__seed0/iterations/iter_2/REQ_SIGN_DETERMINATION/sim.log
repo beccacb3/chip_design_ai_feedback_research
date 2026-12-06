@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_SIGN_DETERMINATION.sv:59: FAIL: [REQ_SIGN_DETERMINATION] Expected sign: 1, got: 0
+       Time: 120000 Scope: tb_REQ_SIGN_DETERMINATION.perform_test

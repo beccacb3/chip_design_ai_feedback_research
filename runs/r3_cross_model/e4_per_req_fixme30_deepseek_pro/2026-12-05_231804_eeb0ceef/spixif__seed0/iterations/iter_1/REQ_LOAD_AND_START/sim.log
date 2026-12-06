@@ -1,0 +1,3 @@
+Running test: new_data_available
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_LOAD_AND_START.sv:62: FAIL: [REQ_LOAD_AND_START] Timeout waiting for SS to go high after reset
+       Time: 2145000 Scope: tb_REQ_LOAD_AND_START.apply_reset_and_wait_idle

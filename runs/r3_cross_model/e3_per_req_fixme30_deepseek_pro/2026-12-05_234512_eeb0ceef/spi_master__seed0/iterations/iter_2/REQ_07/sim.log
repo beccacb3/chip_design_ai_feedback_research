@@ -1,0 +1,11 @@
+Running test_msb_shift_miso_0
+PASS: test_msb_shift_miso_0
+Running test_msb_shift_miso_1
+PASS: test_msb_shift_miso_1
+Running test_lsb_shift_miso_0
+PASS: test_lsb_shift_miso_0
+Running test_lsb_shift_miso_1
+PASS: test_lsb_shift_miso_1
+Running test_shift_alternating_pattern (MSB first, Mode 0)
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_07.sv:431: FAIL: [REQ_07] test_shift_alternating_pattern: Received data mismatch. Expected 0x55, got 0xaa
+       Time: 2155000 Scope: tb_REQ_07.test_shift_alternating_pattern

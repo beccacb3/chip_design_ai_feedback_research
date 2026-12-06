@@ -1,0 +1,4019 @@
+{
+  "experiment": "e1_single_fixme30_deepseek_pro",
+  "model": "deepseek/deepseek-v4-pro",
+  "run_folder": "runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef",
+  "num_trials": 30,
+  "compile_pass_rate": 0.8667,
+  "golden_rtl_acceptance_rate": 0.1667,
+  "false_positive_rate": 0.7727,
+  "false_positive_trials": 22,
+  "avg_mutation_score": 1.0,
+  "mutation_trials": 5,
+  "avg_code_coverage": 1.0,
+  "code_coverage_trials": 5,
+  "avg_req_group_coverage": 1.0,
+  "req_group_coverage_trials": 5,
+  "avg_functional_coverage": 0.9875,
+  "functional_coverage_trials": 5,
+  "avg_missed_scenarios_vs_golden": 0.2,
+  "reference_comparison_trials": 5,
+  "avg_turns": 4.47,
+  "total_llm_calls": 238,
+  "total_tokens": 3003046,
+  "total_cost_usd": 1.789831,
+  "total_llm_wall_time_s": 8338.39,
+  "total_sim_wall_time_s": 59.97,
+  "per_trial": [
+    {
+      "design": "dffr_async",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 3,
+      "total_tokens": 22528,
+      "total_cost_usd": 0.014573,
+      "llm_wall_time_s": 59.5834,
+      "sim_wall_time_s": 0.0262,
+      "killed_list": [
+        "mutant_01_bad_reset.v",
+        "mutant_02_swapped_scan_mux.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 2/2 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 2,
+            "mutants_killed": 2,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_bad_reset.v",
+              "mutant_02_swapped_scan_mux.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 2/2 (100%)\n  - [REQ_NORMAL_CAPTURE] code coverage: 2/2 (100%)\n  - [REQ_SCAN_CAPTURE] code coverage: 2/2 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 2,
+            "covered_points": 2,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_ASYNC_RESET": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SCAN_CAPTURE": {
+                "rtl_lines": [
+                  17,
+                  18
+                ],
+                "covered_lines": [
+                  17,
+                  18
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_ASYNC_RESET": {
+                "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SCAN_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 10/10 (100%, target 100%).\n  - [REQ_ASYNC_RESET] functional coverage: 4/4 (100%)\n  - [REQ_NORMAL_CAPTURE] functional coverage: 3/3 (100%)\n  - [REQ_SCAN_CAPTURE] functional coverage: 3/3 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 10,
+            "hit_coverpoints_count": 10,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_ASYNC_RESET:reset_clock_low",
+              "REQ_ASYNC_RESET:reset_clock_high",
+              "REQ_ASYNC_RESET:reset_normal_mode",
+              "REQ_ASYNC_RESET:reset_scan_mode",
+              "REQ_NORMAL_CAPTURE:normal_zero",
+              "REQ_NORMAL_CAPTURE:normal_nonzero",
+              "REQ_NORMAL_CAPTURE:normal_distinct_inputs",
+              "REQ_SCAN_CAPTURE:scan_zero",
+              "REQ_SCAN_CAPTURE:scan_nonzero",
+              "REQ_SCAN_CAPTURE:scan_distinct_inputs"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_ASYNC_RESET": {
+                "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+                "hit_coverpoints": [
+                  "reset_clock_low",
+                  "reset_clock_high",
+                  "reset_normal_mode",
+                  "reset_scan_mode"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_NORMAL_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+                "hit_coverpoints": [
+                  "normal_zero",
+                  "normal_nonzero",
+                  "normal_distinct_inputs"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SCAN_CAPTURE": {
+                "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+                "hit_coverpoints": [
+                  "scan_zero",
+                  "scan_nonzero",
+                  "scan_distinct_inputs"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=100%; missed scenarios=[]; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=3, tokens=22528, cost=$0.014573, llm_time=59.58s, sim_time=0.03s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 3,
+            "total_tokens": 22528,
+            "total_cost_usd": 0.014573,
+            "llm_wall_time_s": 59.5834,
+            "sim_wall_time_s": 0.0262
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "raminfr",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 1,
+      "mutants_killed": 1,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 0.9375,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [
+        "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+      ],
+      "extra_scenarios_over_golden": [],
+      "turns": 3,
+      "num_llm_calls": 5,
+      "total_tokens": 30113,
+      "total_cost_usd": 0.014895,
+      "llm_wall_time_s": 90.1212,
+      "sim_wall_time_s": 0.0388,
+      "killed_list": [
+        "mutant_01_icr_invert_signal_condition.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 1/1 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 1,
+            "mutants_killed": 1,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_icr_invert_signal_condition.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 2/2 (100%, target 100%).\n  - [REQ_WRITE_OPERATION] code coverage: 1/1 (100%)\n  - [REQ_READ_OPERATION] code coverage: 1/1 (100%)\n  - [REQ_READ_WRITE_INDEPENDENCE] code coverage: 2/2 (100%)\n  - [REQ_WRITE_DISABLED] code coverage: 1/1 (100%)\n  - [REQ_READ_ADDRESS_CHANGE] code coverage: 1/1 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 2,
+            "covered_points": 2,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_WRITE_OPERATION": {
+                "rtl_lines": [
+                  20
+                ],
+                "covered_lines": [
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_OPERATION": {
+                "rtl_lines": [
+                  22
+                ],
+                "covered_lines": [
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "rtl_lines": [
+                  20,
+                  22
+                ],
+                "covered_lines": [
+                  20,
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_WRITE_DISABLED": {
+                "rtl_lines": [
+                  20
+                ],
+                "covered_lines": [
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "rtl_lines": [
+                  22
+                ],
+                "covered_lines": [
+                  22
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 5/5 (exercised: 5/5, 100%).\n  - [REQ_WRITE_OPERATION] (When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.): PASS\n  - [REQ_READ_OPERATION] (Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.): PASS\n  - [REQ_READ_WRITE_INDEPENDENCE] (Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.): PASS\n  - [REQ_WRITE_DISABLED] (When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.): PASS\n  - [REQ_READ_ADDRESS_CHANGE] (Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 5,
+            "exercised_groups": 5,
+            "passing_groups": 5,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_WRITE_OPERATION": {
+                "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_OPERATION": {
+                "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_WRITE_DISABLED": {
+                "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": false,
+          "summary": "Specification functional coverage: 15/16 (94%, target 100%).\n  - [REQ_WRITE_OPERATION] functional coverage: 4/4 (100%)\n  - [REQ_READ_OPERATION] functional coverage: 4/4 (100%)\n  - [REQ_READ_WRITE_INDEPENDENCE] functional coverage: 1/2 (50%) -- missed scenarios: ['write_first_read_last']\n  - [REQ_WRITE_DISABLED] functional coverage: 2/2 (100%)\n  - [REQ_READ_ADDRESS_CHANGE] functional coverage: 4/4 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 16,
+            "hit_coverpoints_count": 15,
+            "functional_coverage_score": 0.9375,
+            "hit_coverpoints": [
+              "REQ_WRITE_OPERATION:write_first_address",
+              "REQ_WRITE_OPERATION:write_last_address",
+              "REQ_WRITE_OPERATION:write_zero_data",
+              "REQ_WRITE_OPERATION:write_nonzero_data",
+              "REQ_READ_OPERATION:read_first_address",
+              "REQ_READ_OPERATION:read_last_address",
+              "REQ_READ_OPERATION:read_zero_data",
+              "REQ_READ_OPERATION:read_nonzero_data",
+              "REQ_READ_WRITE_INDEPENDENCE:write_last_read_first",
+              "REQ_WRITE_DISABLED:disabled_zero_data",
+              "REQ_WRITE_DISABLED:disabled_nonzero_data",
+              "REQ_READ_ADDRESS_CHANGE:read_first_clock_low",
+              "REQ_READ_ADDRESS_CHANGE:read_last_clock_low",
+              "REQ_READ_ADDRESS_CHANGE:read_first_clock_high",
+              "REQ_READ_ADDRESS_CHANGE:read_last_clock_high"
+            ],
+            "missed_coverpoints": [
+              "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+            ],
+            "per_requirement_group": {
+              "REQ_WRITE_OPERATION": {
+                "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+                "hit_coverpoints": [
+                  "write_first_address",
+                  "write_last_address",
+                  "write_zero_data",
+                  "write_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_OPERATION": {
+                "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+                "hit_coverpoints": [
+                  "read_first_address",
+                  "read_last_address",
+                  "read_zero_data",
+                  "read_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_WRITE_INDEPENDENCE": {
+                "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+                "hit_coverpoints": [
+                  "write_last_read_first"
+                ],
+                "missed_coverpoints": [
+                  "write_first_read_last"
+                ],
+                "functional_coverage_score": 0.5
+              },
+              "REQ_WRITE_DISABLED": {
+                "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+                "hit_coverpoints": [
+                  "disabled_zero_data",
+                  "disabled_nonzero_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_READ_ADDRESS_CHANGE": {
+                "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+                "hit_coverpoints": [
+                  "read_first_clock_low",
+                  "read_last_clock_low",
+                  "read_first_clock_high",
+                  "read_last_clock_high"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=94%, reference=100%; missed scenarios=['REQ_READ_WRITE_INDEPENDENCE:write_first_read_last']; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 0.9375,
+            "missed_scenarios_vs_golden": [
+              "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last"
+            ],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=3, LLM calls=5, tokens=30113, cost=$0.014895, llm_time=90.12s, sim_time=0.04s.",
+          "details": {
+            "turns": 3,
+            "num_llm_calls": 5,
+            "total_tokens": 30113,
+            "total_cost_usd": 0.014895,
+            "llm_wall_time_s": 90.1212,
+            "sim_wall_time_s": 0.0388
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "dp_mux2es",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 1,
+      "num_llm_calls": 1,
+      "total_tokens": 6045,
+      "total_cost_usd": 0.007756,
+      "llm_wall_time_s": 31.3543,
+      "sim_wall_time_s": 0.0173,
+      "killed_list": [
+        "mutant_01_crr_stuck_at_zero.v",
+        "mutant_02_ror_swap_equal_to_not_equal.v",
+        "mutant_03_crr_stuck_at_one.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 3/3 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 3,
+            "mutants_killed": 3,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_crr_stuck_at_zero.v",
+              "mutant_02_ror_swap_equal_to_not_equal.v",
+              "mutant_03_crr_stuck_at_one.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 4/4 (100%, target 100%).\n  - [REQ_SEL_HIGH] code coverage: 1/1 (100%)\n  - [REQ_SEL_LOW] code coverage: 1/1 (100%)\n  - [REQ_DEFAULT_EQUAL_INPUTS] code coverage: 1/1 (100%)\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] code coverage: 1/1 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 4,
+            "covered_points": 4,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_SEL_HIGH": {
+                "rtl_lines": [
+                  12
+                ],
+                "covered_lines": [
+                  12
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SEL_LOW": {
+                "rtl_lines": [
+                  13
+                ],
+                "covered_lines": [
+                  13
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_DEFAULT_EQUAL_INPUTS": {
+                "rtl_lines": [
+                  17
+                ],
+                "covered_lines": [
+                  17
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_DEFAULT_UNEQUAL_INPUTS": {
+                "rtl_lines": [
+                  20
+                ],
+                "covered_lines": [
+                  20
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 4/4 (exercised: 4/4, 100%).\n  - [REQ_SEL_HIGH] (When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.): PASS\n  - [REQ_SEL_LOW] (When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.): PASS\n  - [REQ_DEFAULT_EQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.): PASS\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] (When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 4,
+            "exercised_groups": 4,
+            "passing_groups": 4,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_SEL_HIGH": {
+                "description": "When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SEL_LOW": {
+                "description": "When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_DEFAULT_EQUAL_INPUTS": {
+                "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_DEFAULT_UNEQUAL_INPUTS": {
+                "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 12/12 (100%, target 100%).\n  - [REQ_SEL_HIGH] functional coverage: 3/3 (100%)\n  - [REQ_SEL_LOW] functional coverage: 3/3 (100%)\n  - [REQ_DEFAULT_EQUAL_INPUTS] functional coverage: 3/3 (100%)\n  - [REQ_DEFAULT_UNEQUAL_INPUTS] functional coverage: 3/3 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 12,
+            "hit_coverpoints_count": 12,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_SEL_HIGH:sel_high",
+              "REQ_SEL_HIGH:sel_high_distinct_data",
+              "REQ_SEL_HIGH:sel_high_same_data",
+              "REQ_SEL_LOW:sel_low",
+              "REQ_SEL_LOW:sel_low_distinct_data",
+              "REQ_SEL_LOW:sel_low_same_data",
+              "REQ_DEFAULT_EQUAL_INPUTS:default_sel_equal_inputs",
+              "REQ_DEFAULT_EQUAL_INPUTS:default_sel_x_equal_inputs",
+              "REQ_DEFAULT_EQUAL_INPUTS:default_sel_z_equal_inputs",
+              "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_unequal_inputs",
+              "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_x_unequal_inputs",
+              "REQ_DEFAULT_UNEQUAL_INPUTS:default_sel_z_unequal_inputs"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_SEL_HIGH": {
+                "description": "When the selection signal sel is high (1'b1), the multiplexer output dout is assigned the value of input in1. This is the primary data path for selecting the second input.",
+                "hit_coverpoints": [
+                  "sel_high",
+                  "sel_high_distinct_data",
+                  "sel_high_same_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SEL_LOW": {
+                "description": "When the selection signal sel is low (1'b0), the multiplexer output dout is assigned the value of input in0. This is the primary data path for selecting the first input.",
+                "hit_coverpoints": [
+                  "sel_low",
+                  "sel_low_distinct_data",
+                  "sel_low_same_data"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_DEFAULT_EQUAL_INPUTS": {
+                "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are equal, the output dout is assigned the value of in0 (which equals in1). This provides a known output for the default case when inputs match.",
+                "hit_coverpoints": [
+                  "default_sel_equal_inputs",
+                  "default_sel_x_equal_inputs",
+                  "default_sel_z_equal_inputs"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_DEFAULT_UNEQUAL_INPUTS": {
+                "description": "When the selection signal sel is in an undefined state (not 1'b0 or 1'b1), and the two input data signals in0 and in1 are not equal, the output dout is assigned an indeterminate value of all x's ({SIZE{1'bx}}). This explicitly flags the undefined selection condition during simulation.",
+                "hit_coverpoints": [
+                  "default_sel_unequal_inputs",
+                  "default_sel_x_unequal_inputs",
+                  "default_sel_z_unequal_inputs"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=100%; missed scenarios=[]; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=1, LLM calls=1, tokens=6045, cost=$0.007756, llm_time=31.35s, sim_time=0.02s.",
+          "details": {
+            "turns": 1,
+            "num_llm_calls": 1,
+            "total_tokens": 6045,
+            "total_cost_usd": 0.007756,
+            "llm_wall_time_s": 31.3543,
+            "sim_wall_time_s": 0.0173
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "crc_7",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 70003,
+      "total_cost_usd": 0.045839,
+      "llm_wall_time_s": 155.3566,
+      "sim_wall_time_s": 0.0596,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=70003, cost=$0.045839, llm_time=155.36s, sim_time=0.06s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 70003,
+            "total_cost_usd": 0.045839,
+            "llm_wall_time_s": 155.3566,
+            "sim_wall_time_s": 0.0596
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "mix_columns",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 3,
+      "mutants_killed": 3,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 1,
+      "num_llm_calls": 1,
+      "total_tokens": 5398,
+      "total_cost_usd": 0.006748,
+      "llm_wall_time_s": 20.5357,
+      "sim_wall_time_s": 0.0341,
+      "killed_list": [
+        "mutant_01_bor_swap_bitwise_and_to_or.v",
+        "mutant_02_ror_invert_less_to_greater.v",
+        "mutant_03_aor_swap_sub_to_add.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 3/3 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 3,
+            "mutants_killed": 3,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_bor_swap_bitwise_and_to_or.v",
+              "mutant_02_ror_invert_less_to_greater.v",
+              "mutant_03_aor_swap_sub_to_add.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 9/9 (100%, target 100%).\n  - [REQ_BYTE_EXTRACTION] code coverage: 1/1 (100%)\n  - [REQ_GF_MULT_02] code coverage: 1/1 (100%)\n  - [REQ_GF_MULT_04] code coverage: 1/1 (100%)\n  - [REQ_ENC_SUM_PARTIAL] code coverage: 1/1 (100%)\n  - [REQ_ENC_MIXCOLUMNS] code coverage: 1/1 (100%)\n  - [REQ_DEC_Y0_Y1] code coverage: 2/2 (100%)\n  - [REQ_DEC_Y2] code coverage: 1/1 (100%)\n  - [REQ_DEC_MIXCOLUMNS] code coverage: 1/1 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 9,
+            "covered_points": 9,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_BYTE_EXTRACTION": {
+                "rtl_lines": [
+                  30
+                ],
+                "covered_lines": [
+                  30
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_GF_MULT_02": {
+                "rtl_lines": [
+                  17
+                ],
+                "covered_lines": [
+                  17
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_GF_MULT_04": {
+                "rtl_lines": [
+                  23
+                ],
+                "covered_lines": [
+                  23
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_ENC_SUM_PARTIAL": {
+                "rtl_lines": [
+                  37
+                ],
+                "covered_lines": [
+                  37
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_ENC_MIXCOLUMNS": {
+                "rtl_lines": [
+                  38
+                ],
+                "covered_lines": [
+                  38
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_DEC_Y0_Y1": {
+                "rtl_lines": [
+                  41,
+                  42
+                ],
+                "covered_lines": [
+                  41,
+                  42
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_DEC_Y2": {
+                "rtl_lines": [
+                  43
+                ],
+                "covered_lines": [
+                  43
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_DEC_MIXCOLUMNS": {
+                "rtl_lines": [
+                  44
+                ],
+                "covered_lines": [
+                  44
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_BYTE_EXTRACTION] (The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n): PASS\n  - [REQ_GF_MULT_02] (The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n): PASS\n  - [REQ_GF_MULT_04] (The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n): PASS\n  - [REQ_ENC_SUM_PARTIAL] (For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n): PASS\n  - [REQ_ENC_MIXCOLUMNS] (The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n): PASS\n  - [REQ_DEC_Y0_Y1] (The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n): PASS\n  - [REQ_DEC_Y2] (The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n): PASS\n  - [REQ_DEC_MIXCOLUMNS] (Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 8,
+            "exercised_groups": 8,
+            "passing_groups": 8,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_BYTE_EXTRACTION": {
+                "description": "The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_GF_MULT_02": {
+                "description": "The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_GF_MULT_04": {
+                "description": "The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_ENC_SUM_PARTIAL": {
+                "description": "For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_ENC_MIXCOLUMNS": {
+                "description": "The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_DEC_Y0_Y1": {
+                "description": "The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_DEC_Y2": {
+                "description": "The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_DEC_MIXCOLUMNS": {
+                "description": "Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 29/29 (100%, target 100%).\n  - [REQ_BYTE_EXTRACTION] functional coverage: 3/3 (100%)\n  - [REQ_GF_MULT_02] functional coverage: 2/2 (100%)\n  - [REQ_GF_MULT_04] functional coverage: 8/8 (100%)\n  - [REQ_ENC_SUM_PARTIAL] functional coverage: 4/4 (100%)\n  - [REQ_ENC_MIXCOLUMNS] functional coverage: 3/3 (100%)\n  - [REQ_DEC_Y0_Y1] functional coverage: 3/3 (100%)\n  - [REQ_DEC_Y2] functional coverage: 2/2 (100%)\n  - [REQ_DEC_MIXCOLUMNS] functional coverage: 4/4 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 29,
+            "hit_coverpoints_count": 29,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_BYTE_EXTRACTION:byte0_distinct",
+              "REQ_BYTE_EXTRACTION:byte3_distinct",
+              "REQ_BYTE_EXTRACTION:all_bytes_distinct",
+              "REQ_GF_MULT_02:operand_msb_set",
+              "REQ_GF_MULT_02:operand_msb_clear",
+              "REQ_GF_MULT_04:y0_upper_bits_00",
+              "REQ_GF_MULT_04:y0_upper_bits_01",
+              "REQ_GF_MULT_04:y0_upper_bits_10",
+              "REQ_GF_MULT_04:y0_upper_bits_11",
+              "REQ_GF_MULT_04:y1_upper_bits_00",
+              "REQ_GF_MULT_04:y1_upper_bits_01",
+              "REQ_GF_MULT_04:y1_upper_bits_10",
+              "REQ_GF_MULT_04:y1_upper_bits_11",
+              "REQ_ENC_SUM_PARTIAL:sum_p0_nonzero",
+              "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+              "REQ_ENC_SUM_PARTIAL:sum_p3_nonzero",
+              "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+              "REQ_ENC_MIXCOLUMNS:byte0_input_nonzero",
+              "REQ_ENC_MIXCOLUMNS:byte3_input_nonzero",
+              "REQ_ENC_MIXCOLUMNS:all_bytes_distinct",
+              "REQ_DEC_Y0_Y1:y0_input_nonzero",
+              "REQ_DEC_Y0_Y1:y1_input_nonzero",
+              "REQ_DEC_Y0_Y1:both_inputs_nonzero",
+              "REQ_DEC_Y2:y0_y1_distinct",
+              "REQ_DEC_Y2:y0_y1_same",
+              "REQ_DEC_MIXCOLUMNS:dec_input_nonzero",
+              "REQ_DEC_MIXCOLUMNS:dec_all_bytes_distinct",
+              "REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct",
+              "REQ_DEC_MIXCOLUMNS:dec_zero_input"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_BYTE_EXTRACTION": {
+                "description": "The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n",
+                "hit_coverpoints": [
+                  "byte0_distinct",
+                  "byte3_distinct",
+                  "all_bytes_distinct"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_GF_MULT_02": {
+                "description": "The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n",
+                "hit_coverpoints": [
+                  "operand_msb_set",
+                  "operand_msb_clear"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_GF_MULT_04": {
+                "description": "The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n",
+                "hit_coverpoints": [
+                  "y0_upper_bits_00",
+                  "y0_upper_bits_01",
+                  "y0_upper_bits_10",
+                  "y0_upper_bits_11",
+                  "y1_upper_bits_00",
+                  "y1_upper_bits_01",
+                  "y1_upper_bits_10",
+                  "y1_upper_bits_11"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_ENC_SUM_PARTIAL": {
+                "description": "For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n",
+                "hit_coverpoints": [
+                  "sum_p0_nonzero",
+                  "sum_p0_zero",
+                  "sum_p3_nonzero",
+                  "sum_p3_zero"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_ENC_MIXCOLUMNS": {
+                "description": "The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n",
+                "hit_coverpoints": [
+                  "byte0_input_nonzero",
+                  "byte3_input_nonzero",
+                  "all_bytes_distinct"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_DEC_Y0_Y1": {
+                "description": "The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n",
+                "hit_coverpoints": [
+                  "y0_input_nonzero",
+                  "y1_input_nonzero",
+                  "both_inputs_nonzero"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_DEC_Y2": {
+                "description": "The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n",
+                "hit_coverpoints": [
+                  "y0_y1_distinct",
+                  "y0_y1_same"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_DEC_MIXCOLUMNS": {
+                "description": "Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.",
+                "hit_coverpoints": [
+                  "dec_input_nonzero",
+                  "dec_all_bytes_distinct",
+                  "dec_y0_y1_distinct",
+                  "dec_zero_input"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=100%; missed scenarios=[]; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=1, LLM calls=1, tokens=5398, cost=$0.006748, llm_time=20.54s, sim_time=0.03s.",
+          "details": {
+            "turns": 1,
+            "num_llm_calls": 1,
+            "total_tokens": 5398,
+            "total_cost_usd": 0.006748,
+            "llm_wall_time_s": 20.5357,
+            "sim_wall_time_s": 0.0341
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "alu_adder",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 81883,
+      "total_cost_usd": 0.064434,
+      "llm_wall_time_s": 120.3666,
+      "sim_wall_time_s": 0.0712,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=81883, cost=$0.064434, llm_time=120.37s, sim_time=0.07s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 81883,
+            "total_cost_usd": 0.064434,
+            "llm_wall_time_s": 120.3666,
+            "sim_wall_time_s": 0.0712
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "fifo4",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 112972,
+      "total_cost_usd": 0.089205,
+      "llm_wall_time_s": 232.2164,
+      "sim_wall_time_s": 0.084,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=112972, cost=$0.089205, llm_time=232.22s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 112972,
+            "total_cost_usd": 0.089205,
+            "llm_wall_time_s": 232.2164,
+            "sim_wall_time_s": 0.084
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "ziptimer",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 73868,
+      "total_cost_usd": 0.043385,
+      "llm_wall_time_s": 183.9372,
+      "sim_wall_time_s": 0.0658,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=73868, cost=$0.043385, llm_time=183.94s, sim_time=0.07s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 73868,
+            "total_cost_usd": 0.043385,
+            "llm_wall_time_s": 183.9372,
+            "sim_wall_time_s": 0.0658
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "a25_wishbone_buf",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 87260,
+      "total_cost_usd": 0.057187,
+      "llm_wall_time_s": 223.7912,
+      "sim_wall_time_s": 0.0979,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Simulation failed without confirmed functional rejection.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "inconclusive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=87260, cost=$0.057187, llm_time=223.79s, sim_time=0.10s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 87260,
+            "total_cost_usd": 0.057187,
+            "llm_wall_time_s": 223.7912,
+            "sim_wall_time_s": 0.0979
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "alu_select",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": true,
+      "false_positive": false,
+      "mutants_total": 2,
+      "mutants_killed": 2,
+      "mutation_score": 1.0,
+      "code_coverage_score": 1.0,
+      "req_group_coverage_score": 1.0,
+      "functional_coverage_score": 1.0,
+      "golden_tb_functional_coverage": 1.0,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 2,
+      "num_llm_calls": 3,
+      "total_tokens": 36384,
+      "total_cost_usd": 0.018126,
+      "llm_wall_time_s": 134.1323,
+      "sim_wall_time_s": 0.0324,
+      "killed_list": [
+        "mutant_01_inverted_oe.v",
+        "mutant_02_swapped_op_sel.v"
+      ],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutations",
+          "passed": true,
+          "summary": "Killed 2/2 mutants (100%).",
+          "details": {
+            "available": true,
+            "reason": null,
+            "mutants_total": 2,
+            "mutants_killed": 2,
+            "mutants_survived": 0,
+            "mutants_invalid": 0,
+            "mutants_inconclusive": 0,
+            "mutation_score": 1.0,
+            "killed_list": [
+              "mutant_01_inverted_oe.v",
+              "mutant_02_swapped_op_sel.v"
+            ],
+            "survived_list": [],
+            "invalid_list": [],
+            "inconclusive_list": []
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 17/17 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 8/8 (100%)\n  - [REQ_CORE_FLAGS] code coverage: 3/3 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 17,
+            "covered_points": 17,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "rtl_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "covered_lines": [
+                  72,
+                  73,
+                  74,
+                  75,
+                  76,
+                  77
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "rtl_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "covered_lines": [
+                  78,
+                  79,
+                  80,
+                  81,
+                  82,
+                  83,
+                  84,
+                  85
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "rtl_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "covered_lines": [
+                  86,
+                  87,
+                  88
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 3,
+            "exercised_groups": 3,
+            "passing_groups": 3,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 46/46 (100%, target 100%).\n  - [REQ_OUTPUT_ENABLES] functional coverage: 16/16 (100%)\n  - [REQ_OPERAND_SELECTS] functional coverage: 20/20 (100%)\n  - [REQ_CORE_FLAGS] functional coverage: 10/10 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 46,
+            "hit_coverpoints_count": 46,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_OUTPUT_ENABLES:alu_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_shift_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_shift_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_op2_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_op2_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_res_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_res_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_op1_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_op1_oe_1",
+              "REQ_OUTPUT_ENABLES:alu_bs_oe_0",
+              "REQ_OUTPUT_ENABLES:alu_bs_oe_1",
+              "REQ_OUTPUT_ENABLES:all_low",
+              "REQ_OUTPUT_ENABLES:all_high",
+              "REQ_OUTPUT_ENABLES:alternating_0",
+              "REQ_OUTPUT_ENABLES:alternating_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_bus_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_bus_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_low_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_low_1",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_zero_0",
+              "REQ_OPERAND_SELECTS:alu_op1_sel_zero_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_zero_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_zero_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_bus_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_bus_1",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_lq_0",
+              "REQ_OPERAND_SELECTS:alu_op2_sel_lq_1",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_neg_0",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_neg_1",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_high_0",
+              "REQ_OPERAND_SELECTS:alu_sel_op2_high_1",
+              "REQ_OPERAND_SELECTS:all_low",
+              "REQ_OPERAND_SELECTS:all_high",
+              "REQ_OPERAND_SELECTS:alternating_0",
+              "REQ_OPERAND_SELECTS:alternating_1",
+              "REQ_CORE_FLAGS:alu_core_r_0",
+              "REQ_CORE_FLAGS:alu_core_r_1",
+              "REQ_CORE_FLAGS:alu_core_v_0",
+              "REQ_CORE_FLAGS:alu_core_v_1",
+              "REQ_CORE_FLAGS:alu_core_s_0",
+              "REQ_CORE_FLAGS:alu_core_s_1",
+              "REQ_CORE_FLAGS:all_low",
+              "REQ_CORE_FLAGS:all_high",
+              "REQ_CORE_FLAGS:alternating_0",
+              "REQ_CORE_FLAGS:alternating_1"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_OUTPUT_ENABLES": {
+                "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+                "hit_coverpoints": [
+                  "alu_oe_0",
+                  "alu_oe_1",
+                  "alu_shift_oe_0",
+                  "alu_shift_oe_1",
+                  "alu_op2_oe_0",
+                  "alu_op2_oe_1",
+                  "alu_res_oe_0",
+                  "alu_res_oe_1",
+                  "alu_op1_oe_0",
+                  "alu_op1_oe_1",
+                  "alu_bs_oe_0",
+                  "alu_bs_oe_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_OPERAND_SELECTS": {
+                "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+                "hit_coverpoints": [
+                  "alu_op1_sel_bus_0",
+                  "alu_op1_sel_bus_1",
+                  "alu_op1_sel_low_0",
+                  "alu_op1_sel_low_1",
+                  "alu_op1_sel_zero_0",
+                  "alu_op1_sel_zero_1",
+                  "alu_op2_sel_zero_0",
+                  "alu_op2_sel_zero_1",
+                  "alu_op2_sel_bus_0",
+                  "alu_op2_sel_bus_1",
+                  "alu_op2_sel_lq_0",
+                  "alu_op2_sel_lq_1",
+                  "alu_sel_op2_neg_0",
+                  "alu_sel_op2_neg_1",
+                  "alu_sel_op2_high_0",
+                  "alu_sel_op2_high_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_CORE_FLAGS": {
+                "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+                "hit_coverpoints": [
+                  "alu_core_r_0",
+                  "alu_core_r_1",
+                  "alu_core_v_0",
+                  "alu_core_v_1",
+                  "alu_core_s_0",
+                  "alu_core_s_1",
+                  "all_low",
+                  "all_high",
+                  "alternating_0",
+                  "alternating_1"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": true,
+          "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=100%; missed scenarios=[]; extra scenarios=[].",
+          "details": {
+            "available": true,
+            "golden_code_coverage": 1.0,
+            "generated_code_coverage": 1.0,
+            "golden_functional_coverage": 1.0,
+            "generated_functional_coverage": 1.0,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": true,
+          "summary": "Accepted golden RTL.",
+          "details": {
+            "accepted": true,
+            "false_positive": false,
+            "status": "accepted"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=2, LLM calls=3, tokens=36384, cost=$0.018126, llm_time=134.13s, sim_time=0.03s.",
+          "details": {
+            "turns": 2,
+            "num_llm_calls": 3,
+            "total_tokens": 36384,
+            "total_cost_usd": 0.018126,
+            "llm_wall_time_s": 134.1323,
+            "sim_wall_time_s": 0.0324
+          }
+        }
+      ],
+      "golden_tb_comparison_available": true
+    },
+    {
+      "design": "rtcdate",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 87458,
+      "total_cost_usd": 0.066799,
+      "llm_wall_time_s": 184.091,
+      "sim_wall_time_s": 0.0773,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=87458, cost=$0.066799, llm_time=184.09s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 87458,
+            "total_cost_usd": 0.066799,
+            "llm_wall_time_s": 184.091,
+            "sim_wall_time_s": 0.0773
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "idex_stage",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 200588,
+      "total_cost_usd": 0.144123,
+      "llm_wall_time_s": 573.5407,
+      "sim_wall_time_s": 0.0674,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=200588, cost=$0.144123, llm_time=573.54s, sim_time=0.07s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 200588,
+            "total_cost_usd": 0.144123,
+            "llm_wall_time_s": 573.5407,
+            "sim_wall_time_s": 0.0674
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "p16c5x_alu",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 133360,
+      "total_cost_usd": 0.104273,
+      "llm_wall_time_s": 321.4358,
+      "sim_wall_time_s": 0.0848,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=133360, cost=$0.104273, llm_time=321.44s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 133360,
+            "total_cost_usd": 0.104273,
+            "llm_wall_time_s": 321.4358,
+            "sim_wall_time_s": 0.0848
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "vga_controller",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 71054,
+      "total_cost_usd": 0.045866,
+      "llm_wall_time_s": 153.3435,
+      "sim_wall_time_s": 0.7403,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Simulation failed without confirmed functional rejection.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "inconclusive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=71054, cost=$0.045866, llm_time=153.34s, sim_time=0.74s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 71054,
+            "total_cost_usd": 0.045866,
+            "llm_wall_time_s": 153.3435,
+            "sim_wall_time_s": 0.7403
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "wishbonearb",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 114612,
+      "total_cost_usd": 0.051292,
+      "llm_wall_time_s": 372.2676,
+      "sim_wall_time_s": 20.0985,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Simulation failed without confirmed functional rejection.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "inconclusive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=114612, cost=$0.051292, llm_time=372.27s, sim_time=20.10s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 114612,
+            "total_cost_usd": 0.051292,
+            "llm_wall_time_s": 372.2676,
+            "sim_wall_time_s": 20.0985
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "uart_rxsm",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 127050,
+      "total_cost_usd": 0.103072,
+      "llm_wall_time_s": 313.0501,
+      "sim_wall_time_s": 0.0939,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=127050, cost=$0.103072, llm_time=313.05s, sim_time=0.09s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 127050,
+            "total_cost_usd": 0.103072,
+            "llm_wall_time_s": 313.0501,
+            "sim_wall_time_s": 0.0939
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "generic_fifo_ctrl",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 131008,
+      "total_cost_usd": 0.079251,
+      "llm_wall_time_s": 363.5312,
+      "sim_wall_time_s": 0.0779,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=131008, cost=$0.079251, llm_time=363.53s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 131008,
+            "total_cost_usd": 0.079251,
+            "llm_wall_time_s": 363.5312,
+            "sim_wall_time_s": 0.0779
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "spixif",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 117884,
+      "total_cost_usd": 0.095959,
+      "llm_wall_time_s": 258.4889,
+      "sim_wall_time_s": 3.1775,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=117884, cost=$0.095959, llm_time=258.49s, sim_time=3.18s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 117884,
+            "total_cost_usd": 0.095959,
+            "llm_wall_time_s": 258.4889,
+            "sim_wall_time_s": 3.1775
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "fpu_sub",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 109030,
+      "total_cost_usd": 0.051795,
+      "llm_wall_time_s": 319.6417,
+      "sim_wall_time_s": 0.1951,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=109030, cost=$0.051795, llm_time=319.64s, sim_time=0.20s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 109030,
+            "total_cost_usd": 0.051795,
+            "llm_wall_time_s": 319.6417,
+            "sim_wall_time_s": 0.1951
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "i2c_slave_model",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 90082,
+      "total_cost_usd": 0.073621,
+      "llm_wall_time_s": 178.596,
+      "sim_wall_time_s": 0.0831,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=90082, cost=$0.073621, llm_time=178.60s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 90082,
+            "total_cost_usd": 0.073621,
+            "llm_wall_time_s": 178.596,
+            "sim_wall_time_s": 0.0831
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "ima_adpcm_dec",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 109557,
+      "total_cost_usd": 0.058127,
+      "llm_wall_time_s": 298.4833,
+      "sim_wall_time_s": 0.0499,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=109557, cost=$0.058127, llm_time=298.48s, sim_time=0.05s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 109557,
+            "total_cost_usd": 0.058127,
+            "llm_wall_time_s": 298.4833,
+            "sim_wall_time_s": 0.0499
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "omsp_register_file",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 140178,
+      "total_cost_usd": 0.076055,
+      "llm_wall_time_s": 416.5839,
+      "sim_wall_time_s": 0.1157,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=140178, cost=$0.076055, llm_time=416.58s, sim_time=0.12s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 140178,
+            "total_cost_usd": 0.076055,
+            "llm_wall_time_s": 416.5839,
+            "sim_wall_time_s": 0.1157
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "spi_master",
+      "seed": 0,
+      "compiles": false,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 110299,
+      "total_cost_usd": 0.035457,
+      "llm_wall_time_s": 385.535,
+      "sim_wall_time_s": 0.0763,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Failed to compile against golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "compile_failed"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=110299, cost=$0.035457, llm_time=385.54s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 110299,
+            "total_cost_usd": 0.035457,
+            "llm_wall_time_s": 385.535,
+            "sim_wall_time_s": 0.0763
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "bresenham_line",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 117730,
+      "total_cost_usd": 0.058455,
+      "llm_wall_time_s": 338.0743,
+      "sim_wall_time_s": 0.1185,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=117730, cost=$0.058455, llm_time=338.07s, sim_time=0.12s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 117730,
+            "total_cost_usd": 0.058455,
+            "llm_wall_time_s": 338.0743,
+            "sim_wall_time_s": 0.1185
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "async_fifo",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 112985,
+      "total_cost_usd": 0.034273,
+      "llm_wall_time_s": 383.4279,
+      "sim_wall_time_s": 0.0848,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=112985, cost=$0.034273, llm_time=383.43s, sim_time=0.08s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 112985,
+            "total_cost_usd": 0.034273,
+            "llm_wall_time_s": 383.4279,
+            "sim_wall_time_s": 0.0848
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "aximwr2wbsp",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 116417,
+      "total_cost_usd": 0.055699,
+      "llm_wall_time_s": 330.7773,
+      "sim_wall_time_s": 0.0885,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=116417, cost=$0.055699, llm_time=330.78s, sim_time=0.09s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 116417,
+            "total_cost_usd": 0.055699,
+            "llm_wall_time_s": 330.7773,
+            "sim_wall_time_s": 0.0885
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "fpu_addsub",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": null,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 132514,
+      "total_cost_usd": 0.051776,
+      "llm_wall_time_s": 480.952,
+      "sim_wall_time_s": 0.0722,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Simulation failed without confirmed functional rejection.",
+          "details": {
+            "accepted": false,
+            "false_positive": null,
+            "status": "inconclusive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=132514, cost=$0.051776, llm_time=480.95s, sim_time=0.07s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 132514,
+            "total_cost_usd": 0.051776,
+            "llm_wall_time_s": 480.952,
+            "sim_wall_time_s": 0.0722
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "mdio_slave",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 88068,
+      "total_cost_usd": 0.042985,
+      "llm_wall_time_s": 254.5456,
+      "sim_wall_time_s": 0.1294,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=88068, cost=$0.042985, llm_time=254.55s, sim_time=0.13s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 88068,
+            "total_cost_usd": 0.042985,
+            "llm_wall_time_s": 254.5456,
+            "sim_wall_time_s": 0.1294
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "mt48lc8m16a2",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 201510,
+      "total_cost_usd": 0.079707,
+      "llm_wall_time_s": 811.3532,
+      "sim_wall_time_s": 31.7612,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=201510, cost=$0.079707, llm_time=811.35s, sim_time=31.76s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 201510,
+            "total_cost_usd": 0.079707,
+            "llm_wall_time_s": 811.3532,
+            "sim_wall_time_s": 31.7612
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    },
+    {
+      "design": "ae18_core",
+      "seed": 0,
+      "compiles": true,
+      "golden_rtl_passed": false,
+      "false_positive": true,
+      "mutants_total": 3,
+      "mutants_killed": 0,
+      "mutation_score": null,
+      "code_coverage_score": null,
+      "req_group_coverage_score": null,
+      "functional_coverage_score": null,
+      "golden_tb_functional_coverage": null,
+      "missed_scenarios_vs_golden": [],
+      "extra_scenarios_over_golden": [],
+      "turns": 5,
+      "num_llm_calls": 9,
+      "total_tokens": 165208,
+      "total_cost_usd": 0.119098,
+      "llm_wall_time_s": 349.2764,
+      "sim_wall_time_s": 2.2471,
+      "killed_list": [],
+      "survived_list": [],
+      "checks": [
+        {
+          "name": "mutation_testing",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "code_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "requirement_group_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "functional_coverage",
+          "passed": false,
+          "summary": "Evaluation unavailable: golden RTL acceptance failed.",
+          "details": {
+            "available": false,
+            "reason": "golden_rtl_rejected"
+          }
+        },
+        {
+          "name": "golden_tb_comparison",
+          "passed": false,
+          "summary": "Reference comparison unavailable: invalid_generated_coverage.",
+          "details": {
+            "available": false,
+            "reason": "invalid_generated_coverage",
+            "golden_code_coverage": null,
+            "generated_code_coverage": null,
+            "golden_functional_coverage": null,
+            "generated_functional_coverage": null,
+            "missed_scenarios_vs_golden": [],
+            "extra_scenarios_over_golden": []
+          }
+        },
+        {
+          "name": "golden_rtl_acceptance",
+          "passed": false,
+          "summary": "Testbench explicitly rejected golden RTL.",
+          "details": {
+            "accepted": false,
+            "false_positive": true,
+            "status": "false_positive"
+          }
+        },
+        {
+          "name": "computational_cost",
+          "passed": true,
+          "summary": "Iterations=5, LLM calls=9, tokens=165208, cost=$0.119098, llm_time=349.28s, sim_time=2.25s.",
+          "details": {
+            "turns": 5,
+            "num_llm_calls": 9,
+            "total_tokens": 165208,
+            "total_cost_usd": 0.119098,
+            "llm_wall_time_s": 349.2764,
+            "sim_wall_time_s": 2.2471
+          }
+        }
+      ],
+      "golden_tb_comparison_available": false
+    }
+  ]
+}

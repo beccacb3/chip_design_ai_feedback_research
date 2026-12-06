@@ -1,0 +1,8 @@
+OK: alignment_shift: same exponent (1.5 + 1.25 = 2.75)
+FAIL: [REQ_OPERAND_ALIGNMENT]    alignment_shift: exp diff=1 (1.5 + 0.75 = 2.25)
+  opa      = 3ff8000000000000
+  opb      = 3fe8000000000000
+  expected = 4002000000000000
+  got      = 4006000000000000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_ALIGNMENT.sv:185: FAIL: [REQ_OPERAND_ALIGNMENT] Result mismatch
+       Time: 575000 Scope: tb_REQ_OPERAND_ALIGNMENT.check_alignment

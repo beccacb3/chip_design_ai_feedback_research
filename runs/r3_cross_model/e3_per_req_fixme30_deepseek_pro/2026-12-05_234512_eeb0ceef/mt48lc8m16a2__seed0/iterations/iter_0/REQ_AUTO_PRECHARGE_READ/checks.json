@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:130: error: Unable to bind wire/reg/memory `T_RC' in `tb_REQ_AUTO_PRECHARGE_READ.init_dut'\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:134: error: Unable to bind wire/reg/memory `T_RC' in `tb_REQ_AUTO_PRECHARGE_READ.init_dut'\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/REQ_AUTO_PRECHARGE_READ/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:130: error: Unable to bind wire/reg/memory `T_RC' in `tb_REQ_AUTO_PRECHARGE_READ.init_dut'\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:134: error: Unable to bind wire/reg/memory `T_RC' in `tb_REQ_AUTO_PRECHARGE_READ.init_dut'\n2 error(s) during elaboration."
+    }
+  }
+]

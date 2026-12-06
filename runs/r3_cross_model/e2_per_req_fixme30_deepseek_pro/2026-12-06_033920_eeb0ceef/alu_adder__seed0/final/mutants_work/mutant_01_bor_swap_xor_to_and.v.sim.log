@@ -1,0 +1,6 @@
+Starting REQ_BITWISE_OR tests...
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_0F_F0': x=0f, y=f0, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_55_AA': x=55, y=aa, or_result=ff
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/final/testbench.sv:264: FAIL: [REQ_BITWISE_XOR] xor_operands_equal (all ones): xor_result = ff, expected = 00
+       Time: 3000 Scope: alu_adder_combined_tb.u_REQ_BITWISE_XOR.check_xor
+

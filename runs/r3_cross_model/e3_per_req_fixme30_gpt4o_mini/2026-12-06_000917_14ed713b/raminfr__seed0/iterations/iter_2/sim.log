@@ -1,0 +1,4 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_2/testbench.sv:244: FAIL: [REQ_READ_WRITE_INDEPENDENCE] Expected 0xAA at address 1, got xx
+       Time: 15000 Scope: raminfr_combined_tb.u_REQ_READ_WRITE_INDEPENDENCE
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/raminfr__seed0/iterations/iter_2/testbench.sv:52: FAIL: [REQ_WRITE_OPERATION] Data mismatch at address 0: expected 0, got xx
+       Time: 15000 Scope: raminfr_combined_tb.u_REQ_WRITE_OPERATION.write_and_check

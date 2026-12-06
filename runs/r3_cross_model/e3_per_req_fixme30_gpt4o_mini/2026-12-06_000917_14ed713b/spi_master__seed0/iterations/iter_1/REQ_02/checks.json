@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_02.sv:92: error: data is not a valid l-value in tb_REQ_02.test_write_when_empty.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_02.sv:10:      : data is declared here as wire.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_1/REQ_02/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_02.sv:92: error: data is not a valid l-value in tb_REQ_02.test_write_when_empty.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_02.sv:10:      : data is declared here as wire.\n1 error(s) during elaboration."
+    }
+  }
+]

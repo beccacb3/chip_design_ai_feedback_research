@@ -1,0 +1,5 @@
+Running: mux_selects_master2
+Running: mux_selects_master2_with_strobe
+Running: mux_selects_master2_write
+Running: distinct_master_data
+PASS: [REQ_OUTPUT_MUX_MASTER2]

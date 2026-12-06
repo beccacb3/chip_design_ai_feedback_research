@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:384: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] flush_test: value not cleared after flush, expected 0x00000000, got 0x00005555
+       Time: 156000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE

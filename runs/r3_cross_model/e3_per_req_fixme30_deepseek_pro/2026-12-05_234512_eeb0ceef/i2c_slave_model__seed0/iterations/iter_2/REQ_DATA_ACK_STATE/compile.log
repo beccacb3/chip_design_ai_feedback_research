@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:41: warning: task definition for "wait_bus_free" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:53: warning: task definition for "gen_start" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_ACK_STATE.sv:70: warning: task definition for "gen_stop" has an empty port declaration list!

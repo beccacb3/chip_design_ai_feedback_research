@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_select__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_ENABLES.sv:130: warning: task definition for "apply_delay" has an empty port declaration list!

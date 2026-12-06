@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/REQ_STEP_SIZE_LOOKUP/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_STEP_SIZE_LOOKUP tests...\nTest: step_index_zero (index 0)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:290: FAIL: [REQ_STEP_SIZE_LOOKUP] Step size mismatch for index 0 with code 1. Expected step size 7, expected output 10, got 3\n       Time: 75000 Scope: tb_REQ_STEP_SIZE_LOOKUP.check_step_size",
+    "details": {
+      "stdout": "Starting REQ_STEP_SIZE_LOOKUP tests...\nTest: step_index_zero (index 0)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:290: FAIL: [REQ_STEP_SIZE_LOOKUP] Step size mismatch for index 0 with code 1. Expected step size 7, expected output 10, got 3\n       Time: 75000 Scope: tb_REQ_STEP_SIZE_LOOKUP.check_step_size",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

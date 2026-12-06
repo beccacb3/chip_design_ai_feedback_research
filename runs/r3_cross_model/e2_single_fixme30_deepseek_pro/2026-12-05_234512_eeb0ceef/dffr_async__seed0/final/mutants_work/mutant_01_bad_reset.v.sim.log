@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/final/testbench.sv:56: [REQ_ASYNC_RESET] FAIL: After asserting rst, q = f, expected 0
+       Time: 11000 Scope: tb_dffr_async.apply_reset_and_check
+

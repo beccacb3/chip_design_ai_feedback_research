@@ -1,0 +1,4 @@
+Starting REQ_INSTRUCTION_DECODE tests...
+Test: decode_alu_add
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_INSTRUCTION_DECODE.sv:322: FAIL: [REQ_INSTRUCTION_DECODE] decode_alu_add: rMXTGT mismatch. Expected 11, got 00
+       Time: 215000 Scope: tb_REQ_INSTRUCTION_DECODE.check_decode

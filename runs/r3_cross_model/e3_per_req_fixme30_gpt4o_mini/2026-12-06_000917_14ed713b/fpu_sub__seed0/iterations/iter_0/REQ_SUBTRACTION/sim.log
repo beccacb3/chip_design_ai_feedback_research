@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SUBTRACTION.sv:100: FAIL: [REQ_SUBTRACTION] Unexpected exponent_2 output
+       Time: 30000 Scope: tb_REQ_SUBTRACTION.check_results

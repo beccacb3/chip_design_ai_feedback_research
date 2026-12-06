@@ -1,0 +1,6 @@
+Starting REQ_11 testbench: SCK polarity verification
+Test 1: CPOL=0 (mode = 2'b00, CPHA=0)
+Test 1 PASSED
+Test 2: CPOL=1 (mode = 2'b10, CPHA=0)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_11.sv:131: FAIL: [REQ_11] SCK idle polarity mismatch. Expected 1, got 0
+       Time: 575000 Scope: tb_REQ_11.check_sck_idle_polarity

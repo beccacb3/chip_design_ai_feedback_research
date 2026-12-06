@@ -1,0 +1,12 @@
+Running: mux_selects_master1
+--- [REQ_RESET] Scenario: reset_active ---
+Running: mux_selects_master1_with_strobe
+--- [REQ_RESET] Scenario: reset_active_with_master0_request ---
+--- [REQ_RESET] Scenario: reset_active_with_master1_request ---
+Running: mux_selects_master1_write
+--- [REQ_RESET] Scenario: reset_active_with_master2_request ---
+PASS: [REQ_RESET]
+Running: distinct_master_data
+Running: master1_reacquire
+PASS: [REQ_OUTPUT_MUX_MASTER1]
+ALL TESTS PASSED

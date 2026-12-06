@@ -1,0 +1,36 @@
+Running state_load_asserted test
+Test 1: step_index_normal
+Starting REQ_RESET_INIT tests...
+Test 1: Basic reset initialization
+state_load_asserted passed
+Test 2: Reset with active inputs
+Running load_positive_predictor test
+Test 3: Reset during active operation
+load_positive_predictor passed
+Running load_negative_predictor test
+Test 1 PASSED
+Test 2: step_index_overflow
+load_negative_predictor passed
+Running load_zero_predictor test
+Test 4: Multiple consecutive resets
+PASS: [REQ_PREDICTOR_INVALID]
+load_zero_predictor passed
+Running load_priority_over_valid test
+PASS: [REQ_RESET_INIT]
+load_priority_over_valid passed
+PASS: [REQ_STATE_LOAD]
+PASS: [REQ_INPUT_READY]
+Test 2 PASSED
+Test 3: step_index_underflow
+Test 3 PASSED
+Test 4: Boundary conditions
+PASS: [REQ_OUTPUT_INVALID]
+Test 4 PASSED
+Test 5: No update during reset or state load
+Test 5 PASSED
+Test 6: Comprehensive index range verification
+PASS: [REQ_STEP_DELTA_LOOKUP]
+Test 6 PASSED
+PASS: [REQ_STEP_INDEX_UPDATE]
+ALL TESTS PASSED
+

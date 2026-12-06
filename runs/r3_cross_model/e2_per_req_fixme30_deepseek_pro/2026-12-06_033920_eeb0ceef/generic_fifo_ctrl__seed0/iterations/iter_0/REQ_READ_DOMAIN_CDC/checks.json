@@ -1,0 +1,88 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/REQ_READ_DOMAIN_CDC/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:67: warning: task definition for \"do_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:75: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:83: warning: task definition for \"assert_wrst\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:91: warning: task definition for \"assert_rrst\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:99: warning: task definition for \"check_read_domain_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:117: warning: task definition for \"check_write_pointer_crossing\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:145: warning: task definition for \"check_write_pointer_settled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:173: warning: task definition for \"check_rd_gray_reg_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:195: warning: task definition for \"check_two_stage_synchronizer\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "=== Starting REQ_READ_DOMAIN_CDC Tests ===\nTest 1: Read domain reset - checking synchronization registers cleared\nPASS: Read domain reset check - all synchronization registers cleared\nTest 2: Write pointer crossing - checking wr_gray_sync update\nPASS: Write pointer crossing check - wr_gray_sync matches expected value\nTest 3: Write pointer settled - checking stability without write activity\nPASS: Write pointer settled check - wr_gray_sync remains stable without write activity\nTest 4: rd_gray_reg update - checking capture of read gray code\nPASS: rd_gray_reg update check - matches expected read gray code\nTest 5: Two-stage synchronizer - checking meta and sync stages\nPASS: Two-stage synchronizer check - proper propagation through meta and sync stages\n=== All REQ_READ_DOMAIN_CDC Tests Completed ===\nPASS: [REQ_READ_DOMAIN_CDC]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 9/9 (exercised: 9/9, 100%).\n  - [REQ_WRITE_CONTROL] (When the write reset is asserted (active low), the write pointer must be cleared to zero.\nThis ensures the FIFO write side starts from a known state. When write enable is asserted and the FIFO is not full, the write pointer must increment by one\non the rising edge of the write clock. This advances the write position for the next write operation. The memory write address must be driven by the current write pointer, providing the address\nwhere the next write operation will store data. The memory write enable must be asserted only when write enable is asserted and the FIFO\nis not full. This prevents writing to a full FIFO.): PASS\n  - [REQ_READ_CONTROL] (When the read reset is asserted (active low), the read pointer must be cleared to zero.\nThis ensures the FIFO read side starts from a known state. The read pointer must be updated to the next read pointer value on the rising edge of the read clock.\nThe next read pointer is determined combinationally based on read enable and FIFO non-empty condition. The next read pointer defaults to the current read pointer when read enable is not asserted\nor when the FIFO is empty. This prevents unintended read pointer advancement. When read enable is asserted and the FIFO is not empty, the next read pointer must be the current\nread pointer incremented by one. This advances the read position for the next read operation. When early read is disabled, the memory read address must be driven by the current read pointer,\nproviding the address for the current read operation. When early read is disabled, the memory read enable must be driven directly by the read enable\nsignal, controlling when reads occur.): PASS\n  - [REQ_GRAY_ENCODING] (The write pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one. The read pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one.): PASS\n  - [REQ_GRAY_DECODING] (The synchronized write Gray code must be converted back to binary for use in the read clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB. The synchronized read Gray code must be converted back to binary for use in the write clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB.): PASS\n  - [REQ_READ_DOMAIN_CDC] (When clock crossing is enabled and the read reset is asserted, the read domain synchronization\nregisters (rd_gray_reg, wr_gray_meta, wr_gray_sync) must be cleared to zero. When clock crossing is enabled, the read domain synchronization registers must be updated\non the read clock: rd_gray_reg captures the current read Gray code, and the write Gray code\nis passed through the two-stage synchronizer.): PASS\n  - [REQ_WRITE_DOMAIN_CDC] (When clock crossing is enabled and the write reset is asserted, the write domain synchronization\nregisters (wr_gray_reg, rd_gray_meta, rd_gray_sync) must be cleared to zero. When clock crossing is enabled, the write domain synchronization registers must be updated\non the write clock: wr_gray_reg captures the current write Gray code, and the read Gray code\nis passed through the two-stage synchronizer.): PASS\n  - [REQ_FIFO_LEVELS] (The write clock domain FIFO level must be calculated as the difference between the write pointer\nand the synchronized read pointer. This level is used for full and almost full status generation. The read clock domain FIFO level must be calculated as the difference between the synchronized\nwrite pointer and the read pointer. This level is used for empty and almost empty status generation.): PASS\n  - [REQ_WRITE_STATUS] (The full status must be asserted when the write clock domain FIFO level equals the FIFO depth.\nThis prevents further writes when the FIFO is completely full. The almost full status must be asserted when the write clock domain FIFO level is greater than\nor equal to the depth minus the almost full threshold. This provides an early warning of fullness.): PASS\n  - [REQ_READ_STATUS] (The empty status must be asserted when the read clock domain FIFO level equals zero.\nThis prevents further reads when the FIFO is completely empty. The almost empty status must be asserted when the read clock domain FIFO level is less than\nor equal to the almost empty threshold. This provides an early warning of emptiness.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 9,
+      "exercised_groups": 9,
+      "passing_groups": 9,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_WRITE_CONTROL": {
+          "description": "When the write reset is asserted (active low), the write pointer must be cleared to zero.\nThis ensures the FIFO write side starts from a known state. When write enable is asserted and the FIFO is not full, the write pointer must increment by one\non the rising edge of the write clock. This advances the write position for the next write operation. The memory write address must be driven by the current write pointer, providing the address\nwhere the next write operation will store data. The memory write enable must be asserted only when write enable is asserted and the FIFO\nis not full. This prevents writing to a full FIFO.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_CONTROL": {
+          "description": "When the read reset is asserted (active low), the read pointer must be cleared to zero.\nThis ensures the FIFO read side starts from a known state. The read pointer must be updated to the next read pointer value on the rising edge of the read clock.\nThe next read pointer is determined combinationally based on read enable and FIFO non-empty condition. The next read pointer defaults to the current read pointer when read enable is not asserted\nor when the FIFO is empty. This prevents unintended read pointer advancement. When read enable is asserted and the FIFO is not empty, the next read pointer must be the current\nread pointer incremented by one. This advances the read position for the next read operation. When early read is disabled, the memory read address must be driven by the current read pointer,\nproviding the address for the current read operation. When early read is disabled, the memory read enable must be driven directly by the read enable\nsignal, controlling when reads occur.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GRAY_ENCODING": {
+          "description": "The write pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one. The read pointer must be converted to Gray code for safe clock domain crossing.\nThe Gray code is computed as the XOR of the binary pointer with itself shifted right by one.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GRAY_DECODING": {
+          "description": "The synchronized write Gray code must be converted back to binary for use in the read clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB. The synchronized read Gray code must be converted back to binary for use in the write clock domain.\nThis conversion is performed bit-by-bit from MSB to LSB.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_DOMAIN_CDC": {
+          "description": "When clock crossing is enabled and the read reset is asserted, the read domain synchronization\nregisters (rd_gray_reg, wr_gray_meta, wr_gray_sync) must be cleared to zero. When clock crossing is enabled, the read domain synchronization registers must be updated\non the read clock: rd_gray_reg captures the current read Gray code, and the write Gray code\nis passed through the two-stage synchronizer.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_DOMAIN_CDC": {
+          "description": "When clock crossing is enabled and the write reset is asserted, the write domain synchronization\nregisters (wr_gray_reg, rd_gray_meta, rd_gray_sync) must be cleared to zero. When clock crossing is enabled, the write domain synchronization registers must be updated\non the write clock: wr_gray_reg captures the current write Gray code, and the read Gray code\nis passed through the two-stage synchronizer.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FIFO_LEVELS": {
+          "description": "The write clock domain FIFO level must be calculated as the difference between the write pointer\nand the synchronized read pointer. This level is used for full and almost full status generation. The read clock domain FIFO level must be calculated as the difference between the synchronized\nwrite pointer and the read pointer. This level is used for empty and almost empty status generation.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_STATUS": {
+          "description": "The full status must be asserted when the write clock domain FIFO level equals the FIFO depth.\nThis prevents further writes when the FIFO is completely full. The almost full status must be asserted when the write clock domain FIFO level is greater than\nor equal to the depth minus the almost full threshold. This provides an early warning of fullness.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_STATUS": {
+          "description": "The empty status must be asserted when the read clock domain FIFO level equals zero.\nThis prevents further reads when the FIFO is completely empty. The almost empty status must be asserted when the read clock domain FIFO level is less than\nor equal to the almost empty threshold. This provides an early warning of emptiness.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

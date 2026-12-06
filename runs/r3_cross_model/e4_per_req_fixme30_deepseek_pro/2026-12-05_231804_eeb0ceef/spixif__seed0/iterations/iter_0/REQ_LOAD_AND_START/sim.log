@@ -1,0 +1,3 @@
+Running test: new_data_available
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:106: FAIL: [REQ_LOAD_AND_START] After reset, SS should be high
+       Time: 125000 Scope: tb_REQ_LOAD_AND_START.test_new_data_available

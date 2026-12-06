@@ -1,0 +1,3 @@
+Running [REQ_ASYNC_RESET] tests...
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:70: FAIL: CRC mismatch. Expected 1001000, got 0001001
+       Time: 36000 Scope: tb_CRC_7.apply_cycle

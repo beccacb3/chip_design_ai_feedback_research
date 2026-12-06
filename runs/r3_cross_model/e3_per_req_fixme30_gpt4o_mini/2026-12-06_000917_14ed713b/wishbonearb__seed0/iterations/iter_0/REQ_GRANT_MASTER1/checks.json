@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/REQ_GRANT_MASTER1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:77: warning: task definition for \"master1_granted_with_request\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:88: warning: task definition for \"master1_granted_request_released\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:96: warning: task definition for \"grant_acquisition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:106: warning: task definition for \"grant_retention_under_contention\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:117: warning: task definition for \"grant_release\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:80: FAIL: [REQ_GRANT_MASTER1] gnt1 should be asserted when req1 is asserted.\n       Time: 20000 Scope: tb_REQ_GRANT_MASTER1.master1_granted_with_request",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:80: FAIL: [REQ_GRANT_MASTER1] gnt1 should be asserted when req1 is asserted.\n       Time: 20000 Scope: tb_REQ_GRANT_MASTER1.master1_granted_with_request",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:distinct_master_data\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:80: FAIL: [REQ_GRANT_MASTER1] gnt1 should be asserted when req1 is asserted.\n       Time: 20000 Scope: tb_REQ_GRANT_MASTER1.master1_granted_with_request",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

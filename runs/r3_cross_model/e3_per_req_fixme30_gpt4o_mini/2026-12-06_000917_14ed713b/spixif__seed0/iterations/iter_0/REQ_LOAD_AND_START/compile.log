@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:73: warning: task definition for "test_new_data_available" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:97: warning: task definition for "test_load_with_read_bit" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:121: warning: task definition for "test_load_with_write_bit" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:145: warning: task definition for "test_idle_without_data" has an empty port declaration list!

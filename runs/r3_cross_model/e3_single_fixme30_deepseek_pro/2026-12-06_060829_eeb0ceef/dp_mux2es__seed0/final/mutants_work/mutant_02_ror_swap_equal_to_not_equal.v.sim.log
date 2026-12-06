@@ -1,0 +1,14 @@
+==============================================
+Starting dp_mux2es testbench (SIZE=8)
+==============================================
+PASS [REQ_SEL_LOW] sel_low_distinct_data: dout=0xa5
+PASS [REQ_SEL_LOW] sel_low_same_data: dout=0x3c
+PASS [REQ_SEL_LOW] sel_low_zeros_vs_ones: dout=0x0
+PASS [REQ_SEL_LOW] sel_low_ones_vs_zeros: dout=0xff
+PASS [REQ_SEL_HIGH] sel_high_distinct_data: dout=0x5a
+PASS [REQ_SEL_HIGH] sel_high_same_data: dout=0x3c
+PASS [REQ_SEL_HIGH] sel_high_zeros_vs_ones: dout=0xff
+PASS [REQ_SEL_HIGH] sel_high_ones_vs_zeros: dout=0x0
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:56: FAIL [REQ_DEFAULT_EQUAL_INPUTS] default_sel_x_equal_inputs: Expected dout=0xaa, got 0xxx
+       Time: 10000 Scope: tb_dp_mux2es.check_output
+

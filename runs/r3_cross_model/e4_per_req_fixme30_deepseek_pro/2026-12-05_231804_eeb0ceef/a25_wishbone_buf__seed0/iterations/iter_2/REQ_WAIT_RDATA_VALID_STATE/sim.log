@@ -1,0 +1,7 @@
+Starting Test 1: wait_rdata_set
+Test 1 PASSED: wait_rdata_set verified
+Starting Test 2: wait_rdata_clear
+Test 2 PASSED: wait_rdata_clear verified
+Starting Test 3: Multiple sequential read requests
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_WAIT_RDATA_VALID_STATE.sv:223: FAIL: [REQ_WAIT_RDATA_VALID_STATE] Test 3: Expected o_valid low while waiting for first read data
+       Time: 135000 Scope: tb_REQ_WAIT_RDATA_VALID_STATE

@@ -1,0 +1,11 @@
+============================================================
+Starting REQ_ADDITION_WITH_XORSEL tests
+============================================================
+--- Scenario: xorsel_disabled ---
+--- Scenario: xorsel_enabled ---
+--- Scenario: xorsel_disabled_with_carry ---
+--- Scenario: xorsel_enabled_with_carry ---
+--- Additional XORsel gating verification ---
+============================================================
+PASS: [REQ_ADDITION_WITH_XORSEL]
+============================================================

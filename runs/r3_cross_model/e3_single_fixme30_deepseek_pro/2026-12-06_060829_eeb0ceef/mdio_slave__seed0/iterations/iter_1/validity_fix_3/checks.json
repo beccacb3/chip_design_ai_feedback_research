@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:57: warning: task definition for \"release_mdio\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:64: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:73: warning: task definition for \"send_preamble_and_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:145: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:202: warning: task definition for \"test_preamble\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:251: warning: task definition for \"test_phy_address\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:310: warning: task definition for \"test_reg_address\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:369: warning: task definition for \"test_read_operation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:433: warning: task definition for \"test_write_operation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:503: warning: task definition for \"test_address_mismatch_ignore\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:536: warning: task definition for \"test_frame_counter\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:592: warning: task definition for \"test_invalid_opcodes\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nStarting MDIO Slave Testbench\n========================================\n[REQ_RESET] Testing reset behavior...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:166: [REQ_RESET] FAIL: DUT did not drive turnaround 0 after reset\n       Time: 1060000 Scope: tb_mdio_slave.test_reset",
+    "details": {
+      "stdout": "========================================\nStarting MDIO Slave Testbench\n========================================\n[REQ_RESET] Testing reset behavior...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:166: [REQ_RESET] FAIL: DUT did not drive turnaround 0 after reset\n       Time: 1060000 Scope: tb_mdio_slave.test_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:mdio_slave.v:64\n__COV__:mdio_slave.v:72\n__COV__:mdio_slave.v:80\n__COV__:mdio_slave.v:92\n__COV__:mdio_slave.v:100\n__COV__:mdio_slave.v:158\n__COV__:mdio_slave.v:168\n__COV__:mdio_slave.v:178\n__COV__:mdio_slave.v:186\n__COV__:mdio_slave.v:194\n__COV__:mdio_slave.v:202\n__COV__:mdio_slave.v:211\n__COV__:mdio_slave.v:221\n__COV__:mdio_slave.v:230\n__COV__:mdio_slave.v:238\n__COV__:mdio_slave.v:247\n__COV__:mdio_slave.v:255\n__COV__:mdio_slave.v:264\n__COV__:mdio_slave.v:274\n__COV__:mdio_slave.v:283\n__COV__:mdio_slave.v:291\n__COV__:mdio_slave.v:300\n__COV__:mdio_slave.v:308\n__COV__:mdio_slave.v:319\n__COV__:mdio_slave.v:330\n__COV__:mdio_slave.v:339\n__COV__:mdio_slave.v:349\n__COV__:mdio_slave.v:112\n__COV__:mdio_slave.v:110\n__COV__:mdio_slave.v:108\n__COV__:mdio_slave.v:106\n__COV__:mdio_slave.v:353\n__COV__:mdio_slave.v:354\n__COV__:mdio_slave.v:358\n__COV__:mdio_slave.v:355\n__COV__:mdio_slave.v:359\n__FCOV__:REQ_FRAME_COUNTER:counter_disabled\n========================================\nStarting MDIO Slave Testbench\n========================================\n[REQ_RESET] Testing reset behavior...\n__COV__:mdio_slave.v:154\n__FCOV__:REQ_READ_OPERATION:idle_driver_disabled\n__COV__:mdio_slave.v:50\n__COV__:mdio_slave.v:51\n__COV__:mdio_slave.v:52\n__COV__:mdio_slave.v:53\n__COV__:mdio_slave.v:54\n__COV__:mdio_slave.v:124\n__COV__:mdio_slave.v:125\n__COV__:mdio_slave.v:126\n__COV__:mdio_slave.v:127\n__COV__:mdio_slave.v:128\n__COV__:mdio_slave.v:129\n__FCOV__:REQ_RESET:reset_active\n__COV__:mdio_slave.v:114\n__COV__:mdio_slave.v:115\n__COV__:mdio_slave.v:104\n__COV__:mdio_slave.v:116\n__FCOV__:REQ_PREAMBLE_DETECTION:preamble_start\n__FCOV__:REQ_FRAME_COUNTER:counter_enabled\n__COV__:mdio_slave.v:96\n__COV__:mdio_slave.v:164\n__FCOV__:REQ_PREAMBLE_DETECTION:preamble_ones\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:166: [REQ_RESET] FAIL: DUT did not drive turnaround 0 after reset\n       Time: 1060000 Scope: tb_mdio_slave.test_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/REQ_PARITY/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Parity disabled\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:208: FAIL: [REQ_PARITY] RD mismatch. Expected 010100101, got 001101001\n       Time: 3835000 Scope: tb_REQ_PARITY.send_frame_and_check",
+    "details": {
+      "stdout": "Test 1: Parity disabled\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:208: FAIL: [REQ_PARITY] RD mismatch. Expected 010100101, got 001101001\n       Time: 3835000 Scope: tb_REQ_PARITY.send_frame_and_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\nTest 1: Parity disabled\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__FCOV__:REQ_START_DETECTION:idle_low\n__FCOV__:REQ_START_DETECTION:start_low\n__COV__:UART_RXSM.v:67\n__FCOV__:REQ_RECEIVE_TIMING:terminal_count\n__COV__:UART_RXSM.v:77\n__FCOV__:REQ_DATA_RECEPTION:length_one\n__FCOV__:REQ_PARITY:parity_disabled\n__FCOV__:REQ_DATA_RECEPTION:receive_one\n__COV__:UART_RXSM.v:78\n__FCOV__:REQ_DATA_RECEPTION:receive_zero\n__COV__:UART_RXSM.v:79\n__COV__:UART_RXSM.v:80\n__COV__:UART_RXSM.v:81\n__COV__:UART_RXSM.v:82\n__COV__:UART_RXSM.v:83\n__FCOV__:REQ_DATA_RECEPTION:last_bit_seven\n__COV__:UART_RXSM.v:84\n__FCOV__:REQ_PARITY:odd_mode\n__FCOV__:REQ_PARITY:parity_error\n__FCOV__:REQ_PARITY:parity_no_error\n__FCOV__:REQ_STOP_BITS:first_stop_state\n__FCOV__:REQ_STOP_BITS:one_stop_mode\n__FCOV__:REQ_STOP_BITS:valid_stop\n__COV__:UART_RXSM.v:107\n__FCOV__:REQ_RECEIVE_OUTPUT:output_enabled\n__FCOV__:REQ_RECEIVE_OUTPUT:valid_output_nonzero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:208: FAIL: [REQ_PARITY] RD mismatch. Expected 010100101, got 001101001\n       Time: 3835000 Scope: tb_REQ_PARITY.send_frame_and_check",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\nTest 1: Parity disabled\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\n__FCOV__:REQ_START_DETECTION:idle_low\n__FCOV__:REQ_START_DETECTION:start_low\n__COV__:UART_RXSM.v:67\n__FCOV__:REQ_RECEIVE_TIMING:terminal_count\n__COV__:UART_RXSM.v:77\n__FCOV__:REQ_DATA_RECEPTION:length_one\n__FCOV__:REQ_PARITY:parity_disabled\n__FCOV__:REQ_DATA_RECEPTION:receive_one\n__COV__:UART_RXSM.v:78\n__FCOV__:REQ_DATA_RECEPTION:receive_zero\n__COV__:UART_RXSM.v:79\n__COV__:UART_RXSM.v:80\n__COV__:UART_RXSM.v:81\n__COV__:UART_RXSM.v:82\n__COV__:UART_RXSM.v:83\n__FCOV__:REQ_DATA_RECEPTION:last_bit_seven\n__COV__:UART_RXSM.v:84\n__FCOV__:REQ_PARITY:odd_mode\n__FCOV__:REQ_PARITY:parity_error\n__FCOV__:REQ_PARITY:parity_no_error\n__FCOV__:REQ_STOP_BITS:first_stop_state\n__FCOV__:REQ_STOP_BITS:one_stop_mode\n__FCOV__:REQ_STOP_BITS:valid_stop\n__COV__:UART_RXSM.v:107\n__FCOV__:REQ_RECEIVE_OUTPUT:output_enabled\n__FCOV__:REQ_RECEIVE_OUTPUT:valid_output_nonzero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:208: FAIL: [REQ_PARITY] RD mismatch. Expected 010100101, got 001101001\n       Time: 3835000 Scope: tb_REQ_PARITY.send_frame_and_check",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

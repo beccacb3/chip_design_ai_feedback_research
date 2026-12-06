@@ -1,0 +1,16 @@
+Test 1: reset_active
+PASS: [REQ_RESET] reset_active: All outputs in reset state
+Test 2: reset_active_mdio_high
+PASS: [REQ_RESET] reset_active_mdio_high: All outputs in reset state
+Test 3: reset_active_mdio_low
+PASS: [REQ_RESET] reset_active_mdio_low: All outputs in reset state
+Test 4: Verify DUT responds correctly after reset (state machine in idle)
+Test 5: Reset after active operations
+PASS: [REQ_RESET] reset_after_operations: All outputs in reset state
+Test 6: Check mdio high-impedance after reset
+PASS: [REQ_RESET] mdio is high-impedance after reset
+Test 7: Reset during write frame
+PASS: [REQ_RESET] reset_during_write_frame: All outputs in reset state
+Test 8: Reset during read frame
+PASS: [REQ_RESET] reset_during_read_frame: All outputs in reset state
+PASS: [REQ_RESET]

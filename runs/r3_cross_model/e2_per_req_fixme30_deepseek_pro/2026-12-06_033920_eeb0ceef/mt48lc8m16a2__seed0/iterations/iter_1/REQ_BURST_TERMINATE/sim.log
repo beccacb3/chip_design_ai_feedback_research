@@ -1,0 +1,158 @@
+Starting REQ_BURST_TERMINATE tests...
+Running test_burst_terminate_cas_latency_2...
+at time      2035 ns ERROR: tRP violation during Auto Refresh
+at time      2035 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2045 ns ERROR: tRC violation during Auto Refresh
+at time      2045 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2055 ns ERROR: tRC violation during Auto Refresh
+at time      2055 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2065 ns ERROR: tRC violation during Auto Refresh
+at time      2065 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2075 ns ERROR: tRC violation during Auto Refresh
+at time      2075 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2085 ns ERROR: tRC violation during Auto Refresh
+at time      2085 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2095 ns ERROR: tRC violation during Auto Refresh
+at time      2095 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2105 ns ERROR: tRC violation during Auto Refresh
+at time      2105 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2115 ns ERROR: tRC violation during Auto Refresh
+at time      2115 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2125 ns ERROR: tRC violation during Auto Refresh
+at time      2125 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2135 ns ERROR: tRC violation during Auto Refresh
+at time      2135 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2145 ns ERROR: tRC violation during Auto Refresh
+at time      2145 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2155 ns ERROR: tRC violation during Auto Refresh
+at time      2155 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2165 ns ERROR: tRC violation during Auto Refresh
+at time      2165 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2175 ns ERROR: tRC violation during Auto Refresh
+at time      2175 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2185 ns ERROR: tRC violation during Auto Refresh
+at time      2185 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2195 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      2195 ns ERROR: tRC violation during Load Mode Register
+at time      2205 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      2205 ns ERROR: tRC violation during Load Mode Register
+at time      2205 ns ERROR: tMRD violation during Load Mode Register
+at time      2215 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      2215 ns ERROR: tRC violation during Load Mode Register
+at time      2215 ns ERROR: tMRD violation during Load Mode Register
+at time      2225 ns ERROR: tMRD violation during Activate bank = 0
+at time      2225 ns ERROR: tRC violation during Activate bank = 0
+at time      2235 ns ERROR: Bank 0 is not Precharged.
+at time      2235 ns ERROR: tRC violation during Activate bank = 0
+at time      2245 ns ERROR: Bank 0 is not Precharged.
+at time      2245 ns ERROR: tRC violation during Activate bank = 0
+at time      2305 ns ERROR: tWR violation during Precharge bank 0
+at time      2335 ns ERROR: tRP violation during Activate bank 0
+at time      2345 ns ERROR: Bank 0 is not Precharged.
+at time      2355 ns ERROR: Bank 0 is not Precharged.
+PASS: burst_terminate_cas_latency_2
+Running test_burst_terminate_cas_latency_3...
+at time      4420 ns ERROR: tRP violation during Auto Refresh
+at time      4420 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4430 ns ERROR: tRC violation during Auto Refresh
+at time      4430 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4440 ns ERROR: tRC violation during Auto Refresh
+at time      4440 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4450 ns ERROR: tRC violation during Auto Refresh
+at time      4450 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4460 ns ERROR: tRC violation during Auto Refresh
+at time      4460 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4470 ns ERROR: tRC violation during Auto Refresh
+at time      4470 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4480 ns ERROR: tRC violation during Auto Refresh
+at time      4480 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4490 ns ERROR: tRC violation during Auto Refresh
+at time      4490 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4500 ns ERROR: tRC violation during Auto Refresh
+at time      4500 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4510 ns ERROR: tRC violation during Auto Refresh
+at time      4510 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4520 ns ERROR: tRC violation during Auto Refresh
+at time      4520 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4530 ns ERROR: tRC violation during Auto Refresh
+at time      4530 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4540 ns ERROR: tRC violation during Auto Refresh
+at time      4540 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4550 ns ERROR: tRC violation during Auto Refresh
+at time      4550 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4560 ns ERROR: tRC violation during Auto Refresh
+at time      4560 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4570 ns ERROR: tRC violation during Auto Refresh
+at time      4570 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      4580 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      4580 ns ERROR: tRC violation during Load Mode Register
+at time      4590 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      4590 ns ERROR: tRC violation during Load Mode Register
+at time      4590 ns ERROR: tMRD violation during Load Mode Register
+at time      4600 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      4600 ns ERROR: tRC violation during Load Mode Register
+at time      4600 ns ERROR: tMRD violation during Load Mode Register
+at time      4610 ns ERROR: tMRD violation during Activate bank = 0
+at time      4610 ns ERROR: tRC violation during Activate bank = 0
+at time      4620 ns ERROR: Bank 0 is not Precharged.
+at time      4620 ns ERROR: tRC violation during Activate bank = 0
+at time      4630 ns ERROR: Bank 0 is not Precharged.
+at time      4630 ns ERROR: tRC violation during Activate bank = 0
+at time      4690 ns ERROR: tWR violation during Precharge bank 0
+at time      4720 ns ERROR: tRP violation during Activate bank 0
+at time      4730 ns ERROR: Bank 0 is not Precharged.
+at time      4740 ns ERROR: Bank 0 is not Precharged.
+PASS: burst_terminate_cas_latency_3
+Running test_terminate_active_read...
+at time      6815 ns ERROR: tRP violation during Auto Refresh
+at time      6815 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6825 ns ERROR: tRC violation during Auto Refresh
+at time      6825 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6835 ns ERROR: tRC violation during Auto Refresh
+at time      6835 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6845 ns ERROR: tRC violation during Auto Refresh
+at time      6845 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6855 ns ERROR: tRC violation during Auto Refresh
+at time      6855 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6865 ns ERROR: tRC violation during Auto Refresh
+at time      6865 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6875 ns ERROR: tRC violation during Auto Refresh
+at time      6875 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6885 ns ERROR: tRC violation during Auto Refresh
+at time      6885 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6895 ns ERROR: tRC violation during Auto Refresh
+at time      6895 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6905 ns ERROR: tRC violation during Auto Refresh
+at time      6905 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6915 ns ERROR: tRC violation during Auto Refresh
+at time      6915 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6925 ns ERROR: tRC violation during Auto Refresh
+at time      6925 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6935 ns ERROR: tRC violation during Auto Refresh
+at time      6935 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6945 ns ERROR: tRC violation during Auto Refresh
+at time      6945 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6955 ns ERROR: tRC violation during Auto Refresh
+at time      6955 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6965 ns ERROR: tRC violation during Auto Refresh
+at time      6965 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      6975 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      6975 ns ERROR: tRC violation during Load Mode Register
+at time      6985 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      6985 ns ERROR: tRC violation during Load Mode Register
+at time      6985 ns ERROR: tMRD violation during Load Mode Register
+at time      6995 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      6995 ns ERROR: tRC violation during Load Mode Register
+at time      6995 ns ERROR: tMRD violation during Load Mode Register
+at time      7005 ns ERROR: tMRD violation during Activate bank = 0
+at time      7005 ns ERROR: tRC violation during Activate bank = 0
+at time      7015 ns ERROR: Bank 0 is not Precharged.
+at time      7015 ns ERROR: tRC violation during Activate bank = 0
+at time      7025 ns ERROR: Bank 0 is not Precharged.
+at time      7025 ns ERROR: tRC violation during Activate bank = 0
+at time      7085 ns ERROR: tWR violation during Precharge bank 0
+at time      7115 ns ERROR: tRP violation during Activate bank 0
+at time      7125 ns ERROR: Bank 0 is not Precharged.
+at time      7135 ns ERROR: Bank 0 is not Precharged.
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BURST_TERMINATE.sv:296: FAIL: [REQ_BURST_TERMINATE] terminate_active_read: Bank should still be active after burst terminate, but Dq is high-Z on subsequent read
+       Time: 7195000 Scope: tb_REQ_BURST_TERMINATE.test_terminate_active_read

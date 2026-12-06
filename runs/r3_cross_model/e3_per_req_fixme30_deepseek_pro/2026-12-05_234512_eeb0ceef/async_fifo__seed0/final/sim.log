@@ -1,0 +1,19 @@
+============================================================
+INFO: Starting REQ_CLOCK_DOMAIN_SYNC testbench
+============================================================
+=== Scenario: write_count_normal ===
+==============================================
+Starting REQ_INDEPENDENT_OPERATION tests
+==============================================
+==============================================
+Starting REQ_WRITE tests
+==============================================
+Test 1: write_zero - Write zero value to FIFO
+=== Initial: Reset both domains to establish clean state ===
+Test 1: Check initial empty state after reset
+Test 1: Check empty and aempty after reset
+  PASSED
+Test 2: Write-only scenario (fill FIFO completely)
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/final/testbench.sv:752: FAIL: [REQ_WRITE] write_zero: Read data mismatch. Expected 00, got xx
+       Time: 182000 Scope: async_fifo_combined_tb.u_REQ_WRITE.verify_read_data
+Test 2: empty_asserted - Verify empty flag is asserted when FIFO is empty

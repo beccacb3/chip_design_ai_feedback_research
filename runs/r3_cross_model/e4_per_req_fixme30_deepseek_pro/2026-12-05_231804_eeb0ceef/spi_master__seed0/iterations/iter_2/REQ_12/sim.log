@@ -1,0 +1,8 @@
+Test 1: Check MOSI high when SS deasserted (idle)
+Test 2: Check MOSI behavior when SS is asserted (active transaction)
+Test 3: Multiple transactions - MOSI behavior consistency
+Test 4: MOSI behavior across different SPI modes
+Test 5: MOSI behavior with LSB first
+Test 6: MOSI behavior during back-to-back transactions
+Test 7: MOSI behavior during reset
+PASS: [REQ_12]

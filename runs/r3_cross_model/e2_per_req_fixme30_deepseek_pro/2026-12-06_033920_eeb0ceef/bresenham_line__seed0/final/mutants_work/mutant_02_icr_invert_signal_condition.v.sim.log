@@ -1,0 +1,8 @@
+Test 1: Checking reset state after initial reset
+Test 2: Checking reset from active state
+Running test_line_complete...
+Running test_x_major_selected...
+Note: DUT may not have left reset state, but proceeding with test
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/bresenham_line__seed0/final/testbench.sv:396: FAIL: [REQ_LINE_PREP] x_major_selected: x_major_o expected 1, got 0
+       Time: 65000 Scope: bresenham_line_combined_tb.u_REQ_LINE_PREP.test_x_major_selected
+

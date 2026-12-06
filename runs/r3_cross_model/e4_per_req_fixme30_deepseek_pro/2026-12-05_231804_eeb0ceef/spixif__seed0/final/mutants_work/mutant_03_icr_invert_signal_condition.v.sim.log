@@ -1,0 +1,6 @@
+Running check_reset_init...
+PASS: [REQ_RESET_INIT] All outputs at correct reset values.
+Running check_reset_after_activity...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/final/testbench.sv:157: FAIL: [REQ_RESET_INIT] SCK not at idle level after re-asserting reset. Expected 0, got 1
+       Time: 246000 Scope: tb_REQ_RESET_INIT.check_reset_after_activity
+

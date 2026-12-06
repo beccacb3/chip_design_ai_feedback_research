@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/final/testbench.sv:311: FAIL: [REQ_SCAN_CAPTURE] scan_zero: q mismatch. Expected 0, got ff
+       Time: 37000 Scope: dffr_async_combined_tb.u_REQ_SCAN_CAPTURE.check_scan_capture
+

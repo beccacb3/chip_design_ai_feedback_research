@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_EXECUTION.sv:105: FAIL: [REQ_ALU_EXECUTION] alu_add failed: expected 3, got xx
+       Time: 40000 Scope: tb_REQ_ALU_EXECUTION.alu_add

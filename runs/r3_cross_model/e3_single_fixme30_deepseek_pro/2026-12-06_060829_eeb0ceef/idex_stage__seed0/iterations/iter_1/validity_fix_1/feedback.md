@@ -1,0 +1,15 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+=== [REQ_RESET] Testing reset_active ===
+=== [REQ_RESET] Testing reset_with_stall ===
+=== [REQ_RESET] Testing reset_with_flush ===
+=== [REQ_NORMAL_PASS_THROUGH] Testing normal_operation ===
+=== [REQ_NORMAL_PASS_THROUGH] Testing normal_with_data ===
+=== [REQ_NORMAL_PASS_THROUGH] Testing normal_with_control ===
+=== [REQ_EX_STALL] Testing ex_stall_active ===
+=== [REQ_EX_STALL] Testing ex_stall_with_id_stall ===
+=== [REQ_EX_STALL] Testing ex_stall_with_flush ===
+=== [REQ_EX_STALL] Testing stall_with_changed_operand ===
+=== [REQ_ID_STALL_OR_FLUSH] Testing id_stall_active ===
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/idex_stage__seed0/iterations/iter_1/testbench.sv:332: [REQ_ID_STALL_OR_FLUSH] FAIL: EX_TrapCond not zeroed
+       Time: 370000 Scope: tb_IDEX_Stage.check_control_signals_zeroed

@@ -1,0 +1,3 @@
+Testing word writes to R1-R15...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_DEST_REGISTER_WRITE.sv:214: FAIL: [REQ_DEST_REGISTER_WRITE] word_write_r1: Register r0 unexpectedly changed. Expected 0000, got a5a5
+       Time: 50000 Scope: tb_REQ_DEST_REGISTER_WRITE.check_other_regs_unchanged

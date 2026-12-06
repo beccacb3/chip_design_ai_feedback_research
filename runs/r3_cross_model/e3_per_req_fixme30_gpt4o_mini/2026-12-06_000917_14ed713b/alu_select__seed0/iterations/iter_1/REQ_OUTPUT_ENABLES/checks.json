@@ -1,0 +1,136 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_select__seed0/iterations/iter_1/REQ_OUTPUT_ENABLES/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_OUTPUT_ENABLES]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 1/3 (exercised: 1/3, 33%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): NOT EXERCISED\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): NOT EXERCISED",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 1,
+      "passing_groups": 1,
+      "req_group_coverage_score": 0.3333,
+      "groups": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 6/17 (35%, target 100%).\n  - [REQ_OUTPUT_ENABLES] code coverage: 6/6 (100%)\n  - [REQ_OPERAND_SELECTS] code coverage: 0/8 (0%) -- uncovered RTL lines: [78, 79, 80, 81, 82, 83, 84, 85]\n  - [REQ_CORE_FLAGS] code coverage: 0/3 (0%) -- uncovered RTL lines: [86, 87, 88]\nUncovered RTL statements:\n  - alu_select.v:78: assign\talu_op1_sel_bus = ctl_alu_op1_sel_bus;\n  - alu_select.v:79: assign\talu_op1_sel_low = ctl_alu_op1_sel_low;\n  - alu_select.v:80: assign\talu_op1_sel_zero = ctl_alu_op1_sel_zero;\n  - alu_select.v:81: assign\talu_op2_sel_zero = ctl_alu_op2_sel_zero;\n  - alu_select.v:82: assign\talu_op2_sel_bus = ctl_alu_op2_sel_bus;\n  - alu_select.v:83: assign\talu_op2_sel_lq = ctl_alu_op2_sel_lq;\n  - alu_select.v:84: assign\talu_sel_op2_neg = ctl_alu_sel_op2_neg;\n  - alu_select.v:85: assign\talu_sel_op2_high = ctl_alu_sel_op2_high;\n  - alu_select.v:86: assign\talu_core_R = ctl_alu_core_R;\n  - alu_select.v:87: assign\talu_core_V = ctl_alu_core_V;\n  - alu_select.v:88: assign\talu_core_S = ctl_alu_core_S;",
+    "details": {
+      "available": true,
+      "total_points": 17,
+      "covered_points": 6,
+      "coverage_score": 0.3529,
+      "uncovered_lines": [
+        "alu_select.v:78: assign\talu_op1_sel_bus = ctl_alu_op1_sel_bus;",
+        "alu_select.v:79: assign\talu_op1_sel_low = ctl_alu_op1_sel_low;",
+        "alu_select.v:80: assign\talu_op1_sel_zero = ctl_alu_op1_sel_zero;",
+        "alu_select.v:81: assign\talu_op2_sel_zero = ctl_alu_op2_sel_zero;",
+        "alu_select.v:82: assign\talu_op2_sel_bus = ctl_alu_op2_sel_bus;",
+        "alu_select.v:83: assign\talu_op2_sel_lq = ctl_alu_op2_sel_lq;",
+        "alu_select.v:84: assign\talu_sel_op2_neg = ctl_alu_sel_op2_neg;",
+        "alu_select.v:85: assign\talu_sel_op2_high = ctl_alu_sel_op2_high;",
+        "alu_select.v:86: assign\talu_core_R = ctl_alu_core_R;",
+        "alu_select.v:87: assign\talu_core_V = ctl_alu_core_V;",
+        "alu_select.v:88: assign\talu_core_S = ctl_alu_core_S;"
+      ],
+      "per_requirement_group": {
+        "REQ_OUTPUT_ENABLES": {
+          "rtl_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "covered_lines": [
+            72,
+            73,
+            74,
+            75,
+            76,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_OPERAND_SELECTS": {
+          "rtl_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_CORE_FLAGS": {
+          "rtl_lines": [
+            86,
+            87,
+            88
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            86,
+            87,
+            88
+          ],
+          "coverage_score": 0.0
+        }
+      }
+    }
+  }
+]

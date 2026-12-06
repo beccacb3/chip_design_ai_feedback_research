@@ -1,0 +1,17 @@
+Test: status_flags_output
+Test: gie_output_set
+PASS: [REQ_PC_SWITCH]
+Test: cpuoff_output_set
+Test: oscoff_output_set
+Test: scg1_output_set
+Test: gie_output_clear
+Test: cpuoff_output_clear
+PASS: [REQ_DEST_REGISTER_WRITE]
+Test: oscoff_output_clear
+Test: scg1_output_clear
+Test: cpuoff_immediate_write
+Test: ALU status write updates
+Test: reg_sr_wr path
+Test: reg_sr_clr path
+PASS: [REQ_STATUS_OUTPUTS]
+ALL TESTS PASSED

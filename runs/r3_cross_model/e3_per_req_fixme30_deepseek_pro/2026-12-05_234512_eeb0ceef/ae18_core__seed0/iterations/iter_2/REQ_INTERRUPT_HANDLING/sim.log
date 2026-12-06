@@ -1,0 +1,6 @@
+========================================
+REQ_INTERRUPT_HANDLING Testbench
+========================================
+Test 1: High priority interrupt pending and servicing
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INTERRUPT_HANDLING.sv:190: FAIL: [REQ_INTERRUPT_HANDLING] Timeout waiting for vector access: High priority interrupt vector not accessed
+       Time: 2395000 Scope: tb_REQ_INTERRUPT_HANDLING.check_vector_access_hold_int

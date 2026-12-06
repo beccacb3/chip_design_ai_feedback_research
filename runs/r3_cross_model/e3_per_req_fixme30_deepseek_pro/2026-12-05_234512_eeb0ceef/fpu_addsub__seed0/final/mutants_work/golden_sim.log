@@ -1,0 +1,16 @@
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario addition_mode
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario subtraction_mode
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario equal_exponents
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario different_exponents
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario zero_exponent_a
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario zero_exponent_b
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario max_exponent_a
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario max_exponent_b
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_zero
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_subnormal
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_normal
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_zero
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_subnormal
+PASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_normal
+PASS: [REQ_OPERAND_DECOMPOSITION]
+

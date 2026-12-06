@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_1/REQ_EX_STALL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning ex_stall_active test...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EX_STALL.sv:388: FAIL: [REQ_EX_STALL] ex_stall_active: EX_Link mismatch. Expected 0, got 1\n       Time: 25000 Scope: tb_REQ_EX_STALL.check_outputs",
+    "details": {
+      "stdout": "Running ex_stall_active test...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EX_STALL.sv:388: FAIL: [REQ_EX_STALL] ex_stall_active: EX_Link mismatch. Expected 0, got 1\n       Time: 25000 Scope: tb_REQ_EX_STALL.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:IDEX_Stage.v:79\n__COV__:IDEX_Stage.v:82\n__COV__:IDEX_Stage.v:84\n__COV__:IDEX_Stage.v:85\n__COV__:IDEX_Stage.v:86\n__COV__:IDEX_Stage.v:87\n__COV__:IDEX_Stage.v:88\n__COV__:IDEX_Stage.v:89\n__COV__:IDEX_Stage.v:90\n__COV__:IDEX_Stage.v:91\n__COV__:IDEX_Stage.v:92\n__COV__:IDEX_Stage.v:93\n__COV__:IDEX_Stage.v:94\n__COV__:IDEX_Stage.v:95\n__COV__:IDEX_Stage.v:96\n__COV__:IDEX_Stage.v:97\n__COV__:IDEX_Stage.v:98\n__COV__:IDEX_Stage.v:99\n__COV__:IDEX_Stage.v:100\n__COV__:IDEX_Stage.v:101\n__COV__:IDEX_Stage.v:102\n__COV__:IDEX_Stage.v:103\n__COV__:IDEX_Stage.v:104\n__COV__:IDEX_Stage.v:105\n__COV__:IDEX_Stage.v:106\n__COV__:IDEX_Stage.v:107\n__COV__:IDEX_Stage.v:108\n__COV__:IDEX_Stage.v:109\n__COV__:IDEX_Stage.v:110\n__COV__:IDEX_Stage.v:111\n__COV__:IDEX_Stage.v:112\n__COV__:IDEX_Stage.v:113\n__COV__:IDEX_Stage.v:114\n__COV__:IDEX_Stage.v:115\n__COV__:IDEX_Stage.v:116\nRunning ex_stall_active test...\n__FCOV__:REQ_NORMAL_PASS_THROUGH:normal_operation\n__FCOV__:REQ_NORMAL_PASS_THROUGH:normal_with_data\n__FCOV__:REQ_NORMAL_PASS_THROUGH:normal_with_control\n__FCOV__:REQ_LINK_REG_DST:rt_destination\n__FCOV__:REQ_SIGN_EXTEND_IMMEDIATE:zero_immediate\n__FCOV__:REQ_EXTRACT_FIELDS:both_fields_zero\n__COV__:IDEX_Stage.v:80\n__COV__:IDEX_Stage.v:81\n__FCOV__:REQ_EX_STALL:stall_with_changed_operand\n__FCOV__:REQ_EX_STALL:ex_stall_active\n__FCOV__:REQ_LINK_REG_DST:link_operation\n__FCOV__:REQ_SIGN_EXTEND_IMMEDIATE:negative_immediate\n__FCOV__:REQ_EXTRACT_FIELDS:rd_field_nonzero\n__FCOV__:REQ_EXTRACT_FIELDS:shamt_field_nonzero\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EX_STALL.sv:388: FAIL: [REQ_EX_STALL] ex_stall_active: EX_Link mismatch. Expected 0, got 1\n       Time: 25000 Scope: tb_REQ_EX_STALL.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

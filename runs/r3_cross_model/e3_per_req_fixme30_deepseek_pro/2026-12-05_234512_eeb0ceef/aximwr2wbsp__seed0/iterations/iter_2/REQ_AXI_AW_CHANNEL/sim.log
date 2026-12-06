@@ -1,0 +1,3 @@
+Running test_aw_handshake...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:249: FAIL: [REQ_AXI_AW_CHANNEL] Timeout waiting for Wishbone cycle (cyc=0 stb=0)
+       Time: 10245000 Scope: tb_REQ_AXI_AW_CHANNEL.drain_afifo

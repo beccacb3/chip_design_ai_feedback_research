@@ -1,0 +1,4 @@
+Test 1: char_received_toggle
+  charreceived toggled after first transaction (count=1)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_09.sv:71: FAIL: [REQ_09] Timeout waiting for charreceived to change
+       Time: 1000825000 Scope: tb_REQ_09.wait_charreceived_change

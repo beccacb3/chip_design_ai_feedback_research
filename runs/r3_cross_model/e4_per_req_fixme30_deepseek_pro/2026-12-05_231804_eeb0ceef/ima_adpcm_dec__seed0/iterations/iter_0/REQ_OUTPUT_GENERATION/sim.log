@@ -1,0 +1,6 @@
+Test 1: output_normal
+Test 1: output_normal
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:676: FAIL: [REQ_OUTPUT_GENERATION] Output mismatch. Got 0070, expected 8000 (code=2, pred_19=0000006f, step_idx=          9)
+       Time: 90000 Scope: tb_REQ_OUTPUT_GENERATION.feed_code_19
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:248: FAIL: [REQ_OUTPUT_GENERATION] Output mismatch. Got 0070, expected 001b (code=2, pred=001b, step_idx=  9)
+       Time: 90000 Scope: tb_REQ_OUTPUT_GENERATION.feed_code

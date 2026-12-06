@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/raminfr__seed0/iterations/iter_0/testbench.sv:43: warning: task definition for "init_mem" has an empty port declaration list!

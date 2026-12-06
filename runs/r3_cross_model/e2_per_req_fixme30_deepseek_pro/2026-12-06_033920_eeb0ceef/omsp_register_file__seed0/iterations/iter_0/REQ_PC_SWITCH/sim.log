@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_PC_SWITCH.sv:105: FAIL: [REQ_PC_SWITCH] no_pc_write_no_call: pc_sw mismatch. Expected 0x0000, got 0xdead
+       Time: 57000 Scope: tb_REQ_PC_SWITCH.check_pc_sw

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/testbench.sv:51: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/testbench.sv:59: warning: task definition for \"init_master_inputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning [REQ_RESET] tests...\nRunning [REQ_REQUEST_STATE_TRANSITIONS] tests...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/testbench.sv:82: FAIL [REQ_REQUEST_STATE_TRANSITIONS:req0_active_in_req0]: gnt0 expected 1, got 0\n       Time: 125000 Scope: tb_wishboneArb.check_grants",
+    "details": {
+      "stdout": "Running [REQ_RESET] tests...\nRunning [REQ_REQUEST_STATE_TRANSITIONS] tests...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/testbench.sv:82: FAIL [REQ_REQUEST_STATE_TRANSITIONS:req0_active_in_req0]: gnt0 expected 1, got 0\n       Time: 125000 Scope: tb_wishboneArb.check_grants",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

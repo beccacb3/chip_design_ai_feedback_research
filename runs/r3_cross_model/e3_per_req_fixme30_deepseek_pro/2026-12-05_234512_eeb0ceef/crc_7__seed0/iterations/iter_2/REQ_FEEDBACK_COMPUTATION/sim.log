@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_FEEDBACK_COMPUTATION.sv:60: FAIL: [REQ_FEEDBACK_COMPUTATION] CRC mismatch: Expected 1001000, got 0001001
+       Time: 36000 Scope: tb_REQ_FEEDBACK_COMPUTATION.apply_bit_and_check

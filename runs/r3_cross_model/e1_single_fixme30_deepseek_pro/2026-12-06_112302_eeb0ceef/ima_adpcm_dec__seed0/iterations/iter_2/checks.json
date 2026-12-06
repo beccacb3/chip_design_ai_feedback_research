@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset behavior\n  Reset test passed\nTest 2: State load\n  State load test passed\nTest 3: All ADPCM codes\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/testbench.sv:301: FAIL: outSamp mismatch. Expected: 0000, Got: 0001\n       Time: 145000 Scope: tb_ima_adpcm_dec.check_output",
+    "details": {
+      "stdout": "Test 1: Reset behavior\n  Reset test passed\nTest 2: State load\n  State load test passed\nTest 3: All ADPCM codes\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/testbench.sv:301: FAIL: outSamp mismatch. Expected: 0000, Got: 0001\n       Time: 145000 Scope: tb_ima_adpcm_dec.check_output",
+      "stderr": ""
+    }
+  }
+]

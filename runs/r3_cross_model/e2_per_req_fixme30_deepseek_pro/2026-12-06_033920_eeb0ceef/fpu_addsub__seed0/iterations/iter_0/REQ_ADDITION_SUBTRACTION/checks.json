@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_SUBTRACTION.sv:111: syntax error\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_SUBTRACTION.sv:111: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/REQ_ADDITION_SUBTRACTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_SUBTRACTION.sv:111: syntax error\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_SUBTRACTION.sv:111: error: malformed statement"
+    }
+  }
+]

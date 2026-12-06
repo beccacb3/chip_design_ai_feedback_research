@@ -1,0 +1,55 @@
+Running test_write_gray_zero...
+Test 1: write_domain_reset
+Checking fifo_empty scenario...
+Checking fifo_not_empty scenario...
+Test 1: Write pointer zero after reset
+  PASSED
+Test 2: Read pointer zero after reset
+  PASSED
+Test 3: Write pointer non-zero values
+Test 1 PASSED: write_domain_reset
+Checking almost_empty_boundary scenario...
+Test 2: read_pointer_crossing
+  Write pointer 1: PASSED
+Checking above_almost_empty scenario...
+Test 2 PASSED: read_pointer_crossing
+Test 3: read_pointer_settled
+Checking read down to almost_empty boundary...
+  Write pointer 2: PASSED
+test_write_gray_zero PASSED
+Running test_write_gray_nonzero...
+Test 3 PASSED: read_pointer_settled
+Test 4: Multiple read pointer changes
+  Write pointer 3: PASSED
+Checking read down to almost_empty threshold...
+Checking read down to empty...
+Test 4 PASSED: Multiple read pointer changes
+PASS: [REQ_WRITE_DOMAIN_CDC]
+  Write pointer 4: PASSED
+Checking read when empty...
+PASS: [REQ_READ_STATUS]
+  Write pointer 5: PASSED
+  Write pointer 6: PASSED
+  Write pointer 7: PASSED
+  Write pointer 8: PASSED
+  All write pointer non-zero tests PASSED
+Test 4: Read pointer non-zero values
+test_write_gray_nonzero PASSED
+Running test_read_gray_zero...
+  Read pointer 1: PASSED
+  Read pointer 2: PASSED
+  Read pointer 3: PASSED
+test_read_gray_zero PASSED
+Running test_read_gray_nonzero...
+  Read pointer 4: PASSED
+  All read pointer non-zero tests PASSED
+Test 5: Write pointer wrap-around
+  Write pointer 7: PASSED
+  Write pointer 8 (wrap): PASSED
+Test 6: Read pointer wrap-around
+  Read pointer 7: PASSED
+test_read_gray_nonzero PASSED
+PASS: [REQ_GRAY_DECODING]
+  Read pointer 8 (wrap): PASSED
+PASS: [REQ_GRAY_ENCODING]
+ALL TESTS PASSED

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OPERAND_SELECTION.sv:119: FAIL: [REQ_ALU_OPERAND_SELECTION] DO mismatch. A_Sel=1 B_Sel=1 B_Inv=0 DI=ff KI=33 W=00 Expected=33 Got=00
+       Time: 37000 Scope: tb_REQ_ALU_OPERAND_SELECTION.check_alu_operation

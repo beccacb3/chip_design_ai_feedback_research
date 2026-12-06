@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:23: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:37: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:43: syntax error\nI give up.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/REQ_ENC_MIXCOLUMNS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:23: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:37: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_ENC_MIXCOLUMNS.sv:43: syntax error\nI give up."
+    }
+  }
+]

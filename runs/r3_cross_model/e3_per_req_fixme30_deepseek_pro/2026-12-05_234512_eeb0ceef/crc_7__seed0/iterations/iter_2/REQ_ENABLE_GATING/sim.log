@@ -1,0 +1,3 @@
+Starting disabled_with_bitval_zero test
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/crc_7__seed0/iterations/iter_2/req_tbs/tb_REQ_ENABLE_GATING.sv:61: FAIL: [REQ_ENABLE_GATING] CRC changed when disabled. Expected 0110110, got 0010010
+       Time: 55000 Scope: tb_REQ_ENABLE_GATING.drive_bit_disabled

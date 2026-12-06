@@ -1,0 +1,21 @@
+Starting dp_mux2es testbench with SIZE=8
+PASS [REQ_SEL_LOW_distinct]: dout=0xa5 matches expected=0xa5
+PASS [REQ_SEL_LOW_same]: dout=0xff matches expected=0xff
+PASS [REQ_SEL_LOW_zero]: dout=0x00 matches expected=0x00
+PASS [REQ_SEL_HIGH_distinct]: dout=0x5a matches expected=0x5a
+PASS [REQ_SEL_HIGH_same]: dout=0xff matches expected=0xff
+PASS [REQ_SEL_HIGH_zero]: dout=0x00 matches expected=0x00
+PASS [REQ_DEFAULT_EQUAL_X]: dout=0x3c matches expected=0x3c
+PASS [REQ_DEFAULT_EQUAL_Z]: dout=0x3c matches expected=0x3c
+PASS [REQ_DEFAULT_UNEQUAL_X]: dout=0xxx matches expected=0xxx
+PASS [REQ_DEFAULT_UNEQUAL_Z]: dout=0xxx matches expected=0xxx
+PASS [REQ_DEFAULT_UNEQUAL_X_2]: dout=0xxx matches expected=0xxx
+PASS [CORNER_all_ones_sel0]: dout=0xff matches expected=0xff
+PASS [CORNER_all_ones_sel1]: dout=0xff matches expected=0xff
+PASS [CORNER_all_zeros_sel0]: dout=0x00 matches expected=0x00
+PASS [CORNER_all_zeros_sel1]: dout=0x00 matches expected=0x00
+PASS [CORNER_alt_sel0]: dout=0xaa matches expected=0xaa
+PASS [CORNER_alt_sel1]: dout=0x55 matches expected=0x55
+PASS [REQ_DEFAULT_EQUAL_X_BITS]: dout=0xxx matches expected=0xxx
+PASS [REQ_DEFAULT_UNEQUAL_X_BITS]: dout=0xxx matches expected=0xxx
+ALL TESTS PASSED

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_VERTICAL_SYNC_TIMING.sv:90: FAIL: [REQ_VERTICAL_SYNC_TIMING] VGA_VS should be low during sync pulse (vc = 491)
+       Time: 10050000 Scope: tb_REQ_VERTICAL_SYNC_TIMING.check_vertical_sync_timing

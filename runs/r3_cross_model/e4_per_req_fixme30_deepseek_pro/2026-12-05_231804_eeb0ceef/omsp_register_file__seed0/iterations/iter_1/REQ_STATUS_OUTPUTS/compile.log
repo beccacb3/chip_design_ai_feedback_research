@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:86: warning: task definition for "check_status_outputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:105: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:156: warning: task definition for "clear_r2" has an empty port declaration list!

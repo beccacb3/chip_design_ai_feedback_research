@@ -1,0 +1,3 @@
+Test 1: Fill FIFO and verify full flag assertion
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:146: FAIL: [REQ_FULL_FLAG] Full flag mismatch. DUT full=0, Expected full=1
+       Time: 86000 Scope: tb_REQ_FULL_FLAG.check_full_flag

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_0/REQ_ALU_ZERO_FLAG/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:102: FAIL: [REQ_ALU_ZERO_FLAG] Zero test failed for non-zero result\n       Time: 80000 Scope: tb_REQ_ALU_ZERO_FLAG",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:102: FAIL: [REQ_ALU_ZERO_FLAG] Zero test failed for non-zero result\n       Time: 80000 Scope: tb_REQ_ALU_ZERO_FLAG",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:reset_active\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:reset_active\n__FCOV__:REQ_ALU_ZERO_FLAG:reset_active\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:reset_active\n__FCOV__:REQ_ALU_CARRY_FLAG:reset_active\n__COV__:P16C5x_ALU.v:76\n__COV__:P16C5x_ALU.v:119\n__COV__:P16C5x_ALU.v:100\n__FCOV__:REQ_ALU_BIT_TEST:no_test\n__COV__:P16C5x_ALU.v:65\n__COV__:P16C5x_ALU.v:53\n__COV__:P16C5x_ALU.v:43\n__FCOV__:REQ_ALU_OPERAND_SELECTION:a_sel_data_input\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_zero\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_not_inverted\n__COV__:P16C5x_ALU.v:30\n__COV__:P16C5x_ALU.v:34\n__COV__:P16C5x_ALU.v:75\n__COV__:P16C5x_ALU.v:120\n__COV__:P16C5x_ALU.v:110\n__COV__:P16C5x_ALU.v:77\n__COV__:P16C5x_ALU.v:35\n__COV__:P16C5x_ALU.v:36\n__COV__:P16C5x_ALU.v:121\n__COV__:P16C5x_ALU.v:126\n__COV__:P16C5x_ALU.v:114\n__COV__:P16C5x_ALU.v:105\n__COV__:P16C5x_ALU.v:96\n__COV__:P16C5x_ALU.v:83\n__COV__:P16C5x_ALU.v:101\n__FCOV__:REQ_ALU_OUTPUT_SELECTION:output_addition\n__FCOV__:REQ_ALU_W_REGISTER_UPDATE:clock_disabled\n__FCOV__:REQ_ALU_ZERO_FLAG:clock_disabled\n__FCOV__:REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled\n__FCOV__:REQ_ALU_CARRY_FLAG:clock_disabled\n__COV__:P16C5x_ALU.v:86\n__COV__:P16C5x_ALU.v:66\n__COV__:P16C5x_ALU.v:54\n__COV__:P16C5x_ALU.v:44\n__COV__:P16C5x_ALU.v:67\n__COV__:P16C5x_ALU.v:55\n__COV__:P16C5x_ALU.v:45\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_inverted\n__COV__:P16C5x_ALU.v:68\n__COV__:P16C5x_ALU.v:56\n__COV__:P16C5x_ALU.v:46\n__COV__:P16C5x_ALU.v:69\n__FCOV__:REQ_ALU_OPERAND_SELECTION:b_sel_w_register\n__COV__:P16C5x_ALU.v:70\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:102: FAIL: [REQ_ALU_ZERO_FLAG] Zero test failed for non-zero result\n       Time: 80000 Scope: tb_REQ_ALU_ZERO_FLAG",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,7 @@
+Check 1 passed: MOSI is high when SS is deasserted (idle state).
+Check 2 passed: MOSI toggles (reflects internal signal) when SS is asserted.
+Check 3 passed: MOSI returns to high after transaction when SS is deasserted.
+Check 4 passed: MOSI high after second transaction with all-zero data.
+Check 5 passed: MOSI high between back-to-back transactions.
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_12.sv:146: FAIL: [REQ_12] MOSI did not toggle during transmission (SS asserted). It may be stuck high.
+       Time: 1585000 Scope: tb_REQ_12.check_mosi_toggles_during_transaction

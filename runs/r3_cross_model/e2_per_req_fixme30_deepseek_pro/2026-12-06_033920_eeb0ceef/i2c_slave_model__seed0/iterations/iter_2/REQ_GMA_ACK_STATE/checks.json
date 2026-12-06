@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/REQ_GMA_ACK_STATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Test: gma_ack_active ===\nDEBUG i2c_slave; stop condition detected at              2000000\nDEBUG i2c_slave; start condition detected at              2500000\nDEBUG i2c_slave; command byte received (write) at             11252000\nDEBUG i2c_slave; address received. adr=02, ack=1\n  [write_addr_02] State after gma_ack: 100 (expected data=3'b100)\n  [write_addr_02] Bit counter after gma_ack: 7 (expected 7)\nDEBUG i2c_slave; data block write aa to address 02\n  [first_data_byte] State after data ACK: 100 (expected data=3'b100)\n  [first_data_byte] Bit counter after data ACK: 7 (expected 7)\nDEBUG i2c_slave; data block write 55 to address 03\n  [second_data_byte] State after data ACK: 100 (expected data=3'b100)\n  [second_data_byte] Bit counter after data ACK: 7 (expected 7)\nDEBUG i2c_slave; stop condition detected at             42250000\n=== Test: gma_ack_active with read operation ===\nDEBUG i2c_slave; stop condition detected at             43500000\nDEBUG i2c_slave; start condition detected at             44000000\nDEBUG i2c_slave; command byte received (write) at             52752000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write de to address 00\nDEBUG i2c_slave; stop condition detected at             72750000\nDEBUG i2c_slave; stop condition detected at             75500000\nDEBUG i2c_slave; start condition detected at             76000000\nDEBUG i2c_slave; command byte received (write) at             84752000\nDEBUG i2c_slave; address received. adr=00, ack=1\n  [read_setup_addr_00] State after gma_ack: 100 (expected data=3'b100)\n  [read_setup_addr_00] Bit counter after gma_ack: 7 (expected 7)\nDEBUG i2c_slave; stop condition detected at             96250000\nDEBUG i2c_slave; stop condition detected at             99000000\nDEBUG i2c_slave; start condition detected at             99500000\nDEBUG i2c_slave; command byte received (read) at            108252000\nDEBUG i2c_slave; data block read de from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=de, [1]=xx, [2]=aa\nDEBUG i2c_slave; data block read xx from address 01 (2)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:308: FAIL: [REQ_GMA_ACK_STATE] Read data mismatch. Expected 8'hDE, got 8'hZZ\n       Time: 119000000 Scope: tb_REQ_GMA_ACK_STATE.$unm_blk_35",
+    "details": {
+      "stdout": "=== Test: gma_ack_active ===\nDEBUG i2c_slave; stop condition detected at              2000000\nDEBUG i2c_slave; start condition detected at              2500000\nDEBUG i2c_slave; command byte received (write) at             11252000\nDEBUG i2c_slave; address received. adr=02, ack=1\n  [write_addr_02] State after gma_ack: 100 (expected data=3'b100)\n  [write_addr_02] Bit counter after gma_ack: 7 (expected 7)\nDEBUG i2c_slave; data block write aa to address 02\n  [first_data_byte] State after data ACK: 100 (expected data=3'b100)\n  [first_data_byte] Bit counter after data ACK: 7 (expected 7)\nDEBUG i2c_slave; data block write 55 to address 03\n  [second_data_byte] State after data ACK: 100 (expected data=3'b100)\n  [second_data_byte] Bit counter after data ACK: 7 (expected 7)\nDEBUG i2c_slave; stop condition detected at             42250000\n=== Test: gma_ack_active with read operation ===\nDEBUG i2c_slave; stop condition detected at             43500000\nDEBUG i2c_slave; start condition detected at             44000000\nDEBUG i2c_slave; command byte received (write) at             52752000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write de to address 00\nDEBUG i2c_slave; stop condition detected at             72750000\nDEBUG i2c_slave; stop condition detected at             75500000\nDEBUG i2c_slave; start condition detected at             76000000\nDEBUG i2c_slave; command byte received (write) at             84752000\nDEBUG i2c_slave; address received. adr=00, ack=1\n  [read_setup_addr_00] State after gma_ack: 100 (expected data=3'b100)\n  [read_setup_addr_00] Bit counter after gma_ack: 7 (expected 7)\nDEBUG i2c_slave; stop condition detected at             96250000\nDEBUG i2c_slave; stop condition detected at             99000000\nDEBUG i2c_slave; start condition detected at             99500000\nDEBUG i2c_slave; command byte received (read) at            108252000\nDEBUG i2c_slave; data block read de from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=de, [1]=xx, [2]=aa\nDEBUG i2c_slave; data block read xx from address 01 (2)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:308: FAIL: [REQ_GMA_ACK_STATE] Read data mismatch. Expected 8'hDE, got 8'hZZ\n       Time: 119000000 Scope: tb_REQ_GMA_ACK_STATE.$unm_blk_35",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

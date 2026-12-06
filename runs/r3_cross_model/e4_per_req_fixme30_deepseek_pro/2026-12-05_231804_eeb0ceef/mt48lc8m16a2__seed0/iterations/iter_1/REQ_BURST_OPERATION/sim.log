@@ -1,0 +1,9 @@
+at time       235 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       315 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       395 ns ERROR: all banks must be Precharge before Load Mode Register
+Starting REQ_BURST_OPERATION tests...
+Test: Burst Length 1, Sequential, Write then Read
+at time       425 ns ERROR: all banks must be Precharge before Load Mode Register
+at time       605 ns ERROR: tWR violation during Precharge bank 0
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BURST_OPERATION.sv:316: FAIL: [REQ_BURST_OPERATION] Write/Read burst verify failed. Burst len=1, type= sequential, index=0. Expected a000, got zzzz
+       Time: 675000 Scope: tb_REQ_BURST_OPERATION.test_burst_config

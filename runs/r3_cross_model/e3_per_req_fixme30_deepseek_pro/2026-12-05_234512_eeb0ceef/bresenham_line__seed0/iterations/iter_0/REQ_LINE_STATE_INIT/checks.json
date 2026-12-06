@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_STATE_INIT.sv:51: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_STATE_INIT.sv:25: error: Unable to bind parameter `SUBWIDTH' in `tb_REQ_LINE_STATE_INIT'\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_0/REQ_LINE_STATE_INIT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_STATE_INIT.sv:51: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_STATE_INIT.sv:25: error: Unable to bind parameter `SUBWIDTH' in `tb_REQ_LINE_STATE_INIT'\n1 error(s) during elaboration."
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:297: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:297: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/REQ_STEP_SIZE_LOOKUP/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:297: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STEP_SIZE_LOOKUP.sv:297: error: malformed statement"
+    }
+  }
+]

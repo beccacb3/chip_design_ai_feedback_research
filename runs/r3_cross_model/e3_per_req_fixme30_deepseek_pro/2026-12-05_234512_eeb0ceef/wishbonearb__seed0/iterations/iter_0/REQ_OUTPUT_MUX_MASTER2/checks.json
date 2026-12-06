@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/REQ_OUTPUT_MUX_MASTER2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:49: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:57: warning: task definition for \"init_masters\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:98: warning: task definition for \"release_master2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:147: warning: task definition for \"check_no_other_grants\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:163: warning: task definition for \"test_mux_selects_master2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:185: warning: task definition for \"test_mux_selects_master2_with_strobe\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:206: warning: task definition for \"test_mux_selects_master2_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:228: warning: task definition for \"test_distinct_master_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning: mux_selects_master2\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:177: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 not deasserted after release\n       Time: 65000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+    "details": {
+      "stdout": "Running: mux_selects_master2\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:177: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 not deasserted after release\n       Time: 65000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__COV__:wishboneArb.v:81\nRunning: mux_selects_master2\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__COV__:wishboneArb.v:87\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_active_in_req2\n__COV__:wishboneArb.v:91\n__FCOV__:REQ_GRANT_MASTER2:master2_granted_with_request\n__FCOV__:REQ_GRANT_MASTER2:grant_acquisition\n__COV__:wishboneArb.v:112\n__COV__:wishboneArb.v:113\n__COV__:wishboneArb.v:137\n__COV__:wishboneArb.v:138\n__COV__:wishboneArb.v:139\n__COV__:wishboneArb.v:140\n__FCOV__:REQ_OUTPUT_MUX_MASTER2:mux_selects_master2\n__FCOV__:REQ_OUTPUT_MUX_MASTER2:mux_selects_master2_with_strobe\n__FCOV__:REQ_OUTPUT_MUX_MASTER2:distinct_master_data\n__FCOV__:REQ_GRANT_MASTER2:master2_granted_request_released\n__FCOV__:REQ_GRANT_MASTER2:grant_release\n__COV__:wishboneArb.v:115\n__COV__:wishboneArb.v:116\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:177: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 not deasserted after release\n       Time: 65000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

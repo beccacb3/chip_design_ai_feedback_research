@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:109: FAIL: [REQ_NORMALIZATION_SHIFT_DETECTION]                     diff_msb_set: diff_shift = 55, expected = 0
+       Time: 55000 Scope: tb_REQ_NORMALIZATION_SHIFT_DETECTION.check_diff_shift

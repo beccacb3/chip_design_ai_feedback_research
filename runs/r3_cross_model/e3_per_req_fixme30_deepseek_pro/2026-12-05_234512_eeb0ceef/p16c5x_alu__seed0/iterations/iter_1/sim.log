@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:3321: FAIL: [REQ_ALU_CARRY_FLAG] reset_active - Expected C=0 after reset, got C=x
+       Time: 6000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_CARRY_FLAG.apply_reset

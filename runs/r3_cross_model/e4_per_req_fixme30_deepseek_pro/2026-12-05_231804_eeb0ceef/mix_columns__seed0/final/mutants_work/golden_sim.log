@@ -1,0 +1,17 @@
+PASS: [REQ_DEC_Y2]
+PASS: [REQ_DEC_MIXCOLUMNS]
+Scenario y0_input_nonzero passed: Input=0x0000ff00, Enc=0xff1ae5ff, Dec=0x97a38d46, y[0]=0xd1, y[1]=0x00
+PASS: [REQ_GF_MULT_04]
+Scenario y0_input_nonzero_2 passed: Input=0x5500aa00, Enc=0x00b01a55, Dec=0x680972ec, y[0]=0xd1, y[1]=0x00
+Scenario y1_input_nonzero passed: Input=0x000000ff, Enc=0xffff1ae5, Dec=0x4697a38d, y[0]=0x00, y[1]=0xd1
+Scenario y1_input_nonzero_2 passed: Input=0x000055aa, Enc=0xff554f1a, Dec=0x0972b93d, y[0]=0x4f, y[1]=0x9e
+Scenario both_inputs_nonzero passed: Input=0x0055aaff, Enc=0xaab0001a, Dec=0x342e9e84, y[0]=0x9e, y[1]=0x9e
+Scenario both_inputs_nonzero_2 passed: Input=0x78563412, Enc=0x2c9a70ce, Dec=0x47d11b85, y[0]=0x2b, y[1]=0x0b
+Scenario both_inputs_nonzero_all_ones passed: Input=0xffffffff, Enc=0xffffffff, Dec=0xffffffff, y[0]=0x00, y[1]=0x00
+Scenario both_inputs_zero passed: Input=0x00000000, Enc=0x00000000, Dec=0x00000000, y[0]=0x00, y[1]=0x00
+Scenario high_bit_set passed: Input=0x80808080, Enc=0x80808080, Dec=0x80808080, y[0]=0x00, y[1]=0x00
+Scenario various_values passed: Input=0x01020408, Enc=0x08011315, Dec=0x64517f45, y[0]=0x14, y[1]=0x28
+PASS: [REQ_DEC_Y0_Y1]
+PASS: [REQ_ENC_SUM_PARTIAL]
+ALL TESTS PASSED
+

@@ -1,0 +1,11 @@
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:148: warning: task definition for "test_byte_extraction" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:175: warning: task definition for "test_gf_mult_02" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:222: warning: task definition for "test_gf_mult_04" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:294: warning: task definition for "test_enc_sum_partial" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:327: warning: task definition for "test_enc_mixcolumns" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:366: warning: task definition for "test_dec_y0_y1" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:393: warning: task definition for "test_dec_y2" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:419: warning: task definition for "test_dec_mixcolumns" has an empty port declaration list!
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/final/testbench.sv:8: vvp.tgt error: uwire "mix_out_enc" must have a single driver, found (4).
+error: Code generation had 1 error(s).

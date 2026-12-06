@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/REQ_NORMAL_CAPTURE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMAL_CAPTURE.sv:33: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMAL_CAPTURE.sv:120: FAIL: [REQ_NORMAL_CAPTURE] scan_mode_preserve: q changed unexpectedly during se=1. Expected 16, got 60\n       Time: 106000 Scope: tb_REQ_NORMAL_CAPTURE",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMAL_CAPTURE.sv:120: FAIL: [REQ_NORMAL_CAPTURE] scan_mode_preserve: q changed unexpectedly during se=1. Expected 16, got 60\n       Time: 106000 Scope: tb_REQ_NORMAL_CAPTURE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_clock_low\n__FCOV__:REQ_ASYNC_RESET:reset_normal_mode\n__COV__:dffr_async.v:17\n__COV__:dffr_async.v:18\n__FCOV__:REQ_ASYNC_RESET:reset_clock_high\n__FCOV__:REQ_NORMAL_CAPTURE:normal_zero\n__FCOV__:REQ_NORMAL_CAPTURE:normal_nonzero\n__FCOV__:REQ_NORMAL_CAPTURE:normal_distinct_inputs\n__FCOV__:REQ_SCAN_CAPTURE:scan_nonzero\n__FCOV__:REQ_SCAN_CAPTURE:scan_distinct_inputs\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/iterations/iter_0/req_tbs/tb_REQ_NORMAL_CAPTURE.sv:120: FAIL: [REQ_NORMAL_CAPTURE] scan_mode_preserve: q changed unexpectedly during se=1. Expected 16, got 60\n       Time: 106000 Scope: tb_REQ_NORMAL_CAPTURE",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

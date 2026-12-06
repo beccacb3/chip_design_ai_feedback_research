@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for \"apply_stimulus\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:84: warning: task definition for \"wait_sample_edge\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:88: warning: task definition for \"finish_cycle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:93: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:125: warning: task definition for \"init_inputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nReset test passed.\nTest 1: GP register word write\nTest 2: GP register byte write\nTest 3: Stack pointer write\nTest 4: Status register write\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:160: FAIL: status mismatch. Expected 0xf, got 0x7\n       Time: 215000 Scope: tb_omsp_register_file.check_status",
+    "details": {
+      "stdout": "Reset test passed.\nTest 1: GP register word write\nTest 2: GP register byte write\nTest 3: Stack pointer write\nTest 4: Status register write\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/testbench.sv:160: FAIL: status mismatch. Expected 0xf, got 0x7\n       Time: 215000 Scope: tb_omsp_register_file.check_status",
+      "stderr": ""
+    }
+  }
+]

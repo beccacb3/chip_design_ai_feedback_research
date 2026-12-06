@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:109: FAIL: [REQ_CLOCK_QUARTERS] Quarter counter advanced during bus stall
+       Time: 125000 Scope: tb_REQ_CLOCK_QUARTERS

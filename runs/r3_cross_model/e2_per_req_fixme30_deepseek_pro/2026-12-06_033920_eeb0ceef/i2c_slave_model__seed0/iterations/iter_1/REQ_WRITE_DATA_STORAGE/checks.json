@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/REQ_WRITE_DATA_STORAGE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:38: warning: task definition for \"init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:53: warning: task definition for \"i2c_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:69: warning: task definition for \"i2c_stop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                    0\nTest 1: write_data_complete - Single byte write\nDEBUG i2c_slave; start condition detected at               250000\nDEBUG i2c_slave; command byte received (write) at              1127000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3150000\nDEBUG i2c_slave; start condition detected at              3200000\nDEBUG i2c_slave; stop condition detected at              3250000\nDEBUG i2c_slave; start condition detected at              3300000\nDEBUG i2c_slave; command byte received (write) at              4177000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at              5200000\nDEBUG i2c_slave; start condition detected at              5250000\nDEBUG i2c_slave; command byte received (read) at              6127000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:251: FAIL: [REQ_WRITE_DATA_STORAGE] Memory mismatch at address 0x00: expected 0xa5, got 0xZZ\n       Time: 7350000 Scope: tb_REQ_WRITE_DATA_STORAGE.verify_memory",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                    0\nTest 1: write_data_complete - Single byte write\nDEBUG i2c_slave; start condition detected at               250000\nDEBUG i2c_slave; command byte received (write) at              1127000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3150000\nDEBUG i2c_slave; start condition detected at              3200000\nDEBUG i2c_slave; stop condition detected at              3250000\nDEBUG i2c_slave; start condition detected at              3300000\nDEBUG i2c_slave; command byte received (write) at              4177000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at              5200000\nDEBUG i2c_slave; start condition detected at              5250000\nDEBUG i2c_slave; command byte received (read) at              6127000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:251: FAIL: [REQ_WRITE_DATA_STORAGE] Memory mismatch at address 0x00: expected 0xa5, got 0xZZ\n       Time: 7350000 Scope: tb_REQ_WRITE_DATA_STORAGE.verify_memory",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/REQ_READ_DATA_PRELOAD/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:44: warning: task definition for \"i2c_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:60: warning: task definition for \"i2c_stop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Starting REQ_READ_DATA_PRELOAD Tests ===\nTest 1: Basic read preload from address 0\nDEBUG i2c_slave; stop condition detected at              1000000\nDEBUG i2c_slave; start condition detected at              1500000\nDEBUG i2c_slave; command byte received (write) at             10252000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at             30500000\nDEBUG i2c_slave; stop condition detected at             31500000\nDEBUG i2c_slave; start condition detected at             32000000\nDEBUG i2c_slave; command byte received (write) at             40752000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at             51000000\nDEBUG i2c_slave; start condition detected at             51500000\nDEBUG i2c_slave; command byte received (read) at             60252000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nDEBUG i2c_slave; stop condition detected at             71500000\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:188: FAIL: [REQ_READ_DATA_PRELOAD] Read data mismatch. Expected: a5, Got: ZZ\n       Time: 72500000 Scope: tb_REQ_READ_DATA_PRELOAD.i2c_read_check_preload",
+    "details": {
+      "stdout": "=== Starting REQ_READ_DATA_PRELOAD Tests ===\nTest 1: Basic read preload from address 0\nDEBUG i2c_slave; stop condition detected at              1000000\nDEBUG i2c_slave; start condition detected at              1500000\nDEBUG i2c_slave; command byte received (write) at             10252000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at             30500000\nDEBUG i2c_slave; stop condition detected at             31500000\nDEBUG i2c_slave; start condition detected at             32000000\nDEBUG i2c_slave; command byte received (write) at             40752000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at             51000000\nDEBUG i2c_slave; start condition detected at             51500000\nDEBUG i2c_slave; command byte received (read) at             60252000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nDEBUG i2c_slave; stop condition detected at             71500000\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:188: FAIL: [REQ_READ_DATA_PRELOAD] Read data mismatch. Expected: a5, Got: ZZ\n       Time: 72500000 Scope: tb_REQ_READ_DATA_PRELOAD.i2c_read_check_preload",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

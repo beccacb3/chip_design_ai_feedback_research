@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:87: warning: task definition for \"test_reset_priority_normal\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:129: warning: task definition for \"test_reset_priority_scan\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:173: warning: task definition for \"test_reset_clock_states\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:182: warning: task definition for \"test_reset_from_various_states\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:212: warning: task definition for \"test_reset_pulse\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_ASYNC_RESET tests...\n  Testing reset_clock_low...\n  Testing reset_clock_high...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:37: FAIL: [REQ_ASYNC_RESET] reset_clock_high - after reset deassertion, before clock edge: q mismatch. Expected f, got 0\n       Time: 72000 Scope: tb_REQ_ASYNC_RESET.check_outputs",
+    "details": {
+      "stdout": "Starting REQ_ASYNC_RESET tests...\n  Testing reset_clock_low...\n  Testing reset_clock_high...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:37: FAIL: [REQ_ASYNC_RESET] reset_clock_high - after reset deassertion, before clock edge: q mismatch. Expected f, got 0\n       Time: 72000 Scope: tb_REQ_ASYNC_RESET.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_NORMAL_CAPTURE:normal_zero\n__COV__:dffr_async.v:17\n__COV__:dffr_async.v:18\nStarting REQ_ASYNC_RESET tests...\n  Testing reset_clock_low...\n__FCOV__:REQ_NORMAL_CAPTURE:normal_nonzero\n__FCOV__:REQ_NORMAL_CAPTURE:normal_distinct_inputs\n__FCOV__:REQ_ASYNC_RESET:reset_clock_low\n__FCOV__:REQ_ASYNC_RESET:reset_normal_mode\n__FCOV__:REQ_ASYNC_RESET:reset_clock_high\n  Testing reset_clock_high...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:37: FAIL: [REQ_ASYNC_RESET] reset_clock_high - after reset deassertion, before clock edge: q mismatch. Expected f, got 0\n       Time: 72000 Scope: tb_REQ_ASYNC_RESET.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_NORMAL_CAPTURE:normal_zero\n__COV__:dffr_async.v:17\n__COV__:dffr_async.v:18\nStarting REQ_ASYNC_RESET tests...\n  Testing reset_clock_low...\n__FCOV__:REQ_NORMAL_CAPTURE:normal_nonzero\n__FCOV__:REQ_NORMAL_CAPTURE:normal_distinct_inputs\n__FCOV__:REQ_ASYNC_RESET:reset_clock_low\n__FCOV__:REQ_ASYNC_RESET:reset_normal_mode\n__FCOV__:REQ_ASYNC_RESET:reset_clock_high\n  Testing reset_clock_high...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:37: FAIL: [REQ_ASYNC_RESET] reset_clock_high - after reset deassertion, before clock edge: q mismatch. Expected f, got 0\n       Time: 72000 Scope: tb_REQ_ASYNC_RESET.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

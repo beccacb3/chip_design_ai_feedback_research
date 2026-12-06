@@ -1,0 +1,21 @@
+Test 1: Reset active from idle state
+Starting REQ_LINE_PREP tests...
+Test 1 PASSED
+Test 2: Reset release and operation check
+PASS: x_major_selected check passed
+Test 2a: Apply reset while module is active
+Test 2a PASSED
+Test 2b: Drive to active after second reset
+PASS: y_major_selected check passed
+Test 2b PASSED
+Test 3: Reset during raster_state
+PASS: equal_axis_deltas check passed
+Test 3 PASSED
+Test 4: Reset with non-zero inputs
+PASS: [REQ_LINE_STATE_INIT]
+Test 4 PASSED
+PASS: [REQ_RESET]
+PASS: negative_differences checks passed
+PASS: [REQ_LINE_PREP]
+ALL TESTS PASSED
+

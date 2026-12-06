@@ -1,0 +1,4 @@
+Testing alu_oe_0 and alu_oe_1
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_select__seed0/final/testbench.sv:114: FAIL: [REQ_OUTPUT_ENABLES] Signal                           alu_oe mismatch: expected 0, got 1
+       Time: 11000 Scope: alu_select_combined_tb.u_REQ_OUTPUT_ENABLES.check_output
+

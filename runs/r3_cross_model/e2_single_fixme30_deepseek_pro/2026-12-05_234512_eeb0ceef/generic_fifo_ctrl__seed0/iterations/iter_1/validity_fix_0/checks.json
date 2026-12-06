@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:86: warning: task definition for \"apply_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:100: warning: task definition for \"apply_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:114: warning: task definition for \"do_write_and_check\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:138: warning: task definition for \"do_read_and_check\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:162: warning: task definition for \"wait_cdc_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:168: warning: task definition for \"check_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:180: warning: task definition for \"check_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:224: warning: task definition for \"check_write_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:236: warning: task definition for \"check_read_disabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================\nStarting generic_fifo_ctrl testbench\n============================================\n\n--- [REQ_WRITE_CONTROL] Write Reset Test ---\n[REQ_WRITE_CONTROL] PASS: Write reset cleared write pointer\n\n--- [REQ_READ_CONTROL] Read Reset Test ---\n[REQ_READ_CONTROL] PASS: Read reset cleared read pointer\n\n--- [REQ_WRITE_DOMAIN_CDC] Write Domain CDC Reset Test ---\n[REQ_WRITE_DOMAIN_CDC] PASS: Write domain CDC reset verified\n\n--- [REQ_READ_DOMAIN_CDC] Read Domain CDC Reset Test ---\n[REQ_READ_DOMAIN_CDC] PASS: Read domain CDC reset verified\n\n--- [REQ_WRITE_CONTROL] Accepted Write Test ---\n[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0\n[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1\n\n--- [REQ_READ_CONTROL] Accepted Read Test ---\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:148: [REQ_READ_CONTROL] FAIL: mem_ren not asserted during read\n       Time: 644000 Scope: tb_generic_fifo_ctrl.do_read_and_check",
+    "details": {
+      "stdout": "============================================\nStarting generic_fifo_ctrl testbench\n============================================\n\n--- [REQ_WRITE_CONTROL] Write Reset Test ---\n[REQ_WRITE_CONTROL] PASS: Write reset cleared write pointer\n\n--- [REQ_READ_CONTROL] Read Reset Test ---\n[REQ_READ_CONTROL] PASS: Read reset cleared read pointer\n\n--- [REQ_WRITE_DOMAIN_CDC] Write Domain CDC Reset Test ---\n[REQ_WRITE_DOMAIN_CDC] PASS: Write domain CDC reset verified\n\n--- [REQ_READ_DOMAIN_CDC] Read Domain CDC Reset Test ---\n[REQ_READ_DOMAIN_CDC] PASS: Read domain CDC reset verified\n\n--- [REQ_WRITE_CONTROL] Accepted Write Test ---\n[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0\n[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1\n\n--- [REQ_READ_CONTROL] Accepted Read Test ---\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:148: [REQ_READ_CONTROL] FAIL: mem_ren not asserted during read\n       Time: 644000 Scope: tb_generic_fifo_ctrl.do_read_and_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DOMAIN_CDC.sv:127: FAIL: [REQ_WRITE_DOMAIN_CDC] Read pointer not settled correctly, rempty should be 0
+       Time: 75000 Scope: tb_REQ_WRITE_DOMAIN_CDC.test_read_pointer_settled

@@ -1,0 +1,7 @@
+--- Testing full_asserted ---
+--- Testing full_deasserted ---
+--- Testing almost_full ---
+--- Testing not_almost_full ---
+--- Testing refill ---
+--- Testing write_when_full ---
+                3005tb_REQ_FULL_FLAGS.dut Error! afifo overflow!

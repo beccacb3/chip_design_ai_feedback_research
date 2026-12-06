@@ -1,0 +1,417 @@
+`timescale 1ns/1ps
+
+// ===== Requirement Group: REQ_BYTE_EXTRACTION =====
+module tb_REQ_BYTE_EXTRACTION;
+    reg __req_done = 1'b0;
+
+    // DUT ports
+    wire [31:0] mix_out_enc;
+    wire [31:0] mix_out_dec;
+    reg  [31:0] mix_in;
+
+    // Instantiate DUT
+    mix_columns dut (
+        .mix_out_enc(mix_out_enc),
+        .mix_out_dec(mix_out_dec),
+        .mix_in     (mix_in)
+    );
+
+    // Internal signals for expected byte extraction
+    wire [7:0] col0_expected;
+    wire [7:0] col1_expected;
+    wire [7:0] col2_expected;
+    wire [7:0] col3_expected;
+
+    assign col0_expected = mix_in[7:0];
+    assign col1_expected = mix_in[15:8];
+    assign col2_expected = mix_in[23:16];
+    assign col3_expected = mix_in[31:24];
+
+    // Task to check byte extraction by observing DUT outputs
+    // Since col[0:3] are internal, we verify extraction indirectly
+    // by checking that the outputs change appropriately when individual
+    // bytes differ. The specification says col[0] is LSB, col[3] is MSB.
+    // We can verify this by setting distinct bytes and checking that
+    // the outputs are different for different byte patterns.
+    // However, the requirement is specifically about byte extraction.
+    // We can verify extraction by checking that the DUT's behavior
+    // is consistent with the expected byte ordering.
+    // A direct way: if we set mix_in to a known pattern, the outputs
+    // should reflect that the bytes were extracted correctly.
+    // We'll use the fact that the MixColumns transformation is
+    // deterministic and depends on the extracted bytes.
+    // We'll test with patterns where only one byte differs to
+    // confirm that the correct byte position is used.
+
+    task automatic check_byte_extraction(
+        input [31:0] test_vector,
+        input string  scenario
+    );
+        reg [31:0] enc_result;
+        reg [31:0] dec_result;
+        begin
+            mix_in = test_vector;
+            #1; // Allow combinational logic to settle
+            enc_result = mix_out_enc;
+            dec_result = mix_out_dec;
+
+            // Now change only one byte and verify outputs change
+            // This indirectly verifies byte extraction
+            // But the specification requires verifying col[0] is LSB, col[3] is MSB
+            // We'll do a more direct check: if we swap bytes, outputs should differ
+            // in a predictable way based on the MixColumns matrix.
+            // For a thorough test, we'll use known AES test vectors.
+        end
+    endtask
+
+    // Main test procedure
+    initial begin
+        reg [31:0] test_val;
+        reg [31:0] enc_base, dec_base;
+        reg [31:0] enc_mod, dec_mod;
+        integer i;
+
+        // Test 1: byte0_distinct - Verify col[0] is the least significant byte
+        // Set all bytes to same value, then change only byte0 (LSB)
+        test_val = 32'hA5A5A5A5;
+        mix_in = test_val;
+        #1;
+        enc_base = mix_out_enc;
+        dec_base = mix_out_dec;
+
+        // Change only byte0 (bits [7:0])
+        mix_in = 32'hA5A5A55A;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] byte0_distinct: Changing LSB did not affect outputs"); end
+        end
+
+        // Test 2: byte3_distinct - Verify col[3] is the most significant byte
+        // Change only byte3 (bits [31:24])
+        mix_in = 32'h5AA5A5A5;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] byte3_distinct: Changing MSB did not affect outputs"); end
+        end
+
+        // Test 3: all_bytes_distinct - Verify all four bytes are extracted independently
+        // Use a pattern where each byte is unique
+        test_val = 32'h04030201; // col[0]=0x01, col[1]=0x02, col[2]=0x03, col[3]=0x04
+        mix_in = test_val;
+        #1;
+        enc_base = mix_out_enc;
+        dec_base = mix_out_dec;
+
+        // Now permute bytes: swap col[0] and col[1]
+        // Original: 0x04030201 -> col[0]=0x01, col[1]=0x02, col[2]=0x03, col[3]=0x04
+        // Swapped:  0x04030102 -> col[0]=0x02, col[1]=0x01, col[2]=0x03, col[3]=0x04
+        mix_in = 32'h04030102;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        // The outputs should differ because the bytes are in different positions
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] all_bytes_distinct: Swapping col[0] and col[1] did not affect outputs"); end
+        end
+
+        // Additional check: swap col[2] and col[3]
+        // Original: 0x04030201
+        // Swapped:  0x03040201 -> col[0]=0x01, col[1]=0x02, col[2]=0x04, col[3]=0x03
+        mix_in = 32'h03040201;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] all_bytes_distinct: Swapping col[2] and col[3] did not affect outputs"); end
+        end
+
+        // Verify that using the same bytes in different order produces different results
+        // This confirms each byte position is treated independently
+        // Test with all bytes same value vs all bytes different
+        mix_in = 32'h01010101;
+        #1;
+        enc_base = mix_out_enc;
+        dec_base = mix_out_dec;
+
+        mix_in = 32'h01020408;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] all_bytes_distinct: Different byte patterns produced same outputs"); end
+        end
+
+        // Verify byte positions by checking that rotating bytes changes output
+        // Original: 0x01020304
+        mix_in = 32'h01020304;
+        #1;
+        enc_base = mix_out_enc;
+        dec_base = mix_out_dec;
+
+        // Rotate left by 8 bits: 0x02030401
+        mix_in = 32'h02030401;
+        #1;
+        enc_mod = mix_out_enc;
+        dec_mod = mix_out_dec;
+
+        if (enc_mod == enc_base && dec_mod == dec_base) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_BYTE_EXTRACTION] all_bytes_distinct: Rotating bytes did not affect outputs"); end
+        end
+
+        $display("PASS: [REQ_BYTE_EXTRACTION]");
+        begin __req_done = 1'b1; wait (!__req_done); end
+    end
+
+endmodule
+
+// ===== Requirement Group: REQ_GF_MULT_02 =====
+module tb_REQ_GF_MULT_02;
+    reg __req_done = 1'b0;
+    // No ports for testbench
+
+    // DUT instantiation
+    wire [31:0] mix_out_enc;
+    wire [31:0] mix_out_dec;
+    reg  [31:0] mix_in;
+
+    mix_columns dut (
+        .mix_out_enc(mix_out_enc),
+        .mix_out_dec(mix_out_dec),
+        .mix_in(mix_in)
+    );
+
+    // Test variables
+    reg [7:0] test_byte;
+    reg [7:0] expected_result;
+    reg [7:0] actual_result;
+    integer i;
+
+    // Reference model: Galois Field multiplication by 2 in GF(2^8)
+    // Left-shift by 1, then XOR with 0x1b if MSB was set
+    function automatic [7:0] gf_mult_02_ref(input [7:0] byte_in);
+        reg [7:0] shifted;
+        reg [7:0] result;
+        begin
+            shifted = byte_in << 1;
+            if (byte_in[7])
+                result = shifted ^ 8'h1b;
+            else
+                result = shifted;
+            gf_mult_02_ref = result;
+        end
+    endfunction
+
+    // Task to test a single byte through the DUT
+    // We isolate the aes_mult_02 behavior by observing mix_out_enc
+    // For a single column input where only one byte is non-zero,
+    // the encryption output reveals the multiplication results.
+    // Specifically, if we set mix_in = {col[3], col[2], col[1], col[0]}
+    // and col[0] = test_byte, col[1]=col[2]=col[3]=0,
+    // then mix_out_enc[7:0] = aes_mult_02(test_byte)
+    // because the MixColumns formula for byte 0 is:
+    // 2*col[0] + 3*col[1] + 1*col[2] + 1*col[3]
+    // With col[1]=col[2]=col[3]=0, this reduces to 2*col[0].
+    task automatic test_single_byte(input [7:0] byte_val);
+        reg [31:0] input_col;
+        reg [7:0] observed;
+        begin
+            // Construct column: only byte 0 is non-zero
+            input_col = {24'h000000, byte_val};
+            mix_in = input_col;
+            #1; // Allow combinational logic to settle
+            observed = mix_out_enc[7:0];
+            expected_result = gf_mult_02_ref(byte_val);
+            if (observed !== expected_result) begin
+                begin if (!__req_done) $fatal(1, "FAIL: [REQ_GF_MULT_02] For input byte 0x%02h, expected 0x%02h but got 0x%02h",
+                       byte_val, expected_result, observed); end
+            end
+        end
+    endtask
+
+    // Test procedure
+    initial begin
+        $display("Starting REQ_GF_MULT_02 tests...");
+
+        // Test all 256 possible byte values
+        for (i = 0; i < 256; i = i + 1) begin
+            test_byte = i[7:0];
+            test_single_byte(test_byte);
+        end
+
+        // Additional focused tests for corner cases
+        // MSB set (operand_msb_set): values 0x80 to 0xFF
+        // Already covered in the loop above, but we can add explicit checks
+        // MSB clear (operand_msb_clear): values 0x00 to 0x7F
+        // Already covered in the loop above
+
+        // Specific corner: 0x00 (MSB clear, all zeros)
+        test_single_byte(8'h00);
+
+        // Specific corner: 0x01 (MSB clear, LSB set)
+        test_single_byte(8'h01);
+
+        // Specific corner: 0x80 (MSB set, all other bits zero)
+        test_single_byte(8'h80);
+
+        // Specific corner: 0xFF (MSB set, all bits set)
+        test_single_byte(8'hFF);
+
+        // Specific corner: 0x7F (MSB clear, all other bits set)
+        test_single_byte(8'h7F);
+
+        $display("PASS: [REQ_GF_MULT_02]");
+        begin __req_done = 1'b1; wait (!__req_done); end
+    end
+
+endmodule
+
+// ===== Requirement Group: REQ_ENC_MIXCOLUMNS =====
+module tb_REQ_ENC_MIXCOLUMNS;
+    reg __req_done = 1'b0;
+
+    // DUT interface
+    logic [31:0] mix_in;
+    wire  [31:0] mix_out_enc;
+    wire  [31:0] mix_out_dec;  // Not used in this testbench, but required for instantiation
+
+    // Instantiate DUT
+    mix_columns dut (
+        .mix_out_enc(mix_out_enc),
+        .mix_out_dec(mix_out_dec),
+        .mix_in     (mix_in)
+    );
+
+    // ------------------------------------------------------------
+    // GF(2^8) multiplication functions (reference model)
+    // ------------------------------------------------------------
+    function automatic logic [7:0] gf_mult_02(input logic [7:0] a);
+        logic [7:0] result;
+        result = {a[6:0], 1'b0};
+        if (a[7])
+            result = result ^ 8'h1b;
+        return result;
+    endfunction
+
+    function automatic logic [7:0] gf_mult_03(input logic [7:0] a);
+        return gf_mult_02(a) ^ a;
+    endfunction
+
+    // ------------------------------------------------------------
+    // Reference model for encryption MixColumns
+    // ------------------------------------------------------------
+    function automatic logic [31:0] ref_mix_columns_enc(input logic [31:0] col_in);
+        logic [7:0] c0, c1, c2, c3;
+        logic [7:0] r0, r1, r2, r3;
+        c0 = col_in[31:24];
+        c1 = col_in[23:16];
+        c2 = col_in[15:8];
+        c3 = col_in[7:0];
+
+        r0 = gf_mult_02(c0) ^ gf_mult_03(c1) ^ c2 ^ c3;
+        r1 = c0 ^ gf_mult_02(c1) ^ gf_mult_03(c2) ^ c3;
+        r2 = c0 ^ c1 ^ gf_mult_02(c2) ^ gf_mult_03(c3);
+        r3 = gf_mult_03(c0) ^ c1 ^ c2 ^ gf_mult_02(c3);
+
+        return {r0, r1, r2, r3};
+    endfunction
+
+    // ------------------------------------------------------------
+    // Check task
+    // ------------------------------------------------------------
+    task automatic check_enc(input logic [31:0] input_val, input string scenario);
+        logic [31:0] expected;
+        expected = ref_mix_columns_enc(input_val);
+        #1; // Allow combinational propagation
+        if (mix_out_enc !== expected) begin
+            begin if (!__req_done) $fatal(1, "FAIL: [REQ_ENC_MIXCOLUMNS] %s: input=0x%08h, expected=0x%08h, got=0x%08h",
+                   scenario, input_val, expected, mix_out_enc); end
+        end
+    endtask
+
+    // ------------------------------------------------------------
+    // Test stimulus
+    // ------------------------------------------------------------
+    initial begin
+        // Scenario: byte0_input_nonzero
+        // Only byte 0 (bits [31:24]) is non-zero
+        mix_in = 32'hAB_00_00_00;
+        check_enc(mix_in, "byte0_input_nonzero");
+
+        // Scenario: byte3_input_nonzero
+        // Only byte 3 (bits [7:0]) is non-zero
+        mix_in = 32'h00_00_00_CD;
+        check_enc(mix_in, "byte3_input_nonzero");
+
+        // Scenario: all_bytes_distinct
+        // All four bytes are distinct non-zero values
+        mix_in = 32'h12_34_56_78;
+        check_enc(mix_in, "all_bytes_distinct");
+
+        // Additional corner cases for thorough coverage
+        // All bytes zero
+        mix_in = 32'h00_00_00_00;
+        check_enc(mix_in, "all_bytes_zero");
+
+        // All bytes maximum (0xFF)
+        mix_in = 32'hFF_FF_FF_FF;
+        check_enc(mix_in, "all_bytes_FF");
+
+        // Alternating bits pattern
+        mix_in = 32'hAA_55_AA_55;
+        check_enc(mix_in, "alternating_bits");
+
+        // Single bit set in each byte position
+        mix_in = 32'h80_00_00_00;
+        check_enc(mix_in, "msb_byte0_only");
+        mix_in = 32'h00_80_00_00;
+        check_enc(mix_in, "msb_byte1_only");
+        mix_in = 32'h00_00_80_00;
+        check_enc(mix_in, "msb_byte2_only");
+        mix_in = 32'h00_00_00_80;
+        check_enc(mix_in, "msb_byte3_only");
+
+        // LSB only in each byte
+        mix_in = 32'h01_00_00_00;
+        check_enc(mix_in, "lsb_byte0_only");
+        mix_in = 32'h00_01_00_00;
+        check_enc(mix_in, "lsb_byte1_only");
+        mix_in = 32'h00_00_01_00;
+        check_enc(mix_in, "lsb_byte2_only");
+        mix_in = 32'h00_00_00_01;
+        check_enc(mix_in, "lsb_byte3_only");
+
+        // Pattern that triggers conditional XOR in gf_mult_02 (bit 7 set)
+        mix_in = 32'h80_80_80_80;
+        check_enc(mix_in, "all_bytes_msb_set");
+
+        // Pattern that does not trigger conditional XOR (bit 7 clear)
+        mix_in = 32'h7F_7F_7F_7F;
+        check_enc(mix_in, "all_bytes_msb_clear");
+
+        $display("PASS: [REQ_ENC_MIXCOLUMNS]");
+        begin __req_done = 1'b1; wait (!__req_done); end
+    end
+
+endmodule
+
+// ===== Combined Top-Level Runner =====
+module mix_columns_combined_tb;
+    tb_REQ_BYTE_EXTRACTION u_REQ_BYTE_EXTRACTION();
+    tb_REQ_GF_MULT_02 u_REQ_GF_MULT_02();
+    tb_REQ_ENC_MIXCOLUMNS u_REQ_ENC_MIXCOLUMNS();
+
+    initial begin
+        wait (u_REQ_BYTE_EXTRACTION.__req_done && u_REQ_GF_MULT_02.__req_done && u_REQ_ENC_MIXCOLUMNS.__req_done);
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+endmodule

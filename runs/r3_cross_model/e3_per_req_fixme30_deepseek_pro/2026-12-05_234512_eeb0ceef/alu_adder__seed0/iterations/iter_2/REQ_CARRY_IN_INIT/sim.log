@@ -1,0 +1,46 @@
+Starting REQ_CARRY_IN_INIT tests...
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel01: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel10: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_all0_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel01: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel10: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_FE_FC_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_00_01_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_00_01_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_01_00_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_01_00_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_01_01_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_01_01_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_AA_54_sel00: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin0_AA_54_sel11: carry_out[0] = 0 matches carry_in = 0
+PASS: [REQ_CARRY_IN_INIT] cin1_all0_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_all0_sel01: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_all0_sel10: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_all0_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_FE_FC_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_FE_FC_sel01: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_FE_FC_sel10: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_FE_FC_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_00_01_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_00_01_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_01_00_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_01_00_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_01_01_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_01_01_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_AA_54_sel00: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] cin1_AA_54_sel11: carry_out[0] = 1 matches carry_in = 1
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_00_00_sel00: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_00_00_sel11: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_55_AA_sel00: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_55_AA_sel11: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_FF_00_sel00: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin0_FF_00_sel11: carry_in=0 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_00_00_sel00: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_00_00_sel11: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_55_AA_sel00: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_55_AA_sel11: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_FF_00_sel00: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT] chain_cin1_FF_00_sel11: carry_in=1 correctly initializes carry chain, bitwise outputs correct
+PASS: [REQ_CARRY_IN_INIT]

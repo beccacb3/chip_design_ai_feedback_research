@@ -1,0 +1,35 @@
+=== Starting REQ_STEP_INDEX_UPDATE tests ===
+Test 1: Step index underflow. Initial=0, PCM=0x0, Expected=0
+  PASSED
+Test 2: Step index overflow. Initial=88, PCM=0x7, Expected=88
+  PASSED
+Test 3.0: Normal step index update. Initial=10, PCM=0x4, Expected=12
+  PASSED
+Test 3.1: Normal step index update. Initial=50, PCM=0x0, Expected=49
+  PASSED
+Test 3.2: Normal step index update. Initial=30, PCM=0x6, Expected=36
+  PASSED
+Test 3.3: Normal step index update. Initial=1, PCM=0x1, Expected=0
+  PASSED
+Test 3.4: Normal step index update. Initial=87, PCM=0x7, Expected=88
+  PASSED
+Test 3.5: Normal step index update. Initial=44, PCM=0x5, Expected=48
+  PASSED
+Test 4: No step index update during inStateLoad. Initial=40
+  PASSED
+Test 5: No step index update during reset. Initial=30
+  PASSED
+Test 6: Boundary testing at step index 0 with all PCM codes
+  PASSED
+Test 7: Boundary testing at step index 88 with all PCM codes
+  PASSED
+Test 8: Clamping at exact boundary - underflow from index 0 with max negative adjustment
+  PASSED
+Test 9: Clamping at exact boundary - overflow from index 88 with max positive adjustment
+  PASSED
+Test 10: Clamping near boundary - index 1 with negative adjustment
+  PASSED
+Test 11: Clamping near boundary - index 87 with positive adjustment
+  PASSED
+=== ALL TESTS PASSED ===
+PASS: [REQ_STEP_INDEX_UPDATE]

@@ -1,0 +1,7 @@
+Starting REQ_DEFAULT_EQUAL_INPUTS tests...
+Running: default_sel_unequal_inputs
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:280: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] default_sel_equal_inputs: Expected dout=0xa5, got 0xxx
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.check_output
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:409: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_unequal_inputs: Expected all X's (8 bits), got 10101010
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.check_all_xs
+

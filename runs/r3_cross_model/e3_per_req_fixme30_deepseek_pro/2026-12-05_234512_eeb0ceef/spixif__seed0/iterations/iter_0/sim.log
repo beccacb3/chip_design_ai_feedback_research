@@ -1,0 +1,5 @@
+Test 1: Basic reset initialization
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/testbench.sv:555: FAIL: [REQ_CONFIG_CAPTURE] SS not high after reset
+       Time: 55000 Scope: spixif_combined_tb.u_REQ_CONFIG_CAPTURE
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/testbench.sv:2250: FAIL: [REQ_FRAME_COMPLETION] SS not high after reset
+       Time: 55000 Scope: spixif_combined_tb.u_REQ_FRAME_COMPLETION

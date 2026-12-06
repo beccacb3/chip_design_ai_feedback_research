@@ -1,0 +1,64 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/raminfr__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Testing REQ_WRITE_OPERATION...\nTesting REQ_READ_OPERATION...\nTesting REQ_READ_WRITE_INDEPENDENCE...\nTesting REQ_WRITE_DISABLED...\nTesting REQ_READ_ADDRESS_CHANGE...\nTesting additional corner cases...\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 5/5 (exercised: 5/5, 100%).\n  - [REQ_WRITE_OPERATION] (When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.): PASS\n  - [REQ_READ_OPERATION] (Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.): PASS\n  - [REQ_READ_WRITE_INDEPENDENCE] (Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.): PASS\n  - [REQ_WRITE_DISABLED] (When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.): PASS\n  - [REQ_READ_ADDRESS_CHANGE] (Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 5,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_WRITE_OPERATION": {
+          "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_OPERATION": {
+          "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_WRITE_INDEPENDENCE": {
+          "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_DISABLED": {
+          "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_ADDRESS_CHANGE": {
+          "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

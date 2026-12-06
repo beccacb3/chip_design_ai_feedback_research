@@ -1,0 +1,7 @@
+Test 1: Reset active check
+Test 2: Reset release check
+Test 3: Reset during line drawing
+Test 4: Multiple resets
+Test 5: Reset with draw_line_i held high
+Test 6: Reset from wait_state
+PASS: [REQ_RESET]

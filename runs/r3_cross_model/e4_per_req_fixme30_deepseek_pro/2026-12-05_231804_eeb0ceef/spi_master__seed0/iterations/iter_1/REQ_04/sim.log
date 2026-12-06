@@ -1,0 +1,32 @@
+========================================
+REQ_04: Prescaler Demultiplexer Verification
+========================================
+Testing prescaler = 0 (expected terminal count = 1)
+  Measured terminal count = 1, expected = 1
+  Prescaler 0 PASSED
+Testing prescaler = 1 (expected terminal count = 3)
+  Measured terminal count = 3, expected = 3
+  Prescaler 1 PASSED
+Testing prescaler = 2 (expected terminal count = 7)
+  Measured terminal count = 7, expected = 7
+  Prescaler 2 PASSED
+Testing prescaler = 3 (expected terminal count = 15)
+  Measured terminal count = 15, expected = 15
+  Prescaler 3 PASSED
+Testing prescaler = 4 (expected terminal count = 31)
+  Measured terminal count = 31, expected = 31
+  Prescaler 4 PASSED
+Testing prescaler = 5 (expected terminal count = 63)
+  Measured terminal count = 63, expected = 63
+  Prescaler 5 PASSED
+Testing prescaler = 6 (expected terminal count = 127)
+  Measured terminal count = 127, expected = 127
+  Prescaler 6 PASSED
+Testing prescaler = 7 (expected terminal count = 255)
+  Measured terminal count = 255, expected = 255
+  Prescaler 7 PASSED
+Testing fallback terminal count (prescaler=0 after reset)
+  Fallback terminal count PASSED
+========================================
+PASS: [REQ_04]
+========================================

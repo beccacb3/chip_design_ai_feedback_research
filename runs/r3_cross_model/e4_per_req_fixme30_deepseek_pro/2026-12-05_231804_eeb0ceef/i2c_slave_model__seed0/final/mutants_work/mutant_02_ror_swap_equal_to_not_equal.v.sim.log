@@ -1,0 +1,8 @@
+DEBUG i2c_slave; stop condition detected at                    0
+TEST 1: Implemented memory addresses (0-15)
+TEST: sda_driven_low - Checking SDA driven low during ACK and data transmission
+DEBUG i2c_slave; start condition detected at               250000
+DEBUG i2c_slave; start condition detected at               300000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/final/testbench.sv:411: FAIL: [REQ_SDA_OUTPUT_CONTROL] No ACK on address write during setup
+       Time: 1300000 Scope: i2c_slave_model_combined_tb.u_REQ_SDA_OUTPUT_CONTROL.do_write
+

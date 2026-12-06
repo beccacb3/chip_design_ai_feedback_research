@@ -1,0 +1,14 @@
+Running test_write_gray_zero...
+Starting REQ_WRITE_STATUS tests...
+Test 1: write_domain_reset
+Checking fifo_empty scenario...
+Checking fifo_not_empty scenario...
+Test 1: Write pointer zero after reset
+  PASSED
+Test 2: Read pointer zero after reset
+  PASSED
+Test 3: Write pointer non-zero values
+Test 1 PASSED: write_domain_reset
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/final/testbench.sv:1317: FAIL: [REQ_READ_STATUS] rempty mismatch: level=1, expected=0, got=1
+       Time: 329000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_READ_STATUS.check_read_status
+

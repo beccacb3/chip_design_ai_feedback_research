@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/REQ_DATA_RECEPTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:67: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:121: warning: task definition for \"wait_for_we_rhr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:164: warning: task definition for \"test_length_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:212: warning: task definition for \"test_length_one\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:260: warning: task definition for \"test_receive_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:278: warning: task definition for \"test_receive_one\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:296: warning: task definition for \"test_last_bit_seven\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:329: warning: task definition for \"test_last_bit_eight\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_length_zero (7-bit mode, no parity, 1 stop bit)\n  test_length_zero: data 0x55 passed\n  test_length_zero: data 0x00 passed\n  test_length_zero: data 0x7F passed\nRunning test_length_one (8-bit mode, no parity, 1 stop bit)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:127: FAIL: [REQ_DATA_RECEPTION] Timeout waiting for WE_RHR assertion\n       Time: 202665000 Scope: tb_REQ_DATA_RECEPTION.wait_for_we_rhr",
+    "details": {
+      "stdout": "Running test_length_zero (7-bit mode, no parity, 1 stop bit)\n  test_length_zero: data 0x55 passed\n  test_length_zero: data 0x00 passed\n  test_length_zero: data 0x7F passed\nRunning test_length_one (8-bit mode, no parity, 1 stop bit)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:127: FAIL: [REQ_DATA_RECEPTION] Timeout waiting for WE_RHR assertion\n       Time: 202665000 Scope: tb_REQ_DATA_RECEPTION.wait_for_we_rhr",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

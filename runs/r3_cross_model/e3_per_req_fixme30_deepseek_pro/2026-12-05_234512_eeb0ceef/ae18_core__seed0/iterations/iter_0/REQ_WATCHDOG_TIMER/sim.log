@@ -1,0 +1,3 @@
+Test: wdt_disabled - Starting
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:304: FAIL: [REQ_WATCHDOG_TIMER] wdt_disabled - No reset expected when WDT disabled - Unexpected watchdog reset occurred
+       Time: 1235000 Scope: tb_REQ_WATCHDOG_TIMER.check_no_reset

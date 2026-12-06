@@ -1,0 +1,3 @@
+Test: status_flags_output
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/omsp_register_file__seed0/iterations/iter_1/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:123: FAIL: [REQ_STATUS_OUTPUTS] status flags mismatch. Expected 1010, got 0000
+       Time: 25000 Scope: tb_REQ_STATUS_OUTPUTS.check_status_flags

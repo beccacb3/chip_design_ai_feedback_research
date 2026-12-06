@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:35: warning: task definition for \"check_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:213: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:569: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: sum_round_overflow\nTest 1: output_ready - Normal addition\nTest 1: pipeline_disabled\nPASS: pipeline_disabled\nTest 2: pipeline_advance\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:1841: FAIL: [REQ_PIPELINE_CONTROL] pipeline_advance: ready not asserted at expected cycle (16).\n       Time: 495000 Scope: fpu_addsub_combined_tb.u_REQ_PIPELINE_CONTROL",
+    "details": {
+      "stdout": "Test: sum_round_overflow\nTest 1: output_ready - Normal addition\nTest 1: pipeline_disabled\nPASS: pipeline_disabled\nTest 2: pipeline_advance\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:1841: FAIL: [REQ_PIPELINE_CONTROL] pipeline_advance: ready not asserted at expected cycle (16).\n       Time: 495000 Scope: fpu_addsub_combined_tb.u_REQ_PIPELINE_CONTROL",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

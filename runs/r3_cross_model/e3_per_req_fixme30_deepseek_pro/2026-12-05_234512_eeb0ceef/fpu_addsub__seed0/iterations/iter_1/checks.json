@@ -1,0 +1,349 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/testbench.sv:94: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_OPERAND_DECOMPOSITION] Scenario addition_mode\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario subtraction_mode\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario equal_exponents\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario different_exponents\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario zero_exponent_a\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario zero_exponent_b\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario max_exponent_a\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario max_exponent_b\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_zero\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_subnormal\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opa_normal\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_zero\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_subnormal\nPASS: [REQ_OPERAND_DECOMPOSITION] Scenario opb_normal\nPASS: [REQ_OPERAND_DECOMPOSITION]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 5/9 (exercised: 5/9, 56%).\n  - [REQ_RESET] (When the reset signal is asserted, the module must initialize all internal pipeline registers,\ncontrol signals, and the output to their default zero states. This ensures a clean starting\nstate for subsequent operations.\n): PASS\n  - [REQ_OPERAND_DECOMPOSITION] (When the enable signal is asserted, the module must decompose the input operands into their\nsign, exponent, and mantissa components, and propagate the operation mode and rounding mode\nthrough the pipeline stages for subsequent processing.\n): PASS\n  - [REQ_SPECIAL_CASE_INFINITY] (When either input operand has an exponent of all ones (2047), indicating infinity, the module\nmust detect this condition and propagate it through the pipeline. The final output must be\nset to an infinity representation with the appropriate sign.\n): NOT EXERCISED\n  - [REQ_OPERAND_ALIGNMENT] (When the enable signal is asserted, the module must align the mantissas of the two operands\nby shifting the smaller operand's mantissa right by the exponent difference. The hidden bit\nmust be included for normalized numbers, and bits shifted out must be tracked for rounding.\n): PASS\n  - [REQ_ADDITION_SUBTRACTION] (When the enable signal is asserted, the module must perform either addition or subtraction\nof the aligned mantissas based on the propagated operation mode. The result must be stored\nin the sum or diff registers, and the sign of the result must be determined based on the\ncomparison of the operands.\n): PASS\n  - [REQ_ROUNDING_MODES] (When the enable signal is asserted, the module must apply the rounding mode specified by the\nrmode input. The supported modes are round-to-nearest-even (00), round-toward-zero (01),\nround-toward-positive-infinity (10), and round-toward-negative-infinity (11). The rounding\nlogic must be applied to the sum or diff result based on the operation.\n): NOT EXERCISED\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] (When the enable signal is asserted, the module must normalize the result of the addition or\nsubtraction operation. This includes adjusting the exponent for sum overflow or diff rounding\noverflow, and shifting the mantissa accordingly to produce the final normalized result.\n): NOT EXERCISED\n  - [REQ_OUTPUT_GENERATION] (When the enable signal is asserted and the pipeline has completed processing (count_ready is\nasserted), the module must generate the final output. If an infinity input was detected, the\noutput must be set to an infinity representation; otherwise, the output must be the packed\nresult from the pipeline.\n): NOT EXERCISED\n  - [REQ_PIPELINE_CONTROL] (When the enable signal is asserted, the module must advance the pipeline stages by\nincrementing the count register. The ready signal must be asserted when the pipeline has\ncompleted processing, which occurs after the count reaches the appropriate value.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 9,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 0.5556,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When the reset signal is asserted, the module must initialize all internal pipeline registers,\ncontrol signals, and the output to their default zero states. This ensures a clean starting\nstate for subsequent operations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_DECOMPOSITION": {
+          "description": "When the enable signal is asserted, the module must decompose the input operands into their\nsign, exponent, and mantissa components, and propagate the operation mode and rounding mode\nthrough the pipeline stages for subsequent processing.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SPECIAL_CASE_INFINITY": {
+          "description": "When either input operand has an exponent of all ones (2047), indicating infinity, the module\nmust detect this condition and propagate it through the pipeline. The final output must be\nset to an infinity representation with the appropriate sign.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_ALIGNMENT": {
+          "description": "When the enable signal is asserted, the module must align the mantissas of the two operands\nby shifting the smaller operand's mantissa right by the exponent difference. The hidden bit\nmust be included for normalized numbers, and bits shifted out must be tracked for rounding.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ADDITION_SUBTRACTION": {
+          "description": "When the enable signal is asserted, the module must perform either addition or subtraction\nof the aligned mantissas based on the propagated operation mode. The result must be stored\nin the sum or diff registers, and the sign of the result must be determined based on the\ncomparison of the operands.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ROUNDING_MODES": {
+          "description": "When the enable signal is asserted, the module must apply the rounding mode specified by the\nrmode input. The supported modes are round-to-nearest-even (00), round-toward-zero (01),\nround-toward-positive-infinity (10), and round-toward-negative-infinity (11). The rounding\nlogic must be applied to the sum or diff result based on the operation.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+          "description": "When the enable signal is asserted, the module must normalize the result of the addition or\nsubtraction operation. This includes adjusting the exponent for sum overflow or diff rounding\noverflow, and shifting the mantissa accordingly to produce the final normalized result.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_OUTPUT_GENERATION": {
+          "description": "When the enable signal is asserted and the pipeline has completed processing (count_ready is\nasserted), the module must generate the final output. If an infinity input was detected, the\noutput must be set to an infinity representation; otherwise, the output must be the packed\nresult from the pipeline.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_PIPELINE_CONTROL": {
+          "description": "When the enable signal is asserted, the module must advance the pipeline stages by\nincrementing the count register. The ready signal must be asserted when the pipeline has\ncompleted processing, which occurs after the count reaches the appropriate value.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 66/75 (88%, target 100%).\n  - [REQ_RESET] code coverage: 0/7 (0%) -- uncovered RTL lines: [94, 101, 294, 295, 296, 307, 314]\n  - [REQ_OPERAND_DECOMPOSITION] code coverage: 21/21 (100%)\n  - [REQ_SPECIAL_CASE_INFINITY] code coverage: 2/3 (67%) -- uncovered RTL lines: [316]\n  - [REQ_OPERAND_ALIGNMENT] code coverage: 12/12 (100%)\n  - [REQ_ADDITION_SUBTRACTION] code coverage: 12/12 (100%)\n  - [REQ_ROUNDING_MODES] code coverage: 15/15 (100%)\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] code coverage: 3/3 (100%)\n  - [REQ_OUTPUT_GENERATION] code coverage: 3/4 (75%) -- uncovered RTL lines: [316]\n  - [REQ_PIPELINE_CONTROL] code coverage: 3/4 (75%) -- uncovered RTL lines: [309]\nUncovered RTL statements:\n  - fpu_addsub.v:94: bits_shifted_out <= 0;\n  - fpu_addsub.v:101: small_fraction_enable <= 0;\n  - fpu_addsub.v:294: ready <= 0;\n  - fpu_addsub.v:295: count_ready_0 <= 0;\n  - fpu_addsub.v:296: count_ready  <= 0;\n  - fpu_addsub.v:307: count <= 0;\n  - fpu_addsub.v:309: count <= count + 1;\n  - fpu_addsub.v:314: out <= 0;\n  - fpu_addsub.v:316: out <= in_inf21 ? { outfp[63], 11'b11111111111, 52'b0 } : outfp;",
+    "details": {
+      "available": true,
+      "total_points": 75,
+      "covered_points": 66,
+      "coverage_score": 0.88,
+      "uncovered_lines": [
+        "fpu_addsub.v:94: bits_shifted_out <= 0;",
+        "fpu_addsub.v:101: small_fraction_enable <= 0;",
+        "fpu_addsub.v:294: ready <= 0;",
+        "fpu_addsub.v:295: count_ready_0 <= 0;",
+        "fpu_addsub.v:296: count_ready  <= 0;",
+        "fpu_addsub.v:307: count <= 0;",
+        "fpu_addsub.v:309: count <= count + 1;",
+        "fpu_addsub.v:314: out <= 0;",
+        "fpu_addsub.v:316: out <= in_inf21 ? { outfp[63], 11'b11111111111, 52'b0 } : outfp;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            94,
+            101,
+            294,
+            295,
+            296,
+            307,
+            314
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            94,
+            101,
+            294,
+            295,
+            296,
+            307,
+            314
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_OPERAND_DECOMPOSITION": {
+          "rtl_lines": [
+            137,
+            138,
+            146,
+            147,
+            148,
+            149,
+            157,
+            158,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174
+          ],
+          "covered_lines": [
+            137,
+            138,
+            146,
+            147,
+            148,
+            149,
+            157,
+            158,
+            162,
+            163,
+            164,
+            165,
+            166,
+            167,
+            168,
+            169,
+            170,
+            171,
+            172,
+            173,
+            174
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SPECIAL_CASE_INFINITY": {
+          "rtl_lines": [
+            137,
+            138,
+            316
+          ],
+          "covered_lines": [
+            137,
+            138
+          ],
+          "uncovered_lines": [
+            316
+          ],
+          "coverage_score": 0.6667
+        },
+        "REQ_OPERAND_ALIGNMENT": {
+          "rtl_lines": [
+            175,
+            176,
+            177,
+            178,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188
+          ],
+          "covered_lines": [
+            175,
+            176,
+            177,
+            178,
+            181,
+            182,
+            183,
+            184,
+            185,
+            186,
+            187,
+            188
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ADDITION_SUBTRACTION": {
+          "rtl_lines": [
+            150,
+            190,
+            191,
+            194,
+            196,
+            197,
+            198,
+            200,
+            201,
+            202,
+            204,
+            205
+          ],
+          "covered_lines": [
+            150,
+            190,
+            191,
+            194,
+            196,
+            197,
+            198,
+            200,
+            201,
+            202,
+            204,
+            205
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ROUNDING_MODES": {
+          "rtl_lines": [
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            219,
+            220,
+            222
+          ],
+          "covered_lines": [
+            206,
+            207,
+            208,
+            209,
+            210,
+            211,
+            212,
+            213,
+            214,
+            215,
+            216,
+            217,
+            219,
+            220,
+            222
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+          "rtl_lines": [
+            225,
+            228,
+            229
+          ],
+          "covered_lines": [
+            225,
+            228,
+            229
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_OUTPUT_GENERATION": {
+          "rtl_lines": [
+            299,
+            300,
+            301,
+            316
+          ],
+          "covered_lines": [
+            299,
+            300,
+            301
+          ],
+          "uncovered_lines": [
+            316
+          ],
+          "coverage_score": 0.75
+        },
+        "REQ_PIPELINE_CONTROL": {
+          "rtl_lines": [
+            299,
+            300,
+            301,
+            309
+          ],
+          "covered_lines": [
+            299,
+            300,
+            301
+          ],
+          "uncovered_lines": [
+            309
+          ],
+          "coverage_score": 0.75
+        }
+      }
+    }
+  }
+]

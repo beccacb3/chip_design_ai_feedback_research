@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:82: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:92: warning: task definition for \"test_reset_asserted\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:126: warning: task definition for \"test_reset_asserted_with_we\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:158: warning: task definition for \"test_reset_asserted_with_re\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:101: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 80000 Scope: tb_REQ_ASYNC_RESET.test_reset_asserted",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:101: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 80000 Scope: tb_REQ_ASYNC_RESET.test_reset_asserted",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:101: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 80000 Scope: tb_REQ_ASYNC_RESET.test_reset_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:fifo4.v:24\n__COV__:fifo4.v:36\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_ASYNC_RESET.sv:101: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset\n       Time: 80000 Scope: tb_REQ_ASYNC_RESET.test_reset_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,3 @@
+--- Test: subtraction_performed ---
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_SUBTRACTION.sv:189: FAIL: [REQ_SUBTRACTION] Result mismatch. opa=4008000000000000, opb=4000000000000000, expected_real=1.000000, got_real=0.000000
+       Time: 75000 Scope: tb_REQ_SUBTRACTION.check_subtraction

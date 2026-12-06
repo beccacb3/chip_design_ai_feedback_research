@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/REQ_BUSY_READING_STATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:95: warning: task definition for \"test_busy_reading_set\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:181: warning: task definition for \"test_busy_reading_clear\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:244: FAIL: [REQ_BUSY_READING_STATE] busy_reading_clear: Expected o_valid=1 for write request, got 0\n       Time: 175000 Scope: tb_REQ_BUSY_READING_STATE.test_busy_reading_clear",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:244: FAIL: [REQ_BUSY_READING_STATE] busy_reading_clear: Expected o_valid=1 for write request, got 0\n       Time: 175000 Scope: tb_REQ_BUSY_READING_STATE.test_busy_reading_clear",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read\n__COV__:a25_wishbone_buf.v:64\n__COV__:a25_wishbone_buf.v:63\n__COV__:a25_wishbone_buf.v:58\n__COV__:a25_wishbone_buf.v:59\n__COV__:a25_wishbone_buf.v:60\n__COV__:a25_wishbone_buf.v:61\n__COV__:a25_wishbone_buf.v:62\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_with_new_request\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_set\n__FCOV__:REQ_WRITE_REQUEST_BUFFERING:buffered_read_request\n__COV__:a25_wishbone_buf.v:38\n__COV__:a25_wishbone_buf.v:49\n__COV__:a25_wishbone_buf.v:50\n__COV__:a25_wishbone_buf.v:51\n__COV__:a25_wishbone_buf.v:52\n__COV__:a25_wishbone_buf.v:53\n__COV__:a25_wishbone_buf.v:67\n__COV__:a25_wishbone_buf.v:72\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_set\n__FCOV__:REQ_BUFFER_POP_FORWARDING:pop_buffered_request\n__FCOV__:REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer\n__FCOV__:REQ_VALID_OUTPUT_CONTROL:valid_suppressed_waiting_rdata\n__FCOV__:REQ_READ_DATA_FORWARDING:valid_nonzero_read_data\n__FCOV__:REQ_ACKNOWLEDGMENT_GENERATION:ack_read_data_valid\n__FCOV__:REQ_BUSY_READING_STATE:busy_reading_clear\n__FCOV__:REQ_WAIT_RDATA_VALID_STATE:wait_rdata_clear\n__FCOV__:REQ_ACK_OWED_MANAGEMENT:ack_owed_clear\n__COV__:a25_wishbone_buf.v:45\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:244: FAIL: [REQ_BUSY_READING_STATE] busy_reading_clear: Expected o_valid=1 for write request, got 0\n       Time: 175000 Scope: tb_REQ_BUSY_READING_STATE.test_busy_reading_clear",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

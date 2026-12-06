@@ -1,0 +1,127 @@
+{
+  "available": true,
+  "total_coverpoints": 29,
+  "hit_coverpoints_count": 26,
+  "functional_coverage_score": 0.8966,
+  "hit_coverpoints": [
+    "REQ_BYTE_EXTRACTION:byte0_distinct",
+    "REQ_BYTE_EXTRACTION:byte3_distinct",
+    "REQ_BYTE_EXTRACTION:all_bytes_distinct",
+    "REQ_GF_MULT_02:operand_msb_set",
+    "REQ_GF_MULT_02:operand_msb_clear",
+    "REQ_GF_MULT_04:y0_upper_bits_00",
+    "REQ_GF_MULT_04:y0_upper_bits_01",
+    "REQ_GF_MULT_04:y0_upper_bits_10",
+    "REQ_GF_MULT_04:y1_upper_bits_00",
+    "REQ_GF_MULT_04:y1_upper_bits_11",
+    "REQ_ENC_SUM_PARTIAL:sum_p0_nonzero",
+    "REQ_ENC_SUM_PARTIAL:sum_p0_zero",
+    "REQ_ENC_SUM_PARTIAL:sum_p3_nonzero",
+    "REQ_ENC_SUM_PARTIAL:sum_p3_zero",
+    "REQ_ENC_MIXCOLUMNS:byte0_input_nonzero",
+    "REQ_ENC_MIXCOLUMNS:byte3_input_nonzero",
+    "REQ_ENC_MIXCOLUMNS:all_bytes_distinct",
+    "REQ_DEC_Y0_Y1:y0_input_nonzero",
+    "REQ_DEC_Y0_Y1:y1_input_nonzero",
+    "REQ_DEC_Y0_Y1:both_inputs_nonzero",
+    "REQ_DEC_Y2:y0_y1_distinct",
+    "REQ_DEC_Y2:y0_y1_same",
+    "REQ_DEC_MIXCOLUMNS:dec_input_nonzero",
+    "REQ_DEC_MIXCOLUMNS:dec_all_bytes_distinct",
+    "REQ_DEC_MIXCOLUMNS:dec_y0_y1_distinct",
+    "REQ_DEC_MIXCOLUMNS:dec_zero_input"
+  ],
+  "missed_coverpoints": [
+    "REQ_GF_MULT_04:y0_upper_bits_11",
+    "REQ_GF_MULT_04:y1_upper_bits_01",
+    "REQ_GF_MULT_04:y1_upper_bits_10"
+  ],
+  "per_requirement_group": {
+    "REQ_BYTE_EXTRACTION": {
+      "description": "The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n",
+      "hit_coverpoints": [
+        "byte0_distinct",
+        "byte3_distinct",
+        "all_bytes_distinct"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_GF_MULT_02": {
+      "description": "The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n",
+      "hit_coverpoints": [
+        "operand_msb_set",
+        "operand_msb_clear"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_GF_MULT_04": {
+      "description": "The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n",
+      "hit_coverpoints": [
+        "y0_upper_bits_00",
+        "y0_upper_bits_01",
+        "y0_upper_bits_10",
+        "y1_upper_bits_00",
+        "y1_upper_bits_11"
+      ],
+      "missed_coverpoints": [
+        "y0_upper_bits_11",
+        "y1_upper_bits_01",
+        "y1_upper_bits_10"
+      ],
+      "functional_coverage_score": 0.625
+    },
+    "REQ_ENC_SUM_PARTIAL": {
+      "description": "For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n",
+      "hit_coverpoints": [
+        "sum_p0_nonzero",
+        "sum_p0_zero",
+        "sum_p3_nonzero",
+        "sum_p3_zero"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_ENC_MIXCOLUMNS": {
+      "description": "The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n",
+      "hit_coverpoints": [
+        "byte0_input_nonzero",
+        "byte3_input_nonzero",
+        "all_bytes_distinct"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DEC_Y0_Y1": {
+      "description": "The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n",
+      "hit_coverpoints": [
+        "y0_input_nonzero",
+        "y1_input_nonzero",
+        "both_inputs_nonzero"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DEC_Y2": {
+      "description": "The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n",
+      "hit_coverpoints": [
+        "y0_y1_distinct",
+        "y0_y1_same"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DEC_MIXCOLUMNS": {
+      "description": "Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.",
+      "hit_coverpoints": [
+        "dec_input_nonzero",
+        "dec_all_bytes_distinct",
+        "dec_y0_y1_distinct",
+        "dec_zero_input"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

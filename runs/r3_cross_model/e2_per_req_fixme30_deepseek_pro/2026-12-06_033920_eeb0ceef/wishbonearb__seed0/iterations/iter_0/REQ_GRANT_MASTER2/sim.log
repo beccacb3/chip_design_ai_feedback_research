@@ -1,0 +1,11 @@
+Running: master2_granted_with_request
+PASS: master2_granted_with_request
+Running: master2_granted_request_released
+PASS: master2_granted_request_released
+Running: grant_acquisition
+PASS: grant_acquisition
+Running: grant_retention_under_contention
+PASS: grant_retention_under_contention
+Running: grant_release
+PASS: grant_release
+PASS: [REQ_GRANT_MASTER2]

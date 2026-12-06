@@ -1,0 +1,5 @@
+PASS: [REQ_RESET_INIT]
+PASS: [REQ_PREDICTOR_INVALID]
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ima_adpcm_dec__seed0/final/testbench.sv:252: FAIL: [REQ_OUTPUT_INVALID] outValid should be cleared after reset.
+       Time: 40000 Scope: ima_adpcm_dec_combined_tb.u_REQ_OUTPUT_INVALID
+

@@ -1,0 +1,4 @@
+Running scenario: reset_asserted
+Running scenario: reset_asserted_with_enable
+Running additional check: post-reset operation
+PASS: [REQ_RESET]

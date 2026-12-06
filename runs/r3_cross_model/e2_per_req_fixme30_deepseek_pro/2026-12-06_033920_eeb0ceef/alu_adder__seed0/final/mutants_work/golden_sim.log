@@ -1,0 +1,35 @@
+Starting REQ_BITWISE_OR tests...
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_0F_F0': x=0f, y=f0, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_55_AA': x=55, y=aa, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_12_34': x=12, y=34, or_result=36
+============================================================
+Starting REQ_ADDITION_WITH_XORSEL tests
+============================================================
+--- Scenario: xorsel_disabled ---
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_01_02': x=01, y=02, or_result=03
+PASS: [REQ_BITWISE_OR] Scenario 'or_operands_nonzero_80_01': x=80, y=01, or_result=81
+PASS: [REQ_BITWISE_OR] Scenario 'or_operand_zero_both_zero': x=00, y=00, or_result=00
+PASS: [REQ_BITWISE_OR] Scenario 'or_operand_zero_x_zero': x=00, y=ff, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_operand_zero_y_zero': x=ff, y=00, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_operand_zero_x_zero_A5': x=00, y=a5, or_result=a5
+PASS: [REQ_BITWISE_OR] Scenario 'or_operand_zero_y_zero_5A': x=5a, y=00, or_result=5a
+PASS: [REQ_BITWISE_OR] Scenario 'or_all_ones_both_FF': x=ff, y=ff, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_all_ones_x_FF': x=ff, y=00, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_all_ones_y_FF': x=00, y=ff, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_all_ones_x_FF_y_01': x=ff, y=01, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_all_ones_x_80_y_FF': x=80, y=ff, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_alternating_AA_55': x=aa, y=55, or_result=ff
+PASS: [REQ_BITWISE_OR] Scenario 'or_single_bits_01_80': x=01, y=80, or_result=81
+PASS: [REQ_BITWISE_OR] Scenario 'or_boundary_7F_80': x=7f, y=80, or_result=ff
+PASS: [REQ_BITWISE_OR]
+PASS: [REQ_BITWISE_XOR]
+PASS: [REQ_BITWISE_AND]
+--- Scenario: xorsel_enabled ---
+--- Scenario: xorsel_disabled_with_carry ---
+--- Scenario: xorsel_enabled_with_carry ---
+--- Additional XORsel gating verification ---
+============================================================
+PASS: [REQ_ADDITION_WITH_XORSEL]
+============================================================
+ALL TESTS PASSED
+

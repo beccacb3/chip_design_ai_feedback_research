@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_CONTROL.sv:115: FAIL: [REQ_READ_CONTROL] Read pointer not incremented on accepted read.
+       Time: 60000 Scope: tb_REQ_READ_CONTROL.test_accepted_read

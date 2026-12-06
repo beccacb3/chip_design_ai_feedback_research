@@ -1,0 +1,312 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/REQ_FIFO_FILLING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:114: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:111: warning: task definition for \"test_filling_active\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:150: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:147: warning: task definition for \"test_filling_last_beat\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:186: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:183: warning: task definition for \"test_filling_not_full\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:222: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_FIFO_FILLING.sv:219: warning: task definition for \"test_filling_increment\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_FIFO_FILLING]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 6/9 (exercised: 6/9, 67%).\n  - [REQ_RESET] (When the active-low reset is asserted, all internal state and output\ncontrol signals must be cleared to their reset values. This includes\nFIFO pointers, length counters, filling flag, Wishbone cycle/strobe,\nerror state, and error FIFO. The reset behavior takes precedence over\nany other concurrent operation.\n): PASS\n  - [REQ_AXI_AW_CHANNEL] (The module must accept AXI write address and control information when\nawready and awvalid are both asserted. The address, ID, and burst\nincrement flag are captured into the address FIFO. The burst length is\nloaded into the length counter, and the filling flag is set if the\nburst length is non-zero. The address FIFO write pointer advances on\neach accepted address. The address FIFO must not overflow.\n): PASS\n  - [REQ_AXI_W_CHANNEL] (The module must accept AXI write data when wready and wvalid are both\nasserted. The write data and strobes are captured into the data FIFO,\nand the data FIFO write pointer advances on each accepted beat. The\ndata FIFO must not overflow.\n): PASS\n  - [REQ_FIFO_FILLING] (When the filling flag is set, the module continues to capture address\nand data beats for the current burst. The length counter decrements on\neach accepted beat, and the address FIFO pointer advances. The filling\nflag is cleared when the last beat of the burst is accepted. The\naddress is incremented by the burst increment flag on each beat.\n): PASS\n  - [REQ_WB_TRANSACTION_START] (When both the address and data FIFOs have entries available (ahead and\ndhead differ from neck), the module must initiate a Wishbone write\ntransaction by asserting cyc and stb. The address, data, and byte\nselects presented on the Wishbone bus are taken from the FIFO entries\nat the neck pointer.\n): PASS\n  - [REQ_WB_TRANSACTION_PROGRESS] (While a Wishbone transaction is in progress (stb asserted), the module\nmust monitor the Wishbone slave response. On ack, the torso pointer\nadvances. On stall, the strobe is held. When the neck pointer catches\nup to the torso, the cycle is deasserted. The neck pointer advances\nwhen the slave accepts the transfer (no stall) and there is data\navailable.\n): NOT EXERCISED\n  - [REQ_WB_ERROR_HANDLING] (If the Wishbone slave asserts err during a transaction, the module must\nterminate the Wishbone cycle and strobe, set the error state, and\nrecord the error in the error FIFO. The error state is cleared once\nthe error response has been propagated through the FIFO. The module\nmust not start a new Wishbone transaction while in the error state.\n): NOT EXERCISED\n  - [REQ_AXI_B_CHANNEL] (The module must generate AXI write responses for completed transactions.\nThe response ID matches the stored transaction ID, the response code\nindicates success or error based on the error FIFO, and bvalid is\nasserted when there is a completed transaction available. The tail\npointer advances when the master accepts the response (bvalid and\nbready).\n): NOT EXERCISED\n  - [REQ_FIFO_FULL_BACKPRESSURE] (The module must assert awready and wready only when the corresponding\nFIFO has space available. If either the address or data FIFO is full,\nthe module must not accept new address or data beats, preventing\noverflow.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 9,
+      "exercised_groups": 6,
+      "passing_groups": 6,
+      "req_group_coverage_score": 0.6667,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When the active-low reset is asserted, all internal state and output\ncontrol signals must be cleared to their reset values. This includes\nFIFO pointers, length counters, filling flag, Wishbone cycle/strobe,\nerror state, and error FIFO. The reset behavior takes precedence over\nany other concurrent operation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_AXI_AW_CHANNEL": {
+          "description": "The module must accept AXI write address and control information when\nawready and awvalid are both asserted. The address, ID, and burst\nincrement flag are captured into the address FIFO. The burst length is\nloaded into the length counter, and the filling flag is set if the\nburst length is non-zero. The address FIFO write pointer advances on\neach accepted address. The address FIFO must not overflow.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_AXI_W_CHANNEL": {
+          "description": "The module must accept AXI write data when wready and wvalid are both\nasserted. The write data and strobes are captured into the data FIFO,\nand the data FIFO write pointer advances on each accepted beat. The\ndata FIFO must not overflow.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FIFO_FILLING": {
+          "description": "When the filling flag is set, the module continues to capture address\nand data beats for the current burst. The length counter decrements on\neach accepted beat, and the address FIFO pointer advances. The filling\nflag is cleared when the last beat of the burst is accepted. The\naddress is incremented by the burst increment flag on each beat.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_TRANSACTION_START": {
+          "description": "When both the address and data FIFOs have entries available (ahead and\ndhead differ from neck), the module must initiate a Wishbone write\ntransaction by asserting cyc and stb. The address, data, and byte\nselects presented on the Wishbone bus are taken from the FIFO entries\nat the neck pointer.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_TRANSACTION_PROGRESS": {
+          "description": "While a Wishbone transaction is in progress (stb asserted), the module\nmust monitor the Wishbone slave response. On ack, the torso pointer\nadvances. On stall, the strobe is held. When the neck pointer catches\nup to the torso, the cycle is deasserted. The neck pointer advances\nwhen the slave accepts the transfer (no stall) and there is data\navailable.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_WB_ERROR_HANDLING": {
+          "description": "If the Wishbone slave asserts err during a transaction, the module must\nterminate the Wishbone cycle and strobe, set the error state, and\nrecord the error in the error FIFO. The error state is cleared once\nthe error response has been propagated through the FIFO. The module\nmust not start a new Wishbone transaction while in the error state.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_AXI_B_CHANNEL": {
+          "description": "The module must generate AXI write responses for completed transactions.\nThe response ID matches the stored transaction ID, the response code\nindicates success or error based on the error FIFO, and bvalid is\nasserted when there is a completed transaction available. The tail\npointer advances when the master accepts the response (bvalid and\nbready).\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_FIFO_FULL_BACKPRESSURE": {
+          "description": "The module must assert awready and wready only when the corresponding\nFIFO has space available. If either the address or data FIFO is full,\nthe module must not accept new address or data beats, preventing\noverflow.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 41/57 (72%, target 100%).\n  - [REQ_RESET] code coverage: 12/12 (100%)\n  - [REQ_AXI_AW_CHANNEL] code coverage: 9/9 (100%)\n  - [REQ_AXI_W_CHANNEL] code coverage: 4/4 (100%)\n  - [REQ_FIFO_FILLING] code coverage: 3/3 (100%)\n  - [REQ_WB_TRANSACTION_START] code coverage: 6/7 (86%) -- uncovered RTL lines: [180]\n  - [REQ_WB_TRANSACTION_PROGRESS] code coverage: 0/5 (0%) -- uncovered RTL lines: [145, 147, 149, 162, 164]\n  - [REQ_WB_ERROR_HANDLING] code coverage: 1/9 (11%) -- uncovered RTL lines: [138, 139, 140, 152, 153, 154, 156, 158]\n  - [REQ_AXI_B_CHANNEL] code coverage: 5/7 (71%) -- uncovered RTL lines: [190, 195]\n  - [REQ_FIFO_FULL_BACKPRESSURE] code coverage: 3/3 (100%)\nUncovered RTL statements:\n  - aximwr2wbsp.v:138: o_wb_cyc <= 1'b0;\n  - aximwr2wbsp.v:139: o_wb_stb <= 1'b0;\n  - aximwr2wbsp.v:140: err_state <= 1'b1;\n  - aximwr2wbsp.v:145: fifo_neck <= next_neck;\n  - aximwr2wbsp.v:147: fifo_torso <= next_torso;\n  - aximwr2wbsp.v:149: o_wb_cyc <= 1'b0;\n  - aximwr2wbsp.v:152: o_wb_cyc <= 1'b0;\n  - aximwr2wbsp.v:153: o_wb_stb <= 1'b0;\n  - aximwr2wbsp.v:154: err_state <= (err_state)||(i_wb_err);\n  - aximwr2wbsp.v:156: fifo_torso <= next_torso;\n  - aximwr2wbsp.v:158: err_state <= 1'b0;\n  - aximwr2wbsp.v:162: fifo_torso <= next_torso;\n  - aximwr2wbsp.v:164: o_wb_cyc <= 1'b0;\n  - aximwr2wbsp.v:180: assign\to_wb_addr = afifo_at_neck[(AW-1):0];\n  - aximwr2wbsp.v:190: fifo_tail <= next_tail;\n  - aximwr2wbsp.v:195: assign\to_axi_bid   = afifo_at_tail[(C_AXI_ID_WIDTH+AW)-1:AW];",
+    "details": {
+      "available": true,
+      "total_points": 57,
+      "covered_points": 41,
+      "coverage_score": 0.7193,
+      "uncovered_lines": [
+        "aximwr2wbsp.v:138: o_wb_cyc <= 1'b0;",
+        "aximwr2wbsp.v:139: o_wb_stb <= 1'b0;",
+        "aximwr2wbsp.v:140: err_state <= 1'b1;",
+        "aximwr2wbsp.v:145: fifo_neck <= next_neck;",
+        "aximwr2wbsp.v:147: fifo_torso <= next_torso;",
+        "aximwr2wbsp.v:149: o_wb_cyc <= 1'b0;",
+        "aximwr2wbsp.v:152: o_wb_cyc <= 1'b0;",
+        "aximwr2wbsp.v:153: o_wb_stb <= 1'b0;",
+        "aximwr2wbsp.v:154: err_state <= (err_state)||(i_wb_err);",
+        "aximwr2wbsp.v:156: fifo_torso <= next_torso;",
+        "aximwr2wbsp.v:158: err_state <= 1'b0;",
+        "aximwr2wbsp.v:162: fifo_torso <= next_torso;",
+        "aximwr2wbsp.v:164: o_wb_cyc <= 1'b0;",
+        "aximwr2wbsp.v:180: assign\to_wb_addr = afifo_at_neck[(AW-1):0];",
+        "aximwr2wbsp.v:190: fifo_tail <= next_tail;",
+        "aximwr2wbsp.v:195: assign\to_axi_bid   = afifo_at_tail[(C_AXI_ID_WIDTH+AW)-1:AW];"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            50,
+            104,
+            105,
+            106,
+            114,
+            129,
+            130,
+            131,
+            132,
+            133,
+            175,
+            188
+          ],
+          "covered_lines": [
+            50,
+            104,
+            105,
+            106,
+            114,
+            129,
+            130,
+            131,
+            132,
+            133,
+            175,
+            188
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_AXI_AW_CHANNEL": {
+          "rtl_lines": [
+            71,
+            92,
+            93,
+            94,
+            97,
+            98,
+            99,
+            110,
+            198
+          ],
+          "covered_lines": [
+            71,
+            92,
+            93,
+            94,
+            97,
+            98,
+            99,
+            110,
+            198
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_AXI_W_CHANNEL": {
+          "rtl_lines": [
+            72,
+            116,
+            118,
+            199
+          ],
+          "covered_lines": [
+            72,
+            116,
+            118,
+            199
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_FIFO_FILLING": {
+          "rtl_lines": [
+            84,
+            86,
+            87
+          ],
+          "covered_lines": [
+            84,
+            86,
+            87
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_WB_TRANSACTION_START": {
+          "rtl_lines": [
+            168,
+            169,
+            179,
+            180,
+            182,
+            183,
+            184
+          ],
+          "covered_lines": [
+            168,
+            169,
+            179,
+            182,
+            183,
+            184
+          ],
+          "uncovered_lines": [
+            180
+          ],
+          "coverage_score": 0.8571
+        },
+        "REQ_WB_TRANSACTION_PROGRESS": {
+          "rtl_lines": [
+            145,
+            147,
+            149,
+            162,
+            164
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            145,
+            147,
+            149,
+            162,
+            164
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_WB_ERROR_HANDLING": {
+          "rtl_lines": [
+            138,
+            139,
+            140,
+            152,
+            153,
+            154,
+            156,
+            158,
+            177
+          ],
+          "covered_lines": [
+            177
+          ],
+          "uncovered_lines": [
+            138,
+            139,
+            140,
+            152,
+            153,
+            154,
+            156,
+            158
+          ],
+          "coverage_score": 0.1111
+        },
+        "REQ_AXI_B_CHANNEL": {
+          "rtl_lines": [
+            73,
+            190,
+            192,
+            194,
+            195,
+            196,
+            197
+          ],
+          "covered_lines": [
+            73,
+            192,
+            194,
+            196,
+            197
+          ],
+          "uncovered_lines": [
+            190,
+            195
+          ],
+          "coverage_score": 0.7143
+        },
+        "REQ_FIFO_FULL_BACKPRESSURE": {
+          "rtl_lines": [
+            75,
+            198,
+            199
+          ],
+          "covered_lines": [
+            75,
+            198,
+            199
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fpu_sub__seed0/iterations/iter_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting reset behavior...\nTesting enable gating...\nTesting normal subtraction cases...\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fpu_sub__seed0/iterations/iter_3/testbench.sv:310: FAIL: diff_2 mismatch. opa=3ff0000000000000, opb=4000000000000000, fpu_op=0, got diff_2=00000000000000, expected 80000000000000\n       Time: 96000 Scope: tb_fpu_sub.run_test",
+    "details": {
+      "stdout": "Testing reset behavior...\nTesting enable gating...\nTesting normal subtraction cases...\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fpu_sub__seed0/iterations/iter_3/testbench.sv:310: FAIL: diff_2 mismatch. opa=3ff0000000000000, opb=4000000000000000, fpu_op=0, got diff_2=00000000000000, expected 80000000000000\n       Time: 96000 Scope: tb_fpu_sub.run_test",
+      "stderr": ""
+    }
+  }
+]

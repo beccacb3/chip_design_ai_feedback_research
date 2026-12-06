@@ -1,0 +1,6 @@
+============================================
+Starting REQ_FIFO_WRITE_ENABLE tests
+============================================
+--- Test: fifo_write_ready ---
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:190: FAIL: [REQ_FIFO_WRITE_ENABLE] Timeout waiting for FWE assertion
+       Time: 500085000 Scope: tb_REQ_FIFO_WRITE_ENABLE.wait_fwe_asserted

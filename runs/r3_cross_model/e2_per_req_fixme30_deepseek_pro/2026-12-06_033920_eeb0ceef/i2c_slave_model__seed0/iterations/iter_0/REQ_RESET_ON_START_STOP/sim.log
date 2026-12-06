@@ -1,0 +1,217 @@
+TB: Releasing SDA (release) at 0
+=== Test 1: Start condition reset ===
+TB: Generating START condition at 200000
+TB: Releasing SDA (release) at 200000
+TB: Driving SDA low at 300000
+DEBUG i2c_slave; start condition detected at               300000
+TB: Sending byte 0x20 at 500000
+TB: Driving SDA low at 500000
+TB: Driving SDA low at 700000
+TB: Releasing SDA (release) at 900000
+TB: Driving SDA low at 1100000
+TB: Driving SDA low at 1300000
+TB: Driving SDA low at 1500000
+TB: Driving SDA low at 1700000
+TB: Driving SDA low at 1900000
+DEBUG i2c_slave; command byte received (write) at              2052000
+TB: Releasing SDA (release) at 2100000
+TB: Releasing SDA (release) at 2300000
+TB: Driving SDA low at 2400000
+DEBUG i2c_slave; start condition detected at              2400000
+Test 1 PASSED
+=== Test 2: Stop condition reset ===
+TB: Generating START condition at 2600000
+TB: Releasing SDA (release) at 2600000
+DEBUG i2c_slave; stop condition detected at              2600000
+TB: Driving SDA low at 2700000
+DEBUG i2c_slave; start condition detected at              2700000
+TB: Sending byte 0x20 at 2900000
+TB: Driving SDA low at 2900000
+TB: Driving SDA low at 3100000
+TB: Releasing SDA (release) at 3300000
+TB: Driving SDA low at 3500000
+TB: Driving SDA low at 3700000
+TB: Driving SDA low at 3900000
+TB: Driving SDA low at 4100000
+TB: Driving SDA low at 4300000
+DEBUG i2c_slave; command byte received (write) at              4452000
+TB: Releasing SDA (release) at 4500000
+TB: Generating STOP condition at 4700000
+TB: Driving SDA low at 4700000
+TB: Releasing SDA (release) at 4900000
+DEBUG i2c_slave; stop condition detected at              4900000
+Test 2 PASSED
+=== Test 3: Start during data transfer ===
+TB: Generating START condition at 5000000
+TB: Releasing SDA (release) at 5000000
+TB: Driving SDA low at 5100000
+DEBUG i2c_slave; start condition detected at              5100000
+TB: Sending byte 0x20 at 5300000
+TB: Driving SDA low at 5300000
+TB: Driving SDA low at 5500000
+TB: Releasing SDA (release) at 5700000
+TB: Driving SDA low at 5900000
+TB: Driving SDA low at 6100000
+TB: Driving SDA low at 6300000
+TB: Driving SDA low at 6500000
+TB: Driving SDA low at 6700000
+DEBUG i2c_slave; command byte received (write) at              6852000
+TB: Releasing SDA (release) at 6900000
+TB: Sending byte 0x00 at 7100000
+TB: Driving SDA low at 7100000
+TB: Driving SDA low at 7300000
+TB: Driving SDA low at 7500000
+TB: Driving SDA low at 7700000
+TB: Driving SDA low at 7900000
+TB: Driving SDA low at 8100000
+TB: Driving SDA low at 8300000
+TB: Driving SDA low at 8500000
+DEBUG i2c_slave; address received. adr=00, ack=1
+TB: Releasing SDA (release) at 8700000
+TB: Releasing SDA (release) at 8900000
+TB: Driving SDA low at 9000000
+DEBUG i2c_slave; start condition detected at              9000000
+Test 3 PASSED
+=== Test 4: Stop during data transfer ===
+TB: Generating START condition at 9200000
+TB: Releasing SDA (release) at 9200000
+DEBUG i2c_slave; stop condition detected at              9200000
+TB: Driving SDA low at 9300000
+DEBUG i2c_slave; start condition detected at              9300000
+TB: Sending byte 0x20 at 9500000
+TB: Driving SDA low at 9500000
+TB: Driving SDA low at 9700000
+TB: Releasing SDA (release) at 9900000
+TB: Driving SDA low at 10100000
+TB: Driving SDA low at 10300000
+TB: Driving SDA low at 10500000
+TB: Driving SDA low at 10700000
+TB: Driving SDA low at 10900000
+DEBUG i2c_slave; command byte received (write) at             11052000
+TB: Releasing SDA (release) at 11100000
+TB: Sending byte 0x00 at 11300000
+TB: Driving SDA low at 11300000
+TB: Driving SDA low at 11500000
+TB: Driving SDA low at 11700000
+TB: Driving SDA low at 11900000
+TB: Driving SDA low at 12100000
+TB: Driving SDA low at 12300000
+TB: Driving SDA low at 12500000
+TB: Driving SDA low at 12700000
+DEBUG i2c_slave; address received. adr=00, ack=1
+TB: Releasing SDA (release) at 12900000
+TB: Generating STOP condition at 13100000
+TB: Driving SDA low at 13100000
+TB: Releasing SDA (release) at 13300000
+DEBUG i2c_slave; stop condition detected at             13300000
+Test 4 PASSED
+=== Test 5: Start during read transfer ===
+TB: Generating START condition at 13400000
+TB: Releasing SDA (release) at 13400000
+TB: Driving SDA low at 13500000
+DEBUG i2c_slave; start condition detected at             13500000
+TB: Sending byte 0x20 at 13700000
+TB: Driving SDA low at 13700000
+TB: Driving SDA low at 13900000
+TB: Releasing SDA (release) at 14100000
+TB: Driving SDA low at 14300000
+TB: Driving SDA low at 14500000
+TB: Driving SDA low at 14700000
+TB: Driving SDA low at 14900000
+TB: Driving SDA low at 15100000
+DEBUG i2c_slave; command byte received (write) at             15252000
+TB: Releasing SDA (release) at 15300000
+TB: Sending byte 0x00 at 15500000
+TB: Driving SDA low at 15500000
+TB: Driving SDA low at 15700000
+TB: Driving SDA low at 15900000
+TB: Driving SDA low at 16100000
+TB: Driving SDA low at 16300000
+TB: Driving SDA low at 16500000
+TB: Driving SDA low at 16700000
+TB: Driving SDA low at 16900000
+DEBUG i2c_slave; address received. adr=00, ack=1
+TB: Releasing SDA (release) at 17100000
+TB: Sending byte 0xaa at 17300000
+TB: Releasing SDA (release) at 17300000
+TB: Driving SDA low at 17500000
+TB: Releasing SDA (release) at 17700000
+TB: Driving SDA low at 17900000
+TB: Releasing SDA (release) at 18100000
+TB: Driving SDA low at 18300000
+TB: Releasing SDA (release) at 18500000
+TB: Driving SDA low at 18700000
+DEBUG i2c_slave; data block write aa to address 00
+TB: Releasing SDA (release) at 18900000
+TB: Generating STOP condition at 19100000
+TB: Driving SDA low at 19100000
+TB: Releasing SDA (release) at 19300000
+DEBUG i2c_slave; stop condition detected at             19300000
+TB: Generating START condition at 19400000
+TB: Releasing SDA (release) at 19400000
+TB: Driving SDA low at 19500000
+DEBUG i2c_slave; start condition detected at             19500000
+TB: Sending byte 0x21 at 19700000
+TB: Driving SDA low at 19700000
+TB: Driving SDA low at 19900000
+TB: Releasing SDA (release) at 20100000
+TB: Driving SDA low at 20300000
+TB: Driving SDA low at 20500000
+TB: Driving SDA low at 20700000
+TB: Driving SDA low at 20900000
+TB: Releasing SDA (release) at 21100000
+DEBUG i2c_slave; command byte received (read) at             21252000
+DEBUG i2c_slave; data block read xx from address 01 (1)
+DEBUG i2c_slave; memcheck [0]=aa, [1]=xx, [2]=xx
+TB: Releasing SDA (release) at 21300000
+TB: Releasing SDA (release) at 21700000
+TB: Driving SDA low at 21800000
+DEBUG i2c_slave; start condition detected at             21800000
+Test 5 PASSED
+=== Test 6: Stop during read transfer ===
+TB: Generating START condition at 22000000
+TB: Releasing SDA (release) at 22000000
+DEBUG i2c_slave; stop condition detected at             22000000
+TB: Driving SDA low at 22100000
+DEBUG i2c_slave; start condition detected at             22100000
+TB: Sending byte 0x21 at 22300000
+TB: Driving SDA low at 22300000
+TB: Driving SDA low at 22500000
+TB: Releasing SDA (release) at 22700000
+TB: Driving SDA low at 22900000
+TB: Driving SDA low at 23100000
+TB: Driving SDA low at 23300000
+TB: Driving SDA low at 23500000
+TB: Releasing SDA (release) at 23700000
+DEBUG i2c_slave; command byte received (read) at             23852000
+DEBUG i2c_slave; data block read xx from address 01 (1)
+DEBUG i2c_slave; memcheck [0]=aa, [1]=xx, [2]=xx
+TB: Releasing SDA (release) at 23900000
+TB: Generating STOP condition at 24300000
+TB: Driving SDA low at 24300000
+TB: Releasing SDA (release) at 24500000
+DEBUG i2c_slave; stop condition detected at             24500000
+DEBUG i2c_slave; stop condition detected at             24502000
+Test 6 PASSED
+=== Test 7: Start from idle ===
+TB: Generating START condition at 24600000
+TB: Releasing SDA (release) at 24600000
+TB: Driving SDA low at 24700000
+DEBUG i2c_slave; start condition detected at             24700000
+TB: Releasing SDA (release) at 24900000
+DEBUG i2c_slave; stop condition detected at             24900000
+TB: Driving SDA low at 25000000
+DEBUG i2c_slave; start condition detected at             25000000
+Test 7 PASSED
+=== Test 8: Stop from idle ===
+TB: Generating STOP condition at 25110000
+TB: Driving SDA low at 25110000
+TB: Releasing SDA (release) at 25310000
+DEBUG i2c_slave; stop condition detected at             25310000
+TB: Generating STOP condition at 25410000
+TB: Driving SDA low at 25410000
+TB: Releasing SDA (release) at 25610000
+DEBUG i2c_slave; stop condition detected at             25610000
+Test 8 PASSED
+ALL TESTS PASSED
+PASS: [REQ_RESET_ON_START_STOP]

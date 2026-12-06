@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/REQ_BRANCH_SKIP/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:207: FAIL: [REQ_BRANCH_SKIP] Timeout waiting for bz_condition_true\n       Time: 795000 Scope: tb_REQ_BRANCH_SKIP.test_branch_condition",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:207: FAIL: [REQ_BRANCH_SKIP] Timeout waiting for bz_condition_true\n       Time: 795000 Scope: tb_REQ_BRANCH_SKIP.test_branch_condition",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

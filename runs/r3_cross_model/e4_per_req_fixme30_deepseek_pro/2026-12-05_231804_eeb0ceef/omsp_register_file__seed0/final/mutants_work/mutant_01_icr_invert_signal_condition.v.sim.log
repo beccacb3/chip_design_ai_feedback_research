@@ -1,0 +1,4 @@
+Test: status_flags_output
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:143: FAIL: [REQ_DEST_REGISTER_WRITE] word_write_r1: Expected 0xabcc, got 0x0000
+       Time: 27000 Scope: omsp_register_file_combined_tb.u_REQ_DEST_REGISTER_WRITE.test_register_write
+

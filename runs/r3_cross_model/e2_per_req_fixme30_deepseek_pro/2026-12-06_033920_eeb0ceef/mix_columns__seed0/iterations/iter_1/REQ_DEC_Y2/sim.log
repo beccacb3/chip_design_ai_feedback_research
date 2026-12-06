@@ -1,0 +1,4 @@
+=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===
+Scenario: y0_y1_distinct
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_DEC_Y2.sv:166: FAIL: [REQ_DEC_Y2] y0_y1_distinct_1: y[2] inconsistency in byte 2. Expected 0xbc, got 0xe9
+       Time: 10000 Scope: tb_REQ_DEC_Y2.run_test

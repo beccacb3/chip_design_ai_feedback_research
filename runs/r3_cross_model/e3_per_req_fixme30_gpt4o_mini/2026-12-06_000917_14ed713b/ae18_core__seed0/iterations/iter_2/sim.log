@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_2/testbench.sv:937: FAIL: [REQ_STATUS_FLAGS] N flag mismatch
+       Time: 15000 Scope: ae18_core_combined_tb.u_REQ_STATUS_FLAGS.check_status_flags

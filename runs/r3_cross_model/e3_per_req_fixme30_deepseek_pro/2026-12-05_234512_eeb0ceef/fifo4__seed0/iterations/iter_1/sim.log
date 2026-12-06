@@ -1,0 +1,9 @@
+Starting tb_REQ_READ_OPERATION...
+Running test_read_when_not_empty...
+Running scenario: reset_asserted
+Test: fifo_is_full - Fill FIFO and verify full flag
+Running scenario: clear_asserted
+Test: fifo_is_empty - Check empty after reset
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:207: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset
+       Time: 36000 Scope: fifo4_combined_tb.u_REQ_ASYNC_RESET
+Test: fifo_is_empty - Write then read to empty

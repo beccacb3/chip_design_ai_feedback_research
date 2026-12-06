@@ -1,0 +1,8 @@
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/designs/fixme/mix_columns/golden/mutants/mutant_03_aor_swap_sub_to_add.v:38: warning: Part select mix_out_enc[33:24] is out of range.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/final/testbench.sv:392: vvp.tgt error: uwire "mix_out_enc" must have a single driver, found (4).
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/final/testbench.sv:9: vvp.tgt error: uwire "mix_out_enc" must have a single driver, found (4).
+error: Code generation had 2 error(s).

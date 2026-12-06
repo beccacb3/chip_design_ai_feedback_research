@@ -1,0 +1,3 @@
+Starting REQ_OPERAND_COMPARISON tests...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_COMPARISON.sv:188: FAIL: [REQ_OPERAND_COMPARISON] exp_a_gt_exp_b_man_a_gt_man_b - Exponent mismatch. Expected 1023, got    0
+       Time: 80000 Scope: tb_REQ_OPERAND_COMPARISON.test_case

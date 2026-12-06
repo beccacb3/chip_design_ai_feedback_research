@@ -1,0 +1,5 @@
+at time        15 ns ERROR: Bank 0 is not Precharged.
+at time        15 ns ERROR: tMRD violation during Activate bank = 0
+at time        15 ns ERROR: tRC violation during Activate bank = 0
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_PRECHARGE.sv:137: FAIL: [REQ_PRECHARGE] Bank 1 not precharged
+       Time: 45000 Scope: tb_REQ_PRECHARGE.check_bank_states

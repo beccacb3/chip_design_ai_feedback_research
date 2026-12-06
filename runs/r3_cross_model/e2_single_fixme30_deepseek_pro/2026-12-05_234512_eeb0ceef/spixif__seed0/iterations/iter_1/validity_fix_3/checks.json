@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nSPIxIF Self-Checking Testbench\n========================================\n\n--- TEST 1: Reset Initialization [REQ_RESET_INIT] ---\n[REQ_RESET_INIT] Reset state check passed (FRE=0, FWE=0)\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:139: FAIL: [REQ_FRAME_COMPLETION] SS should be 1 in idle state, got 0 after timeout\n       Time: 1365000 Scope: tb_SPIxIF.check_idle_state",
+    "details": {
+      "stdout": "========================================\nSPIxIF Self-Checking Testbench\n========================================\n\n--- TEST 1: Reset Initialization [REQ_RESET_INIT] ---\n[REQ_RESET_INIT] Reset state check passed (FRE=0, FWE=0)\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:139: FAIL: [REQ_FRAME_COMPLETION] SS should be 1 in idle state, got 0 after timeout\n       Time: 1365000 Scope: tb_SPIxIF.check_idle_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

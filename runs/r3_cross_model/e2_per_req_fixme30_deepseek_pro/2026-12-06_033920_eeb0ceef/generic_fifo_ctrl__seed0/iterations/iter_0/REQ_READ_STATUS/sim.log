@@ -1,0 +1,7 @@
+Starting REQ_READ_STATUS tests...
+Test 1: fifo_empty after reset
+Test 2: fifo_not_empty (1 entry)
+Test 3: almost_empty_boundary
+Test 4: above_almost_empty
+Test 5: Interleaved write/read
+PASS: [REQ_READ_STATUS]

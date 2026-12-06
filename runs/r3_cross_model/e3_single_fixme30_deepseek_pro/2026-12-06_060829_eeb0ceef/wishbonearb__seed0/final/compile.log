@@ -1,0 +1,10 @@
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:56: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:64: warning: task definition for "init_inputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:106: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:140: warning: task definition for "test_request_state_transitions" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:236: warning: task definition for "test_grant_master0" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:272: warning: task definition for "test_grant_master1" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:310: warning: task definition for "test_grant_master2" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:350: warning: task definition for "test_mux_master0" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:376: warning: task definition for "test_mux_master1" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:405: warning: task definition for "test_mux_master2" has an empty port declaration list!

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_MANTISSA_ALIGNMENT.sv:112: FAIL: [REQ_MANTISSA_ALIGNMENT] Exponent mismatch
+       Time: 20000 Scope: tb_REQ_MANTISSA_ALIGNMENT.check_results

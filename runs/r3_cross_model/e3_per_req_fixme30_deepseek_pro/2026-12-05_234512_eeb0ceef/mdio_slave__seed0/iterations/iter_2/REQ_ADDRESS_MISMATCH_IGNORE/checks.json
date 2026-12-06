@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:99: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:105: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:130: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/REQ_ADDRESS_MISMATCH_IGNORE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:99: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:105: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_MISMATCH_IGNORE.sv:130: syntax error"
+    }
+  }
+]

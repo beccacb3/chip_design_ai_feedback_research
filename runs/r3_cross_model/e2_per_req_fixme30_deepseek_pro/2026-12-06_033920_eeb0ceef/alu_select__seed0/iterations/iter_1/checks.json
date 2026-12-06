@@ -1,0 +1,52 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_select__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Testing alu_oe_0 and alu_oe_1\nTesting alu_shift_oe_0 and alu_shift_oe_1\nTesting alu_op2_oe_0 and alu_op2_oe_1\nPASS: [REQ_CORE_FLAGS]\nTesting alu_res_oe_0 and alu_res_oe_1\nTesting alu_op1_oe_0 and alu_op1_oe_1\nTesting alu_bs_oe_0 and alu_bs_oe_1\nTesting all_low\nTesting all_high\nTesting alternating_0\nTesting alternating_1\nPASS: [REQ_OUTPUT_ENABLES]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_OUTPUT_ENABLES] (Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).): PASS\n  - [REQ_OPERAND_SELECTS] (Forward operand 1 and operand 2 source/modifier select signals directly to outputs.): PASS\n  - [REQ_CORE_FLAGS] (Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_OUTPUT_ENABLES": {
+          "description": "Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_SELECTS": {
+          "description": "Forward operand 1 and operand 2 source/modifier select signals directly to outputs.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CORE_FLAGS": {
+          "description": "Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

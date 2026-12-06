@@ -1,0 +1,15 @@
+Test: pop_buffered_request
+Running test: valid_zero_read_data
+Test: pop_with_multiple_buffered
+=== Test: busy_reading_set ===
+[CHECK] busy_reading SET detected at time 105000 (addr=0x10000000)
+Running test: valid_nonzero_read_data
+[CHECK] busy_reading CLEAR detected (ack received) at time 135000
+=== busy_reading_set test passed ===
+=== Test: busy_reading_clear ===
+[CHECK] busy_reading SET detected at time 155000 (addr=0x20000000)
+Running test: valid_all_ones_read_data
+[CHECK] busy_reading CLEAR detected (ack received) at time 185000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/final/testbench.sv:136: FAIL: [REQ_BUFFER_POP_FORWARDING] o_be mismatch. Expected ff00, got ffff
+       Time: 196000 Scope: a25_wishbone_buf_combined_tb.u_REQ_BUFFER_POP_FORWARDING.check_outputs
+

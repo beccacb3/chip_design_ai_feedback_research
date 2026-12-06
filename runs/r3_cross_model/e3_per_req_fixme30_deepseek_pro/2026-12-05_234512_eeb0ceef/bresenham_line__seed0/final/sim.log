@@ -1,0 +1,13 @@
+Test 1: x_major_selected
+Test 1: Reset active check
+Test 2: Reset release check
+Test 2: y_major_selected
+Test 3: Reset during line drawing
+Test 3: equal_axis_deltas
+Test 4: x_major with negative coordinates
+PASS: [REQ_LINE_PREP]
+Test 4: Multiple resets
+Test 5: Reset with draw_line_i held high
+Test 6: Reset from wait_state
+PASS: [REQ_RESET]
+ALL TESTS PASSED

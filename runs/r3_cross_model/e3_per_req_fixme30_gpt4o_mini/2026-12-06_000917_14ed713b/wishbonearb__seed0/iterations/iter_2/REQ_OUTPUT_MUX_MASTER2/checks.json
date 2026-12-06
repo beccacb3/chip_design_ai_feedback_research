@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/REQ_OUTPUT_MUX_MASTER2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:71: warning: task definition for \"test_mux_selects_master2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:102: warning: task definition for \"test_mux_selects_master2_with_strobe\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:136: warning: task definition for \"test_mux_selects_master2_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:170: warning: task definition for \"test_distinct_master_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:88: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 should be asserted when req2 is high.\n       Time: 40000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:88: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 should be asserted when req2 is high.\n       Time: 40000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__COV__:wishboneArb.v:87\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req2_active_in_req2\n__COV__:wishboneArb.v:91\n__FCOV__:REQ_GRANT_MASTER2:master2_granted_with_request\n__FCOV__:REQ_GRANT_MASTER2:grant_acquisition\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:88: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 should be asserted when req2 is high.\n       Time: 40000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

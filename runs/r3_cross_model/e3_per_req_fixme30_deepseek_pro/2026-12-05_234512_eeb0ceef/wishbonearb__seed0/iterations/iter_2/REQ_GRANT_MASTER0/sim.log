@@ -1,0 +1,3 @@
+Running: master0_granted_with_request
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER0.sv:104: FAIL: [REQ_GRANT_MASTER0] master0_granted_with_request: gnt0 mismatch. Expected 1, got 0
+       Time: 45000 Scope: tb_REQ_GRANT_MASTER0.check_outputs

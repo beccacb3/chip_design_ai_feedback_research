@@ -1,0 +1,15 @@
+Starting reset_active scenario
+Starting tb_REQ_07 tests...
+Running test_msb_shift_miso_0...
+Starting SPI Master Testbench for REQ_08
+Testing Mode 0, MSB first
+==============================================
+Starting REQ_04: Prescaler Demultiplexer Tests
+==============================================
+Testing prescaler = 0 (expected terminal count = 1, expected SCK period = 4 clk cycles)
+Starting reset_released scenario
+Test 1: Reset clears senderr
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/testbench.sv:180: FAIL: [REQ_01] After write, buffempty expected 0, got 1
+       Time: 45000 Scope: spi_master_combined_tb.u_REQ_01
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/testbench.sv:360: FAIL: [REQ_03] buffempty should be 0 after first write: buffempty=1, expected=0
+       Time: 45000 Scope: spi_master_combined_tb.u_REQ_03.check_buffempty

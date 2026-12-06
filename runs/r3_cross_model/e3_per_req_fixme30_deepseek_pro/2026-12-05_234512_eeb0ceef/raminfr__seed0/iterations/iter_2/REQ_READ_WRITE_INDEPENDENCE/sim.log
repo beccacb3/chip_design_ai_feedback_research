@@ -1,0 +1,12 @@
+Starting REQ_READ_WRITE_INDEPENDENCE tests...
+Test: write_first_read_last
+Test: write_last_read_first
+Test: asynchronous read during write
+Test: simultaneous read/write at different addresses
+Test: read independence from we
+Test: multiple reads during same cycle
+Test: read during write to same address
+Test: all addresses pattern
+Test: read address changes without clock
+Test: write enable toggling without clock
+PASS: [REQ_READ_WRITE_INDEPENDENCE]

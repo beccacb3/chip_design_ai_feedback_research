@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/REQ_START_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:70: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:115: warning: task definition for \"test_waiting_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:153: warning: task definition for \"test_idle_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:198: warning: task definition for \"test_start_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:240: warning: task definition for \"test_start_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:278: warning: task definition for \"test_start_after_frame\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test: waiting_high\nPASS: waiting_high\nRunning test: idle_low\nPASS: idle_low\nRunning test: start_low\nPASS: start_low\nRunning test: start_high\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:266: FAIL: [REQ_START_DETECTION] start_high: Expected RxWait=1, RxIdle=1, or RxError=1 after premature high, got RxWait=0, RxIdle=0, RxError=0\n       Time: 34270000 Scope: tb_REQ_START_DETECTION.test_start_high",
+    "details": {
+      "stdout": "Running test: waiting_high\nPASS: waiting_high\nRunning test: idle_low\nPASS: idle_low\nRunning test: start_low\nPASS: start_low\nRunning test: start_high\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:266: FAIL: [REQ_START_DETECTION] start_high: Expected RxWait=1, RxIdle=1, or RxError=1 after premature high, got RxWait=0, RxIdle=0, RxError=0\n       Time: 34270000 Scope: tb_REQ_START_DETECTION.test_start_high",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__COV__:UART_RXSM.v:114\n__FCOV__:REQ_RESET:reset_released\nRunning test: waiting_high\n__FCOV__:REQ_RECEIVE_TIMING:sampling_enabled\n__FCOV__:REQ_RECEIVE_TIMING:fsm_enabled\nPASS: waiting_high\nRunning test: idle_low\n__FCOV__:REQ_ERROR_RECOVERY:waiting_state\n__FCOV__:REQ_START_DETECTION:idle_low\n__FCOV__:REQ_START_DETECTION:start_low\n__FCOV__:REQ_START_DETECTION:start_high\n__COV__:UART_RXSM.v:67\n__FCOV__:REQ_RECEIVE_TIMING:terminal_count\n__COV__:UART_RXSM.v:77\nPASS: idle_low\nRunning test: start_low\n__FCOV__:REQ_DATA_RECEPTION:length_zero\n__FCOV__:REQ_PARITY:parity_disabled\nPASS: start_low\nRunning test: start_high\n__FCOV__:REQ_DATA_RECEPTION:receive_one\n__COV__:UART_RXSM.v:78\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_START_DETECTION.sv:266: FAIL: [REQ_START_DETECTION] start_high: Expected RxWait=1, RxIdle=1, or RxError=1 after premature high, got RxWait=0, RxIdle=0, RxError=0\n       Time: 34270000 Scope: tb_REQ_START_DETECTION.test_start_high",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

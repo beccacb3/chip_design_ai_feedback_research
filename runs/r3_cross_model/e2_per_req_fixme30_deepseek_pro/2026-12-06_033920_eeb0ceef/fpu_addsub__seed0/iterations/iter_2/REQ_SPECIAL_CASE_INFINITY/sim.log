@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:95: FAIL: [REQ_SPECIAL_CASE_INFINITY] opa_neg_inf_add_normal: Output mismatch. Expected fff0000000000000, got 7ff0000000000000
+       Time: 335000 Scope: tb_REQ_SPECIAL_CASE_INFINITY.run_test

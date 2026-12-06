@@ -1,0 +1,207 @@
+{
+  "available": true,
+  "total_coverpoints": 62,
+  "hit_coverpoints_count": 22,
+  "functional_coverage_score": 0.3548,
+  "hit_coverpoints": [
+    "REQ_RESET:reset_asserted",
+    "REQ_RESET:reset_without_enable",
+    "REQ_OPERAND_DECOMPOSITION:addition_mode",
+    "REQ_OPERAND_DECOMPOSITION:different_exponents",
+    "REQ_OPERAND_DECOMPOSITION:opa_normal",
+    "REQ_OPERAND_DECOMPOSITION:opb_normal",
+    "REQ_OPERAND_ALIGNMENT:no_alignment_shift",
+    "REQ_OPERAND_ALIGNMENT:no_bits_shifted_out",
+    "REQ_OPERAND_ALIGNMENT:small_operand_nonzero_exponent",
+    "REQ_ADDITION_SUBTRACTION:addition_operation",
+    "REQ_ADDITION_SUBTRACTION:no_sum_overflow",
+    "REQ_ADDITION_SUBTRACTION:diff_shift_gt_exponent",
+    "REQ_ADDITION_SUBTRACTION:b_magnitude_gt_a",
+    "REQ_ROUNDING_MODES:round_nearest_mode",
+    "REQ_ROUNDING_MODES:rounding_disabled",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_sum_round_overflow",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_diff_round_overflow",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:addition_result",
+    "REQ_OUTPUT_GENERATION:output_not_ready",
+    "REQ_PIPELINE_CONTROL:pipeline_advance",
+    "REQ_PIPELINE_CONTROL:ready_deasserted",
+    "REQ_PIPELINE_CONTROL:pipeline_disabled"
+  ],
+  "missed_coverpoints": [
+    "REQ_RESET:reset_with_enable",
+    "REQ_OPERAND_DECOMPOSITION:subtraction_mode",
+    "REQ_OPERAND_DECOMPOSITION:equal_exponents",
+    "REQ_OPERAND_DECOMPOSITION:zero_exponent_a",
+    "REQ_OPERAND_DECOMPOSITION:zero_exponent_b",
+    "REQ_OPERAND_DECOMPOSITION:max_exponent_a",
+    "REQ_OPERAND_DECOMPOSITION:max_exponent_b",
+    "REQ_OPERAND_DECOMPOSITION:opa_zero",
+    "REQ_OPERAND_DECOMPOSITION:opa_subnormal",
+    "REQ_OPERAND_DECOMPOSITION:opb_zero",
+    "REQ_OPERAND_DECOMPOSITION:opb_subnormal",
+    "REQ_SPECIAL_CASE_INFINITY:opa_infinity",
+    "REQ_SPECIAL_CASE_INFINITY:opb_infinity",
+    "REQ_SPECIAL_CASE_INFINITY:both_infinity",
+    "REQ_SPECIAL_CASE_INFINITY:infinity_result_ready",
+    "REQ_SPECIAL_CASE_INFINITY:opa_nan_encoding",
+    "REQ_SPECIAL_CASE_INFINITY:opb_nan_encoding",
+    "REQ_OPERAND_ALIGNMENT:alignment_shift",
+    "REQ_OPERAND_ALIGNMENT:bits_shifted_out",
+    "REQ_OPERAND_ALIGNMENT:small_operand_zero_exponent",
+    "REQ_ADDITION_SUBTRACTION:subtraction_operation",
+    "REQ_ADDITION_SUBTRACTION:sum_overflow",
+    "REQ_ADDITION_SUBTRACTION:diff_shift_et_55",
+    "REQ_ADDITION_SUBTRACTION:a_magnitude_ge_b",
+    "REQ_ROUNDING_MODES:round_toward_zero_mode",
+    "REQ_ROUNDING_MODES:round_posinf_mode",
+    "REQ_ROUNDING_MODES:round_neginf_mode",
+    "REQ_ROUNDING_MODES:round_nearest_trigger",
+    "REQ_ROUNDING_MODES:round_posinf_trigger",
+    "REQ_ROUNDING_MODES:round_neginf_trigger",
+    "REQ_ROUNDING_MODES:rounding_enabled",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:sum_round_overflow",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:diff_round_overflow",
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:subtraction_result",
+    "REQ_OUTPUT_GENERATION:output_ready",
+    "REQ_OUTPUT_GENERATION:infinity_output",
+    "REQ_OUTPUT_GENERATION:normal_output",
+    "REQ_PIPELINE_CONTROL:pipeline_complete",
+    "REQ_PIPELINE_CONTROL:pipeline_near_complete",
+    "REQ_PIPELINE_CONTROL:ready_asserted"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "When the reset signal is asserted, the module must initialize all internal pipeline registers,\ncontrol signals, and the output to their default zero states. This ensures a clean starting\nstate for subsequent operations.\n",
+      "hit_coverpoints": [
+        "reset_asserted",
+        "reset_without_enable"
+      ],
+      "missed_coverpoints": [
+        "reset_with_enable"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_OPERAND_DECOMPOSITION": {
+      "description": "When the enable signal is asserted, the module must decompose the input operands into their\nsign, exponent, and mantissa components, and propagate the operation mode and rounding mode\nthrough the pipeline stages for subsequent processing.\n",
+      "hit_coverpoints": [
+        "addition_mode",
+        "different_exponents",
+        "opa_normal",
+        "opb_normal"
+      ],
+      "missed_coverpoints": [
+        "subtraction_mode",
+        "equal_exponents",
+        "zero_exponent_a",
+        "zero_exponent_b",
+        "max_exponent_a",
+        "max_exponent_b",
+        "opa_zero",
+        "opa_subnormal",
+        "opb_zero",
+        "opb_subnormal"
+      ],
+      "functional_coverage_score": 0.2857
+    },
+    "REQ_SPECIAL_CASE_INFINITY": {
+      "description": "When either input operand has an exponent of all ones (2047), indicating infinity, the module\nmust detect this condition and propagate it through the pipeline. The final output must be\nset to an infinity representation with the appropriate sign.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "opa_infinity",
+        "opb_infinity",
+        "both_infinity",
+        "infinity_result_ready",
+        "opa_nan_encoding",
+        "opb_nan_encoding"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_OPERAND_ALIGNMENT": {
+      "description": "When the enable signal is asserted, the module must align the mantissas of the two operands\nby shifting the smaller operand's mantissa right by the exponent difference. The hidden bit\nmust be included for normalized numbers, and bits shifted out must be tracked for rounding.\n",
+      "hit_coverpoints": [
+        "no_alignment_shift",
+        "no_bits_shifted_out",
+        "small_operand_nonzero_exponent"
+      ],
+      "missed_coverpoints": [
+        "alignment_shift",
+        "bits_shifted_out",
+        "small_operand_zero_exponent"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_ADDITION_SUBTRACTION": {
+      "description": "When the enable signal is asserted, the module must perform either addition or subtraction\nof the aligned mantissas based on the propagated operation mode. The result must be stored\nin the sum or diff registers, and the sign of the result must be determined based on the\ncomparison of the operands.\n",
+      "hit_coverpoints": [
+        "addition_operation",
+        "no_sum_overflow",
+        "diff_shift_gt_exponent",
+        "b_magnitude_gt_a"
+      ],
+      "missed_coverpoints": [
+        "subtraction_operation",
+        "sum_overflow",
+        "diff_shift_et_55",
+        "a_magnitude_ge_b"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_ROUNDING_MODES": {
+      "description": "When the enable signal is asserted, the module must apply the rounding mode specified by the\nrmode input. The supported modes are round-to-nearest-even (00), round-toward-zero (01),\nround-toward-positive-infinity (10), and round-toward-negative-infinity (11). The rounding\nlogic must be applied to the sum or diff result based on the operation.\n",
+      "hit_coverpoints": [
+        "round_nearest_mode",
+        "rounding_disabled"
+      ],
+      "missed_coverpoints": [
+        "round_toward_zero_mode",
+        "round_posinf_mode",
+        "round_neginf_mode",
+        "round_nearest_trigger",
+        "round_posinf_trigger",
+        "round_neginf_trigger",
+        "rounding_enabled"
+      ],
+      "functional_coverage_score": 0.2222
+    },
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+      "description": "When the enable signal is asserted, the module must normalize the result of the addition or\nsubtraction operation. This includes adjusting the exponent for sum overflow or diff rounding\noverflow, and shifting the mantissa accordingly to produce the final normalized result.\n",
+      "hit_coverpoints": [
+        "no_sum_round_overflow",
+        "no_diff_round_overflow",
+        "addition_result"
+      ],
+      "missed_coverpoints": [
+        "sum_round_overflow",
+        "diff_round_overflow",
+        "subtraction_result"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_OUTPUT_GENERATION": {
+      "description": "When the enable signal is asserted and the pipeline has completed processing (count_ready is\nasserted), the module must generate the final output. If an infinity input was detected, the\noutput must be set to an infinity representation; otherwise, the output must be the packed\nresult from the pipeline.\n",
+      "hit_coverpoints": [
+        "output_not_ready"
+      ],
+      "missed_coverpoints": [
+        "output_ready",
+        "infinity_output",
+        "normal_output"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_PIPELINE_CONTROL": {
+      "description": "When the enable signal is asserted, the module must advance the pipeline stages by\nincrementing the count register. The ready signal must be asserted when the pipeline has\ncompleted processing, which occurs after the count reaches the appropriate value.\n",
+      "hit_coverpoints": [
+        "pipeline_advance",
+        "ready_deasserted",
+        "pipeline_disabled"
+      ],
+      "missed_coverpoints": [
+        "pipeline_complete",
+        "pipeline_near_complete",
+        "ready_asserted"
+      ],
+      "functional_coverage_score": 0.5
+    }
+  }
+}

@@ -1,0 +1,11 @@
+Starting REQ_DEFAULT_EQUAL_INPUTS tests...
+Running: default_sel_unequal_inputs
+Running: default_sel_x_unequal_inputs
+Running: default_sel_z_unequal_inputs
+Running: default_sel_x_unequal_inputs (one bit diff)
+Running: default_sel_z_unequal_inputs (max diff)
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+PASS: [REQ_DEFAULT_EQUAL_INPUTS]
+PASS: [REQ_SEL_HIGH]
+PASS: [REQ_SEL_LOW]
+ALL TESTS PASSED

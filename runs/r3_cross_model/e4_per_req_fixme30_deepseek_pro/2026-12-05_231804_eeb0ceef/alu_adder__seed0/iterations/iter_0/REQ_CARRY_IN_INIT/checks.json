@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_CARRY_IN_INIT.sv:89: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_CARRY_IN_INIT.sv:89: error: Syntax error between internal '}' and closing '}' of repeat concatenation.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_0/REQ_CARRY_IN_INIT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_CARRY_IN_INIT.sv:89: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_CARRY_IN_INIT.sv:89: error: Syntax error between internal '}' and closing '}' of repeat concatenation."
+    }
+  }
+]

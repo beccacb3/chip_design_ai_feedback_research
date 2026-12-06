@@ -1,0 +1,3 @@
+Starting wishboneArb testbench...
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/wishbonearb__seed0/final/testbench.sv:83: FAIL [REQ_REQUEST_STATE_TRANSITIONS:req0_active_in_req0]: gnt0 expected 1, got 0
+       Time: 345000 Scope: tb_wishboneArb.check_grants

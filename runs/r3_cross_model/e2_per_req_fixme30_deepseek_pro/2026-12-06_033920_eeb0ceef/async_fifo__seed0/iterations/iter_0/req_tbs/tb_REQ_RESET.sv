@@ -1,0 +1,474 @@
+// Testbench for async_fifo: REQ_RESET verification
+// Verifies active-low reset behavior for write and read domains
+
+`timescale 1ns / 1ps
+
+module tb_REQ_RESET;
+
+    // DUT parameters (matching defaults from specification)
+    localparam W = 8;
+    localparam DP = 4;
+    localparam WR_FAST = 1;
+    localparam RD_FAST = 1;
+    localparam FULL_DP = DP;
+    localparam EMPTY_DP = 0;
+    localparam AW = (DP == 2)   ? 1 : 
+                    (DP == 4)   ? 2 :
+                    (DP == 8)   ? 3 :
+                    (DP == 16)  ? 4 :
+                    (DP == 32)  ? 5 :
+                    (DP == 64)  ? 6 :
+                    (DP == 128) ? 7 :
+                    (DP == 256) ? 8 : 0;
+
+    // DUT signals
+    logic                    wr_clk;
+    logic                    wr_reset_n;
+    logic                    wr_en;
+    logic [W-1:0]            wr_data;
+    logic                    full;
+    logic                    afull;
+    logic                    rd_clk;
+    logic                    rd_reset_n;
+    logic                    rd_en;
+    logic                    empty;
+    logic                    aempty;
+    logic [W-1:0]            rd_data;
+
+    // Clock generation
+    // Write clock: 100MHz (10ns period)
+    always #5 wr_clk = ~wr_clk;
+    // Read clock: 75MHz (13.33ns period) - different frequency for async
+    always #6.667 rd_clk = ~rd_clk;
+
+    // DUT instantiation
+    async_fifo #(
+        .W(W),
+        .DP(DP),
+        .WR_FAST(WR_FAST),
+        .RD_FAST(RD_FAST),
+        .FULL_DP(FULL_DP),
+        .EMPTY_DP(EMPTY_DP)
+    ) dut (
+        .wr_clk(wr_clk),
+        .wr_reset_n(wr_reset_n),
+        .wr_en(wr_en),
+        .wr_data(wr_data),
+        .full(full),
+        .afull(afull),
+        .rd_clk(rd_clk),
+        .rd_reset_n(rd_reset_n),
+        .rd_en(rd_en),
+        .empty(empty),
+        .aempty(aempty),
+        .rd_data(rd_data)
+    );
+
+    // Task: Apply write reset
+    task automatic apply_write_reset();
+        @(negedge wr_clk);
+        wr_reset_n = 1'b0;
+        wr_en = 1'b0;
+        wr_data = '0;
+        @(negedge wr_clk);
+        @(negedge wr_clk);
+        @(negedge wr_clk);
+    endtask
+
+    // Task: Release write reset
+    task automatic release_write_reset();
+        @(negedge wr_clk);
+        wr_reset_n = 1'b1;
+        @(negedge wr_clk);
+        @(negedge wr_clk);
+    endtask
+
+    // Task: Apply read reset
+    task automatic apply_read_reset();
+        @(negedge rd_clk);
+        rd_reset_n = 1'b0;
+        rd_en = 1'b0;
+        @(negedge rd_clk);
+        @(negedge rd_clk);
+        @(negedge rd_clk);
+    endtask
+
+    // Task: Release read reset
+    task automatic release_read_reset();
+        @(negedge rd_clk);
+        rd_reset_n = 1'b1;
+        @(negedge rd_clk);
+        @(negedge rd_clk);
+    endtask
+
+    // Task: Wait for N write clock cycles
+    task automatic wait_wr_cycles(int n);
+        repeat (n) @(negedge wr_clk);
+    endtask
+
+    // Task: Wait for N read clock cycles
+    task automatic wait_rd_cycles(int n);
+        repeat (n) @(negedge rd_clk);
+    endtask
+
+    // Task: Write one word to FIFO
+    task automatic write_word(input logic [W-1:0] data);
+        @(negedge wr_clk);
+        wr_en = 1'b1;
+        wr_data = data;
+        @(negedge wr_clk);
+        wr_en = 1'b0;
+        wr_data = '0;
+    endtask
+
+    // Task: Read one word from FIFO
+    task automatic read_word();
+        @(negedge rd_clk);
+        rd_en = 1'b1;
+        @(negedge rd_clk);
+        rd_en = 1'b0;
+    endtask
+
+    // Task: Check write domain reset state
+    task automatic check_write_reset_state();
+        // After write reset, full should be 0, afull should be 0
+        // (FIFO is empty after reset, not full)
+        if (full !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Write reset: full should be 0, got %b", full);
+        end
+        if (afull !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Write reset: afull should be 0, got %b", afull);
+        end
+    endtask
+
+    // Task: Check read domain reset state
+    task automatic check_read_reset_state();
+        // After read reset, empty should be 1, aempty should be 1
+        if (empty !== 1'b1) begin
+            $fatal(1, "FAIL: [REQ_RESET] Read reset: empty should be 1, got %b", empty);
+        end
+        if (aempty !== 1'b1) begin
+            $fatal(1, "FAIL: [REQ_RESET] Read reset: aempty should be 1, got %b", aempty);
+        end
+    endtask
+
+    // Task: Check both domains after both resets released
+    task automatic check_both_released_state();
+        // After both resets released, FIFO should be empty
+        // empty = 1, aempty = 1, full = 0, afull = 0
+        if (empty !== 1'b1) begin
+            $fatal(1, "FAIL: [REQ_RESET] Both released: empty should be 1, got %b", empty);
+        end
+        if (aempty !== 1'b1) begin
+            $fatal(1, "FAIL: [REQ_RESET] Both released: aempty should be 1, got %b", aempty);
+        end
+        if (full !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Both released: full should be 0, got %b", full);
+        end
+        if (afull !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Both released: afull should be 0, got %b", afull);
+        end
+    endtask
+
+    // Task: Verify FIFO functional after reset (write then read)
+    task automatic verify_post_reset_functionality();
+        logic [W-1:0] test_data;
+        logic [W-1:0] read_back;
+        
+        test_data = 8'hA5;
+        
+        // Write one word
+        write_word(test_data);
+        
+        // Wait for synchronization
+        wait_rd_cycles(5);
+        
+        // Check empty deasserted after write
+        if (empty !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Post-reset: empty should be 0 after write, got %b", empty);
+        end
+        
+        // Read the word back
+        @(negedge rd_clk);
+        rd_en = 1'b1;
+        @(negedge rd_clk);
+        read_back = rd_data;
+        rd_en = 1'b0;
+        
+        // Check data matches
+        if (read_back !== test_data) begin
+            $fatal(1, "FAIL: [REQ_RESET] Post-reset: read data mismatch. Expected %h, got %h", test_data, read_back);
+        end
+        
+        // Check empty reasserted after read
+        wait_rd_cycles(2);
+        if (empty !== 1'b1) begin
+            $fatal(1, "FAIL: [REQ_RESET] Post-reset: empty should be 1 after read, got %b", empty);
+        end
+    endtask
+
+    // ============================================
+    // Main test sequence
+    // ============================================
+    initial begin
+        // Initialize clocks
+        wr_clk = 1'b0;
+        rd_clk = 1'b0;
+        
+        // Initialize control signals
+        wr_reset_n = 1'b1;
+        wr_en = 1'b0;
+        wr_data = '0;
+        rd_reset_n = 1'b1;
+        rd_en = 1'b0;
+        
+        // Wait for initial clock edges
+        wait_wr_cycles(2);
+        wait_rd_cycles(2);
+        
+        $display("========================================");
+        $display("TEST: REQ_RESET - Reset Verification");
+        $display("========================================");
+        
+        // --------------------------------------------------
+        // Scenario 1: Write reset only
+        // --------------------------------------------------
+        $display("--- Scenario 1: Write reset only ---");
+        
+        // Apply write reset while read domain is active
+        apply_write_reset();
+        
+        // Check write domain reset state
+        check_write_reset_state();
+        
+        // Release write reset
+        release_write_reset();
+        
+        // Wait for synchronization
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // Check both domains after write reset release
+        check_both_released_state();
+        
+        $display("  Write reset scenario PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 2: Read reset only
+        // --------------------------------------------------
+        $display("--- Scenario 2: Read reset only ---");
+        
+        // Apply read reset while write domain is active
+        apply_read_reset();
+        
+        // Check read domain reset state
+        check_read_reset_state();
+        
+        // Release read reset
+        release_read_reset();
+        
+        // Wait for synchronization
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // Check both domains after read reset release
+        check_both_released_state();
+        
+        $display("  Read reset scenario PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 3: Both resets simultaneously
+        // --------------------------------------------------
+        $display("--- Scenario 3: Both resets simultaneously ---");
+        
+        // Apply both resets at the same time
+        @(negedge wr_clk);
+        wr_reset_n = 1'b0;
+        wr_en = 1'b0;
+        wr_data = '0;
+        @(negedge rd_clk);
+        rd_reset_n = 1'b0;
+        rd_en = 1'b0;
+        
+        // Hold resets for several cycles
+        wait_wr_cycles(3);
+        wait_rd_cycles(3);
+        
+        // Check write domain reset state
+        check_write_reset_state();
+        
+        // Check read domain reset state
+        check_read_reset_state();
+        
+        // Release both resets
+        @(negedge wr_clk);
+        wr_reset_n = 1'b1;
+        @(negedge rd_clk);
+        rd_reset_n = 1'b1;
+        
+        // Wait for synchronization
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // Check both domains after both resets released
+        check_both_released_state();
+        
+        $display("  Both resets scenario PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 4: Write reset while FIFO has data
+        // --------------------------------------------------
+        $display("--- Scenario 4: Write reset while FIFO has data ---");
+        
+        // First, write some data to fill FIFO partially
+        write_word(8'h11);
+        write_word(8'h22);
+        
+        // Wait for synchronization
+        wait_rd_cycles(5);
+        
+        // Verify FIFO is not empty
+        if (empty !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Pre-reset: empty should be 0 after writes, got %b", empty);
+        end
+        
+        // Apply write reset
+        apply_write_reset();
+        
+        // Check write domain reset state
+        check_write_reset_state();
+        
+        // Release write reset
+        release_write_reset();
+        
+        // Wait for synchronization
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // After write reset, the write pointer is reset to 0
+        // The read pointer still points to where it was
+        // This may cause the FIFO to appear empty (if read pointer caught up)
+        // or have some data (if read pointer hasn't caught up)
+        // The key check: full and afull should be 0 after write reset
+        if (full !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Write reset with data: full should be 0, got %b", full);
+        end
+        if (afull !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Write reset with data: afull should be 0, got %b", afull);
+        end
+        
+        $display("  Write reset with data scenario PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 5: Read reset while FIFO has data
+        // --------------------------------------------------
+        $display("--- Scenario 5: Read reset while FIFO has data ---");
+        
+        // Reset everything first
+        apply_write_reset();
+        apply_read_reset();
+        release_write_reset();
+        release_read_reset();
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // Write some data
+        write_word(8'h33);
+        write_word(8'h44);
+        
+        // Wait for synchronization
+        wait_rd_cycles(5);
+        
+        // Verify FIFO is not empty
+        if (empty !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Pre-read-reset: empty should be 0 after writes, got %b", empty);
+        end
+        
+        // Apply read reset
+        apply_read_reset();
+        
+        // Check read domain reset state
+        check_read_reset_state();
+        
+        // Release read reset
+        release_read_reset();
+        
+        // Wait for synchronization
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // After read reset, the read pointer is reset to 0
+        // The write pointer still points to where it was
+        // The FIFO should appear not empty (since write pointer > read pointer)
+        // empty should be 0, aempty should be 0
+        if (empty !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Read reset with data: empty should be 0, got %b", empty);
+        end
+        if (aempty !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] Read reset with data: aempty should be 0, got %b", aempty);
+        end
+        
+        $display("  Read reset with data scenario PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 6: Verify functionality after reset sequence
+        // --------------------------------------------------
+        $display("--- Scenario 6: Post-reset functionality check ---");
+        
+        // Apply both resets to start clean
+        apply_write_reset();
+        apply_read_reset();
+        release_write_reset();
+        release_read_reset();
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        
+        // Verify post-reset functionality
+        verify_post_reset_functionality();
+        
+        $display("  Post-reset functionality check PASSED");
+        
+        // --------------------------------------------------
+        // Scenario 7: Multiple reset assertions
+        // --------------------------------------------------
+        $display("--- Scenario 7: Multiple reset assertions ---");
+        
+        // Assert and release write reset multiple times
+        for (int i = 0; i < 3; i++) begin
+            apply_write_reset();
+            check_write_reset_state();
+            release_write_reset();
+            wait_wr_cycles(3);
+        end
+        
+        // Assert and release read reset multiple times
+        for (int i = 0; i < 3; i++) begin
+            apply_read_reset();
+            check_read_reset_state();
+            release_read_reset();
+            wait_rd_cycles(3);
+        end
+        
+        // Final state check
+        wait_wr_cycles(5);
+        wait_rd_cycles(5);
+        check_both_released_state();
+        
+        $display("  Multiple reset assertions scenario PASSED");
+        
+        // --------------------------------------------------
+        // All tests passed
+        // --------------------------------------------------
+        $display("========================================");
+        $display("PASS: [REQ_RESET]");
+        $display("========================================");
+        $finish;
+    end
+
+    // Timeout watchdog
+    initial begin
+        #1000000;
+        $fatal(1, "FAIL: [REQ_RESET] Simulation timeout - tests did not complete");
+    end
+
+endmodule

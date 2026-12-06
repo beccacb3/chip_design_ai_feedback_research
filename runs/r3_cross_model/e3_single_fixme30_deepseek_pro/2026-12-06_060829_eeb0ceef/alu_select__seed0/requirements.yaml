@@ -1,0 +1,110 @@
+generated_by: llm
+model: openai/gpt-4o-2024-08-06
+timestamp: '2026-11-22T18:00:00+00:00'
+requirements:
+- id: REQ_OUTPUT_ENABLES
+  description: Forward ALU output enable controls (ctl_alu_oe, shift_oe, op2_oe, res_oe, op1_oe, bs_oe).
+  rtl_lines:
+  - 72
+  - 73
+  - 74
+  - 75
+  - 76
+  - 77
+  coverpoints:
+    alu_oe_0: ctl_alu_oe === 1'b0
+    alu_oe_1: ctl_alu_oe === 1'b1
+    alu_shift_oe_0: ctl_alu_shift_oe === 1'b0
+    alu_shift_oe_1: ctl_alu_shift_oe === 1'b1
+    alu_op2_oe_0: ctl_alu_op2_oe === 1'b0
+    alu_op2_oe_1: ctl_alu_op2_oe === 1'b1
+    alu_res_oe_0: ctl_alu_res_oe === 1'b0
+    alu_res_oe_1: ctl_alu_res_oe === 1'b1
+    alu_op1_oe_0: ctl_alu_op1_oe === 1'b0
+    alu_op1_oe_1: ctl_alu_op1_oe === 1'b1
+    alu_bs_oe_0: ctl_alu_bs_oe === 1'b0
+    alu_bs_oe_1: ctl_alu_bs_oe === 1'b1
+    all_low: ctl_alu_oe === 1'b0 && ctl_alu_shift_oe === 1'b0 && ctl_alu_op2_oe === 1'b0 && ctl_alu_res_oe
+      === 1'b0 && ctl_alu_op1_oe === 1'b0 && ctl_alu_bs_oe === 1'b0
+    all_high: ctl_alu_oe === 1'b1 && ctl_alu_shift_oe === 1'b1 && ctl_alu_op2_oe === 1'b1 && ctl_alu_res_oe
+      === 1'b1 && ctl_alu_op1_oe === 1'b1 && ctl_alu_bs_oe === 1'b1
+    alternating_0: ctl_alu_oe === 1'b0 && ctl_alu_shift_oe === 1'b1 && ctl_alu_op2_oe === 1'b0 && ctl_alu_res_oe
+      === 1'b1 && ctl_alu_op1_oe === 1'b0 && ctl_alu_bs_oe === 1'b1
+    alternating_1: ctl_alu_oe === 1'b1 && ctl_alu_shift_oe === 1'b0 && ctl_alu_op2_oe === 1'b1 && ctl_alu_res_oe
+      === 1'b0 && ctl_alu_op1_oe === 1'b1 && ctl_alu_bs_oe === 1'b0
+- id: REQ_OPERAND_SELECTS
+  description: Forward operand 1 and operand 2 source/modifier select signals directly to outputs.
+  rtl_lines:
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  coverpoints:
+    alu_op1_sel_bus_0: ctl_alu_op1_sel_bus === 1'b0
+    alu_op1_sel_bus_1: ctl_alu_op1_sel_bus === 1'b1
+    alu_op1_sel_low_0: ctl_alu_op1_sel_low === 1'b0
+    alu_op1_sel_low_1: ctl_alu_op1_sel_low === 1'b1
+    alu_op1_sel_zero_0: ctl_alu_op1_sel_zero === 1'b0
+    alu_op1_sel_zero_1: ctl_alu_op1_sel_zero === 1'b1
+    alu_op2_sel_zero_0: ctl_alu_op2_sel_zero === 1'b0
+    alu_op2_sel_zero_1: ctl_alu_op2_sel_zero === 1'b1
+    alu_op2_sel_bus_0: ctl_alu_op2_sel_bus === 1'b0
+    alu_op2_sel_bus_1: ctl_alu_op2_sel_bus === 1'b1
+    alu_op2_sel_lq_0: ctl_alu_op2_sel_lq === 1'b0
+    alu_op2_sel_lq_1: ctl_alu_op2_sel_lq === 1'b1
+    alu_sel_op2_neg_0: ctl_alu_sel_op2_neg === 1'b0
+    alu_sel_op2_neg_1: ctl_alu_sel_op2_neg === 1'b1
+    alu_sel_op2_high_0: ctl_alu_sel_op2_high === 1'b0
+    alu_sel_op2_high_1: ctl_alu_sel_op2_high === 1'b1
+    all_low: ctl_alu_op1_sel_bus === 1'b0 && ctl_alu_op1_sel_low === 1'b0 && ctl_alu_op1_sel_zero ===
+      1'b0 && ctl_alu_op2_sel_zero === 1'b0 && ctl_alu_op2_sel_bus === 1'b0 && ctl_alu_op2_sel_lq ===
+      1'b0 && ctl_alu_sel_op2_neg === 1'b0 && ctl_alu_sel_op2_high === 1'b0
+    all_high: ctl_alu_op1_sel_bus === 1'b1 && ctl_alu_op1_sel_low === 1'b1 && ctl_alu_op1_sel_zero ===
+      1'b1 && ctl_alu_op2_sel_zero === 1'b1 && ctl_alu_op2_sel_bus === 1'b1 && ctl_alu_op2_sel_lq ===
+      1'b1 && ctl_alu_sel_op2_neg === 1'b1 && ctl_alu_sel_op2_high === 1'b1
+    alternating_0: ctl_alu_op1_sel_bus === 1'b0 && ctl_alu_op1_sel_low === 1'b1 && ctl_alu_op1_sel_zero
+      === 1'b0 && ctl_alu_op2_sel_zero === 1'b1 && ctl_alu_op2_sel_bus === 1'b0 && ctl_alu_op2_sel_lq
+      === 1'b1 && ctl_alu_sel_op2_neg === 1'b0 && ctl_alu_sel_op2_high === 1'b1
+    alternating_1: ctl_alu_op1_sel_bus === 1'b1 && ctl_alu_op1_sel_low === 1'b0 && ctl_alu_op1_sel_zero
+      === 1'b1 && ctl_alu_op2_sel_zero === 1'b0 && ctl_alu_op2_sel_bus === 1'b1 && ctl_alu_op2_sel_lq
+      === 1'b0 && ctl_alu_sel_op2_neg === 1'b1 && ctl_alu_sel_op2_high === 1'b0
+- id: REQ_CORE_FLAGS
+  description: Forward ALU core control flags (ctl_alu_core_R, V, S) to alu_core_R, V, S.
+  rtl_lines:
+  - 86
+  - 87
+  - 88
+  coverpoints:
+    alu_core_r_0: ctl_alu_core_R === 1'b0
+    alu_core_r_1: ctl_alu_core_R === 1'b1
+    alu_core_v_0: ctl_alu_core_V === 1'b0
+    alu_core_v_1: ctl_alu_core_V === 1'b1
+    alu_core_s_0: ctl_alu_core_S === 1'b0
+    alu_core_s_1: ctl_alu_core_S === 1'b1
+    all_low: ctl_alu_core_R === 1'b0 && ctl_alu_core_V === 1'b0 && ctl_alu_core_S === 1'b0
+    all_high: ctl_alu_core_R === 1'b1 && ctl_alu_core_V === 1'b1 && ctl_alu_core_S === 1'b1
+    alternating_0: ctl_alu_core_R === 1'b0 && ctl_alu_core_V === 1'b1 && ctl_alu_core_S === 1'b0
+    alternating_1: ctl_alu_core_R === 1'b1 && ctl_alu_core_V === 1'b0 && ctl_alu_core_S === 1'b1
+manually_refined: true
+manual_review_timestamp: '2026-11-30T04:08:55.636458+00:00'
+manual_review_notes:
+- Preserved all 17 original RTL assignment mappings.
+- Added individual low/high scenarios for every control input.
+- Added uniform and alternating input patterns per group.
+- No mutual-exclusion constraints imposed because the specification defines independent direct signal
+  routing.
+- Coverpoints measure stimulus scenarios, not output correctness.
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

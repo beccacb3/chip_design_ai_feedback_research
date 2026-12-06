@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/REQ_SLEEP_MODE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:95: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:103: warning: task definition for \"init_memory\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:201: warning: task definition for \"clear_interrupts\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:206: warning: task definition for \"program_high_isr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:214: warning: task definition for \"program_low_isr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:222: warning: task definition for \"setup_sleep_sequence\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[TEST] Starting sleep_entered test\n[PASS] sleep_entered - Core entered sleep mode after SLEEP instruction\n[TEST] Starting sleep_state test\n[PASS] sleep_state - Core stopped fetching instructions in sleep mode\n[TEST] Starting wake_from_sleep_high test\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:318: FAIL: [REQ_SLEEP_MODE] wake_from_sleep_high - Core did not wake from sleep on high-priority interrupt\n       Time: 1845000 Scope: tb_REQ_SLEEP_MODE",
+    "details": {
+      "stdout": "[TEST] Starting sleep_entered test\n[PASS] sleep_entered - Core entered sleep mode after SLEEP instruction\n[TEST] Starting sleep_state test\n[PASS] sleep_state - Core stopped fetching instructions in sleep mode\n[TEST] Starting wake_from_sleep_high test\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SLEEP_MODE.sv:318: FAIL: [REQ_SLEEP_MODE] wake_from_sleep_high - Core did not wake from sleep on high-priority interrupt\n       Time: 1845000 Scope: tb_REQ_SLEEP_MODE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

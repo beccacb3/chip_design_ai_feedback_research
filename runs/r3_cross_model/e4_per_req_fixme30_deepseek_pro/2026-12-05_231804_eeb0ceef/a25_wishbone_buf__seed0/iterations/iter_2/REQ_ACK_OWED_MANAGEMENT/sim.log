@@ -1,0 +1,3 @@
+Starting ack_owed_set test...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_ACK_OWED_MANAGEMENT.sv:173: FAIL: [REQ_ACK_OWED_MANAGEMENT] ack_owed_set: Expected o_ack=0 after buffering second write (ack_owed should be set), got 1
+       Time: 95000 Scope: tb_REQ_ACK_OWED_MANAGEMENT

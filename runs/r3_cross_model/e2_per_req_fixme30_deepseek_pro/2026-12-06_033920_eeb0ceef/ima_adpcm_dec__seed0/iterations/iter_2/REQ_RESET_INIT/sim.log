@@ -1,0 +1,6 @@
+Starting REQ_RESET_INIT tests...
+Test 1: Basic reset initialization
+Test 2: Reset with active inputs
+Test 3: Reset during active operation
+Test 4: Multiple consecutive resets
+PASS: [REQ_RESET_INIT]

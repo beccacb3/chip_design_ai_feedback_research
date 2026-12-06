@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:56: warning: task definition for \"check_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:112: warning: task definition for \"check_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:165: warning: task definition for \"check_both_reset_release\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:271: warning: task definition for \"check_write_ptr_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:400: warning: task definition for \"check_read_ptr_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nStarting REQ_RESET testbench\n========================================\n[REQ_RESET] Testing write reset behavior...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:104: FAIL: [REQ_RESET] full should be 0 after write reset release, got x\n       Time: 85000 Scope: tb_REQ_RESET.check_write_reset",
+    "details": {
+      "stdout": "========================================\nStarting REQ_RESET testbench\n========================================\n[REQ_RESET] Testing write reset behavior...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:104: FAIL: [REQ_RESET] full should be 0 after write reset release, got x\n       Time: 85000 Scope: tb_REQ_RESET.check_write_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n========================================\nStarting REQ_RESET testbench\n========================================\n[REQ_RESET] Testing write reset behavior...\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__FCOV__:REQ_RESET:write_reset\n__FCOV__:REQ_WRITE:write_disabled\n__FCOV__:REQ_INDEPENDENT_OPERATION:both_disabled\n__FCOV__:REQ_READ:read_disabled\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:138\n__COV__:async_fifo.v:139\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:74\n__FCOV__:REQ_WRITE:write_nonzero\n__FCOV__:REQ_INDEPENDENT_OPERATION:write_only\n__FCOV__:REQ_RESET:both_released\n__COV__:async_fifo.v:85\n__COV__:async_fifo.v:86\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:104: FAIL: [REQ_RESET] full should be 0 after write reset release, got x\n       Time: 85000 Scope: tb_REQ_RESET.check_write_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n========================================\nStarting REQ_RESET testbench\n========================================\n[REQ_RESET] Testing write reset behavior...\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__FCOV__:REQ_RESET:write_reset\n__FCOV__:REQ_WRITE:write_disabled\n__FCOV__:REQ_INDEPENDENT_OPERATION:both_disabled\n__FCOV__:REQ_READ:read_disabled\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:138\n__COV__:async_fifo.v:139\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:74\n__FCOV__:REQ_WRITE:write_nonzero\n__FCOV__:REQ_INDEPENDENT_OPERATION:write_only\n__FCOV__:REQ_RESET:both_released\n__COV__:async_fifo.v:85\n__COV__:async_fifo.v:86\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:104: FAIL: [REQ_RESET] full should be 0 after write reset release, got x\n       Time: 85000 Scope: tb_REQ_RESET.check_write_reset",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

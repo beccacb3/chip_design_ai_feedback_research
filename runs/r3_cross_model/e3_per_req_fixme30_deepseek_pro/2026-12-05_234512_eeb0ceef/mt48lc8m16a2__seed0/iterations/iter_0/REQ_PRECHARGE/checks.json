@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/REQ_PRECHARGE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time       165 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       185 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       185 ns ERROR: tRC violation during Load Mode Register\nINFO: Starting REQ_PRECHARGE tests\nTest 1: precharge_all_banks\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_PRECHARGE.sv:217: FAIL: [REQ_PRECHARGE] precharge_all_banks: Not all banks precharged after all-bank precharge\n       Time: 235000 Scope: tb_REQ_PRECHARGE",
+    "details": {
+      "stdout": "at time       165 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       185 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       185 ns ERROR: tRC violation during Load Mode Register\nINFO: Starting REQ_PRECHARGE tests\nTest 1: precharge_all_banks\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_PRECHARGE.sv:217: FAIL: [REQ_PRECHARGE] precharge_all_banks: Not all banks precharged after all-bank precharge\n       Time: 235000 Scope: tb_REQ_PRECHARGE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\n__FCOV__:REQ_CMD_DECODE:precharge_command\n__FCOV__:REQ_PRECHARGE:precharge_bank0\n__COV__:MT48LC8M16A2.v:293\n__FCOV__:REQ_CMD_DECODE:auto_refresh_command\n__FCOV__:REQ_BANK_ACTIVATE:activate_bank0_precharged\nat time       165 ns ERROR: tRP violation during Auto Refresh\nat time       165 ns ERROR: All banks must be Precharge before Auto Refresh\nat time       175 ns ERROR: tRC violation during Auto Refresh\nat time       175 ns ERROR: All banks must be Precharge before Auto Refresh\n__FCOV__:REQ_CMD_DECODE:load_mode_register_command\nat time       185 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       185 ns ERROR: tRC violation during Load Mode Register\n__FCOV__:REQ_CMD_DECODE:nop_command\nINFO: Starting REQ_PRECHARGE tests\nTest 1: precharge_all_banks\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_PRECHARGE.sv:217: FAIL: [REQ_PRECHARGE] precharge_all_banks: Not all banks precharged after all-bank precharge\n       Time: 235000 Scope: tb_REQ_PRECHARGE",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

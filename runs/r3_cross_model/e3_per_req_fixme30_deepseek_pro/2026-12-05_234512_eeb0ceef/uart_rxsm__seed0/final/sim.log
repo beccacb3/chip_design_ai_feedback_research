@@ -1,0 +1,5 @@
+INFO: Starting REQ_ERROR_RECOVERY tests
+INFO: Test 1 - Parity error, 8-bit, odd parity, 1 stop bit
+Running test: waiting_high
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/final/testbench.sv:132: FAIL: [REQ_RESET] RxIdle not asserted after reset release (got 0)
+       Time: 365000 Scope: uart_rxsm_combined_tb.u_REQ_RESET.check_reset_released

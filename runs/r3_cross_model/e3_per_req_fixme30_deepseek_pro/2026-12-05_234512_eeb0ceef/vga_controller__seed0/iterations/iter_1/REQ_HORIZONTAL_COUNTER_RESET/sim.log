@@ -1,0 +1,1 @@
+vvp: vthread.cc:3758: bool of_JOIN_DETACH(vthread_t, vvp_code_t): Assertion `child->wt_context==0 || thr->wt_context!=child->wt_context' failed.

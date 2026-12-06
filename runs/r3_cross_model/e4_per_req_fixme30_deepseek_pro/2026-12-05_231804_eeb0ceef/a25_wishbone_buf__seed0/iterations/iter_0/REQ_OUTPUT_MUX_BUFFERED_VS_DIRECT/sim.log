@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.sv:117: FAIL: [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] output_direct_read: o_write mismatch. Expected 0, got 1
+       Time: 85000 Scope: tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.check_outputs

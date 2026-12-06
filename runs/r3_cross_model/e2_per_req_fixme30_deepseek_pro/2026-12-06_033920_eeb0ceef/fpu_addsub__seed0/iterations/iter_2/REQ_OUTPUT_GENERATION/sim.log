@@ -1,0 +1,13 @@
+Test 1: output_ready - Normal addition
+PASS: output_ready - ready asserted, normal output produced
+Test 2: output_not_ready - Ready not asserted immediately
+PASS: output_not_ready - ready asserted only after pipeline completion
+Test 3: infinity_output - Positive infinity + normal
+PASS: infinity_output - positive infinity input produces positive infinity output
+Test 3b: infinity_output - Negative infinity + normal
+PASS: infinity_output - negative infinity input produces negative infinity output
+Test 3c: infinity_output - Both operands positive infinity
+PASS: infinity_output - both positive infinity inputs produce positive infinity output
+Test 3d: infinity_output - Positive infinity minus positive infinity
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:248: FAIL: [REQ_OUTPUT_GENERATION] infinity_output: inf - inf produced infinity, expected NaN
+       Time: 1915000 Scope: tb_REQ_OUTPUT_GENERATION

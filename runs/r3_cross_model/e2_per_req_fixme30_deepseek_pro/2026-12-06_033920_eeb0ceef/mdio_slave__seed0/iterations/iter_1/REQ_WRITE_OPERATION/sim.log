@@ -1,0 +1,23 @@
+Test 1: Basic write operation
+Write operation verified: reg_addr=10, reg_dout=0xabcd
+Test 2: Write all zeros
+Write operation verified: reg_addr=0, reg_dout=0x0000
+Test 3: Write all ones
+Write operation verified: reg_addr=31, reg_dout=0xffff
+Test 4: Write to different register
+Write operation verified: reg_addr=21, reg_dout=0x1234
+Test 5: Write with mismatched PHY address
+Write correctly ignored for mismatched PHY address
+Test 6: Invalid first turnaround bit (0 instead of 1)
+Write correctly suppressed for invalid first turnaround bit
+Test 7: Invalid second turnaround bit (1 instead of 0)
+Write correctly suppressed for invalid second turnaround bit
+Test 8: Both turnaround bits invalid (00)
+Write correctly suppressed for both turnaround bits invalid
+Test 9: Write after reset
+Write operation verified: reg_addr=16, reg_dout=0x55aa
+Test 10: Consecutive writes
+Write operation verified: reg_addr=1, reg_dout=0x1111
+Write operation verified: reg_addr=2, reg_dout=0x2222
+Write operation verified: reg_addr=3, reg_dout=0x3333
+PASS: [REQ_WRITE_OPERATION]

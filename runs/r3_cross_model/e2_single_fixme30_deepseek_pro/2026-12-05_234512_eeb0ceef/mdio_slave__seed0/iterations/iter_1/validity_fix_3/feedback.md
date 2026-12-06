@@ -1,0 +1,6 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Running [REQ_RESET] tests...
+Running [REQ_PREAMBLE_DETECTION] tests...
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:118: FAIL: [REQ_READ_OPERATION] DUT did not drive 0 on first turnaround bit. Got z
+       Time: 21000000 Scope: tb_mdio_slave.send_frame

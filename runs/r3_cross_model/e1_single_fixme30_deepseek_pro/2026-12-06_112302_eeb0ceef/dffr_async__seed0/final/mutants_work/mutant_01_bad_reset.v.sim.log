@@ -1,0 +1,4 @@
+Test 1: Asynchronous reset assertion
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/dffr_async__seed0/final/testbench.sv:113: FAIL: Async reset did not clear q. Expected 0, got 15
+       Time: 29000 Scope: tb_dffr_async.test_async_reset
+

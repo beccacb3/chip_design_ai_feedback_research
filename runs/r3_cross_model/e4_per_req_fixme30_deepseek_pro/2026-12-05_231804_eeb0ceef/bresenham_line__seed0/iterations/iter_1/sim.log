@@ -1,0 +1,8 @@
+Starting REQ_LINE_PREP tests...
+PASS: x_major_selected check passed
+PASS: y_major_selected check passed
+PASS: equal_axis_deltas check passed
+PASS: [REQ_LINE_STATE_INIT]
+PASS: negative_differences checks passed
+PASS: [REQ_LINE_PREP]
+ALL TESTS PASSED

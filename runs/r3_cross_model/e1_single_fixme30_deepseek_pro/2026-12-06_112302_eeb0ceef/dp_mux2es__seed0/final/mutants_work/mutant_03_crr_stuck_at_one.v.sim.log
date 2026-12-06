@@ -1,0 +1,7 @@
+==============================================
+Starting dp_mux2es Testbench (SIZE=8)
+==============================================
+Test 1: sel=0 selects in0
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:38: FAIL: sel=0 basic - Expected dout=0xa5, Got dout=0xxx (sel=0, in0=0xa5, in1=0x5a)
+       Time: 6000 Scope: tb_dp_mux2es.check_output
+

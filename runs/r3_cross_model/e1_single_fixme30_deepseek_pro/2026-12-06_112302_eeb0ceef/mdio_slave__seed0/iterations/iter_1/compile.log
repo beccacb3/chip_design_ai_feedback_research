@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:65: warning: task definition for "mdio_release" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:72: warning: task definition for "send_preamble" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for "send_sof" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:123: warning: task definition for "sample_strobes_during_xaction" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:234: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/mdio_slave__seed0/iterations/iter_1/testbench.sv:244: warning: task definition for "check_idle" has an empty port declaration list!

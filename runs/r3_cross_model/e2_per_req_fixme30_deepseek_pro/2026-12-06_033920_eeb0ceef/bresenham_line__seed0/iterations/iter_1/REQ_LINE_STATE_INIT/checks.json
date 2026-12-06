@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/bresenham_line__seed0/iterations/iter_1/REQ_LINE_STATE_INIT/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nPASS: [REQ_LINE_STATE_INIT] x_major_init_left_inside check passed\nPASS: [REQ_LINE_STATE_INIT] x_major_init_left_outside check passed\nPASS: [REQ_LINE_STATE_INIT] y_major_init_left_inside check passed\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_STATE_INIT.sv:176: FAIL: [REQ_LINE_STATE_INIT] y_major_init_left_outside: valid_o mismatch. Expected 0, got 1\n       Time: 235000 Scope: tb_REQ_LINE_STATE_INIT.check_line_state_init",
+    "details": {
+      "stdout": "PASS: [REQ_LINE_STATE_INIT] x_major_init_left_inside check passed\nPASS: [REQ_LINE_STATE_INIT] x_major_init_left_outside check passed\nPASS: [REQ_LINE_STATE_INIT] y_major_init_left_inside check passed\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_STATE_INIT.sv:176: FAIL: [REQ_LINE_STATE_INIT] y_major_init_left_outside: valid_o mismatch. Expected 0, got 1\n       Time: 235000 Scope: tb_REQ_LINE_STATE_INIT.check_line_state_init",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

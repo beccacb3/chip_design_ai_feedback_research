@@ -1,0 +1,135 @@
+{
+  "available": true,
+  "total_coverpoints": 32,
+  "hit_coverpoints_count": 29,
+  "functional_coverage_score": 0.9062,
+  "hit_coverpoints": [
+    "REQ_RESET:write_reset",
+    "REQ_RESET:read_reset",
+    "REQ_RESET:both_released",
+    "REQ_WRITE:write_nonzero",
+    "REQ_WRITE:write_disabled",
+    "REQ_WRITE:write_last_address",
+    "REQ_READ:read_enabled",
+    "REQ_READ:read_disabled",
+    "REQ_READ:read_nonzero",
+    "REQ_READ:read_last_address",
+    "REQ_FULL_FLAGS:full_asserted",
+    "REQ_FULL_FLAGS:full_deasserted",
+    "REQ_FULL_FLAGS:almost_full",
+    "REQ_FULL_FLAGS:not_almost_full",
+    "REQ_EMPTY_FLAGS:empty_asserted",
+    "REQ_EMPTY_FLAGS:empty_deasserted",
+    "REQ_EMPTY_FLAGS:almost_empty",
+    "REQ_EMPTY_FLAGS:not_almost_empty",
+    "REQ_CLOCK_DOMAIN_SYNC:read_pointer_pending",
+    "REQ_CLOCK_DOMAIN_SYNC:read_pointer_aligned",
+    "REQ_CLOCK_DOMAIN_SYNC:write_pointer_pending",
+    "REQ_CLOCK_DOMAIN_SYNC:write_pointer_aligned",
+    "REQ_POINTER_WRAPAROUND:write_count_normal",
+    "REQ_POINTER_WRAPAROUND:write_count_wrapped",
+    "REQ_POINTER_WRAPAROUND:read_count_normal",
+    "REQ_POINTER_WRAPAROUND:read_count_wrapped",
+    "REQ_INDEPENDENT_OPERATION:write_only",
+    "REQ_INDEPENDENT_OPERATION:read_only",
+    "REQ_INDEPENDENT_OPERATION:both_disabled"
+  ],
+  "missed_coverpoints": [
+    "REQ_WRITE:write_zero",
+    "REQ_READ:read_zero",
+    "REQ_INDEPENDENT_OPERATION:both_enabled"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "Active-low resets initialize the respective domain pointers, synchronization registers and flags.",
+      "hit_coverpoints": [
+        "write_reset",
+        "read_reset",
+        "both_released"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_WRITE": {
+      "description": "A legal enabled write stores data and advances the write pointer; disabled writes retain the pointer.",
+      "hit_coverpoints": [
+        "write_nonzero",
+        "write_disabled",
+        "write_last_address"
+      ],
+      "missed_coverpoints": [
+        "write_zero"
+      ],
+      "functional_coverage_score": 0.75
+    },
+    "REQ_READ": {
+      "description": "Legal enabled reads retrieve stored data in FIFO order and advance the read pointer.",
+      "hit_coverpoints": [
+        "read_enabled",
+        "read_disabled",
+        "read_nonzero",
+        "read_last_address"
+      ],
+      "missed_coverpoints": [
+        "read_zero"
+      ],
+      "functional_coverage_score": 0.8
+    },
+    "REQ_FULL_FLAGS": {
+      "description": "Indicate full and almost-full conditions according to occupancy and clear the flags as space becomes available.",
+      "hit_coverpoints": [
+        "full_asserted",
+        "full_deasserted",
+        "almost_full",
+        "not_almost_full"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_EMPTY_FLAGS": {
+      "description": "Indicate empty and almost-empty conditions and clear the flags as data becomes available.",
+      "hit_coverpoints": [
+        "empty_asserted",
+        "empty_deasserted",
+        "almost_empty",
+        "not_almost_empty"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_CLOCK_DOMAIN_SYNC": {
+      "description": "Synchronize Gray-coded pointers across the two clock domains and convert them back to binary.",
+      "hit_coverpoints": [
+        "read_pointer_pending",
+        "read_pointer_aligned",
+        "write_pointer_pending",
+        "write_pointer_aligned"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_POINTER_WRAPAROUND": {
+      "description": "Convert pointers between binary and Gray code and calculate occupancy correctly across wraparound.",
+      "hit_coverpoints": [
+        "write_count_normal",
+        "write_count_wrapped",
+        "read_count_normal",
+        "read_count_wrapped"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_INDEPENDENT_OPERATION": {
+      "description": "Support independent read and write operations across the two clock domains while respecting the full and empty conditions.",
+      "hit_coverpoints": [
+        "write_only",
+        "read_only",
+        "both_disabled"
+      ],
+      "missed_coverpoints": [
+        "both_enabled"
+      ],
+      "functional_coverage_score": 0.75
+    }
+  }
+}

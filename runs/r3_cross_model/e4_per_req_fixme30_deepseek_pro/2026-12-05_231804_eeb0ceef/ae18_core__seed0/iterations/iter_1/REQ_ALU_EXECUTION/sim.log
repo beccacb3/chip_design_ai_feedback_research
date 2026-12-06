@@ -1,0 +1,7 @@
+==============================================
+Starting REQ_ALU_EXECUTION Testbench
+==============================================
+Test: ALU ADD
+Warning: Timeout after 200 cycles (wreg=0 status=0 prod=0)
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_EXECUTION.sv:212: FAIL: [REQ_ALU_EXECUTION] ADD 0x00+0x00: WREG mismatch. Expected 0x00, got 0xxx
+       Time: 2295000 Scope: tb_REQ_ALU_EXECUTION.check_wreg

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:372: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] During ID_Stall, expected EX_SignExtImm = 32'h00001234, got 32'hffffffff
+       Time: 445000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE

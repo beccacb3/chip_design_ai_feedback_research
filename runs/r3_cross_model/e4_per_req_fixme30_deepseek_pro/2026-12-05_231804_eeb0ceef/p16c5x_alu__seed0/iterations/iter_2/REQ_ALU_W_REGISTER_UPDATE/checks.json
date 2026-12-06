@@ -1,0 +1,529 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/REQ_ALU_W_REGISTER_UPDATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_W_REGISTER_UPDATE.sv:82: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_ALU_W_REGISTER_UPDATE]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 7/11 (exercised: 7/11, 64%).\n  - [REQ_ALU_OPERAND_SELECTION] (The ALU selects operand A between KI and DI based on A_Sel, and operand B between W and 0 based on B_Sel.\nOperand B is optionally inverted based on B_Inv. This selection occurs combinationally and feeds all subsequent\narithmetic and logical operations.\n): PASS\n  - [REQ_ALU_ADDITION] (The ALU performs addition of A, Y (B or inverted B), and carry-in C_In. The addition is split into lower nibble\n(bits 3:0) and upper nibble (bits 7:4). The lower nibble produces digit carry C3, and the upper nibble produces\ncarry C7. The full 8-bit sum is available in X.\n): NOT EXERCISED\n  - [REQ_ALU_LOGICAL_OPERATIONS] (The ALU performs bitwise logical operations based on LU_Op (ALU_Op[1:0]): NOT A (00), A OR B (01),\nA AND B (10), and A XOR B (11). The result is stored in V.\n): NOT EXERCISED\n  - [REQ_ALU_SHIFT_ROTATE] (The ALU performs operand manipulation based on S_Sel (ALU_Op[1:0]): pass B (00), swap nibbles of A (01),\nshift right with carry (10), and shift left with carry (11). The result is stored in S.\n): NOT EXERCISED\n  - [REQ_ALU_BIT_MANIPULATION] (The ALU generates a bit mask Msk based on Bit (ALU_Op[2:0]). The mask is used to set or clear a specific bit\nin DI based on Set (ALU_Op[3]). The result is stored in U. The masked bit is also available in T.\n): NOT EXERCISED\n  - [REQ_ALU_BIT_TEST] (The ALU tests a specific bit of DI using the mask Msk. When Tst (ALU_Op[8]) is set, the output g indicates\nwhether the tested bit is set (if Set is high) or clear (if Set is low). When Tst is low, g is zero.\n): PASS\n  - [REQ_ALU_OUTPUT_SELECTION] (The ALU output DO is updated on the rising clock edge. On reset, DO is cleared. Otherwise, DO selects from\nX (addition result), V (logical result), S (shift/rotate result), or U (bit manipulation result) based on\nD_Sel (ALU_Op[7:6]).\n): PASS\n  - [REQ_ALU_W_REGISTER_UPDATE] (The W register is updated on the rising clock edge. On reset, W is cleared. When CE is high, W is updated\nto DO if WE_W (ALU_Op[9]) is set; otherwise W retains its value. When CE is low, W retains its value.\n): PASS\n  - [REQ_ALU_ZERO_FLAG] (The zero flag Z is updated on the rising clock edge. On reset, Z is cleared. When CE is high, if Z_Sel\n(ALU_Op[5]) is set, Z is set to Z_Tst (whether DO is zero). Otherwise, if WE_PSW is set, Z is set to DO[2];\notherwise Z retains its value. When CE is low, Z retains its value.\n): PASS\n  - [REQ_ALU_DIGIT_CARRY_FLAG] (The digit carry flag DC is updated on the rising clock edge. On reset, DC is cleared. When CE is high, if\nDC_Sel (ALU_Op[5] & ALU_Op[4]) is set, DC is set to C3 (carry from lower nibble addition). Otherwise, if\nWE_PSW is set, DC is set to DO[1]; otherwise DC retains its value. When CE is low, DC retains its value.\n): PASS\n  - [REQ_ALU_CARRY_FLAG] (On a rising clock edge, reset clears C. Otherwise, when CE is high and C_Sel is set, C receives C7 for addition or the selected operand bit for other output modes. S_Dir selects A[7] when high and A[0] when low. For shift operations these correspond to left and right shifts respectively. When C_Sel is low, WE_PSW enables loading DO[0]; otherwise C holds. C also holds when CE is low.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 11,
+      "exercised_groups": 7,
+      "passing_groups": 7,
+      "req_group_coverage_score": 0.6364,
+      "groups": {
+        "REQ_ALU_OPERAND_SELECTION": {
+          "description": "The ALU selects operand A between KI and DI based on A_Sel, and operand B between W and 0 based on B_Sel.\nOperand B is optionally inverted based on B_Inv. This selection occurs combinationally and feeds all subsequent\narithmetic and logical operations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_ADDITION": {
+          "description": "The ALU performs addition of A, Y (B or inverted B), and carry-in C_In. The addition is split into lower nibble\n(bits 3:0) and upper nibble (bits 7:4). The lower nibble produces digit carry C3, and the upper nibble produces\ncarry C7. The full 8-bit sum is available in X.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ALU_LOGICAL_OPERATIONS": {
+          "description": "The ALU performs bitwise logical operations based on LU_Op (ALU_Op[1:0]): NOT A (00), A OR B (01),\nA AND B (10), and A XOR B (11). The result is stored in V.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ALU_SHIFT_ROTATE": {
+          "description": "The ALU performs operand manipulation based on S_Sel (ALU_Op[1:0]): pass B (00), swap nibbles of A (01),\nshift right with carry (10), and shift left with carry (11). The result is stored in S.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ALU_BIT_MANIPULATION": {
+          "description": "The ALU generates a bit mask Msk based on Bit (ALU_Op[2:0]). The mask is used to set or clear a specific bit\nin DI based on Set (ALU_Op[3]). The result is stored in U. The masked bit is also available in T.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ALU_BIT_TEST": {
+          "description": "The ALU tests a specific bit of DI using the mask Msk. When Tst (ALU_Op[8]) is set, the output g indicates\nwhether the tested bit is set (if Set is high) or clear (if Set is low). When Tst is low, g is zero.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_OUTPUT_SELECTION": {
+          "description": "The ALU output DO is updated on the rising clock edge. On reset, DO is cleared. Otherwise, DO selects from\nX (addition result), V (logical result), S (shift/rotate result), or U (bit manipulation result) based on\nD_Sel (ALU_Op[7:6]).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_W_REGISTER_UPDATE": {
+          "description": "The W register is updated on the rising clock edge. On reset, W is cleared. When CE is high, W is updated\nto DO if WE_W (ALU_Op[9]) is set; otherwise W retains its value. When CE is low, W retains its value.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_ZERO_FLAG": {
+          "description": "The zero flag Z is updated on the rising clock edge. On reset, Z is cleared. When CE is high, if Z_Sel\n(ALU_Op[5]) is set, Z is set to Z_Tst (whether DO is zero). Otherwise, if WE_PSW is set, Z is set to DO[2];\notherwise Z retains its value. When CE is low, Z retains its value.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_DIGIT_CARRY_FLAG": {
+          "description": "The digit carry flag DC is updated on the rising clock edge. On reset, DC is cleared. When CE is high, if\nDC_Sel (ALU_Op[5] & ALU_Op[4]) is set, DC is set to C3 (carry from lower nibble addition). Otherwise, if\nWE_PSW is set, DC is set to DO[1]; otherwise DC retains its value. When CE is low, DC retains its value.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_CARRY_FLAG": {
+          "description": "On a rising clock edge, reset clears C. Otherwise, when CE is high and C_Sel is set, C receives C7 for addition or the selected operand bit for other output modes. S_Dir selects A[7] when high and A[0] when low. For shift operations these correspond to left and right shifts respectively. When C_Sel is low, WE_PSW enables loading DO[0]; otherwise C holds. C also holds when CE is low.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 23/39 (59%, target 100%).\n  - [REQ_ALU_OPERAND_SELECTION] code coverage: 3/3 (100%)\n  - [REQ_ALU_ADDITION] code coverage: 4/4 (100%)\n  - [REQ_ALU_LOGICAL_OPERATIONS] code coverage: 1/4 (25%) -- uncovered RTL lines: [44, 45, 46]\n  - [REQ_ALU_SHIFT_ROTATE] code coverage: 1/4 (25%) -- uncovered RTL lines: [54, 55, 56]\n  - [REQ_ALU_BIT_MANIPULATION] code coverage: 3/10 (30%) -- uncovered RTL lines: [66, 67, 68, 69, 70, 71, 72]\n  - [REQ_ALU_BIT_TEST] code coverage: 1/1 (100%)\n  - [REQ_ALU_OUTPUT_SELECTION] code coverage: 2/5 (40%) -- uncovered RTL lines: [87, 88, 89]\n  - [REQ_ALU_W_REGISTER_UPDATE] code coverage: 2/2 (100%)\n  - [REQ_ALU_ZERO_FLAG] code coverage: 3/3 (100%)\n  - [REQ_ALU_DIGIT_CARRY_FLAG] code coverage: 2/2 (100%)\n  - [REQ_ALU_CARRY_FLAG] code coverage: 4/4 (100%)\nUncovered RTL statements:\n  - P16C5x_ALU.v:44: 2'b01 : V <=  A | B;\n  - P16C5x_ALU.v:45: 2'b10 : V <=  A & B;\n  - P16C5x_ALU.v:46: 2'b11 : V <=  A ^ B;\n  - P16C5x_ALU.v:54: 2'b01 : S <= {A[3:0], A[7:4]};\n  - P16C5x_ALU.v:55: 2'b10 : S <= {C, A[7:1]};\n  - P16C5x_ALU.v:56: 2'b11 : S <= {A[6:0], C};\n  - P16C5x_ALU.v:66: 3'b001  : Msk <= 8'b0000_0010;\n  - P16C5x_ALU.v:67: 3'b010  : Msk <= 8'b0000_0100;\n  - P16C5x_ALU.v:68: 3'b011  : Msk <= 8'b0000_1000;\n  - P16C5x_ALU.v:69: 3'b100  : Msk <= 8'b0001_0000;\n  - P16C5x_ALU.v:70: 3'b101  : Msk <= 8'b0010_0000;\n  - P16C5x_ALU.v:71: 3'b110  : Msk <= 8'b0100_0000;\n  - P16C5x_ALU.v:72: 3'b111  : Msk <= 8'b1000_0000;\n  - P16C5x_ALU.v:87: 2'b01 : DO <= #1 V;\n  - P16C5x_ALU.v:88: 2'b10 : DO <= #1 S;\n  - P16C5x_ALU.v:89: 2'b11 : DO <= #1 U;",
+    "details": {
+      "available": true,
+      "total_points": 39,
+      "covered_points": 23,
+      "coverage_score": 0.5897,
+      "uncovered_lines": [
+        "P16C5x_ALU.v:44: 2'b01 : V <=  A | B;",
+        "P16C5x_ALU.v:45: 2'b10 : V <=  A & B;",
+        "P16C5x_ALU.v:46: 2'b11 : V <=  A ^ B;",
+        "P16C5x_ALU.v:54: 2'b01 : S <= {A[3:0], A[7:4]};",
+        "P16C5x_ALU.v:55: 2'b10 : S <= {C, A[7:1]};",
+        "P16C5x_ALU.v:56: 2'b11 : S <= {A[6:0], C};",
+        "P16C5x_ALU.v:66: 3'b001  : Msk <= 8'b0000_0010;",
+        "P16C5x_ALU.v:67: 3'b010  : Msk <= 8'b0000_0100;",
+        "P16C5x_ALU.v:68: 3'b011  : Msk <= 8'b0000_1000;",
+        "P16C5x_ALU.v:69: 3'b100  : Msk <= 8'b0001_0000;",
+        "P16C5x_ALU.v:70: 3'b101  : Msk <= 8'b0010_0000;",
+        "P16C5x_ALU.v:71: 3'b110  : Msk <= 8'b0100_0000;",
+        "P16C5x_ALU.v:72: 3'b111  : Msk <= 8'b1000_0000;",
+        "P16C5x_ALU.v:87: 2'b01 : DO <= #1 V;",
+        "P16C5x_ALU.v:88: 2'b10 : DO <= #1 S;",
+        "P16C5x_ALU.v:89: 2'b11 : DO <= #1 U;"
+      ],
+      "per_requirement_group": {
+        "REQ_ALU_OPERAND_SELECTION": {
+          "rtl_lines": [
+            34,
+            35,
+            36
+          ],
+          "covered_lines": [
+            34,
+            35,
+            36
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_ADDITION": {
+          "rtl_lines": [
+            30,
+            34,
+            36,
+            86
+          ],
+          "covered_lines": [
+            30,
+            34,
+            36,
+            86
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_LOGICAL_OPERATIONS": {
+          "rtl_lines": [
+            43,
+            44,
+            45,
+            46
+          ],
+          "covered_lines": [
+            43
+          ],
+          "uncovered_lines": [
+            44,
+            45,
+            46
+          ],
+          "coverage_score": 0.25
+        },
+        "REQ_ALU_SHIFT_ROTATE": {
+          "rtl_lines": [
+            53,
+            54,
+            55,
+            56
+          ],
+          "covered_lines": [
+            53
+          ],
+          "uncovered_lines": [
+            54,
+            55,
+            56
+          ],
+          "coverage_score": 0.25
+        },
+        "REQ_ALU_BIT_MANIPULATION": {
+          "rtl_lines": [
+            65,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            75,
+            76
+          ],
+          "covered_lines": [
+            65,
+            75,
+            76
+          ],
+          "uncovered_lines": [
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72
+          ],
+          "coverage_score": 0.3
+        },
+        "REQ_ALU_BIT_TEST": {
+          "rtl_lines": [
+            77
+          ],
+          "covered_lines": [
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_OUTPUT_SELECTION": {
+          "rtl_lines": [
+            83,
+            86,
+            87,
+            88,
+            89
+          ],
+          "covered_lines": [
+            83,
+            86
+          ],
+          "uncovered_lines": [
+            87,
+            88,
+            89
+          ],
+          "coverage_score": 0.4
+        },
+        "REQ_ALU_W_REGISTER_UPDATE": {
+          "rtl_lines": [
+            96,
+            98
+          ],
+          "covered_lines": [
+            96,
+            98
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_ZERO_FLAG": {
+          "rtl_lines": [
+            100,
+            101,
+            105
+          ],
+          "covered_lines": [
+            100,
+            101,
+            105
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_DIGIT_CARRY_FLAG": {
+          "rtl_lines": [
+            110,
+            114
+          ],
+          "covered_lines": [
+            110,
+            114
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ALU_CARRY_FLAG": {
+          "rtl_lines": [
+            119,
+            120,
+            121,
+            126
+          ],
+          "covered_lines": [
+            119,
+            120,
+            121,
+            126
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 19/61 (31%, target 100%).\n  - [REQ_ALU_OPERAND_SELECTION] functional coverage: 3/6 (50%) -- missed scenarios: ['a_sel_immediate', 'b_sel_w_register', 'b_inverted']\n  - [REQ_ALU_ADDITION] functional coverage: 0/5 (0%) -- missed scenarios: ['lower_nibble_add', 'lower_nibble_carry', 'upper_nibble_add', 'upper_nibble_carry', 'carry_in_set']\n  - [REQ_ALU_LOGICAL_OPERATIONS] functional coverage: 0/4 (0%) -- missed scenarios: ['not_operation', 'or_operation', 'and_operation', 'xor_operation']\n  - [REQ_ALU_SHIFT_ROTATE] functional coverage: 0/4 (0%) -- missed scenarios: ['pass_b', 'swap_nibbles', 'shift_right', 'shift_left']\n  - [REQ_ALU_BIT_MANIPULATION] functional coverage: 0/10 (0%) -- missed scenarios: ['bit0_mask', 'bit1_mask', 'bit2_mask', 'bit3_mask', 'bit4_mask', 'bit5_mask', 'bit6_mask', 'bit7_mask', 'set_bit', 'clear_bit']\n  - [REQ_ALU_BIT_TEST] functional coverage: 1/5 (20%) -- missed scenarios: ['test_set_bit_present', 'test_set_bit_absent', 'test_clear_bit_present', 'test_clear_bit_absent']\n  - [REQ_ALU_OUTPUT_SELECTION] functional coverage: 2/5 (40%) -- missed scenarios: ['output_logical', 'output_shift', 'output_bit_manip']\n  - [REQ_ALU_W_REGISTER_UPDATE] functional coverage: 4/4 (100%)\n  - [REQ_ALU_ZERO_FLAG] functional coverage: 3/6 (50%) -- missed scenarios: ['psw_write_enabled', 'zero_test_zero_result', 'zero_test_nonzero_result']\n  - [REQ_ALU_DIGIT_CARRY_FLAG] functional coverage: 3/5 (60%) -- missed scenarios: ['digit_carry_selected', 'psw_write_enabled']\n  - [REQ_ALU_CARRY_FLAG] functional coverage: 3/7 (43%) -- missed scenarios: ['carry_from_addition', 'psw_write_enabled', 'carry_from_shift_right', 'carry_from_shift_left']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 61,
+      "hit_coverpoints_count": 19,
+      "functional_coverage_score": 0.3115,
+      "hit_coverpoints": [
+        "REQ_ALU_OPERAND_SELECTION:a_sel_data_input",
+        "REQ_ALU_OPERAND_SELECTION:b_sel_zero",
+        "REQ_ALU_OPERAND_SELECTION:b_not_inverted",
+        "REQ_ALU_BIT_TEST:no_test",
+        "REQ_ALU_OUTPUT_SELECTION:reset_active",
+        "REQ_ALU_OUTPUT_SELECTION:output_addition",
+        "REQ_ALU_W_REGISTER_UPDATE:reset_active",
+        "REQ_ALU_W_REGISTER_UPDATE:write_enabled",
+        "REQ_ALU_W_REGISTER_UPDATE:write_disabled",
+        "REQ_ALU_W_REGISTER_UPDATE:clock_disabled",
+        "REQ_ALU_ZERO_FLAG:reset_active",
+        "REQ_ALU_ZERO_FLAG:psw_write_disabled",
+        "REQ_ALU_ZERO_FLAG:clock_disabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:reset_active",
+        "REQ_ALU_DIGIT_CARRY_FLAG:psw_write_disabled",
+        "REQ_ALU_DIGIT_CARRY_FLAG:clock_disabled",
+        "REQ_ALU_CARRY_FLAG:reset_active",
+        "REQ_ALU_CARRY_FLAG:psw_write_disabled",
+        "REQ_ALU_CARRY_FLAG:clock_disabled"
+      ],
+      "missed_coverpoints": [
+        "REQ_ALU_OPERAND_SELECTION:a_sel_immediate",
+        "REQ_ALU_OPERAND_SELECTION:b_sel_w_register",
+        "REQ_ALU_OPERAND_SELECTION:b_inverted",
+        "REQ_ALU_ADDITION:lower_nibble_add",
+        "REQ_ALU_ADDITION:lower_nibble_carry",
+        "REQ_ALU_ADDITION:upper_nibble_add",
+        "REQ_ALU_ADDITION:upper_nibble_carry",
+        "REQ_ALU_ADDITION:carry_in_set",
+        "REQ_ALU_LOGICAL_OPERATIONS:not_operation",
+        "REQ_ALU_LOGICAL_OPERATIONS:or_operation",
+        "REQ_ALU_LOGICAL_OPERATIONS:and_operation",
+        "REQ_ALU_LOGICAL_OPERATIONS:xor_operation",
+        "REQ_ALU_SHIFT_ROTATE:pass_b",
+        "REQ_ALU_SHIFT_ROTATE:swap_nibbles",
+        "REQ_ALU_SHIFT_ROTATE:shift_right",
+        "REQ_ALU_SHIFT_ROTATE:shift_left",
+        "REQ_ALU_BIT_MANIPULATION:bit0_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit1_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit2_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit3_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit4_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit5_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit6_mask",
+        "REQ_ALU_BIT_MANIPULATION:bit7_mask",
+        "REQ_ALU_BIT_MANIPULATION:set_bit",
+        "REQ_ALU_BIT_MANIPULATION:clear_bit",
+        "REQ_ALU_BIT_TEST:test_set_bit_present",
+        "REQ_ALU_BIT_TEST:test_set_bit_absent",
+        "REQ_ALU_BIT_TEST:test_clear_bit_present",
+        "REQ_ALU_BIT_TEST:test_clear_bit_absent",
+        "REQ_ALU_OUTPUT_SELECTION:output_logical",
+        "REQ_ALU_OUTPUT_SELECTION:output_shift",
+        "REQ_ALU_OUTPUT_SELECTION:output_bit_manip",
+        "REQ_ALU_ZERO_FLAG:psw_write_enabled",
+        "REQ_ALU_ZERO_FLAG:zero_test_zero_result",
+        "REQ_ALU_ZERO_FLAG:zero_test_nonzero_result",
+        "REQ_ALU_DIGIT_CARRY_FLAG:digit_carry_selected",
+        "REQ_ALU_DIGIT_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_CARRY_FLAG:carry_from_addition",
+        "REQ_ALU_CARRY_FLAG:psw_write_enabled",
+        "REQ_ALU_CARRY_FLAG:carry_from_shift_right",
+        "REQ_ALU_CARRY_FLAG:carry_from_shift_left"
+      ],
+      "per_requirement_group": {
+        "REQ_ALU_OPERAND_SELECTION": {
+          "description": "The ALU selects operand A between KI and DI based on A_Sel, and operand B between W and 0 based on B_Sel.\nOperand B is optionally inverted based on B_Inv. This selection occurs combinationally and feeds all subsequent\narithmetic and logical operations.\n",
+          "hit_coverpoints": [
+            "a_sel_data_input",
+            "b_sel_zero",
+            "b_not_inverted"
+          ],
+          "missed_coverpoints": [
+            "a_sel_immediate",
+            "b_sel_w_register",
+            "b_inverted"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_ALU_ADDITION": {
+          "description": "The ALU performs addition of A, Y (B or inverted B), and carry-in C_In. The addition is split into lower nibble\n(bits 3:0) and upper nibble (bits 7:4). The lower nibble produces digit carry C3, and the upper nibble produces\ncarry C7. The full 8-bit sum is available in X.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "lower_nibble_add",
+            "lower_nibble_carry",
+            "upper_nibble_add",
+            "upper_nibble_carry",
+            "carry_in_set"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_ALU_LOGICAL_OPERATIONS": {
+          "description": "The ALU performs bitwise logical operations based on LU_Op (ALU_Op[1:0]): NOT A (00), A OR B (01),\nA AND B (10), and A XOR B (11). The result is stored in V.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "not_operation",
+            "or_operation",
+            "and_operation",
+            "xor_operation"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_ALU_SHIFT_ROTATE": {
+          "description": "The ALU performs operand manipulation based on S_Sel (ALU_Op[1:0]): pass B (00), swap nibbles of A (01),\nshift right with carry (10), and shift left with carry (11). The result is stored in S.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "pass_b",
+            "swap_nibbles",
+            "shift_right",
+            "shift_left"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_ALU_BIT_MANIPULATION": {
+          "description": "The ALU generates a bit mask Msk based on Bit (ALU_Op[2:0]). The mask is used to set or clear a specific bit\nin DI based on Set (ALU_Op[3]). The result is stored in U. The masked bit is also available in T.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "bit0_mask",
+            "bit1_mask",
+            "bit2_mask",
+            "bit3_mask",
+            "bit4_mask",
+            "bit5_mask",
+            "bit6_mask",
+            "bit7_mask",
+            "set_bit",
+            "clear_bit"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_ALU_BIT_TEST": {
+          "description": "The ALU tests a specific bit of DI using the mask Msk. When Tst (ALU_Op[8]) is set, the output g indicates\nwhether the tested bit is set (if Set is high) or clear (if Set is low). When Tst is low, g is zero.\n",
+          "hit_coverpoints": [
+            "no_test"
+          ],
+          "missed_coverpoints": [
+            "test_set_bit_present",
+            "test_set_bit_absent",
+            "test_clear_bit_present",
+            "test_clear_bit_absent"
+          ],
+          "functional_coverage_score": 0.2
+        },
+        "REQ_ALU_OUTPUT_SELECTION": {
+          "description": "The ALU output DO is updated on the rising clock edge. On reset, DO is cleared. Otherwise, DO selects from\nX (addition result), V (logical result), S (shift/rotate result), or U (bit manipulation result) based on\nD_Sel (ALU_Op[7:6]).\n",
+          "hit_coverpoints": [
+            "reset_active",
+            "output_addition"
+          ],
+          "missed_coverpoints": [
+            "output_logical",
+            "output_shift",
+            "output_bit_manip"
+          ],
+          "functional_coverage_score": 0.4
+        },
+        "REQ_ALU_W_REGISTER_UPDATE": {
+          "description": "The W register is updated on the rising clock edge. On reset, W is cleared. When CE is high, W is updated\nto DO if WE_W (ALU_Op[9]) is set; otherwise W retains its value. When CE is low, W retains its value.\n",
+          "hit_coverpoints": [
+            "reset_active",
+            "write_enabled",
+            "write_disabled",
+            "clock_disabled"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_ALU_ZERO_FLAG": {
+          "description": "The zero flag Z is updated on the rising clock edge. On reset, Z is cleared. When CE is high, if Z_Sel\n(ALU_Op[5]) is set, Z is set to Z_Tst (whether DO is zero). Otherwise, if WE_PSW is set, Z is set to DO[2];\notherwise Z retains its value. When CE is low, Z retains its value.\n",
+          "hit_coverpoints": [
+            "reset_active",
+            "psw_write_disabled",
+            "clock_disabled"
+          ],
+          "missed_coverpoints": [
+            "psw_write_enabled",
+            "zero_test_zero_result",
+            "zero_test_nonzero_result"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_ALU_DIGIT_CARRY_FLAG": {
+          "description": "The digit carry flag DC is updated on the rising clock edge. On reset, DC is cleared. When CE is high, if\nDC_Sel (ALU_Op[5] & ALU_Op[4]) is set, DC is set to C3 (carry from lower nibble addition). Otherwise, if\nWE_PSW is set, DC is set to DO[1]; otherwise DC retains its value. When CE is low, DC retains its value.\n",
+          "hit_coverpoints": [
+            "reset_active",
+            "psw_write_disabled",
+            "clock_disabled"
+          ],
+          "missed_coverpoints": [
+            "digit_carry_selected",
+            "psw_write_enabled"
+          ],
+          "functional_coverage_score": 0.6
+        },
+        "REQ_ALU_CARRY_FLAG": {
+          "description": "On a rising clock edge, reset clears C. Otherwise, when CE is high and C_Sel is set, C receives C7 for addition or the selected operand bit for other output modes. S_Dir selects A[7] when high and A[0] when low. For shift operations these correspond to left and right shifts respectively. When C_Sel is low, WE_PSW enables loading DO[0]; otherwise C holds. C also holds when CE is low.",
+          "hit_coverpoints": [
+            "reset_active",
+            "psw_write_disabled",
+            "clock_disabled"
+          ],
+          "missed_coverpoints": [
+            "carry_from_addition",
+            "psw_write_enabled",
+            "carry_from_shift_right",
+            "carry_from_shift_left"
+          ],
+          "functional_coverage_score": 0.4286
+        }
+      }
+    }
+  }
+]

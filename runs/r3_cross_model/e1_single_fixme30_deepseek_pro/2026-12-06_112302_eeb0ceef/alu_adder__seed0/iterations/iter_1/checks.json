@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/alu_adder__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting ALU Adder Testbench\nADDER_WIDTH = 8\n\n--- Test 1: Basic operations (ORsel=0, XORsel=0) ---\nPASS: basic_zeros\nPASS: basic_ones\nPASS: basic_mixed\nPASS: basic_cin1\n\n--- Test 2: XORsel=1, ORsel=0 ---\nPASS: xor_carry_00\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/alu_adder__seed0/iterations/iter_1/testbench.sv:137: FAIL: xor_carry_01 - carry_out mismatch. Got 000, Expected 001\n       Time: 7000 Scope: tb_alu_adder.check_operation",
+    "details": {
+      "stdout": "Starting ALU Adder Testbench\nADDER_WIDTH = 8\n\n--- Test 1: Basic operations (ORsel=0, XORsel=0) ---\nPASS: basic_zeros\nPASS: basic_ones\nPASS: basic_mixed\nPASS: basic_cin1\n\n--- Test 2: XORsel=1, ORsel=0 ---\nPASS: xor_carry_00\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/alu_adder__seed0/iterations/iter_1/testbench.sv:137: FAIL: xor_carry_01 - carry_out mismatch. Got 000, Expected 001\n       Time: 7000 Scope: tb_alu_adder.check_operation",
+      "stderr": ""
+    }
+  }
+]

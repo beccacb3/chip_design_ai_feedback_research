@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:81: FAIL: [REQ_WRITE_OPERATION] write_signal not asserted after write operation
+       Time: 180000 Scope: tb_REQ_WRITE_OPERATION.write_operation

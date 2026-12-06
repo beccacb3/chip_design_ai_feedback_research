@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/REQ_BURST_OPERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time    200015 ns ERROR: tRP violation during Auto Refresh\nat time    200015 ns ERROR: All banks must be Precharge before Auto Refresh\nat time    200105 ns ERROR: All banks must be Precharge before Auto Refresh\nat time    200195 ns ERROR: all banks must be Precharge before Load Mode Register\nTest: read_burst_length_1\nat time    200255 ns ERROR: all banks must be Precharge before Load Mode Register\nat time    200355 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_OPERATION.sv:361: FAIL: [REQ_BURST_OPERATION] Read burst data mismatch at beat 0. Expected 0x1000, got 0xzzzz at time 200435 ns\n       Time: 200435000 Scope: tb_REQ_BURST_OPERATION.test_read_burst",
+    "details": {
+      "stdout": "at time    200015 ns ERROR: tRP violation during Auto Refresh\nat time    200015 ns ERROR: All banks must be Precharge before Auto Refresh\nat time    200105 ns ERROR: All banks must be Precharge before Auto Refresh\nat time    200195 ns ERROR: all banks must be Precharge before Load Mode Register\nTest: read_burst_length_1\nat time    200255 ns ERROR: all banks must be Precharge before Load Mode Register\nat time    200355 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_OPERATION.sv:361: FAIL: [REQ_BURST_OPERATION] Read burst data mismatch at beat 0. Expected 0x1000, got 0xzzzz at time 200435 ns\n       Time: 200435000 Scope: tb_REQ_BURST_OPERATION.test_read_burst",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

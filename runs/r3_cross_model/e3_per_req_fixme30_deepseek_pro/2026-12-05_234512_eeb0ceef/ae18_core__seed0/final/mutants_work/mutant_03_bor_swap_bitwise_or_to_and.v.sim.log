@@ -1,0 +1,64 @@
+After reset, checking initial quarter state
+=== Test: quarter_advance_enabled ===
+[REQ_PRNG] Test: prng_reset_asserted
+PASS: quarter_advance_enabled - Core advances through quarters
+=== Test: quarter_bus_stall ===
+PASS: quarter_bus_stall - Core stalls when bus not acknowledged
+=== Test: quarter_sleep_stall ===
+PASS: quarter_sleep_stall - Core operates normally when not in sleep
+=== Test: quarter_q0 ===
+PASS: quarter_q0 - Core starts in Q0 and fetches instructions
+=== Test: quarter_q1 ===
+PASS: [REQ_BRANCH_SKIP] skip_if_zero_taken
+PASS: quarter_q1 - Core progresses through Q1
+=== Test: quarter_q2 ===
+PASS: quarter_q2 - Core progresses through Q2
+=== Test: quarter_q3 ===
+PASS: [REQ_BRANCH_SKIP] skip_if_not_zero_taken
+PASS: quarter_q3 - Core progresses through Q3 and wraps to Q0
+=== Test: Complete quarter sequence ===
+PASS: [REQ_BRANCH_SKIP] skip_if_not_carry_taken
+[REQ_PRNG] PRNG was not explicitly read, but no X propagation detected
+[REQ_PRNG] Test prng_reset_asserted PASSED
+[REQ_PRNG] Test: prng_operating_zero_state
+PASS: [REQ_BRANCH_SKIP] skip_unconditional_taken
+PASS: Complete quarter sequence - Core operates continuously
+PASS: [REQ_CLOCK_QUARTERS]
+PASS: [REQ_BRANCH_SKIP] skip_if_zero_not_taken
+PASS: [REQ_BRANCH_SKIP] skip_if_not_zero_not_taken
+PASS: [REQ_BRANCH_SKIP] skip_if_not_carry_not_taken
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bz_true
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bz_false
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bc_true
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bc_false
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bov_true
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bov_false
+[REQ_PRNG] Insufficient PRNG reads captured (1347571271). This is not a failure; the PRNG updates internally.          0
+[REQ_PRNG] Test prng_operating_zero_state PASSED
+[REQ_PRNG] Test: read_prng
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bn_true
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc_bn_false
+PASS: [REQ_BRANCH_SKIP] bz_condition_true
+PASS: [REQ_BRANCH_SKIP] bz_condition_false
+[REQ_PRNG] PRNG was not explicitly read during test. This is acceptable; the SFR address 0x616e642074686520636f7265206f7065726174657320636f72726563746c792e is defined 65492
+[REQ_PRNG] Test read_prng PASSED
+PASS: [REQ_PRNG]
+PASS: [REQ_BRANCH_SKIP] bnz_condition_true
+PASS: [REQ_BRANCH_SKIP] bnz_condition_false
+PASS: [REQ_BRANCH_SKIP] bc_condition_true
+PASS: [REQ_BRANCH_SKIP] bc_condition_false
+PASS: [REQ_BRANCH_SKIP] bnc_condition_true
+PASS: [REQ_BRANCH_SKIP] bnc_condition_false
+PASS: [REQ_BRANCH_SKIP] bov_condition_true
+PASS: [REQ_BRANCH_SKIP] bov_condition_false
+PASS: [REQ_BRANCH_SKIP] bnov_condition_true
+PASS: [REQ_BRANCH_SKIP] bnov_condition_false
+PASS: [REQ_BRANCH_SKIP] bn_condition_true
+PASS: [REQ_BRANCH_SKIP] bn_condition_false
+PASS: [REQ_BRANCH_SKIP] bnn_condition_true
+PASS: [REQ_BRANCH_SKIP] bnn_condition_false
+ALL TESTS PASSED
+PASS: [REQ_BRANCH_SKIP]
+ALL TESTS PASSED
+
+Warning (vpi_const.cc): %d on constant strings only looks at first 4 bytes!

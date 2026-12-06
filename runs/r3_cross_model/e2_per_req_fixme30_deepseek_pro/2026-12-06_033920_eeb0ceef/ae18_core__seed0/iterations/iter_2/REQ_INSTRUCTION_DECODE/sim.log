@@ -1,0 +1,3 @@
+Starting REQ_INSTRUCTION_DECODE tests...
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_DECODE.sv:211: FAIL: [REQ_INSTRUCTION_DECODE] Timeout waiting for iwb_stb_o
+       Time: 695000 Scope: tb_REQ_INSTRUCTION_DECODE.drive_instruction

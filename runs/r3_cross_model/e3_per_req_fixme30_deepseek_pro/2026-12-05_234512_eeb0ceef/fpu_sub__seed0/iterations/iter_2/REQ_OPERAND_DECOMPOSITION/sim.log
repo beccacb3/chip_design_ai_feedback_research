@@ -1,0 +1,6 @@
+Test: enabled_operation
+Test: enabled_with_nonzero_operands
+Test: enabled_with_denormal_operand
+Test: enabled_with_zero_operand
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:131: FAIL: [REQ_OPERAND_DECOMPOSITION] Self-subtraction exponent_2 not zero: got 7ff, expected 0
+       Time: 275000 Scope: tb_REQ_OPERAND_DECOMPOSITION.verify_self_subtraction

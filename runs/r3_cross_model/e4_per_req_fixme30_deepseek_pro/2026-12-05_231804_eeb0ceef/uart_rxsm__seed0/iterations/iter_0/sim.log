@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/testbench.sv:374: FAIL: [REQ_RECEIVE_TIMING] After reset, RxIdle should be 1
+       Time: 25000 Scope: uart_rxsm_combined_tb.u_REQ_RECEIVE_TIMING

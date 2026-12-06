@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/REQ_CARRY_PROPAGATION_WITH_ORSEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:139: warning: task definition for \"test_normal_carry_generate\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:150: warning: task definition for \"test_normal_carry_propagate\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:161: warning: task definition for \"test_normal_carry_kill\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:172: warning: task definition for \"test_or_mode_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:183: warning: task definition for \"test_or_mode_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:194: warning: task definition for \"test_or_mode_without_incoming_carry\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:204: warning: task definition for \"test_randomized\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting REQ_CARRY_PROPAGATION_WITH_ORSEL tests...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:128: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate_cin1: carry_out mismatch. Got 111111110, expected 111111111\n       Time: 12000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+    "details": {
+      "stdout": "Starting REQ_CARRY_PROPAGATION_WITH_ORSEL tests...\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:128: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate_cin1: carry_out mismatch. Got 111111110, expected 111111111\n       Time: 12000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operand_zero\n__FCOV__:REQ_BITWISE_OR:or_operand_zero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_equal\n__FCOV__:REQ_BITWISE_XOR:xor_operand_zero\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_disabled\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\nStarting REQ_CARRY_PROPAGATION_WITH_ORSEL tests...\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_AND:and_all_ones\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_all_ones\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_enabled\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_one\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:128: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate_cin1: carry_out mismatch. Got 111111110, expected 111111111\n       Time: 12000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.check_scenario",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

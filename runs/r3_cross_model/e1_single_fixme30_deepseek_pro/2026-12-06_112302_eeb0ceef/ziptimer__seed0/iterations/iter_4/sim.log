@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/ziptimer__seed0/iterations/iter_4/testbench.sv:291: FAIL: Auto-reload did not reload correct value. Expected 3, got 2147483648
+       Time: 730000 Scope: tb_ziptimer

@@ -1,0 +1,65 @@
+Running test_write_auto_precharge_request_bank0
+at time      4115 ns ERROR: tRC violation during Auto Refresh
+at time      4285 ns ERROR: tRC violation during Auto Refresh
+at time      4455 ns ERROR: tMRD violation during Load Mode Register
+at time      4505 ns ERROR: Bank 0 is not Precharged.
+at time      4675 ns ERROR: Bank 0 is not Precharged.
+at time      4685 ns ERROR: Bank 0 is not Precharged.
+PASS: test_write_auto_precharge_request_bank0
+Running test_write_auto_precharge_pending_bank0
+at time      8835 ns ERROR: tRC violation during Auto Refresh
+at time      9005 ns ERROR: tRC violation during Auto Refresh
+at time      9175 ns ERROR: tMRD violation during Load Mode Register
+at time      9225 ns ERROR: Bank 0 is not Precharged.
+at time      9435 ns ERROR: Bank 0 is not Precharged.
+at time      9445 ns ERROR: Bank 0 is not Precharged.
+PASS: test_write_auto_precharge_pending_bank0
+Running test_write_auto_precharge_request_bank1
+at time     13595 ns ERROR: tRC violation during Auto Refresh
+at time     13765 ns ERROR: tRC violation during Auto Refresh
+at time     13935 ns ERROR: tMRD violation during Load Mode Register
+at time     13985 ns ERROR: Bank 1 is not Precharged.
+at time     14155 ns ERROR: Bank 1 is not Precharged.
+at time     14165 ns ERROR: Bank 1 is not Precharged.
+PASS: test_write_auto_precharge_request_bank1
+Running test_write_auto_precharge_pending_bank1
+at time     18315 ns ERROR: tRC violation during Auto Refresh
+at time     18485 ns ERROR: tRC violation during Auto Refresh
+at time     18655 ns ERROR: tMRD violation during Load Mode Register
+at time     18705 ns ERROR: Bank 1 is not Precharged.
+at time     18875 ns ERROR: Bank 1 is not Precharged.
+at time     18885 ns ERROR: Bank 1 is not Precharged.
+PASS: test_write_auto_precharge_pending_bank1
+Running test_write_auto_precharge_request_bank2
+at time     23035 ns ERROR: tRC violation during Auto Refresh
+at time     23205 ns ERROR: tRC violation during Auto Refresh
+at time     23375 ns ERROR: tMRD violation during Load Mode Register
+at time     23425 ns ERROR: Bank 2 is not Precharged.
+at time     23595 ns ERROR: Bank 2 is not Precharged.
+at time     23605 ns ERROR: Bank 2 is not Precharged.
+PASS: test_write_auto_precharge_request_bank2
+Running test_write_auto_precharge_pending_bank2
+at time     27755 ns ERROR: tRC violation during Auto Refresh
+at time     27925 ns ERROR: tRC violation during Auto Refresh
+at time     28095 ns ERROR: tMRD violation during Load Mode Register
+at time     28145 ns ERROR: Bank 2 is not Precharged.
+at time     28315 ns ERROR: Bank 2 is not Precharged.
+at time     28325 ns ERROR: Bank 2 is not Precharged.
+PASS: test_write_auto_precharge_pending_bank2
+Running test_write_auto_precharge_request_bank3
+at time     32475 ns ERROR: tRC violation during Auto Refresh
+at time     32645 ns ERROR: tRC violation during Auto Refresh
+at time     32815 ns ERROR: tMRD violation during Load Mode Register
+at time     32865 ns ERROR: Bank 3 is not Precharged.
+at time     33035 ns ERROR: Bank 3 is not Precharged.
+at time     33045 ns ERROR: Bank 3 is not Precharged.
+PASS: test_write_auto_precharge_request_bank3
+Running test_write_auto_precharge_pending_bank3
+at time     37195 ns ERROR: tRC violation during Auto Refresh
+at time     37365 ns ERROR: tRC violation during Auto Refresh
+at time     37535 ns ERROR: tMRD violation during Load Mode Register
+at time     37585 ns ERROR: Bank 3 is not Precharged.
+at time     37755 ns ERROR: Bank 3 is not Precharged.
+at time     37765 ns ERROR: Bank 3 is not Precharged.
+PASS: test_write_auto_precharge_pending_bank3
+PASS: [REQ_AUTO_PRECHARGE_WRITE]

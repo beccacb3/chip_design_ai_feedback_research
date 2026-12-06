@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/REQ_RUNNING_CONTROL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:81: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:89: warning: task definition for \"check_not_running\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:100: warning: task definition for \"check_running\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:111: warning: task definition for \"check_int_asserted\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:118: warning: task definition for \"check_int_deasserted\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: start_with_nonzero\n  start_with_nonzero PASSED\nTest: start_with_zero\n  start_with_zero PASSED\nTest: stop_on_zero_no_reload\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:113: FAIL: [REQ_RUNNING_CONTROL] Interrupt not asserted when expected\n       Time: 420000 Scope: tb_REQ_RUNNING_CONTROL.check_int_asserted",
+    "details": {
+      "stdout": "Test: start_with_nonzero\n  start_with_nonzero PASSED\nTest: start_with_zero\n  start_with_zero PASSED\nTest: stop_on_zero_no_reload\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:113: FAIL: [REQ_RUNNING_CONTROL] Interrupt not asserted when expected\n       Time: 420000 Scope: tb_REQ_RUNNING_CONTROL.check_int_asserted",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:59\nTest: start_with_nonzero\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:49\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:51\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_asserted\n  start_with_nonzero PASSED\nTest: start_with_zero\n__FCOV__:REQ_RUNNING_CONTROL:start_with_zero\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_zero_value\n__COV__:ziptimer.v:35\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\n  start_with_zero PASSED\nTest: stop_on_zero_no_reload\n__COV__:ziptimer.v:35\n__FCOV__:REQ_RUNNING_CONTROL:stop_on_zero_no_reload\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_suspended_on_int\n__FCOV__:REQ_TIMER_RELOAD:no_reload_without_auto\n__COV__:ziptimer.v:26\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:113: FAIL: [REQ_RUNNING_CONTROL] Interrupt not asserted when expected\n       Time: 420000 Scope: tb_REQ_RUNNING_CONTROL.check_int_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:ziptimer.v:65\n__FCOV__:REQ_WB_STALL:stall_deasserted\n__COV__:ziptimer.v:36\n__COV__:ziptimer.v:42\n__COV__:ziptimer.v:68\n__COV__:ziptimer.v:70\n__FCOV__:REQ_RUNNING_CONTROL:reset_asserted\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_cleared_reset\n__COV__:ziptimer.v:16\n__COV__:ziptimer.v:64\n__COV__:ziptimer.v:57\n__COV__:ziptimer.v:22\n__COV__:ziptimer.v:59\nTest: start_with_nonzero\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_asserted\n__FCOV__:REQ_WB_ACKNOWLEDGE:ack_cycle_strobe\n__FCOV__:REQ_RUNNING_CONTROL:start_with_nonzero\n__FCOV__:REQ_AUTO_RELOAD_CONFIG:reload_disabled_write\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_timer_value\n__COV__:ziptimer.v:35\n__COV__:ziptimer.v:24\n__COV__:ziptimer.v:49\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_active\n__COV__:ziptimer.v:51\n__FCOV__:REQ_WB_WRITE_DETECTION:wb_write_deasserted\n__FCOV__:REQ_WB_READ_DATA:read_nonzero_timer\n__FCOV__:REQ_WB_READ_DATA:read_auto_reload_disabled\n__FCOV__:REQ_INTERRUPT_GENERATION:interrupt_asserted\n  start_with_nonzero PASSED\nTest: start_with_zero\n__FCOV__:REQ_RUNNING_CONTROL:start_with_zero\n__FCOV__:REQ_TIMER_VALUE_LOAD:load_zero_value\n__COV__:ziptimer.v:35\n__FCOV__:REQ_WB_READ_DATA:read_zero_timer\n  start_with_zero PASSED\nTest: stop_on_zero_no_reload\n__COV__:ziptimer.v:35\n__FCOV__:REQ_RUNNING_CONTROL:stop_on_zero_no_reload\n__FCOV__:REQ_TIMER_COUNTDOWN:countdown_suspended_on_int\n__FCOV__:REQ_TIMER_RELOAD:no_reload_without_auto\n__COV__:ziptimer.v:26\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:113: FAIL: [REQ_RUNNING_CONTROL] Interrupt not asserted when expected\n       Time: 420000 Scope: tb_REQ_RUNNING_CONTROL.check_int_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

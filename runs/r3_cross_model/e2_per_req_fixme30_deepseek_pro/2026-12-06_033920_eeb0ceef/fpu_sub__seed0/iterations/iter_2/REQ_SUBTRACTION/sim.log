@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_SUBTRACTION.sv:156: FAIL: [REQ_SUBTRACTION] subtraction_performed_3_minus_2 - exponent_2 mismatch: got 000, expected 3ff
+       Time: 75000 Scope: tb_REQ_SUBTRACTION.$unm_blk_16

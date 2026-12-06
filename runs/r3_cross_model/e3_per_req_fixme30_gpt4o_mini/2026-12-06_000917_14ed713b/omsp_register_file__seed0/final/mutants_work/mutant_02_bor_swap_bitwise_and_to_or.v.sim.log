@@ -1,0 +1,4 @@
+PASS: [REQ_PC_SWITCH]
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/final/testbench.sv:393: FAIL: [REQ_DESTINATION_READ] Expected reg_dest to be 0000, got fffe
+       Time: 90000 Scope: omsp_register_file_combined_tb.u_REQ_DESTINATION_READ.test_read_dest
+

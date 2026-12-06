@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/REQ_MEMORY_ADDRESS_RECEPTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                    0\n=== TEST: REQ_MEMORY_ADDRESS_RECEPTION ===\n--- Scenario 1: Valid memory address (0x05) ---\nDEBUG i2c_slave; start condition detected at              1750000\nDEBUG i2c_slave; stop condition detected at              4500000\nDEBUG i2c_slave; start condition detected at              5500000\nDEBUG i2c_slave; stop condition detected at             10500000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:115: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Expected ACK for device address write\n       Time: 11750000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.$unm_blk_23",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                    0\n=== TEST: REQ_MEMORY_ADDRESS_RECEPTION ===\n--- Scenario 1: Valid memory address (0x05) ---\nDEBUG i2c_slave; start condition detected at              1750000\nDEBUG i2c_slave; stop condition detected at              4500000\nDEBUG i2c_slave; start condition detected at              5500000\nDEBUG i2c_slave; stop condition detected at             10500000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:115: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Expected ACK for device address write\n       Time: 11750000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.$unm_blk_23",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                    0\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n=== TEST: REQ_MEMORY_ADDRESS_RECEPTION ===\n--- Scenario 1: Valid memory address (0x05) ---\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at              1750000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\nDEBUG i2c_slave; stop condition detected at              4500000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\nDEBUG i2c_slave; start condition detected at              5500000\n__COV__:i2c_slave_model.v:35\nDEBUG i2c_slave; stop condition detected at             10500000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:115: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Expected ACK for device address write\n       Time: 11750000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.$unm_blk_126",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

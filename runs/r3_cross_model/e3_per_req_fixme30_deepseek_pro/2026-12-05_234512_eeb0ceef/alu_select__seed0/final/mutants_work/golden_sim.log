@@ -1,0 +1,21 @@
+Test: all_low
+PASS: [REQ_CORE_FLAGS]
+Test: all_high
+Test: alu_oe_1
+Test: alu_oe_0
+Test: alu_shift_oe_1
+Test: alu_shift_oe_0
+Test: alu_op2_oe_1
+Test: alu_op2_oe_0
+Test: alu_res_oe_1
+Test: alu_res_oe_0
+Test: alu_op1_oe_1
+PASS: [REQ_OPERAND_SELECTS]
+Test: alu_op1_oe_0
+Test: alu_bs_oe_1
+Test: alu_bs_oe_0
+Test: alternating_0
+Test: alternating_1
+PASS: [REQ_OUTPUT_ENABLES]
+ALL TESTS PASSED
+

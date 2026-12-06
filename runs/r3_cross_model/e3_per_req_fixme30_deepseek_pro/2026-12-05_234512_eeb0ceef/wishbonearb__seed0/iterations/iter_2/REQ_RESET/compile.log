@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:49: warning: task definition for "init_master_inputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:56: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:71: warning: task definition for "check_reset_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:102: sorry: break statements not supported.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:111: sorry: break statements not supported.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:120: sorry: break statements not supported.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:128: warning: task definition for "release_all_requests" has an empty port declaration list!

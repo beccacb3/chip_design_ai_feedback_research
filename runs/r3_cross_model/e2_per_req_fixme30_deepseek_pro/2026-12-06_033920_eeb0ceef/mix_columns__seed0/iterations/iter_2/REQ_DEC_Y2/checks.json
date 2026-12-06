@@ -1,0 +1,82 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_2/REQ_DEC_Y2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===\nScenario: y0_y1_distinct\n  PASS: y0_y1_distinct_1 (enc=0x8e4da1bc, dec=0x32a41d55, y0=0x16, y1=0x43, y2=0xaa)\n  PASS: y0_y1_distinct_2 (enc=0x02070005, dec=0x0a0f080d, y0=0x08, y1=0x08, y2=0x00)\n  PASS: y0_y1_distinct_3 (enc=0xdd88ffaa, dec=0x55007722, y0=0x88, y1=0x88, y2=0x00)\n  PASS: y0_y1_distinct_4 (enc=0x56f802a4, dec=0x1d9349cf, y0=0x0b, y1=0x2b, y2=0x40)\n  PASS: y0_y1_distinct_5 (enc=0xde708a2c, dec=0x951bc147, y0=0x0b, y1=0x2b, y2=0x40)\nScenario: y0_y1_same\n  PASS: y0_y1_same_all_zero (enc=0x00000000, dec=0x00000000, y0=0x00, y1=0x00, y2=0x00)\n  PASS: y0_y1_same_all_ff (enc=0xffffffff, dec=0xffffffff, y0=0x00, y1=0x00, y2=0x00)\n  PASS: y0_y1_same_col02_eq_col13 (enc=0x5e785e78, dec=0x5e785e78, y0=0x00, y1=0x00, y2=0x00)\n  PASS: y0_y1_same_55aa (enc=0xb04fb04f, dec=0xb04fb04f, y0=0x00, y1=0x00, y2=0x00)\n  PASS: y0_y1_same_0102 (enc=0x07040704, dec=0x07040704, y0=0x00, y1=0x00, y2=0x00)\nScenario: Corner cases\n  PASS: corner_00ff (enc=0xe51ae51a, dec=0xe51ae51a, y0=0x00, y1=0x00, y2=0x00)\n  PASS: corner_ff00 (enc=0x1ae51ae5, dec=0x1ae51ae5, y0=0x00, y1=0x00, y2=0x00)\n  PASS: corner_single_byte_msb (enc=0x02010103, dec=0x0e090d0b, y0=0x04, y1=0x00, y2=0x08)\n  PASS: corner_single_byte_lsb (enc=0x01010302, dec=0x090d0b0e, y0=0x00, y1=0x04, y2=0x08)\n  PASS: corner_msb_set (enc=0x1b80809b, dec=0x41ecdaf7, y0=0x36, y1=0x00, y2=0x6c)\nPASS: [REQ_DEC_Y2]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_BYTE_EXTRACTION] (The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n): PASS\n  - [REQ_GF_MULT_02] (The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n): PASS\n  - [REQ_GF_MULT_04] (The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n): PASS\n  - [REQ_ENC_SUM_PARTIAL] (For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n): PASS\n  - [REQ_ENC_MIXCOLUMNS] (The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n): PASS\n  - [REQ_DEC_Y0_Y1] (The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n): PASS\n  - [REQ_DEC_Y2] (The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n): PASS\n  - [REQ_DEC_MIXCOLUMNS] (Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 8,
+      "passing_groups": 8,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_BYTE_EXTRACTION": {
+          "description": "The module extracts four 8-bit bytes from the 32-bit input mix_in, \nwhere col[0] is the least significant byte and col[3] is the most significant byte.\nThis provides the individual column bytes used by all subsequent transformations.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GF_MULT_02": {
+          "description": "The aes_mult_02 function performs Galois Field (2^8) multiplication by 2 \nas defined in AES. It left-shifts the input byte and conditionally XORs \nwith 0x1b when the most significant bit is set, implementing the \npolynomial reduction step.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_GF_MULT_04": {
+          "description": "The aes_mult_04 function performs Galois Field (2^8) multiplication by 4 \nas defined in AES. It left-shifts the input byte by two positions and \nconditionally XORs with 0x1b and 0x36 based on bits 6 and 7, \nimplementing the polynomial reduction for multiplication by 4.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ENC_SUM_PARTIAL": {
+          "description": "For each output byte position j, the module computes sum_p[j] as the XOR \nof the three input column bytes excluding col[j]. This partial sum is \nused in the encryption MixColumns transformation to combine the \nappropriate column bytes.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ENC_MIXCOLUMNS": {
+          "description": "The module computes the encryption MixColumns output mix_out_enc for each \nbyte position j. Each output byte is the XOR of aes_mult_02(col[j] ^ \ncol[(j+3)%4]) and sum_p[j], implementing the AES encryption MixColumns \nmatrix multiplication over GF(2^8).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_Y0_Y1": {
+          "description": "The module computes intermediate decryption values y[0] and y[1] by \napplying aes_mult_04 to the XOR of specific column pairs: y[0] = \naes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). \nThese values are used in the inverse MixColumns transformation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_Y2": {
+          "description": "The module computes intermediate decryption value y[2] by applying \naes_mult_02 to the XOR of y[1] and y[0]. This value is used in the \nfinal inverse MixColumns transformation to reverse the encryption \noperation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEC_MIXCOLUMNS": {
+          "description": "Computes the AES inverse MixColumns transformation of the supplied input column using mix_out_enc and the intermediate decryption correction values.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

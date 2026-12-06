@@ -1,0 +1,6 @@
+Starting countdown_active test
+Test: ack_cycle_strobe for write
+Test 1: wb_write_asserted - checking write detection with all signals asserted
+Running: start_with_nonzero
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:1630: FAIL: [REQ_WB_ACKNOWLEDGE] ack_cycle_strobe: o_wb_ack not asserted on cycle following valid bus cycle with strobe
+       Time: 46000 Scope: ziptimer_combined_tb.u_REQ_WB_ACKNOWLEDGE.check_ack_after_strobe

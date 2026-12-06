@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:49: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:56: warning: task definition for \"release_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:63: warning: task definition for \"init_masters\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:70: warning: task definition for \"check_all_grants_deasserted\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:82: warning: task definition for \"check_muxsel_master0\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning: reset_active\nRunning: reset_active_with_master0_request\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:155: FAIL: [REQ_RESET] reset_active_with_master0_request: gnt0 expected 1 before reset\n       Time: 80000 Scope: tb_REQ_RESET",
+    "details": {
+      "stdout": "Running: reset_active\nRunning: reset_active_with_master0_request\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:155: FAIL: [REQ_RESET] reset_active_with_master0_request: gnt0 expected 1 before reset\n       Time: 80000 Scope: tb_REQ_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

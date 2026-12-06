@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/REQ_PIPELINE_CONTROL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:55: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: pipeline_disabled\nTest: pipeline_advance\nTest: pipeline_near_complete\nTest: pipeline_complete and ready_asserted\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:75: FAIL: [REQ_PIPELINE_CONTROL] pipeline_complete: ready should be asserted at pipeline completion: ready should be 1 but is 0\n       Time: 395000 Scope: tb_REQ_PIPELINE_CONTROL.check_ready_asserted",
+    "details": {
+      "stdout": "Test: pipeline_disabled\nTest: pipeline_advance\nTest: pipeline_near_complete\nTest: pipeline_complete and ready_asserted\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:75: FAIL: [REQ_PIPELINE_CONTROL] pipeline_complete: ready should be asserted at pipeline completion: ready should be 1 but is 0\n       Time: 395000 Scope: tb_REQ_PIPELINE_CONTROL.check_ready_asserted",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RESET:reset_without_enable\n__COV__:fpu_addsub.v:314\n__COV__:fpu_addsub.v:307\n__COV__:fpu_addsub.v:294\n__COV__:fpu_addsub.v:295\n__COV__:fpu_addsub.v:296\n__COV__:fpu_addsub.v:94\n__COV__:fpu_addsub.v:101\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_disabled\nTest: pipeline_disabled\nTest: pipeline_advance\n__FCOV__:REQ_OPERAND_DECOMPOSITION:addition_mode\n__FCOV__:REQ_OPERAND_DECOMPOSITION:different_exponents\n__FCOV__:REQ_OPERAND_DECOMPOSITION:opa_normal\n__FCOV__:REQ_OPERAND_DECOMPOSITION:opb_normal\n__FCOV__:REQ_OPERAND_ALIGNMENT:no_alignment_shift\n__FCOV__:REQ_OPERAND_ALIGNMENT:no_bits_shifted_out\n__FCOV__:REQ_OPERAND_ALIGNMENT:small_operand_nonzero_exponent\n__FCOV__:REQ_ADDITION_SUBTRACTION:addition_operation\n__FCOV__:REQ_ADDITION_SUBTRACTION:no_sum_overflow\n__FCOV__:REQ_ADDITION_SUBTRACTION:b_magnitude_gt_a\n__FCOV__:REQ_ROUNDING_MODES:round_nearest_mode\n__FCOV__:REQ_ROUNDING_MODES:rounding_disabled\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_sum_round_overflow\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_diff_round_overflow\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:addition_result\n__FCOV__:REQ_OUTPUT_GENERATION:output_not_ready\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_advance\n__FCOV__:REQ_PIPELINE_CONTROL:ready_deasserted\n__COV__:fpu_addsub.v:137\n__COV__:fpu_addsub.v:138\n__COV__:fpu_addsub.v:146\n__COV__:fpu_addsub.v:147\n__COV__:fpu_addsub.v:148\n__COV__:fpu_addsub.v:149\n__COV__:fpu_addsub.v:150\n__COV__:fpu_addsub.v:157\n__COV__:fpu_addsub.v:158\n__COV__:fpu_addsub.v:162\n__COV__:fpu_addsub.v:163\n__COV__:fpu_addsub.v:164\n__COV__:fpu_addsub.v:165\n__COV__:fpu_addsub.v:166\n__COV__:fpu_addsub.v:167\n__COV__:fpu_addsub.v:168\n__COV__:fpu_addsub.v:169\n__COV__:fpu_addsub.v:170\n__COV__:fpu_addsub.v:171\n__COV__:fpu_addsub.v:172\n__COV__:fpu_addsub.v:173\n__COV__:fpu_addsub.v:174\n__COV__:fpu_addsub.v:175\n__COV__:fpu_addsub.v:176\n__COV__:fpu_addsub.v:177\n__COV__:fpu_addsub.v:178\n__COV__:fpu_addsub.v:181\n__COV__:fpu_addsub.v:182\n__COV__:fpu_addsub.v:183\n__COV__:fpu_addsub.v:184\n__COV__:fpu_addsub.v:185\n__COV__:fpu_addsub.v:186\n__COV__:fpu_addsub.v:187\n__COV__:fpu_addsub.v:188\n__COV__:fpu_addsub.v:190\n__COV__:fpu_addsub.v:191\n__COV__:fpu_addsub.v:194\n__COV__:fpu_addsub.v:196\n__COV__:fpu_addsub.v:197\n__COV__:fpu_addsub.v:198\n__COV__:fpu_addsub.v:200\n__COV__:fpu_addsub.v:201\n__COV__:fpu_addsub.v:202\n__COV__:fpu_addsub.v:204\n__COV__:fpu_addsub.v:205\n__COV__:fpu_addsub.v:206\n__COV__:fpu_addsub.v:207\n__COV__:fpu_addsub.v:208\n__COV__:fpu_addsub.v:209\n__COV__:fpu_addsub.v:210\n__COV__:fpu_addsub.v:211\n__COV__:fpu_addsub.v:212\n__COV__:fpu_addsub.v:213\n__COV__:fpu_addsub.v:214\n__COV__:fpu_addsub.v:215\n__COV__:fpu_addsub.v:216\n__COV__:fpu_addsub.v:217\n__COV__:fpu_addsub.v:219\n__COV__:fpu_addsub.v:220\n__COV__:fpu_addsub.v:222\n__COV__:fpu_addsub.v:225\n__COV__:fpu_addsub.v:228\n__COV__:fpu_addsub.v:229\n__COV__:fpu_addsub.v:299\n__COV__:fpu_addsub.v:300\n__COV__:fpu_addsub.v:301\n__COV__:fpu_addsub.v:309\nTest: pipeline_near_complete\nTest: pipeline_complete and ready_asserted\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:75: FAIL: [REQ_PIPELINE_CONTROL] pipeline_complete: ready should be asserted at pipeline completion: ready should be 1 but is 0\n       Time: 395000 Scope: tb_REQ_PIPELINE_CONTROL.check_ready_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RESET:reset_without_enable\n__COV__:fpu_addsub.v:314\n__COV__:fpu_addsub.v:307\n__COV__:fpu_addsub.v:294\n__COV__:fpu_addsub.v:295\n__COV__:fpu_addsub.v:296\n__COV__:fpu_addsub.v:94\n__COV__:fpu_addsub.v:101\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_disabled\nTest: pipeline_disabled\nTest: pipeline_advance\n__FCOV__:REQ_OPERAND_DECOMPOSITION:addition_mode\n__FCOV__:REQ_OPERAND_DECOMPOSITION:different_exponents\n__FCOV__:REQ_OPERAND_DECOMPOSITION:opa_normal\n__FCOV__:REQ_OPERAND_DECOMPOSITION:opb_normal\n__FCOV__:REQ_OPERAND_ALIGNMENT:no_alignment_shift\n__FCOV__:REQ_OPERAND_ALIGNMENT:no_bits_shifted_out\n__FCOV__:REQ_OPERAND_ALIGNMENT:small_operand_nonzero_exponent\n__FCOV__:REQ_ADDITION_SUBTRACTION:addition_operation\n__FCOV__:REQ_ADDITION_SUBTRACTION:no_sum_overflow\n__FCOV__:REQ_ADDITION_SUBTRACTION:b_magnitude_gt_a\n__FCOV__:REQ_ROUNDING_MODES:round_nearest_mode\n__FCOV__:REQ_ROUNDING_MODES:rounding_disabled\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_sum_round_overflow\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:no_diff_round_overflow\n__FCOV__:REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT:addition_result\n__FCOV__:REQ_OUTPUT_GENERATION:output_not_ready\n__FCOV__:REQ_PIPELINE_CONTROL:pipeline_advance\n__FCOV__:REQ_PIPELINE_CONTROL:ready_deasserted\n__COV__:fpu_addsub.v:137\n__COV__:fpu_addsub.v:138\n__COV__:fpu_addsub.v:146\n__COV__:fpu_addsub.v:147\n__COV__:fpu_addsub.v:148\n__COV__:fpu_addsub.v:149\n__COV__:fpu_addsub.v:150\n__COV__:fpu_addsub.v:157\n__COV__:fpu_addsub.v:158\n__COV__:fpu_addsub.v:162\n__COV__:fpu_addsub.v:163\n__COV__:fpu_addsub.v:164\n__COV__:fpu_addsub.v:165\n__COV__:fpu_addsub.v:166\n__COV__:fpu_addsub.v:167\n__COV__:fpu_addsub.v:168\n__COV__:fpu_addsub.v:169\n__COV__:fpu_addsub.v:170\n__COV__:fpu_addsub.v:171\n__COV__:fpu_addsub.v:172\n__COV__:fpu_addsub.v:173\n__COV__:fpu_addsub.v:174\n__COV__:fpu_addsub.v:175\n__COV__:fpu_addsub.v:176\n__COV__:fpu_addsub.v:177\n__COV__:fpu_addsub.v:178\n__COV__:fpu_addsub.v:181\n__COV__:fpu_addsub.v:182\n__COV__:fpu_addsub.v:183\n__COV__:fpu_addsub.v:184\n__COV__:fpu_addsub.v:185\n__COV__:fpu_addsub.v:186\n__COV__:fpu_addsub.v:187\n__COV__:fpu_addsub.v:188\n__COV__:fpu_addsub.v:190\n__COV__:fpu_addsub.v:191\n__COV__:fpu_addsub.v:194\n__COV__:fpu_addsub.v:196\n__COV__:fpu_addsub.v:197\n__COV__:fpu_addsub.v:198\n__COV__:fpu_addsub.v:200\n__COV__:fpu_addsub.v:201\n__COV__:fpu_addsub.v:202\n__COV__:fpu_addsub.v:204\n__COV__:fpu_addsub.v:205\n__COV__:fpu_addsub.v:206\n__COV__:fpu_addsub.v:207\n__COV__:fpu_addsub.v:208\n__COV__:fpu_addsub.v:209\n__COV__:fpu_addsub.v:210\n__COV__:fpu_addsub.v:211\n__COV__:fpu_addsub.v:212\n__COV__:fpu_addsub.v:213\n__COV__:fpu_addsub.v:214\n__COV__:fpu_addsub.v:215\n__COV__:fpu_addsub.v:216\n__COV__:fpu_addsub.v:217\n__COV__:fpu_addsub.v:219\n__COV__:fpu_addsub.v:220\n__COV__:fpu_addsub.v:222\n__COV__:fpu_addsub.v:225\n__COV__:fpu_addsub.v:228\n__COV__:fpu_addsub.v:229\n__COV__:fpu_addsub.v:299\n__COV__:fpu_addsub.v:300\n__COV__:fpu_addsub.v:301\n__COV__:fpu_addsub.v:309\nTest: pipeline_near_complete\nTest: pipeline_complete and ready_asserted\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_PIPELINE_CONTROL.sv:75: FAIL: [REQ_PIPELINE_CONTROL] pipeline_complete: ready should be asserted at pipeline completion: ready should be 1 but is 0\n       Time: 395000 Scope: tb_REQ_PIPELINE_CONTROL.check_ready_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

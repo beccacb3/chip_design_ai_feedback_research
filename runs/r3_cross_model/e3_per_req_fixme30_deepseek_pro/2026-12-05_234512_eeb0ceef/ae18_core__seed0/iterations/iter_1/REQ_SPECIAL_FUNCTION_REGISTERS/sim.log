@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:417: FAIL: [REQ_SPECIAL_FUNCTION_REGISTERS] read_wdtcon failed
+       Time: 395000 Scope: tb_REQ_SPECIAL_FUNCTION_REGISTERS.test_read_wdtcon

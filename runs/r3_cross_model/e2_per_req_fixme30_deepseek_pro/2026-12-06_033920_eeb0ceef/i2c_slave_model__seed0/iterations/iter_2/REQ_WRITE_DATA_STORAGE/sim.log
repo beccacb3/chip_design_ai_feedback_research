@@ -1,0 +1,21 @@
+DEBUG i2c_slave; stop condition detected at                    0
+Test 1: write_data_complete - Single byte write
+DEBUG i2c_slave; start condition detected at               250000
+DEBUG i2c_slave; command byte received (write) at              1127000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at              3150000
+DEBUG i2c_slave; start condition detected at              3200000
+DEBUG i2c_slave; stop condition detected at              3750000
+DEBUG i2c_slave; start condition detected at              3800000
+DEBUG i2c_slave; command byte received (write) at              4677000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at              5800000
+DEBUG i2c_slave; start condition detected at              5850000
+DEBUG i2c_slave; stop condition detected at              6400000
+DEBUG i2c_slave; start condition detected at              6450000
+DEBUG i2c_slave; command byte received (read) at              7327000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:146: FAIL: [REQ_WRITE_DATA_STORAGE] SDA is high-impedance during read at bit 0
+       Time: 7500000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_receive_byte

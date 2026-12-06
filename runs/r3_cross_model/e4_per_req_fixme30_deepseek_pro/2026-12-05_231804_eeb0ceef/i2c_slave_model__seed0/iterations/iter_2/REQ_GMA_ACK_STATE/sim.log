@@ -1,0 +1,8 @@
+TEST 1: GMA_ACK to DATA transition for WRITE operation (detailed)
+DEBUG i2c_slave; stop condition detected at               100000
+DEBUG i2c_slave; start condition detected at               600000
+DEBUG i2c_slave; command byte received (write) at              9902000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write aa to address 02
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:180: FAIL: [REQ_GMA_ACK_STATE] After receiving first data byte bits, should be in data state - Expected state=4 but got state=5
+       Time: 29820000 Scope: tb_REQ_GMA_ACK_STATE.check_state

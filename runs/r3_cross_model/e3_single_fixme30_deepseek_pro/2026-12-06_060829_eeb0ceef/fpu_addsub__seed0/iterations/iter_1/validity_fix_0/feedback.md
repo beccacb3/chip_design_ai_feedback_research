@@ -1,0 +1,6 @@
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Running [REQ_RESET] tests...
+Running [REQ_OPERAND_DECOMPOSITION] and [REQ_ADDITION_SUBTRACTION] tests...
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:263: [REQ_PIPELINE_CONTROL] FAIL: Timeout waiting for ready in test 'addition_mode'
+       Time: 620000 Scope: tb_fpu_addsub.run_op

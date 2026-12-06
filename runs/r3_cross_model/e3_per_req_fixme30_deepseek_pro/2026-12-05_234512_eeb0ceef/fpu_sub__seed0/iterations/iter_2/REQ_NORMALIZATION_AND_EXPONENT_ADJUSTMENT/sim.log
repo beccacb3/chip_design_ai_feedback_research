@@ -1,0 +1,3 @@
+Running normal_shift scenario
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.sv:89: FAIL: [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT]                     normal_shift: diff_2 mismatch. Expected 80000000000000, got 00000000000000
+       Time: 135000 Scope: tb_REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT.check_result

@@ -1,0 +1,3 @@
+Test: output_from_buffer
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.sv:144: FAIL: [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] output_from_buffer: o_addr expected 0xa0000000, got 0xb0000000
+       Time: 180000 Scope: tb_REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT.check_output_from_buffer

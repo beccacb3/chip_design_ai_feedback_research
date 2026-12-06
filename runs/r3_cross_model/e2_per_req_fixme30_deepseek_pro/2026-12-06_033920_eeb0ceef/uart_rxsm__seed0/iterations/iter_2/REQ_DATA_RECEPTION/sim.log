@@ -1,0 +1,7 @@
+Running test_length_zero (7-bit mode, no parity, 1 stop bit)
+  test_length_zero: data 0x55 passed
+  test_length_zero: data 0x00 passed
+  test_length_zero: data 0x7F passed
+Running test_length_one (8-bit mode, no parity, 1 stop bit)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_RECEPTION.sv:127: FAIL: [REQ_DATA_RECEPTION] Timeout waiting for WE_RHR assertion
+       Time: 202665000 Scope: tb_REQ_DATA_RECEPTION.wait_for_we_rhr

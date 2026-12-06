@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_FINAL_RESULT_COMPOSITION.sv:86: FAIL: [REQ_FINAL_RESULT_COMPOSITION] exponent_2 mismatch. Expected 3fe, got 000
+       Time: 115000 Scope: tb_REQ_FINAL_RESULT_COMPOSITION.run_test

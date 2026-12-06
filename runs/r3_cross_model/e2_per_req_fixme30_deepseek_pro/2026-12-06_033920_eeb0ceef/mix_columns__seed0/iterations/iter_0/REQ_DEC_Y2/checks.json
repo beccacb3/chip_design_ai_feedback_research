@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_0/REQ_DEC_Y2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===\nScenario: y0_y1_distinct\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_Y2.sv:97: FAIL: [REQ_DEC_Y2] y0_y1_distinct_1: y[2] mismatch. Expected 0xaa, got 0xbc\n       Time: 10000 Scope: tb_REQ_DEC_Y2.run_test",
+    "details": {
+      "stdout": "=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===\nScenario: y0_y1_distinct\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_Y2.sv:97: FAIL: [REQ_DEC_Y2] y0_y1_distinct_1: y[2] mismatch. Expected 0xaa, got 0xbc\n       Time: 10000 Scope: tb_REQ_DEC_Y2.run_test",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

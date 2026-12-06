@@ -1,0 +1,5 @@
+PASS: [REQ_RESET] Scenario 'reset_active' - all outputs zero after reset
+PASS: [REQ_RESET] Scenario 'reset_with_stall' - all outputs zero after reset
+PASS: [REQ_RESET] Scenario 'reset_with_flush' - all outputs zero after reset
+PASS: [REQ_RESET] Scenario 'reset_with_stall_and_flush' - all outputs zero after reset
+PASS: [REQ_RESET]

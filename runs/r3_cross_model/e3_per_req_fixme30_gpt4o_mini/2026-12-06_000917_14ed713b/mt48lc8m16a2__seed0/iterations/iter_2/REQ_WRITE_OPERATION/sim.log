@@ -1,0 +1,3 @@
+at time        25 ns ERROR: tRAS violation during Precharge bank 0
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:178: FAIL: [REQ_WRITE_OPERATION] Data mismatch at Bank 0, Column 0. Expected: a5a5, Got: xxxx
+       Time: 40000 Scope: tb_REQ_WRITE_OPERATION.verify_data

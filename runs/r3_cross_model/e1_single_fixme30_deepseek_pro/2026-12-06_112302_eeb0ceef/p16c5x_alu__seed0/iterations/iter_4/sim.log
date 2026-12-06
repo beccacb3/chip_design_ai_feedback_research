@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/p16c5x_alu__seed0/iterations/iter_4/testbench.sv:235: FAIL: Z mismatch. Expected 1, got 0
+       Time: 26000 Scope: tb_P16C5x_ALU.apply_and_check

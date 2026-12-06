@@ -1,0 +1,148 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T03:58:54.078755+00:00'
+requirements:
+- id: REQ_ASYNC_RESET
+  description: 'When the active-low reset (rst) is asserted, the FIFO must be cleared to its
+
+    default state. This includes resetting the write pointer (wp) to 0, the read
+
+    pointer (rp) to 0, and the gray bit (gb) to 0. This makes the FIFO empty and
+
+    ready for new operations.
+
+    '
+  rtl_lines:
+  - 20
+  - 28
+  - 40
+  coverpoints:
+    reset_asserted: rst == 1'b0
+    reset_asserted_with_we: rst == 1'b0 && we == 1'b1
+    reset_asserted_with_re: rst == 1'b0 && re == 1'b1
+- id: REQ_CLEAR_OPERATION
+  description: 'When the clear input (clr) is asserted, the FIFO must be cleared to its
+
+    default state, similar to reset. This includes resetting the write pointer
+
+    (wp) to 0, the read pointer (rp) to 0, and the gray bit (gb) to 0. This
+
+    makes the FIFO empty and ready for new operations.
+
+    '
+  rtl_lines:
+  - 22
+  - 30
+  - 42
+  coverpoints:
+    clear_asserted: clr == 1'b1 && rst == 1'b1
+    clear_asserted_with_we: clr == 1'b1 && rst == 1'b1 && we == 1'b1
+    clear_asserted_with_re: clr == 1'b1 && rst == 1'b1 && re == 1'b1
+- id: REQ_WRITE_OPERATION
+  description: 'When the write enable (we) is asserted and the FIFO is not full, the data
+
+    on din must be written to the memory location pointed to by the write
+
+    pointer (wp). The write pointer must then be incremented (wrapping around
+
+    due to its 2-bit width) to point to the next write location. The write
+
+    pointer increment is calculated as wp_p1 = wp + 1.
+
+    '
+  rtl_lines:
+  - 24
+  - 25
+  - 36
+  coverpoints:
+    write_when_not_full: rst == 1'b1 && clr == 1'b0 && (we == 1'b1 && full == 1'b0)
+    write_to_first_slot: rst == 1'b1 && clr == 1'b0 && (we == 1'b1 && full == 1'b0 && wp == 2'h0)
+    write_to_last_slot: rst == 1'b1 && clr == 1'b0 && (we == 1'b1 && full == 1'b0 && wp == 2'h3)
+    write_when_empty: rst == 1'b1 && clr == 1'b0 && (we == 1'b1 && empty == 1'b1)
+- id: REQ_READ_OPERATION
+  description: 'When the read enable (re) is asserted and the FIFO is not empty, the data
+
+    from the memory location pointed to by the read pointer (rp) must be
+
+    presented on dout. The read pointer must then be incremented (wrapping
+
+    around due to its 2-bit width) to point to the next read location. The
+
+    read pointer increment is calculated as rp_p1 = rp + 1.
+
+    '
+  rtl_lines:
+  - 32
+  - 33
+  - 34
+  coverpoints:
+    read_when_not_empty: rst == 1'b1 && clr == 1'b0 && (re == 1'b1 && empty == 1'b0)
+    read_from_first_slot: rst == 1'b1 && clr == 1'b0 && (re == 1'b1 && empty == 1'b0 && rp == 2'h0)
+    read_from_last_slot: rst == 1'b1 && clr == 1'b0 && (re == 1'b1 && empty == 1'b0 && rp == 2'h3)
+    read_when_full: rst == 1'b1 && clr == 1'b0 && (re == 1'b1 && full == 1'b1)
+- id: REQ_FULL_FLAG
+  description: 'The full flag must be asserted when the write pointer equals the read
+
+    pointer and the gray bit is set. This indicates that the FIFO is full and
+
+    cannot accept any more writes. The gray bit is set when a write operation
+
+    would bring the write pointer to equal the read pointer, indicating a
+
+    transition to the full state.
+
+    '
+  rtl_lines:
+  - 38
+  coverpoints:
+    fifo_is_full: full == 1'b1
+    fifo_full_with_write_attempt: full == 1'b1 && we == 1'b1
+- id: REQ_EMPTY_FLAG
+  description: 'The empty flag must be asserted when the write pointer equals the read
+
+    pointer and the gray bit is not set. This indicates that the FIFO is empty
+
+    and contains no data to read. The gray bit is cleared on read operations,
+
+    which can transition the FIFO to the empty state.
+
+    '
+  rtl_lines:
+  - 37
+  coverpoints:
+    fifo_is_empty: empty == 1'b1
+    fifo_empty_with_read_attempt: empty == 1'b1 && re == 1'b1
+- id: REQ_GRAY_BIT_MANAGEMENT
+  description: 'The gray bit (gb) is used to distinguish between full and empty states
+
+    when the write and read pointers are equal. It must be cleared to 0 on a
+
+    read operation (which can make the FIFO empty). The gray bit is also
+
+    cleared on reset and clear operations.
+
+    '
+  rtl_lines:
+  - 46
+  coverpoints:
+    gray_bit_cleared_on_read: re == 1'b1 && gb == 1'b1
+    gray_bit_cleared_on_reset: rst == 1'b0 && gb == 1'b1
+    gray_bit_cleared_on_clear: clr == 1'b1 && rst == 1'b1 && gb == 1'b1
+manual_review_notes:
+- The specification describes full/empty operation protection, but RTL pointers advance on write/read
+  enable without corresponding flag guards.
+- Write and read pointers have asynchronous reset; gray-bit reset is synchronous.
+- Original specification retained. Full-write and empty-read scenarios are not proof of protection.
+- Coverpoint hits measure scenario occurrence, not functional correctness.
+manually_refined: true
+manual_review_timestamp: '2026-11-30T04:07:36.964503+00:00'
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

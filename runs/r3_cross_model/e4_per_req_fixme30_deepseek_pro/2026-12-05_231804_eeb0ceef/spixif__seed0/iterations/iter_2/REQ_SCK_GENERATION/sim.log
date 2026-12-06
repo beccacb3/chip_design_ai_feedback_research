@@ -1,0 +1,4 @@
+[REQ_SCK_GENERATION] Test 1: SCK idle level check
+[REQ_SCK_GENERATION] Test 2: SCK toggle event check
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_SCK_GENERATION.sv:121: FAIL: [REQ_SCK_GENERATION] SCK did not toggle during transaction. Mode=00
+       Time: 52145000 Scope: tb_REQ_SCK_GENERATION.verify_sck_toggle

@@ -1,0 +1,55 @@
+Test 1: SDA driven low during ACK
+DEBUG i2c_slave; start condition detected at               150000
+DEBUG i2c_slave; command byte received (write) at              1052000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write aa to address 00
+DEBUG i2c_slave; stop condition detected at              3053000
+DEBUG i2c_slave; start condition detected at              3203000
+DEBUG i2c_slave; command byte received (write) at              4105000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 00 to address 00
+DEBUG i2c_slave; stop condition detected at              6155000
+Test 1 PASSED
+Test 2: SDA released when sda_o is 1
+DEBUG i2c_slave; stop condition detected at              6355000
+Test 2 PASSED
+Test 3: SDA driven low during data read (sending 0 bits)
+DEBUG i2c_slave; start condition detected at              6635000
+DEBUG i2c_slave; command byte received (write) at              7537000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write 55 to address 01
+DEBUG i2c_slave; stop condition detected at              9538000
+DEBUG i2c_slave; start condition detected at              9688000
+DEBUG i2c_slave; command byte received (write) at             10590000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; stop condition detected at             11690000
+DEBUG i2c_slave; start condition detected at             11840000
+DEBUG i2c_slave; command byte received (read) at             12742000
+DEBUG i2c_slave; data block read 55 from address 01 (1)
+DEBUG i2c_slave; memcheck [0]=00, [1]=55, [2]=xx
+DEBUG i2c_slave; data block read xx from address 02 (2)
+DEBUG i2c_slave; stop condition detected at             14241000
+Test 3 PASSED
+Test 4: SDA released during address reception
+DEBUG i2c_slave; start condition detected at             14391000
+DEBUG i2c_slave; command byte received (write) at             15643000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 00 to address 00
+DEBUG i2c_slave; stop condition detected at             17743000
+Test 4 PASSED
+Test 5: Multiple ACKs
+DEBUG i2c_slave; start condition detected at             17893000
+DEBUG i2c_slave; command byte received (write) at             18795000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write aa to address 02
+DEBUG i2c_slave; stop condition detected at             20796000
+Test 5 PASSED
+Test 6: SDA release after ACK
+DEBUG i2c_slave; start condition detected at             20946000
+DEBUG i2c_slave; command byte received (write) at             21848000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 00 to address 00
+DEBUG i2c_slave; stop condition detected at             23858000
+Test 6 PASSED
+ALL TESTS PASSED
+PASS: [REQ_SDA_OUTPUT_CONTROL]

@@ -1,0 +1,8 @@
+Test: status_flags_output
+Test: gie_output_set and gie_output_clear
+Test: cpuoff_output_set and cpuoff_output_clear
+Test: oscoff_output_set and oscoff_output_clear
+Test: scg1_output_set and scg1_output_clear
+Test: cpuoff_immediate_write
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:146: FAIL: [REQ_STATUS_OUTPUTS] cpuoff mismatch. Expected 0, got 1
+       Time: 181000 Scope: tb_REQ_STATUS_OUTPUTS.check_cpuoff

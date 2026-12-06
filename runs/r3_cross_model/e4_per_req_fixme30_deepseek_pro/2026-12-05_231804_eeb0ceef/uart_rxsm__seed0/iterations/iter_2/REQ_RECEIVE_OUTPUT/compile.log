@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:83: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:382: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:382: error: Syntax error in task arguments.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:396: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:396: error: Syntax error in task arguments.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:411: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:411: error: Syntax error in task arguments.

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BANK_ACTIVATE.sv:188: FAIL: [REQ_BANK_ACTIVATE] Bank 1 expected precharged but precharge flag is not set
+       Time: 75000 Scope: tb_REQ_BANK_ACTIVATE.check_bank_precharged

@@ -1,0 +1,7 @@
+Starting REQ_WRITE_STATUS tests...
+Test: fifo_not_full
+Test: fifo_full
+Test: almost_full_boundary
+Test: below_almost_full
+Test: refill to full
+PASS: [REQ_WRITE_STATUS]

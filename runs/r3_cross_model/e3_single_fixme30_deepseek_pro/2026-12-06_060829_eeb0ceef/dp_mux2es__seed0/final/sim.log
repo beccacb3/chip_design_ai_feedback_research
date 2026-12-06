@@ -1,0 +1,22 @@
+==============================================
+Starting dp_mux2es testbench (SIZE=8)
+==============================================
+PASS [REQ_SEL_LOW] sel_low_distinct_data: dout=0xa5
+PASS [REQ_SEL_LOW] sel_low_same_data: dout=0x3c
+PASS [REQ_SEL_LOW] sel_low_zeros_vs_ones: dout=0x0
+PASS [REQ_SEL_LOW] sel_low_ones_vs_zeros: dout=0xff
+PASS [REQ_SEL_HIGH] sel_high_distinct_data: dout=0x5a
+PASS [REQ_SEL_HIGH] sel_high_same_data: dout=0x3c
+PASS [REQ_SEL_HIGH] sel_high_zeros_vs_ones: dout=0xff
+PASS [REQ_SEL_HIGH] sel_high_ones_vs_zeros: dout=0x0
+PASS [REQ_DEFAULT_EQUAL_INPUTS] default_sel_x_equal_inputs: dout=0xaa
+PASS [REQ_DEFAULT_EQUAL_INPUTS] default_sel_z_equal_inputs: dout=0x55
+PASS [REQ_DEFAULT_EQUAL_INPUTS] default_sel_x_equal_zeros: dout=0x0
+PASS [REQ_DEFAULT_EQUAL_INPUTS] default_sel_z_equal_ones: dout=0xff
+PASS [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_x_unequal_inputs: dout=0xxx (all x's as expected)
+PASS [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_z_unequal_inputs: dout=0xxx (all x's as expected)
+PASS [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_x_zero_vs_one: dout=0xxx (all x's as expected)
+PASS [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_z_msb_diff: dout=0xxx (all x's as expected)
+==============================================
+Test summary: 16/16 tests passed
+ALL TESTS PASSED

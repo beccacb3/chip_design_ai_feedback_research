@@ -1,0 +1,33 @@
+Test 1: Start condition reset
+DEBUG i2c_slave; start condition detected at              2610000
+DEBUG i2c_slave; command byte received (write) at             90112000
+DEBUG i2c_slave; start condition detected at            102620000
+Test 2: Stop condition reset
+DEBUG i2c_slave; command byte received (write) at            190132000
+DEBUG i2c_slave; stop condition detected at            205140000
+Test 3: Start during data transfer
+DEBUG i2c_slave; start condition detected at            215150000
+DEBUG i2c_slave; command byte received (write) at            302652000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 55 to address 00
+DEBUG i2c_slave; stop condition detected at            492650000
+DEBUG i2c_slave; stop condition detected at            492651000
+DEBUG i2c_slave; start condition detected at            495150000
+Test 4: Stop during data transfer
+DEBUG i2c_slave; start condition detected at            505160000
+DEBUG i2c_slave; command byte received (write) at            592662000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write aa to address 01
+DEBUG i2c_slave; stop condition detected at            787660000
+Test 5: Start during read operation
+DEBUG i2c_slave; start condition detected at            797670000
+DEBUG i2c_slave; command byte received (write) at            885172000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; stop condition detected at            985170000
+DEBUG i2c_slave; stop condition detected at            985171000
+DEBUG i2c_slave; start condition detected at            987670000
+DEBUG i2c_slave; command byte received (read) at           1075172000
+DEBUG i2c_slave; data block read xx from address 02 (1)
+DEBUG i2c_slave; memcheck [0]=55, [1]=aa, [2]=xx
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:138: FAIL: [REQ_RESET_ON_START_STOP] start during read: state expected 0, got 4
+       Time: 1115180000 Scope: tb_REQ_RESET_ON_START_STOP.check_reset_behavior

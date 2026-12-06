@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/testbench.sv:186: [REQ_START_DETECTION] FAIL: RxStart not asserted after start bit detected.
+       Time: 90000 Scope: tb_UART_RXSM

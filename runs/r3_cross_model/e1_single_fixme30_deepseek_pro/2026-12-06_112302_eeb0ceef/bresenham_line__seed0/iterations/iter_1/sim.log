@@ -1,0 +1,4 @@
+Test 1: Reset behavior
+Test 2: Horizontal line (x-major)
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:210: FAIL: x_major_o mismatch. Expected 00000000000000000000000000000001, got 0
+       Time: 85000 Scope: tb_bresenham_line.verify_bresenham_line

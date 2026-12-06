@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_WRITE_OPERATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:46: warning: task definition for \"init_expected_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:58: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:87: warning: task definition for \"apply_clear\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: write_when_empty (write to first slot)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:178: FAIL: [REQ_WRITE_OPERATION] Test 1: read data mismatch. Expected a5, got xx\n       Time: 67000 Scope: tb_REQ_WRITE_OPERATION.read_check",
+    "details": {
+      "stdout": "Test 1: write_when_empty (write to first slot)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:178: FAIL: [REQ_WRITE_OPERATION] Test 1: read data mismatch. Expected a5, got xx\n       Time: 67000 Scope: tb_REQ_WRITE_OPERATION.read_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

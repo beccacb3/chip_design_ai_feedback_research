@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_SCK_GENERATION.sv:111: FAIL: [REQ_SCK_GENERATION] SCK idle level should be high in mode 2.
+       Time: 40000 Scope: tb_REQ_SCK_GENERATION.check_sck_inverted_idle

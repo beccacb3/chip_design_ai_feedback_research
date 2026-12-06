@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/REQ_RECEIVE_TIMING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:49: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:62: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:78: warning: task definition for \"pulse_ce\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:153: warning: task definition for \"test_sampling_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:203: warning: task definition for \"test_sampling_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:235: warning: task definition for \"test_terminal_count\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:297: warning: task definition for \"test_fsm_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:382: warning: task definition for \"test_ce_during_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nvvp: vvp_net_sig.cc:685: virtual void vvp_fun_signal_string_aa::vec4_value(vvp_vector4_t&) const: Assertion `0' failed.",
+    "details": {
+      "stdout": "",
+      "stderr": "vvp: vvp_net_sig.cc:685: virtual void vvp_fun_signal_string_aa::vec4_value(vvp_vector4_t&) const: Assertion `0' failed."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nvvp: vvp_net_sig.cc:685: virtual void vvp_fun_signal_string_aa::vec4_value(vvp_vector4_t&) const: Assertion `0' failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,6 @@
+PASS: [REQ_READ_DATA_FORWARDING] valid_zero_read_data
+PASS: [REQ_READ_DATA_FORWARDING] valid_nonzero_read_data
+PASS: [REQ_READ_DATA_FORWARDING] valid_all_ones_read_data
+PASS: [REQ_READ_DATA_FORWARDING] valid_alternating_read_data
+ALL TESTS PASSED
+PASS: [REQ_READ_DATA_FORWARDING]

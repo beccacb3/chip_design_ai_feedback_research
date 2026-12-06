@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:65: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:78: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:88: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:65: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:78: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/raminfr__seed0/iterations/iter_1/testbench.sv:88: syntax error"
+    }
+  }
+]

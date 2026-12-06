@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:151: FAIL: [REQ_REGISTER_INCREMENT] Expected 0002, got xxxx for reg 0
+       Time: 20000 Scope: tb_REQ_REGISTER_INCREMENT.test_increment

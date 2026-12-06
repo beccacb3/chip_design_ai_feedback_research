@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_LINK_REG_DST.sv:340: FAIL: [REQ_LINK_REG_DST] ID_Stall check: Expected EX_LinkRegDst = 2'b10 (ID_Stall holds ID outputs), got 01
+       Time: 126000 Scope: tb_REQ_LINK_REG_DST

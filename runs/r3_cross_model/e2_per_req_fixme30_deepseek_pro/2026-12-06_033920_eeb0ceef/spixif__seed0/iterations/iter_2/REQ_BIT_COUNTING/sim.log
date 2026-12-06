@@ -1,0 +1,7 @@
+==============================================
+  Starting REQ_BIT_COUNTING Tests
+==============================================
+--- Test: bit_counter_reset ---
+  Sub-test 1: Single transfer bit count
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:191: FAIL: [REQ_BIT_COUNTING] SCK period count = 0, expected 8. Reason: Single transfer should have 8 SCK periods
+       Time: 175000 Scope: tb_REQ_BIT_COUNTING.check_sck_period_count

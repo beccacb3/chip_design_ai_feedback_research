@@ -1,0 +1,5 @@
+Test 1: wb_ack_received
+Test 1 PASSED
+Test 2: wb_stall_active
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_TRANSACTION_PROGRESS.sv:233: FAIL: [REQ_WB_TRANSACTION_PROGRESS] wb_stb should remain high during stall
+       Time: 165000 Scope: tb_REQ_WB_TRANSACTION_PROGRESS

@@ -1,0 +1,45 @@
+=== Starting REQ_READ_DATA_PRELOAD Tests ===
+DEBUG i2c_slave; stop condition detected at              1000000
+DEBUG i2c_slave; start condition detected at              1500000
+DEBUG i2c_slave; command byte received (write) at             10252000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write 00 to address 00
+DEBUG i2c_slave; stop condition detected at             30500000
+DEBUG i2c_slave; stop condition detected at             31500000
+DEBUG i2c_slave; start condition detected at             32000000
+DEBUG i2c_slave; command byte received (write) at             40752000
+DEBUG i2c_slave; address received. adr=01, ack=1
+DEBUG i2c_slave; data block write 00 to address 01
+DEBUG i2c_slave; stop condition detected at             61000000
+DEBUG i2c_slave; stop condition detected at             62000000
+DEBUG i2c_slave; start condition detected at             62500000
+DEBUG i2c_slave; command byte received (write) at             71252000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write 00 to address 02
+DEBUG i2c_slave; stop condition detected at             91500000
+DEBUG i2c_slave; stop condition detected at             92500000
+DEBUG i2c_slave; start condition detected at             93000000
+DEBUG i2c_slave; command byte received (write) at            101752000
+DEBUG i2c_slave; address received. adr=03, ack=1
+DEBUG i2c_slave; data block write 00 to address 03
+DEBUG i2c_slave; stop condition detected at            122000000
+Test 1: Basic read preload from address 0
+DEBUG i2c_slave; stop condition detected at            123000000
+DEBUG i2c_slave; start condition detected at            123500000
+DEBUG i2c_slave; command byte received (write) at            132252000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at            152500000
+DEBUG i2c_slave; stop condition detected at            153500000
+DEBUG i2c_slave; start condition detected at            154000000
+DEBUG i2c_slave; command byte received (write) at            162752000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; stop condition detected at            173000000
+DEBUG i2c_slave; start condition detected at            173500000
+DEBUG i2c_slave; command byte received (read) at            182252000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=00, [2]=00
+DEBUG i2c_slave; data block read 00 from address 01 (2)
+DEBUG i2c_slave; stop condition detected at            194000000
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:169: FAIL: [REQ_READ_DATA_PRELOAD] Read data mismatch. Expected: a5, Got: ZZ
+       Time: 195000000 Scope: tb_REQ_READ_DATA_PRELOAD.i2c_read_check_preload

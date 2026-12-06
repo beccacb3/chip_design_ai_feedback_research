@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_CONTROL.sv:122: FAIL: [REQ_READ_CONTROL] read_reset: empty after reset: rempty mismatch. Expected 1, got 0
+       Time: 251000 Scope: tb_REQ_READ_CONTROL.check_empty

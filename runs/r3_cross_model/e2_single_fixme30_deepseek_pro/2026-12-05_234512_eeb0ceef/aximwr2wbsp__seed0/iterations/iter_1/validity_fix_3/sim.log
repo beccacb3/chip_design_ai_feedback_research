@@ -1,0 +1,19 @@
+=== [REQ_RESET] Reset Tests ===
+[REQ_RESET] PASSED
+=== [REQ_AXI_AW_CHANNEL] AW Channel Tests ===
+[REQ_AXI_AW_CHANNEL] aw_handshake PASSED
+[REQ_AXI_AW_CHANNEL] aw_burst_len_zero PASSED
+[REQ_AXI_AW_CHANNEL] aw_burst_len_nonzero PASSED
+[REQ_AXI_AW_CHANNEL] aw_backpressure: filling address FIFO...
+[REQ_AXI_AW_CHANNEL] aw_backpressure: FIFO full detected at iteration 12
+[REQ_AXI_AW_CHANNEL] aw_backpressure PASSED
+=== [REQ_AXI_W_CHANNEL] W Channel Tests ===
+[REQ_AXI_W_CHANNEL] w_handshake PASSED
+[REQ_AXI_W_CHANNEL] w_data_nonzero PASSED
+[REQ_AXI_W_CHANNEL] w_data_zero PASSED
+=== [REQ_FIFO_FILLING] FIFO Filling Tests ===
+[REQ_FIFO_FILLING] filling_active PASSED
+[REQ_FIFO_FILLING] filling_increment PASSED
+=== [REQ_WB_TRANSACTION_START] WB Start Tests ===
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:418: [REQ_WB_TRANSACTION_START] FAIL: wb_cyc not asserted
+       Time: 435000 Scope: tb_aximwr2wbsp.$unm_blk_19

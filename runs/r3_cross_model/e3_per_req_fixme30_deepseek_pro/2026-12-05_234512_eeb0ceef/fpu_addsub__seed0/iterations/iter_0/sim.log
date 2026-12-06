@@ -1,0 +1,9 @@
+==============================================
+Starting REQ_ADDITION_SUBTRACTION testbench
+==============================================
+Running test_no_alignment_shift...
+Running test_addition_operation...
+Testing round-to-nearest-even (rmode=00)
+Running test_output_ready...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/testbench.sv:94: FAIL: [REQ_OPERAND_ALIGNMENT] Timeout waiting for ready signal
+       Time: 1035000 Scope: fpu_addsub_combined_tb.u_REQ_OPERAND_ALIGNMENT.wait_ready

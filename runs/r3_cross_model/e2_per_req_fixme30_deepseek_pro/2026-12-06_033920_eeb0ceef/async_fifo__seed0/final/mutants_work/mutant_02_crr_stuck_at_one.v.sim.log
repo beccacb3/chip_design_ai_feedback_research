@@ -1,0 +1,8 @@
+========================================
+Starting REQ_WRITE tests for async_fifo
+========================================
+Running test_write_zero...
+Reset state verified.
+Test: read_pointer_pending
+                  45async_fifo_combined_tb.u_REQ_CLOCK_DOMAIN_SYNC.dut Error! afifo overflow!
+

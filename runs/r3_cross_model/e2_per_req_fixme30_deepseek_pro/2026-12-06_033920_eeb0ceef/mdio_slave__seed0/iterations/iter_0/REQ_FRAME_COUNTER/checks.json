@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/REQ_FRAME_COUNTER/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Counter disabled in idle state\nTest 1 PASSED\nTest 2: Counter enabled during frame\nTest 2 PASSED\nTest 3: Preamble terminal count\nTest 3 PASSED\nTest 4: Counter reset on error\nTest 4 PASSED\nTest 5: Read PHY terminal count (ok_5)\nTest 5 PASSED\nTest 6: Write PHY terminal count (ok_5)\nTest 6 PASSED\nTest 7: Read register terminal count (ok_10)\nTest 7 PASSED\nTest 8: Write register terminal count (ok_10)\nTest 8 PASSED\nTest 9: Read data terminal count (ok_16 for read)\nTest 9 PASSED\nTest 10: Write data terminal count (ok_16 for write)\nTest 10 PASSED\nTest 11: Read frame complete terminal count (ok_32 for read)\nTest 11 PASSED\nTest 12: Write frame complete terminal count (ok_32 for write)\nTest 12 PASSED\nTest 13: Complete write operation with output verification\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_FRAME_COUNTER.sv:614: FAIL: [REQ_FRAME_COUNTER] Write operation: reg_write not asserted\n       Time: 12060000 Scope: tb_REQ_FRAME_COUNTER.check_write_outputs",
+    "details": {
+      "stdout": "Test 1: Counter disabled in idle state\nTest 1 PASSED\nTest 2: Counter enabled during frame\nTest 2 PASSED\nTest 3: Preamble terminal count\nTest 3 PASSED\nTest 4: Counter reset on error\nTest 4 PASSED\nTest 5: Read PHY terminal count (ok_5)\nTest 5 PASSED\nTest 6: Write PHY terminal count (ok_5)\nTest 6 PASSED\nTest 7: Read register terminal count (ok_10)\nTest 7 PASSED\nTest 8: Write register terminal count (ok_10)\nTest 8 PASSED\nTest 9: Read data terminal count (ok_16 for read)\nTest 9 PASSED\nTest 10: Write data terminal count (ok_16 for write)\nTest 10 PASSED\nTest 11: Read frame complete terminal count (ok_32 for read)\nTest 11 PASSED\nTest 12: Write frame complete terminal count (ok_32 for write)\nTest 12 PASSED\nTest 13: Complete write operation with output verification\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_FRAME_COUNTER.sv:614: FAIL: [REQ_FRAME_COUNTER] Write operation: reg_write not asserted\n       Time: 12060000 Scope: tb_REQ_FRAME_COUNTER.check_write_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

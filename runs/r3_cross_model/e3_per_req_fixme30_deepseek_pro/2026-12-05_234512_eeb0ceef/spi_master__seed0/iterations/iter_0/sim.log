@@ -1,0 +1,11 @@
+Starting REQ_02 test: Write when buffer empty
+============================================
+SPI Master Testbench - REQ_11: SCK CPOL Test
+============================================
+Running test: CPOL0_CPHA0_PRE1 (mode=00, prescaller=000)
+Test 1: Basic write when buffer empty
+Running test_msb_mosi_phase...
+Test 1: write_when_full
+Running scenario: idle_with_data_mode0_msb
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_0/testbench.sv:152: FAIL: [REQ_02] After write, buffempty should be 0, got 1
+       Time: 35000 Scope: spi_master_combined_tb.u_REQ_02

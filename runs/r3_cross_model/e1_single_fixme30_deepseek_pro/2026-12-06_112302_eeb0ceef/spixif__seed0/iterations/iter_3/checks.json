@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:271: warning: task definition for \"test_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:399: warning: task definition for \"test_back_to_back\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:467: warning: task definition for \"test_dav_held_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:509: warning: task definition for \"test_ss_behavior\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:555: warning: task definition for \"test_fre_behavior\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:611: warning: task definition for \"test_td8_bit\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:678: warning: task definition for \"test_multiple_modes\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================\nSPIxIF Testbench Starting\n============================================\nTest 1: Reset state verification\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:282: FAIL: SS not high before reset test\n       Time: 795000 Scope: tb_SPIxIF.test_reset_state",
+    "details": {
+      "stdout": "============================================\nSPIxIF Testbench Starting\n============================================\nTest 1: Reset state verification\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spixif__seed0/iterations/iter_3/testbench.sv:282: FAIL: SS not high before reset test\n       Time: 795000 Scope: tb_SPIxIF.test_reset_state",
+      "stderr": ""
+    }
+  }
+]

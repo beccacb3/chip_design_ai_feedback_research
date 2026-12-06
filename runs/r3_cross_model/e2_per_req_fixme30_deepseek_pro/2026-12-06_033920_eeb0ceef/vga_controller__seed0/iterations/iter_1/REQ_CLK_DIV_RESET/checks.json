@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_1/REQ_CLK_DIV_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_CLK_DIV_RESET.sv:37: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting test: reset_active\nPASS: reset_active - outputs stable during reset\nStarting test: clock_toggle\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_CLK_DIV_RESET.sv:134: FAIL: [REQ_CLK_DIV_RESET] clock_toggle: VGA_HS period is 1602 clk_50 cycles, expected 1600. clk_25 may not be toggling correctly.\n       Time: 63030000 Scope: tb_REQ_CLK_DIV_RESET",
+    "details": {
+      "stdout": "Starting test: reset_active\nPASS: reset_active - outputs stable during reset\nStarting test: clock_toggle\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_CLK_DIV_RESET.sv:134: FAIL: [REQ_CLK_DIV_RESET] clock_toggle: VGA_HS period is 1602 clk_50 cycles, expected 1600. clk_25 may not be toggling correctly.\n       Time: 63030000 Scope: tb_REQ_CLK_DIV_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

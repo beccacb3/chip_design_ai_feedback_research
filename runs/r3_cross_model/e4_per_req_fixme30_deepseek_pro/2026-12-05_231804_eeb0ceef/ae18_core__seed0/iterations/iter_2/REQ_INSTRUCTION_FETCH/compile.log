@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INSTRUCTION_FETCH.sv:198: error: Cannot "return" from tasks.
+1 error(s) during elaboration.
