@@ -1,90 +1,100 @@
-# Framework Design
+# Framework Design & Architecture
 
-This repository implements the experimental pipeline from the
-**Phase 2_3 Research Ideation Report**: isolating how increasingly localized,
-requirement-specific feedback (`E1` → `E4`) impacts the specification fidelity of
-agent-generated hardware testbenches.
+This repository implements the experimental pipeline specified in the **Phase 2\_3 Research Ideation Report**: isolating how increasingly localized, requirement-specific feedback (`E1` → `E4`), modular per-requirement testbench decomposition (`R2`), and model capability tier (`R3`) impact the specification fidelity, fault-detection effectiveness, and computational cost of LLM-generated hardware testbenches.
 
-## Feedback Experiments (Section 2.3: `E1` → `E4`)
+---
 
-Every experiment uses the same single-agent architecture, model (`configs/models/gpt4o.yaml`),
-benchmark designs (`configs/designs/fixme30.yaml`), iteration limit (`max_iterations: 5`),
-and Section 4.1 final evaluation suite (`configs/final_eval/standard.yaml`). Each
-experiment extends the previous one:
+## 1. Agent Architecture & Feedback Loop (Proposal §2.1–§2.3)
 
-| Experiment (`configs/experiments/`) | `extends:` | Spec Format (`feedback`) | In-loop Checks (`testing`) | What Feedback the Agent Receives |
-| --- | --- | --- | --- | --- |
-| **`e1_monolithic.yaml` (Baseline E1)** | — | Monolithic (`e1_monolithic.yaml`) | `[compile, simulate]` | Monolithic spec + compilation results + simulation pass/fail, assertion failures & runtime errors |
-| **`e2_requirement_groups.yaml` (E2)** | `e1_monolithic.yaml` | Decomposed by requirement groups (`e2_requirement_groups.yaml`) | `[compile, simulate, requirement_groups]` | All of E1 + localized simulation pass/fail and assertion failures per requirement group |
-| **`e3_req_code_coverage.yaml` (E3)** | `e2_requirement_groups.yaml` | Decomposed by requirement groups | `[compile, simulate, requirement_groups, req_code_coverage]` | All of E2 + RTL code coverage checks per requirement group |
-| **`e4_functional_coverage.yaml` (E4)** | `e3_req_code_coverage.yaml` | Decomposed by requirement groups | `[compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage]` | All of E3 + specification-derived functional coverpoint checks per requirement group |
+Every experiment runs the same deterministic single-agent refinement pipeline (`framework/control_loop.py`) at `temperature=0` and `seed=0` using Icarus Verilog (`iverilog` / `vvp`) for compilation and simulation:
 
-## Final Evaluation Stage (Section 4.1: `4.1.1` – `4.1.7`)
+1. **Initial Generation (Iteration 0):** The LLM receives the natural-language design specification (`spec.md`), DUT port interface, and consistent system prompt (`prompts/generate_testbench.md`) to generate SystemVerilog testbench code.
+2. **In-Loop Verification & Feedback Collection:** The framework runs only the checks configured in `config.testing` (e.g., `compile`, `simulate`, `requirement_groups`, `req_code_coverage`, `req_functional_coverage`). Compilation and golden-simulation failures are prioritized before coverage diagnostics.
+3. **Standardized Feedback & Bounded Refinement:** Failing checks are formatted via `framework/feedback.py` into compact canonical diagnostics (`feedback.md`), and the agent refines the testbench (`prompts/fix_testbench.md`) using bounded prompt context (specification + latest snapshot + diagnostics) up to `max_iterations` and `max_repairs`.
+4. **Final Held-Out Evaluation (§4.1):** After the loop terminates, `final/testbench.sv` is evaluated once against the complete 7-metric suite in [`configs/final_eval/standard.yaml`](../configs/final_eval/standard.yaml), including held-out RTL mutants (`golden/mutants/`) never exposed during refinement.
 
-Separate from the in-loop feedback, every finished testbench (`final/testbench.sv`)
-is evaluated on the 7 metrics in `configs/final_eval/standard.yaml`:
+### Experimental Matrix (Proposal §2.3)
 
-1. **`golden_tb_comparison` (§4.1.1 FixMe Golden Testbenches):** compares code
-   coverage, missed scenarios, and functional coverage against `golden/tb/`, plus
-   valid scenarios covered by the generated testbench that `golden/tb/` missed.
-2. **`mutation_testing` (§4.1.2 Mutation Testing):** runs `final/testbench.sv`
-   against faulty RTL variants in `golden/mutants/` and computes the mutation kill rate.
-3. **`golden_rtl_acceptance` (§4.1.3 Golden RTL Acceptance):** verifies that
-   `final/testbench.sv` accepts the known-good `golden/rtl/` without false-positive failures.
-4. **`computational_cost` (§4.1.4 Computational Cost):** records LLM token usage,
-   number of refinement iterations, number of LLM API calls, USD cost, and simulation execution time.
-5. **`code_coverage` (§4.1.5 FixMe Testing Utilities / Code Coverage):** measures
-   RTL statement/branch coverage on `golden/rtl/`.
-6. **`requirement_group_coverage` (§4.1.6 Requirement Group Coverage):** identifies
-   which specification requirement groups were / were not exercised.
-7. **`functional_coverage` (§4.1.7 Functional Coverage):** evaluates specification-derived
-   coverpoints and cross conditions across all requirement groups.
+| Experiment Group | Config Folder | Mode & Budgets | Feedback Ladder | Models Evaluated |
+| :--- | :--- | :--- | :--- | :--- |
+| **R1 (§2.3.1)** | [`configs/experiments/single_file/`](../configs/experiments/single_file/) | Monolithic single `testbench.sv`; `max_iterations=5`, `max_repairs=4` | **E1** `[compile, simulate]` → **E2** `+ requirement_groups` → **E3** `+ req_code_coverage` → **E4** `+ req_functional_coverage` | `deepseek/deepseek-v4-flash-0731` (`fixme30`) |
+| **R2 (§2.3.2)** | [`configs/experiments/per_requirement/`](../configs/experiments/per_requirement/) | Modular isolated `tb_<REQ_ID>.sv` per requirement group (`per_requirement_files: true`, `isolate_cwd: true`); `max_iterations=3`, `max_repairs=max(4, 2X)`; passing files frozen and stitched into `final/testbench.sv` | **E2 → E3 → E4** (E1 excluded: requires requirement-group decomposition) | `deepseek/deepseek-v4-flash-0731` (`fixme30`) |
+| **R3 (§2.3.3)** | [`configs/experiments/r3_cross_model/`](../configs/experiments/r3_cross_model/) | Repeats full R1 (single-file E1–E4) + R2 (modular E2–E4) ladder across capability tiers | **Single E1–E4** + **Modular E2–E4** | `openai/gpt-4o-mini` (`fixme30`), `deepseek/deepseek-v4-pro` (`fixme30`, `reasoning.enabled=false`), `anthropic/claude-sonnet-5.5` ([`fixme15`](../configs/designs/fixme15.yaml), `reasoning.effort="low"`) |
 
-## Repo layout
+> **Reasoning-Token Controls (`framework/llm.py`):** OpenRouter's reasoning-enabled endpoints can exhaust the `max_tokens=16384` completion budget on hidden reasoning traces before emitting SystemVerilog. `framework/llm.py` explicitly sets `reasoning: {"enabled": false}` for DeepSeek models and caps `reasoning: {"effort": "low"}` for mandatory-reasoning Claude Sonnet 5.5 endpoints (verified in `tests/test_api_safeguards.py` and `tests/test_api_retries.py`).
 
-```
-Dockerfile              environment: Python 3.12 + iverilog
-Makefile                named commands: image, shell, check, show-config, test, run, eval, report
-requirements.txt        pyyaml
+---
+
+## 2. Standardized Final Evaluation Stage (Proposal §4.1.1 – §4.1.7)
+
+Separate from in-loop feedback, every finished testbench (`final/testbench.sv`) is graded on all seven metrics defined in [`configs/final_eval/standard.yaml`](../configs/final_eval/standard.yaml):
+
+1. **`golden_tb_comparison` (§4.1.1 FixMe Golden Testbenches):** compares functional coverage and counts missed scenarios relative to `golden/tb/` (plus extra valid scenarios covered beyond `golden/tb/`).
+2. **`mutation_testing` (§4.1.2 Mutation Testing):** runs golden-accepted testbenches against held-out rule-based RTL mutants in `golden/mutants/` (86 across `fixme30`; 43 across `fixme15`), reporting both conditional valid-trial mutation score and overall mutants killed.
+3. **`golden_rtl_acceptance` (§4.1.3 Golden RTL Acceptance):** simulates `final/testbench.sv` against known-good `golden/rtl/` and separately reports golden acceptance rate and operational false-positive rate (distinguishing compile failures and timeouts from functional rejections).
+4. **`computational_cost` (§4.1.4 Computational Cost):** records refinement turns, LLM API calls, total tokens, USD spend, cost per golden-accepted testbench, LLM wall time, and simulation wall time.
+5. **`code_coverage` (§4.1.5 Requirement-Mapped Code Coverage):** measures RTL statement coverage over requirement-mapped lines via instrumented simulation.
+6. **`requirement_group_coverage` (§4.1.6 Requirement Group Coverage):** tracks the fraction of specification requirement groups exercised during simulation.
+7. **`functional_coverage` (§4.1.7 Functional Coverage):** evaluates specification-derived boolean coverpoints and cross conditions collected from Icarus Verilog simulation traces.
+
+---
+
+## 3. Repository Layout
+
+```text
+Dockerfile                  Python 3.12 + iverilog + verilator + git runtime environment
+Makefile                    Named workflows: image, shell, check, show-config, test, run, eval, report
+requirements.txt            pyyaml>=6
+benchmark_screening.csv     Screening metadata generated by scripts/screen_fixme.py
 
 configs/
-  experiments/          e1_monolithic, e2_requirement_groups, e3_req_code_coverage, e4_functional_coverage
-  models/               base.yaml + OpenRouter model configs (gpt4o, claude_sonnet)
-  designs/              design sets (examples, fixme)
-  simulation/           iverilog.yaml, iverilog_isolated.yaml (opt-in `isolate_cwd: true`)
-  testing/              in-loop checks (compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage)
-  feedback/             e1_monolithic, e2_requirement_groups, e2_per_requirement_files (opt-in `per_requirement_files: true`)
-  final_eval/           standard.yaml (Section 4.1.1 - 4.1.7 metrics)
+  experiments/
+    README.md               Proposal-aligned config index (§2.3)
+    single_file/            R1 single-file E1–E4 templates + DeepSeek V4 Flash configs
+    per_requirement/        R2 modular per-requirement E2–E4 DeepSeek V4 Flash configs
+    r3_cross_model/         R3 21 cross-model configs (gpt-4o-mini, deepseek-v4-pro, claude-sonnet-5.5)
+    profiles/               Reusable multi-parent `extends:` profiles for modular runs
+    pilots/ & smoke/        Minimal 1–3 design fixtures used by the unit test suite
+    exploratory_e5/         Optional post-proposal E5 disjoint mutation-feedback configs (not in R1–R3 tables)
+  models/                   base.yaml + deepseek_v4_flash, deepseek_v4_pro, claude_sonnet_5_5, gpt4o_mini (plus gpt4o, gemini_flash_lite test fixtures)
+  designs/                  fixme30.yaml (30 designs), fixme15.yaml (15 stratified designs), plus examples/pilot/smoke test sets
+  simulation/               iverilog.yaml, iverilog_isolated.yaml (`isolate_cwd: true`)
+  testing/                  compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage, req_mutation_testing
+  feedback/                 e1_monolithic, e2_requirement_groups, e2_per_requirement_files (`per_requirement_files: true`)
+  final_eval/               standard.yaml (Section 4.1.1 – 4.1.7 evaluation suite)
 
-prompts/                generate_testbench.md, find_root_cause.md, fix_testbench.md
+prompts/                    generate_testbench.md, fix_testbench.md, find_root_cause.md, decompose_spec.md
 
-designs/                ground-truth inputs (read-only during runs)
-  standardize.py        imports designs into the standard layout and checks them
-  <group>/<name>/
-    design.yaml         name, top_module, original_name, requirements (id, description, rtl_lines, coverpoints)
-    spec.md             natural-language specification
-    golden/             held-back answer key
-      rtl/              reference Verilog (known-good DUT)
-      tb/               reference golden testbench
-      mutants/          faulty RTL variants for mutation testing
+designs/                    Ground-truth benchmark inputs (read-only during experiments)
+  standardize.py            Validates design directory schema (`make check`)
+  fixme/<name>/             30 FixMe-30 designs (plus `mux`, `syncrstz` unit-test fixtures)
+    design.yaml             Design metadata (name, top_module, original_name, complexity level)
+    requirements.yaml       Validated requirement groups, RTL line mappings, and functional coverpoints
+    spec.md                 Unmodified natural-language specification
+    golden/
+      rtl/                  Unmodified reference Verilog RTL
+      tb/                   Validated self-checking reference testbench
+      mutants/              Held-out compile-verified rule-based RTL mutants
+    feedback_mutants/       Disjoint mutant set for optional post-proposal E5 extension
 
-framework/              agent loop & config-driven orchestration
-  models.py             dataclasses (contracts shared across framework and evaluation)
-  config.py             loads YAML into ExperimentConfig (`python3 -m framework.config`)
-  control_loop.py       outer loop (iter 0..k) + final evaluation stage (`make run` / `make eval`)
-  llm.py                OpenRouter API call logic -> LLMCall
-  testing.py            composes `config.testing` (in-loop) and `config.final_eval` (final stage)
-  feedback.py           formats failed CheckResults into feedback.md and builds E1 / E2-E4 prompts
+framework/                  Config-driven agent loop & LLM integration
+  models.py                 Shared dataclasses (contracts across framework & evaluation)
+  config.py                 YAML loader with multi-parent `extends:` resolution (`python3 -m framework.config`)
+  control_loop.py           Single-file & modular per-requirement loop, resume/auto-archive, and final eval
+  llm.py                    OpenRouter client, retries, reasoning controls, budget caps, and JSONL usage logging
+  testing.py                Composes `config.testing` (in-loop) and `config.final_eval` (final stage)
+  feedback.py               Formats CheckResults into feedback.md and builds bounded prompts
 
-evaluation/             simulation, testbench checks, and final-only evaluations
-  simulation.py         runs iverilog and vvp
-  testbench.py          check_compile, check_simulate, check_requirement_groups, check_req_code_coverage, check_req_functional_coverage, check_mutations
-  final.py              eval_golden_tb_comparison, eval_golden_rtl_acceptance, eval_computational_cost
-  report.py             aggregates summary.json across runs/ into a Markdown table (`make report`)
+evaluation/                 Simulation, instrumentation, verification checks, and reporting
+  simulation.py             Runs iverilog and vvp with default 1ns/1ps timescale and optional isolated CWD
+  failure_detection.py      Canonical detection of compile errors, timeouts, $fatal/$error, and assertion failures
+  testbench.py              In-loop & final checks (compile, simulate, requirement groups, code/func cov, mutations)
+  final.py                  Final-only metrics (golden TB comparison, golden RTL acceptance, computational cost)
+  report.py                 Recursively aggregates summary.json across runs/ into Markdown tables (`make report`)
 
-tests/                  infrastructure unit & integration test suite (`make test`)
-  test_simulation.py
-  test_testing_and_feedback.py
-  test_control_loop_and_final.py
-  test_llm.py
+reference_validation/       §4.1.1 reference testbench validation scripts, runtime controls, and known_discrepancies/
+scripts/                    Utilities: screen_fixme.py, decompose_validated.py, validate_requirements.py, generate_mutants.py
+docs/                       design.md, experiment_results.md, fixme30_issues.md, refinement_strategies.md
+runs/                       Committed artifacts for all 28 R1/R2/R3 runs + reference validation (`runs/README.md`)
+tests/                      19 unit/integration test modules (98 tests via `make test`)
 ```

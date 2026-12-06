@@ -1,6 +1,6 @@
-# Experiment Runs Index (Aligned to Research Ideation Report §2.3)
+# Experiment Runs Index (Aligned to Research Ideation Report §2.3 — All 28/28 Runs Complete)
 
-Run directories mirror [`configs/experiments/`](../configs/experiments/). New runs launched via `python3 -m framework.control_loop configs/experiments/<group>/<config>.yaml` automatically save to `runs/<group>/<experiment>/<timestamp>_<git_sha>/`, and `make report` (`python3 -m evaluation.report runs/`) recursively aggregates all subfolders.
+Run directories mirror [`configs/experiments/`](../configs/experiments/). All **28/28** proposal-aligned experiments (4 R1 + 3 R2 + 21 R3) plus the 30-design reference validation are complete and committed. New runs launched via `python3 -m framework.control_loop configs/experiments/<group>/<config>.yaml` automatically save to `runs/<group>/<experiment>/<timestamp>_<git_sha>/`, and `make report` (`python3 -m evaluation.report runs/`) recursively aggregates all subfolders.
 
 ### Folder Map
 | Subfolder | Maps to Proposal Section | Contents |
@@ -31,9 +31,9 @@ Proposal §2.3.2: Extends R1 by generating isolated `tb_<REQ_ID>.sv` files per r
 
 | Proposal ID | Feedback Level | Config | Job Run Directory | Status | Compile | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | Cost (Cost/Accept) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R2E2** | Per-req + Requirement groups | [`e2_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml) | [`per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708`](per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/) | Done (`main`) | 30/30 (100%) | **23/30 (76.7%)** (9/10, 6/10, 8/10) | 39/86 (65.8%) | 87.5% / 93.5% / 77.4% | $1.08 ($0.0471) |
-| **R2E3** | Per-req + Req. code coverage | [`e3_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml) | [`per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708`](per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/) | Done (`main`) | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (59.4%) | 84.2% / 90.7% / 74.1% | $1.09 ($0.0435) |
-| **R2E4** | Per-req + Functional coverage | [`e4_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml) | [`per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14`](per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/) | Done (`main`) | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (60.6%) | 84.7% / 92.1% / 74.8% | $0.96 ($0.0384) |
+| **R2E2** | Per-req + Requirement groups | [`e2_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml) | [`per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708`](per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/) | Done | 30/30 (100%) | **23/30 (76.7%)** (9/10, 6/10, 8/10) | 39/86 (65.8%) | 87.5% / 93.5% / 77.4% | $1.08 ($0.0471) |
+| **R2E3** | Per-req + Req. code coverage | [`e3_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml) | [`per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708`](per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/) | Done | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (59.4%) | 84.2% / 90.7% / 74.1% | $1.09 ($0.0435) |
+| **R2E4** | Per-req + Functional coverage | [`e4_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml) | [`per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14`](per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/) | Done | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (60.6%) | 84.7% / 92.1% / 74.8% | $0.96 ($0.0384) |
 
 ---
 

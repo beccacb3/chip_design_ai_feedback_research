@@ -1,1 +1,0 @@
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/crc_7__seed0/iterations/iter_0/req_tbs/tb_REQ_ASYNC_RESET.sv:45: warning: task definition for "setup_non_reset_state" has an empty port declaration list!
