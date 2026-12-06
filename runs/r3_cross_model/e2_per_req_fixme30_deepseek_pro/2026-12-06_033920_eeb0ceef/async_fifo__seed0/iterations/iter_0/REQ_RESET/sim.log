@@ -1,0 +1,6 @@
+========================================
+TEST: REQ_RESET - Reset Verification
+========================================
+--- Scenario 1: Write reset only ---
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:160: FAIL: [REQ_RESET] Both released: empty should be 1, got x
+       Time: 213344 Scope: tb_REQ_RESET.check_both_released_state

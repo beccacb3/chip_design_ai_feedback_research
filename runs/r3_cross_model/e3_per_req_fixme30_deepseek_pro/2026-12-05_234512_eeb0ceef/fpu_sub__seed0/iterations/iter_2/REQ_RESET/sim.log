@@ -1,0 +1,3 @@
+Running test: reset_asserted
+Running test: reset_asserted_with_enable
+PASS: [REQ_RESET]

@@ -1,0 +1,41 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:566: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:580: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:582: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:1068: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:1080: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:1124: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:1153: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2354: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2398: warning: task definition for "accept_axi_resp" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2417: warning: task definition for "wait_wb_stb" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2422: warning: task definition for "wait_wb_cyc_deassert" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2427: warning: task definition for "wait_wb_stb_deassert" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2445: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2477: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2518: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2546: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2572: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2600: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2635: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2637: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2675: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2708: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2843: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2901: warning: task definition for "wb_respond_ack" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2915: warning: task definition for "wb_respond_err" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:2949: warning: task definition for "test_wb_err_during_stb" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3009: warning: task definition for "test_wb_err_during_cycle" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3054: warning: task definition for "test_err_state_active" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3121: warning: task definition for "test_err_state_clear" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3181: warning: task definition for "test_burst_error" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3382: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3390: warning: task definition for "init_inputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3526: warning: task definition for "test_b_handshake" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3538: warning: task definition for "test_b_valid_pending" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3573: warning: task definition for "test_b_success" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3585: warning: task definition for "test_b_error" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3597: warning: task definition for "test_b_id_nonzero" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3610: warning: task definition for "test_b_backpressure" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3622: warning: task definition for "test_multiple_transactions" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3641: warning: task definition for "test_back_to_back" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:3659: warning: task definition for "test_id_preservation" has an empty port declaration list!

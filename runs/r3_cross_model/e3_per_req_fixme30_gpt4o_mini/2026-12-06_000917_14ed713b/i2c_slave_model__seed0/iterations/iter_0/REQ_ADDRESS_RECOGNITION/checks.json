@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:72: warning: task definition for \"test_address_mismatch\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:25: error: reg sda; cannot be driven by primitives or continuous assignment.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/REQ_ADDRESS_RECOGNITION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:72: warning: task definition for \"test_address_mismatch\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:25: error: reg sda; cannot be driven by primitives or continuous assignment.\n1 error(s) during elaboration."
+    }
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "available": true,
+  "total_points": 17,
+  "covered_points": 6,
+  "coverage_score": 0.3529,
+  "uncovered_lines": [
+    "alu_select.v:78: assign\talu_op1_sel_bus = ctl_alu_op1_sel_bus;",
+    "alu_select.v:79: assign\talu_op1_sel_low = ctl_alu_op1_sel_low;",
+    "alu_select.v:80: assign\talu_op1_sel_zero = ctl_alu_op1_sel_zero;",
+    "alu_select.v:81: assign\talu_op2_sel_zero = ctl_alu_op2_sel_zero;",
+    "alu_select.v:82: assign\talu_op2_sel_bus = ctl_alu_op2_sel_bus;",
+    "alu_select.v:83: assign\talu_op2_sel_lq = ctl_alu_op2_sel_lq;",
+    "alu_select.v:84: assign\talu_sel_op2_neg = ctl_alu_sel_op2_neg;",
+    "alu_select.v:85: assign\talu_sel_op2_high = ctl_alu_sel_op2_high;",
+    "alu_select.v:86: assign\talu_core_R = ctl_alu_core_R;",
+    "alu_select.v:87: assign\talu_core_V = ctl_alu_core_V;",
+    "alu_select.v:88: assign\talu_core_S = ctl_alu_core_S;"
+  ],
+  "per_requirement_group": {
+    "REQ_OUTPUT_ENABLES": {
+      "rtl_lines": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "covered_lines": [
+        72,
+        73,
+        74,
+        75,
+        76,
+        77
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_OPERAND_SELECTS": {
+      "rtl_lines": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_CORE_FLAGS": {
+      "rtl_lines": [
+        86,
+        87,
+        88
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        86,
+        87,
+        88
+      ],
+      "coverage_score": 0.0
+    }
+  }
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/REQ_FSR_OPERATIONS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_FSR_OPERATIONS.sv:82: warning: task definition for \"test_fsr_operations\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_FSR_OPERATIONS.sv:97: FAIL: [REQ_FSR_OPERATIONS] fsr0_postinc failed\n       Time: 15000 Scope: tb_REQ_FSR_OPERATIONS.test_fsr_operations",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_FSR_OPERATIONS.sv:97: FAIL: [REQ_FSR_OPERATIONS] fsr0_postinc failed\n       Time: 15000 Scope: tb_REQ_FSR_OPERATIONS.test_fsr_operations",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:179\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:765\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:ae18_core.v:772\n__COV__:ae18_core.v:773\n__COV__:ae18_core.v:196\n__COV__:ae18_core.v:175\n__COV__:ae18_core.v:176\n__COV__:ae18_core.v:160\n__FCOV__:REQ_PRNG:prng_reset_asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_FSR_OPERATIONS.sv:97: FAIL: [REQ_FSR_OPERATIONS] fsr0_postinc failed\n       Time: 15000 Scope: tb_REQ_FSR_OPERATIONS.test_fsr_operations\n__COV__:ae18_core.v:1141\n__COV__:ae18_core.v:1132\n__COV__:ae18_core.v:1116\n__COV__:ae18_core.v:1105\n__COV__:ae18_core.v:1060\n__COV__:ae18_core.v:1047\n__COV__:ae18_core.v:1039\n__COV__:ae18_core.v:1017\n__COV__:ae18_core.v:1001\n__COV__:ae18_core.v:968\n__COV__:ae18_core.v:938\n__COV__:ae18_core.v:932\n__COV__:ae18_core.v:925\n__COV__:ae18_core.v:911\n__COV__:ae18_core.v:878\n__COV__:ae18_core.v:1169\n__COV__:ae18_core.v:1153\n__COV__:ae18_core.v:1012\n__COV__:ae18_core.v:836\n__COV__:ae18_core.v:828\n__COV__:ae18_core.v:807\n__COV__:ae18_core.v:780\n__COV__:ae18_core.v:759\n__COV__:ae18_core.v:738\n__COV__:ae18_core.v:717\n__COV__:ae18_core.v:685\n__COV__:ae18_core.v:679\n__COV__:ae18_core.v:658\n__COV__:ae18_core.v:627\n__COV__:ae18_core.v:622\n__COV__:ae18_core.v:305\n__COV__:ae18_core.v:297\n__COV__:ae18_core.v:287\n__COV__:ae18_core.v:274\n__COV__:ae18_core.v:260\n__COV__:ae18_core.v:238\n__COV__:ae18_core.v:204\n__COV__:ae18_core.v:187\n__COV__:ae18_core.v:151\n__FCOV__:REQ_RESET:internal_reset_asserted\n__COV__:ae18_core.v:147\n__FCOV__:REQ_WISHBONE_SYNC:reset_output_asserted",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

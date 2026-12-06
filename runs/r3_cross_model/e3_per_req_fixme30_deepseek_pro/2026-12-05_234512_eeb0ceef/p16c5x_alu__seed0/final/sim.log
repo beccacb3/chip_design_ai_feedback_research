@@ -1,0 +1,5 @@
+Testing NOT operation...
+PASS: [REQ_ALU_ZERO_FLAG] Scenario 'reset_active': Z = 0
+Scenario reset_active passed.
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/final/testbench.sv:838: FAIL: [REQ_ALU_LOGICAL_OPERATIONS] Logical op LU_Op=00, A=00, B=00, B_Inv=0, Y=00: Expected DO=ff, got 00
+       Time: 25000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_LOGICAL_OPERATIONS.test_logical_op

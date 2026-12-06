@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/REQ_OUTPUT_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: output_ready - Normal addition\nPASS: output_ready - ready asserted, normal output produced\nTest 2: output_not_ready - Ready not asserted immediately\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:186: FAIL: [REQ_OUTPUT_GENERATION] output_not_ready: ready not asserted after pipeline completion\n       Time: 2425000 Scope: tb_REQ_OUTPUT_GENERATION.$unm_blk_21",
+    "details": {
+      "stdout": "Test 1: output_ready - Normal addition\nPASS: output_ready - ready asserted, normal output produced\nTest 2: output_not_ready - Ready not asserted immediately\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:186: FAIL: [REQ_OUTPUT_GENERATION] output_not_ready: ready not asserted after pipeline completion\n       Time: 2425000 Scope: tb_REQ_OUTPUT_GENERATION.$unm_blk_21",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

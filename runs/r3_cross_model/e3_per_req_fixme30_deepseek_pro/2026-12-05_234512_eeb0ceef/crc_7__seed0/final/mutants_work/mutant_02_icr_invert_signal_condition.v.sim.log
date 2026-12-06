@@ -1,0 +1,4 @@
+Testing reset_asserted: asserting RST asynchronously
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/crc_7__seed0/final/testbench.sv:52: FAIL: [REQ_ASYNC_RESET] Scenario 'reset_asserted': CRC is 0001001, expected 0000000
+       Time: 156000 Scope: tb_REQ_ASYNC_RESET.check_crc
+

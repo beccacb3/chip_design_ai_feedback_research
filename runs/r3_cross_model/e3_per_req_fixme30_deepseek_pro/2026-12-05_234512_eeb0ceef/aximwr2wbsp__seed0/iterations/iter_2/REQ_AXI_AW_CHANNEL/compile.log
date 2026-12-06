@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:475: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:487: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:531: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:560: warning: Numeric constant truncated to 6 bits.

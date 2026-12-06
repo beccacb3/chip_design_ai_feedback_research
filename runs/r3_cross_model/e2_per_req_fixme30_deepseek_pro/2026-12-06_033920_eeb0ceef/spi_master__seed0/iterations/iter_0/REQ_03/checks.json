@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/REQ_03/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:59: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:88: warning: task definition for \"wait_for_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:99: warning: task definition for \"clear_senderr\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset clears senderr\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:116: FAIL: [REQ_03] buffempty should be 0 after first write: buffempty=1, expected=0\n       Time: 45000 Scope: tb_REQ_03.check_buffempty",
+    "details": {
+      "stdout": "Test 1: Reset clears senderr\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_03.sv:116: FAIL: [REQ_03] buffempty should be 0 after first write: buffempty=1, expected=0\n       Time: 45000 Scope: tb_REQ_03.check_buffempty",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

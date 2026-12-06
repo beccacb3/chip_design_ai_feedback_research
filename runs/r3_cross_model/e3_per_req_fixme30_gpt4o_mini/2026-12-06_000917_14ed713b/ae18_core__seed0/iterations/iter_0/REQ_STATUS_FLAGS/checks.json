@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/REQ_STATUS_FLAGS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:117: warning: task definition for \"test_status_all\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:124: warning: task definition for \"test_status_czn\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:130: warning: task definition for \"test_status_zn\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:136: warning: task definition for \"test_status_z\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:142: warning: task definition for \"test_status_c\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:148: warning: task definition for \"test_status_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:154: warning: task definition for \"test_status_restore\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:160: warning: task definition for \"test_all_flags_wn_0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:166: warning: task definition for \"test_all_flags_wn_1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:172: warning: task definition for \"test_all_flags_wov_0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:178: warning: task definition for \"test_all_flags_wov_1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:184: warning: task definition for \"test_all_flags_wz_0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:190: warning: task definition for \"test_all_flags_wz_1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:196: warning: task definition for \"test_all_flags_wdc_0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:202: warning: task definition for \"test_all_flags_wdc_1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:208: warning: task definition for \"test_all_flags_wc_0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:214: warning: task definition for \"test_all_flags_wc_1\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:105: FAIL: [REQ_STATUS_FLAGS] N flag mismatch\n       Time: 0 Scope: tb_REQ_STATUS_FLAGS.check_status_flags",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:105: FAIL: [REQ_STATUS_FLAGS] N flag mismatch\n       Time: 0 Scope: tb_REQ_STATUS_FLAGS.check_status_flags",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_FLAGS.sv:105: FAIL: [REQ_STATUS_FLAGS] N flag mismatch\n       Time: 0 Scope: tb_REQ_STATUS_FLAGS.check_status_flags\n__COV__:ae18_core.v:146\n__COV__:ae18_core.v:775\n__COV__:ae18_core.v:178\n__COV__:ae18_core.v:162\n__COV__:ae18_core.v:764\n__COV__:ae18_core.v:227\n__COV__:ae18_core.v:221",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

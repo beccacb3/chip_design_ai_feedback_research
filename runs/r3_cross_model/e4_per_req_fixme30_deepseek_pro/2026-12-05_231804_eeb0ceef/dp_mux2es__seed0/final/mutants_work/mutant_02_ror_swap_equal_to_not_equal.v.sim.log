@@ -1,0 +1,18 @@
+==============================================
+Starting REQ_DEFAULT_EQUAL_INPUTS tests
+==============================================
+==============================================
+Starting REQ_SEL_HIGH tests (SIZE=8)
+==============================================
+Test: default_sel_equal_inputs
+==============================================
+Starting REQ_DEFAULT_UNEQUAL_INPUTS tests
+==============================================
+
+Test 1: default_sel_unequal_inputs (sel = 1'bx, in0 != in1)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_basic': sel=1, in0=00, in1=ff, dout=ff
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:297: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] Scenario 'default_sel_x_equal_inputs_a': Expected dout=0xaa, got 0xxx
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.check_output
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:467: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] default_sel_unequal_inputs: dout[0] = 0, expected x (full dout=10101010, expected=xxxxxxxx)
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.check_output
+

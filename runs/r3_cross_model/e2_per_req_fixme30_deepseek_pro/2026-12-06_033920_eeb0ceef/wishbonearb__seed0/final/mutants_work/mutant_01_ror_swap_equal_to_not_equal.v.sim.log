@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/final/testbench.sv:127: FAIL: [REQ_GRANT_MASTER2] Expected no grants, got gnt0=x gnt1=x gnt2=x
+       Time: 15000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER2.check_no_grants
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/final/testbench.sv:777: FAIL: [REQ_OUTPUT_MUX_MASTER1] After reset, grant signals not all zero.
+       Time: 15000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER1
+

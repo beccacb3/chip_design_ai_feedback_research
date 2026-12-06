@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/REQ_WRITE_DATA_STORAGE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Test 1: Single byte write to address 0 ===\nDEBUG i2c_slave; start condition detected at               550000\nDEBUG i2c_slave; command byte received (write) at              1427000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3525000\nDEBUG i2c_slave; start condition detected at              3625000\nDEBUG i2c_slave; command byte received (write) at              4502000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; start condition detected at              5625000\nDEBUG i2c_slave; command byte received (read) at              6502000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nPASS: Single byte write to address 0\n=== Test 2: Single byte write to address 1 ===\nDEBUG i2c_slave; data block read xx from address 02 (2)\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:133: FAIL: [REQ_WRITE_DATA_STORAGE] No acknowledge for device address\n       Time: 8775000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_write_byte",
+    "details": {
+      "stdout": "=== Test 1: Single byte write to address 0 ===\nDEBUG i2c_slave; start condition detected at               550000\nDEBUG i2c_slave; command byte received (write) at              1427000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3525000\nDEBUG i2c_slave; start condition detected at              3625000\nDEBUG i2c_slave; command byte received (write) at              4502000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; start condition detected at              5625000\nDEBUG i2c_slave; command byte received (read) at              6502000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nDEBUG i2c_slave; data block read xx from address 01 (2)\nPASS: Single byte write to address 0\n=== Test 2: Single byte write to address 1 ===\nDEBUG i2c_slave; data block read xx from address 02 (2)\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:133: FAIL: [REQ_WRITE_DATA_STORAGE] No acknowledge for device address\n       Time: 8775000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_write_byte",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n=== Test 1: Single byte write to address 0 ===\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at               550000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:35\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at              1427000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\n__FCOV__:REQ_MEMORY_ADDRESS_RECEPTION:implemented_memory_address\n__COV__:i2c_slave_model.v:114\n__COV__:i2c_slave_model.v:115\n__COV__:i2c_slave_model.v:116\nDEBUG i2c_slave; address received. adr=00, ack=1\n__FCOV__:REQ_GMA_ACK_STATE:gma_ack_active\n__COV__:i2c_slave_model.v:122\n__COV__:i2c_slave_model.v:123\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_in_progress\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_complete\n__COV__:i2c_slave_model.v:131\n__COV__:i2c_slave_model.v:132\n__COV__:i2c_slave_model.v:133\n__COV__:i2c_slave_model.v:142\n__FCOV__:REQ_DATA_ACK_STATE:write_continue\nDEBUG i2c_slave; data block write a5 to address 00\n__COV__:i2c_slave_model.v:150\n__COV__:i2c_slave_model.v:164\n__COV__:i2c_slave_model.v:165\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at              3525000\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nDEBUG i2c_slave; start condition detected at              3625000\nDEBUG i2c_slave; command byte received (write) at              4502000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; start condition detected at              5625000\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_read\n__FCOV__:REQ_READ_DATA_PRELOAD:read_preload\n__FCOV__:REQ_SLAVE_ACK_STATE:read_after_ack\nDEBUG i2c_slave; command byte received (read) at              6502000\n__COV__:i2c_slave_model.v:92\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\n__COV__:i2c_slave_model.v:104\n__COV__:i2c_slave_model.v:105\n__FCOV__:REQ_READ_DATA_SHIFT_OUT:read_data_shift\n__COV__:i2c_slave_model.v:172\n__COV__:i2c_slave_model.v:128\n__FCOV__:REQ_READ_DATA_SHIFT_OUT:read_data_complete_valid\n__FCOV__:REQ_DATA_ACK_STATE:read_stop\nDEBUG i2c_slave; data block read xx from address 01 (2)\n__FCOV__:REQ_DATA_ACK_STATE:read_continue\n__COV__:i2c_slave_model.v:159\n__COV__:i2c_slave_model.v:160\nPASS: Single byte write to address 0\n=== Test 2: Single byte write to address 1 ===\nDEBUG i2c_slave; data block read xx from address 02 (2)\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:133: FAIL: [REQ_WRITE_DATA_STORAGE] No acknowledge for device address\n       Time: 8775000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_write_byte",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

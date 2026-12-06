@@ -1,0 +1,26 @@
+at time        15 ns ERROR: Bank 0 is not Precharged.
+at time        15 ns ERROR: tMRD violation during Activate bank = 0
+at time        15 ns ERROR: tRC violation during Activate bank = 0
+at time        35 ns ERROR: Bank 0 is not Precharged.
+at time        35 ns ERROR: tRC violation during Activate bank = 0
+at time        65 ns ERROR: Bank 1 is not Precharged.
+at time        65 ns ERROR: tRC violation during Activate bank = 1
+at time        85 ns ERROR: Bank 1 is not Precharged.
+at time       115 ns ERROR: Bank 2 is not Precharged.
+at time       135 ns ERROR: Bank 2 is not Precharged.
+at time       165 ns ERROR: Bank 3 is not Precharged.
+at time       185 ns ERROR: Bank 3 is not Precharged.
+at time       215 ns ERROR: Bank 0 is not Precharged.
+at time       235 ns ERROR: Bank 0 is not Precharged.
+at time       255 ns ERROR: Bank 0 is not Precharged.
+at time       285 ns ERROR: Bank 1 is not Precharged.
+at time       305 ns ERROR: Bank 1 is not Precharged.
+at time       325 ns ERROR: Bank 1 is not Precharged.
+at time       355 ns ERROR: Bank 2 is not Precharged.
+at time       375 ns ERROR: Bank 2 is not Precharged.
+at time       395 ns ERROR: Bank 2 is not Precharged.
+at time       425 ns ERROR: Bank 3 is not Precharged.
+at time       445 ns ERROR: Bank 3 is not Precharged.
+at time       465 ns ERROR: Bank 3 is not Precharged.
+PASS: [REQ_BANK_ACTIVATE]
+

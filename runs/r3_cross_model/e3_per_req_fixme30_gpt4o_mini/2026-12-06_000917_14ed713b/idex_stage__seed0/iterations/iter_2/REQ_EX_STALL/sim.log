@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EX_STALL.sv:250: FAIL: [REQ_EX_STALL] EX_ALUOp changed during EX_Stall
+       Time: 20000 Scope: tb_REQ_EX_STALL.check_outputs

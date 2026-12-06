@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:430: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:458: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:479: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:494: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:509: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:554: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:561: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:580: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:615: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:646: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:676: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:722: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:751: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:766: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:791: warning: Numeric constant truncated to 6 bits."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== [REQ_RESET] Reset Tests ===\n[REQ_RESET] PASSED\n=== [REQ_AXI_AW_CHANNEL] AW Channel Tests ===\n[REQ_AXI_AW_CHANNEL] aw_handshake PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_zero PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_nonzero PASSED\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:821: FAIL: Simulation timeout - tests did not complete\n       Time: 1000000000 Scope: tb_aximwr2wbsp",
+    "details": {
+      "stdout": "=== [REQ_RESET] Reset Tests ===\n[REQ_RESET] PASSED\n=== [REQ_AXI_AW_CHANNEL] AW Channel Tests ===\n[REQ_AXI_AW_CHANNEL] aw_handshake PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_zero PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_nonzero PASSED\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:821: FAIL: Simulation timeout - tests did not complete\n       Time: 1000000000 Scope: tb_aximwr2wbsp",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

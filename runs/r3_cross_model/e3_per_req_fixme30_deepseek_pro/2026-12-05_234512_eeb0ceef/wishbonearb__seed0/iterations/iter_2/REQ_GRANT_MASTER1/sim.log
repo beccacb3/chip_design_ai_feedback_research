@@ -1,0 +1,4 @@
+Running: master1_granted_with_request
+Running: master1_granted_request_released
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER1.sv:213: FAIL: [REQ_GRANT_MASTER1] gnt1 expected 0 after req1 deassert, got 1
+       Time: 105000 Scope: tb_REQ_GRANT_MASTER1

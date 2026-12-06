@@ -1,0 +1,27 @@
+Starting REQ_GF_MULT_02 tests...
+=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===
+Scenario: y0_y1_distinct
+  PASS: y0_y1_distinct_1 (enc=0x8e4da1bc, dec=0x32a41d55, y0=0x16, y1=0x43, y2=0xaa)
+PASS: [REQ_BYTE_EXTRACTION]
+PASS: [REQ_DEC_MIXCOLUMNS]
+PASS: [REQ_ENC_MIXCOLUMNS]
+  PASS: y0_y1_distinct_2 (enc=0x02070005, dec=0x0a0f080d, y0=0x08, y1=0x08, y2=0x00)
+  PASS: y0_y1_distinct_3 (enc=0xdd88ffaa, dec=0x55007722, y0=0x88, y1=0x88, y2=0x00)
+  PASS: y0_y1_distinct_4 (enc=0x56f802a4, dec=0x1d9349cf, y0=0x0b, y1=0x2b, y2=0x40)
+  PASS: y0_y1_distinct_5 (enc=0xde708a2c, dec=0x951bc147, y0=0x0b, y1=0x2b, y2=0x40)
+Scenario: y0_y1_same
+  PASS: y0_y1_same_all_zero (enc=0x00000000, dec=0x00000000, y0=0x00, y1=0x00, y2=0x00)
+  PASS: y0_y1_same_all_ff (enc=0xffffffff, dec=0xffffffff, y0=0x00, y1=0x00, y2=0x00)
+  PASS: y0_y1_same_col02_eq_col13 (enc=0x5e785e78, dec=0x5e785e78, y0=0x00, y1=0x00, y2=0x00)
+  PASS: y0_y1_same_55aa (enc=0xb04fb04f, dec=0xb04fb04f, y0=0x00, y1=0x00, y2=0x00)
+  PASS: y0_y1_same_0102 (enc=0x07040704, dec=0x07040704, y0=0x00, y1=0x00, y2=0x00)
+Scenario: Corner cases
+  PASS: corner_00ff (enc=0xe51ae51a, dec=0xe51ae51a, y0=0x00, y1=0x00, y2=0x00)
+  PASS: corner_ff00 (enc=0x1ae51ae5, dec=0x1ae51ae5, y0=0x00, y1=0x00, y2=0x00)
+  PASS: corner_single_byte_msb (enc=0x02010103, dec=0x0e090d0b, y0=0x04, y1=0x00, y2=0x08)
+  PASS: corner_single_byte_lsb (enc=0x01010302, dec=0x090d0b0e, y0=0x00, y1=0x04, y2=0x08)
+  PASS: corner_msb_set (enc=0x1b80809b, dec=0x41ecdaf7, y0=0x36, y1=0x00, y2=0x6c)
+PASS: [REQ_DEC_Y2]
+PASS: [REQ_GF_MULT_02]
+ALL TESTS PASSED
+

@@ -1,0 +1,7 @@
+Test 1: Checking reset values after reset release
+Test 2: Verifying reset during active transaction
+Test 3: Verifying reset clears internal state
+Test 4: Verifying reset with different SPI modes
+Test 5: Verifying reset clears senderr flag
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:275: FAIL: [REQ_01] senderr should be 1 after writing to full buffer, got 0
+       Time: 945000 Scope: tb_REQ_01.$unm_blk_39

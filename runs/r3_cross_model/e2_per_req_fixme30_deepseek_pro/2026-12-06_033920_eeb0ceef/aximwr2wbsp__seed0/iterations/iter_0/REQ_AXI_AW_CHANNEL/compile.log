@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:111: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:172: warning: task definition for "check_awready_low" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:179: warning: task definition for "check_awready_high" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:291: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:299: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:301: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:303: warning: Numeric constant truncated to 6 bits.

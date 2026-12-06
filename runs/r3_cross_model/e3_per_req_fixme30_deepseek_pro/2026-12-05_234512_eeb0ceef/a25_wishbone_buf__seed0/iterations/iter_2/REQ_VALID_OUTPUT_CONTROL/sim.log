@@ -1,0 +1,3 @@
+Running test_valid_with_buffered...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:118: FAIL: [REQ_VALID_OUTPUT_CONTROL] wait_acknowledge: timeout waiting for o_ack
+       Time: 345000 Scope: tb_REQ_VALID_OUTPUT_CONTROL.wait_acknowledge

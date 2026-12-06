@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:42: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:63: warning: task definition for "apply_clear" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:109: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:137: warning: task definition for "check_empty" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:146: warning: task definition for "check_full" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:155: warning: task definition for "check_data" has an empty port declaration list!

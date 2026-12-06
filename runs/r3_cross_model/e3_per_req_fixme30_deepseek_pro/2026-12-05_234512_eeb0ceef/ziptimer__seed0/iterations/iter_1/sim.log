@@ -1,0 +1,18 @@
+Test 1: wb_write_asserted - checking write detection with all signals asserted
+Test 1: read_zero_timer
+Test 2: read_nonzero_timer
+Test 3: read_auto_reload_enabled
+Test 4: read_auto_reload_disabled
+Test 1 PASSED
+Test 2: wb_write_deasserted - checking that non-write cycles do not update timer
+Test 5: Zero-padding verification with small timer value
+PASS: [REQ_WB_READ_DATA]
+Test 2 PASSED
+Test 3: Verifying write detection gates auto_reload configuration
+Test 3 PASSED
+Test 4: Write detection while timer is running
+Test 4 PASSED
+Test 5: Back-to-back write detection
+Test 5 PASSED
+PASS: [REQ_WB_WRITE_DETECTION]
+ALL TESTS PASSED

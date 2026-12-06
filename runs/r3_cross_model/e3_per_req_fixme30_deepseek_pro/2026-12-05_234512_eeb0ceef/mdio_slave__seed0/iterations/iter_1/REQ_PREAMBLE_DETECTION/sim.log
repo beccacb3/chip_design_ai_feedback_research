@@ -1,0 +1,16 @@
+Test: preamble_start
+Test: preamble_ones
+Test: start_bit_zero
+Test: start_bit_one
+Test: opcode_first_bit
+Test: opcode_second_bit
+Test: preamble_complete
+Test: interrupted_preamble
+Test: invalid_second_start_bit
+Test: write_opcode_first_bit
+Test: write_opcode_second_bit
+Test: invalid_read_opcode
+Test: invalid_write_opcode
+Test: preamble_counter_reset_on_zero
+Test: back_to_back_frames
+PASS: [REQ_PREAMBLE_DETECTION]

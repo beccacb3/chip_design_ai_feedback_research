@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:78: warning: task definition for \"apply_stimulus\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:82: warning: task definition for \"wait_sample_edge\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:86: warning: task definition for \"finish_cycle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:91: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:123: warning: task definition for \"init_inputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nReset test passed.\nTest 1: GP register word write\nTest 2: GP register byte write\nTest 3: Stack pointer write\nTest 4: Status register write\nTest 5: Status register clear\nTest 6: ALU status update\nTest 7: Partial ALU status update\nTest 8: Register increment (word)\nTest 9: Register increment (byte)\nTest 10: PC call operation\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:169: FAIL: pc_sw mismatch. Expected 0x1234, got 0x2000\n       Time: 515000 Scope: tb_omsp_register_file.check_pc_sw",
+    "details": {
+      "stdout": "Reset test passed.\nTest 1: GP register word write\nTest 2: GP register byte write\nTest 3: Stack pointer write\nTest 4: Status register write\nTest 5: Status register clear\nTest 6: ALU status update\nTest 7: Partial ALU status update\nTest 8: Register increment (word)\nTest 9: Register increment (byte)\nTest 10: PC call operation\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/iterations/iter_3/testbench.sv:169: FAIL: pc_sw mismatch. Expected 0x1234, got 0x2000\n       Time: 515000 Scope: tb_omsp_register_file.check_pc_sw",
+      "stderr": ""
+    }
+  }
+]

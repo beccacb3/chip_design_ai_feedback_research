@@ -1,0 +1,47 @@
+Starting REQ_READ_STATUS tests...
+Starting write_domain_reset scenario...
+write_domain_reset scenario PASSED
+Starting read_pointer_crossing scenario...
+Testing write_pointer_zero...
+write_pointer_zero passed.
+Testing write_pointer_nonzero...
+Test 1: fifo_empty after reset
+Test 2: fifo_not_empty (1 entry)
+=== Starting REQ_READ_DOMAIN_CDC Tests ===
+Test 1: Read domain reset - checking synchronization registers cleared
+PASS: Read domain reset check - all synchronization registers cleared
+Test 2: Write pointer crossing - checking wr_gray_sync update
+Test 3: almost_empty_boundary
+read_pointer_crossing scenario PASSED
+Starting read_pointer_settled scenario...
+write_pointer_nonzero passed.
+Testing read_pointer_zero...
+read_pointer_zero passed.
+Testing read_pointer_nonzero...
+PASS: Write pointer crossing check - wr_gray_sync matches expected value
+Test 3: Write pointer settled - checking stability without write activity
+PASS: Write pointer settled check - wr_gray_sync remains stable without write activity
+Test 4: rd_gray_reg update - checking capture of read gray code
+read_pointer_nonzero passed.
+Testing write pointer Gray encoding for multiple values...
+PASS: rd_gray_reg update check - matches expected read gray code
+Test 5: Two-stage synchronizer - checking meta and sync stages
+PASS: Two-stage synchronizer check - proper propagation through meta and sync stages
+=== All REQ_READ_DOMAIN_CDC Tests Completed ===
+PASS: [REQ_READ_DOMAIN_CDC]
+read_pointer_settled scenario PASSED
+Starting two-stage synchronizer verification...
+Test 4: above_almost_empty
+Two-stage synchronizer verification PASSED
+PASS: [REQ_WRITE_DOMAIN_CDC]
+Multiple write pointer values passed.
+Testing read pointer Gray encoding for multiple values...
+Test 5: Interleaved write/read
+PASS: [REQ_READ_CONTROL]
+Multiple read pointer values passed.
+Verifying Gray code property for all possible pointer values...
+Gray code property verified for all values.
+PASS: [REQ_GRAY_ENCODING]
+PASS: [REQ_READ_STATUS]
+ALL TESTS PASSED
+

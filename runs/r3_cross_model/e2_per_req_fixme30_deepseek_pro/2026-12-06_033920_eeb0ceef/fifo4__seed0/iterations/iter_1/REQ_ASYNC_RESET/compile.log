@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:34: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:42: warning: task definition for "check_reset_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:82: warning: task definition for "check_reset_with_we" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:120: warning: task definition for "check_reset_with_re" has an empty port declaration list!

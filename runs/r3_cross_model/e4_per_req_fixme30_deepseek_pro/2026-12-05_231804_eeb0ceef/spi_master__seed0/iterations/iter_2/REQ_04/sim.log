@@ -1,0 +1,93 @@
+========================================
+REQ_04: Prescaler Demultiplexer Verification
+========================================
+Testing prescaler = 0 (expected terminal count = 1)
+  Prescaler 0 PASSED
+Testing prescaler = 1 (expected terminal count = 3)
+  Prescaler 1 PASSED
+Testing prescaler = 2 (expected terminal count = 7)
+  Prescaler 2 PASSED
+Testing prescaler = 3 (expected terminal count = 15)
+  Prescaler 3 PASSED
+Testing prescaler = 4 (expected terminal count = 31)
+  Prescaler 4 PASSED
+Testing prescaler = 5 (expected terminal count = 63)
+  Prescaler 5 PASSED
+Testing prescaler = 6 (expected terminal count = 127)
+  Prescaler 6 PASSED
+Testing prescaler = 7 (expected terminal count = 255)
+  Prescaler 7 PASSED
+----------------------------------------
+Testing all prescaler values in all SPI modes
+----------------------------------------
+Testing prescaler = 0, mode = 0
+  Prescaler 0, mode 0 PASSED
+Testing prescaler = 0, mode = 1
+  Prescaler 0, mode 1 PASSED
+Testing prescaler = 0, mode = 2
+  Prescaler 0, mode 2 PASSED
+Testing prescaler = 0, mode = 3
+  Prescaler 0, mode 3 PASSED
+Testing prescaler = 1, mode = 0
+  Prescaler 1, mode 0 PASSED
+Testing prescaler = 1, mode = 1
+  Prescaler 1, mode 1 PASSED
+Testing prescaler = 1, mode = 2
+  Prescaler 1, mode 2 PASSED
+Testing prescaler = 1, mode = 3
+  Prescaler 1, mode 3 PASSED
+Testing prescaler = 2, mode = 0
+  Prescaler 2, mode 0 PASSED
+Testing prescaler = 2, mode = 1
+  Prescaler 2, mode 1 PASSED
+Testing prescaler = 2, mode = 2
+  Prescaler 2, mode 2 PASSED
+Testing prescaler = 2, mode = 3
+  Prescaler 2, mode 3 PASSED
+Testing prescaler = 3, mode = 0
+  Prescaler 3, mode 0 PASSED
+Testing prescaler = 3, mode = 1
+  Prescaler 3, mode 1 PASSED
+Testing prescaler = 3, mode = 2
+  Prescaler 3, mode 2 PASSED
+Testing prescaler = 3, mode = 3
+  Prescaler 3, mode 3 PASSED
+Testing prescaler = 4, mode = 0
+  Prescaler 4, mode 0 PASSED
+Testing prescaler = 4, mode = 1
+  Prescaler 4, mode 1 PASSED
+Testing prescaler = 4, mode = 2
+  Prescaler 4, mode 2 PASSED
+Testing prescaler = 4, mode = 3
+  Prescaler 4, mode 3 PASSED
+Testing prescaler = 5, mode = 0
+  Prescaler 5, mode 0 PASSED
+Testing prescaler = 5, mode = 1
+  Prescaler 5, mode 1 PASSED
+Testing prescaler = 5, mode = 2
+  Prescaler 5, mode 2 PASSED
+Testing prescaler = 5, mode = 3
+  Prescaler 5, mode 3 PASSED
+Testing prescaler = 6, mode = 0
+  Prescaler 6, mode 0 PASSED
+Testing prescaler = 6, mode = 1
+  Prescaler 6, mode 1 PASSED
+Testing prescaler = 6, mode = 2
+  Prescaler 6, mode 2 PASSED
+Testing prescaler = 6, mode = 3
+  Prescaler 6, mode 3 PASSED
+Testing prescaler = 7, mode = 0
+  Prescaler 7, mode 0 PASSED
+Testing prescaler = 7, mode = 1
+  Prescaler 7, mode 1 PASSED
+Testing prescaler = 7, mode = 2
+  Prescaler 7, mode 2 PASSED
+Testing prescaler = 7, mode = 3
+  Prescaler 7, mode 3 PASSED
+----------------------------------------
+Note: Fallback terminal count = 1 verified via prescaler=0 test
+Default case (line 108) is structurally unreachable (3-bit input)
+----------------------------------------
+========================================
+PASS: [REQ_04]
+========================================

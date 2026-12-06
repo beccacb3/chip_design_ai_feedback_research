@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:100: warning: task definition for \"update_expected_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:237: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:256: warning: task definition for \"init_expected\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:274: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:326: warning: task definition for \"test_dest_register_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:372: warning: task definition for \"test_stack_pointer_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:414: warning: task definition for \"test_register_increment\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:491: warning: task definition for \"test_status_register_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:591: warning: task definition for \"test_status_outputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:661: warning: task definition for \"test_source_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:707: warning: task definition for \"test_destination_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:728: warning: task definition for \"test_pc_switch\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting omsp_register_file testbench...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:202: FAIL [reset_preload_r2]: reg_dest mismatch. Expected 0xffff, got 0x01ff\n       Time: 36000 Scope: tb_omsp_register_file.check_outputs",
+    "details": {
+      "stdout": "Starting omsp_register_file testbench...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:202: FAIL [reset_preload_r2]: reg_dest mismatch. Expected 0xffff, got 0x01ff\n       Time: 36000 Scope: tb_omsp_register_file.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nStarting omsp_register_file testbench...\n__COV__:omsp_register_file.v:58\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__FCOV__:REQ_DESTINATION_READ:read_dest_r3\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r3\n__COV__:omsp_register_file.v:83\n__COV__:omsp_register_file.v:94\n__FCOV__:REQ_DESTINATION_READ:read_dest_r2\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_write_update\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_immediate_write\n__FCOV__:REQ_STATUS_OUTPUTS:status_flags_output\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_set\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_set\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_set\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_set\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/testbench.sv:202: FAIL [reset_preload_r2]: reg_dest mismatch. Expected 0xffff, got 0x01ff\n       Time: 36000 Scope: tb_omsp_register_file.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

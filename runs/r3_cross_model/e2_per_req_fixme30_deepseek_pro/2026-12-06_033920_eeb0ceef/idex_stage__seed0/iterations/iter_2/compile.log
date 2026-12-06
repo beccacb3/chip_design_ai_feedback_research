@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:168: warning: task definition for "apply_nonzero_stimulus" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:208: warning: task definition for "check_all_outputs_zero" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:282: warning: task definition for "init_inputs_zero" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:557: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:565: warning: task definition for "init_id_inputs" has an empty port declaration list!

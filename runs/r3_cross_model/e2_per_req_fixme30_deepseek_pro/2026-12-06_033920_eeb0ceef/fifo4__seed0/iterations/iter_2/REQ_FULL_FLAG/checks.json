@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_FULL_FLAG/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:44: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:56: warning: task definition for \"clear_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:77: warning: task definition for \"read_fifo\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:91: FAIL: [REQ_FULL_FLAG] Test 5 - Full flag mismatch. Expected 1, got 0. Reason: After 4 writes, FIFO should be full (wp==rp, gb=1)\n       Time: 87000 Scope: tb_REQ_FULL_FLAG.check_full",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:91: FAIL: [REQ_FULL_FLAG] Test 5 - Full flag mismatch. Expected 1, got 0. Reason: After 4 writes, FIFO should be full (wp==rp, gb=1)\n       Time: 87000 Scope: tb_REQ_FULL_FLAG.check_full",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SLEEP_MODE.sv:98: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SLEEP_MODE.sv:106: warning: task definition for "init_memory" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SLEEP_MODE.sv:206: warning: task definition for "clear_interrupts" has an empty port declaration list!

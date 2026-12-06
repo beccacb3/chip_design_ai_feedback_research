@@ -1,0 +1,3 @@
+Running test: idle_without_data
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_LOAD_AND_START.sv:86: FAIL: [REQ_LOAD_AND_START] SS unexpectedly low during idle
+       Time: 140000 Scope: tb_REQ_LOAD_AND_START.check_ss_high_for

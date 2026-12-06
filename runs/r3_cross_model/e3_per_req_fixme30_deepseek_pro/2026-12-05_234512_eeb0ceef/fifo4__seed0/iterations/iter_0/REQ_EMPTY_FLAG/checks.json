@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/REQ_EMPTY_FLAG/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:44: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:64: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:105: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:128: warning: task definition for \"check_empty\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:138: warning: task definition for \"check_full\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:148: warning: task definition for \"check_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: fifo_is_empty - Check empty after reset\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:132: FAIL: [REQ_EMPTY_FLAG] Empty flag mismatch. Expected 1, got x at time                26000\n       Time: 26000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+    "details": {
+      "stdout": "Test: fifo_is_empty - Check empty after reset\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:132: FAIL: [REQ_EMPTY_FLAG] Empty flag mismatch. Expected 1, got x at time                26000\n       Time: 26000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\nTest: fifo_is_empty - Check empty after reset\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:132: FAIL: [REQ_EMPTY_FLAG] Empty flag mismatch. Expected 1, got x at time                26000\n       Time: 26000 Scope: tb_REQ_EMPTY_FLAG.check_empty",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

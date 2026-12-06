@@ -1,0 +1,20 @@
+{
+  "available": false,
+  "reason": "invalid_or_inconclusive_mutants",
+  "mutants_total": 3,
+  "mutants_killed": 1,
+  "mutants_survived": 1,
+  "mutants_invalid": 0,
+  "mutants_inconclusive": 1,
+  "mutation_score": null,
+  "killed_list": [
+    "mutant_02_ror_swap_equal_to_not_equal.v"
+  ],
+  "survived_list": [
+    "mutant_03_cor_swap_logical_and_to_or.v"
+  ],
+  "invalid_list": [],
+  "inconclusive_list": [
+    "mutant_01_bor_swap_xor_to_and.v"
+  ]
+}

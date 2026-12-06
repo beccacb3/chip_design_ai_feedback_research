@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/REQ_DATA_SHIFT_OUT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:44: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:75: warning: task definition for \"wait_ss_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:88: warning: task definition for \"wait_ss_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:102: warning: task definition for \"wait_sck_rise\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:145: warning: task definition for \"test_lsb_first_shift\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:191: warning: task definition for \"test_msb_first_shift\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:232: warning: task definition for \"test_mosi_lsb_output\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:268: warning: task definition for \"test_mosi_msb_output\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:301: warning: task definition for \"test_mosi_lsb_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:343: warning: task definition for \"test_mosi_msb_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:385: warning: task definition for \"test_mosi_ss_high\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_lsb_first_shift...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:115: FAIL: [REQ_DATA_SHIFT_OUT] Timeout waiting for SCK rising edge\n       Time: 100155000 Scope: tb_REQ_DATA_SHIFT_OUT.wait_sck_rise",
+    "details": {
+      "stdout": "Running test_lsb_first_shift...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_DATA_SHIFT_OUT.sv:115: FAIL: [REQ_DATA_SHIFT_OUT] Timeout waiting for SCK rising edge\n       Time: 100155000 Scope: tb_REQ_DATA_SHIFT_OUT.wait_sck_rise",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

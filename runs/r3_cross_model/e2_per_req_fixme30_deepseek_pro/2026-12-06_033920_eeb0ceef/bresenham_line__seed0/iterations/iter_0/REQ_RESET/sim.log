@@ -1,0 +1,9 @@
+Test 1: Checking reset state after initial reset
+Test 2: Checking reset from active state
+Test 3: Checking sustained reset
+Test 4: Checking immediate reset effect
+Test 5: Reset during line_prep_state
+Test 6: Reset during line_state
+Test 7: Reset during raster_state
+Test 8: Reset release and immediate operation
+PASS: [REQ_RESET]

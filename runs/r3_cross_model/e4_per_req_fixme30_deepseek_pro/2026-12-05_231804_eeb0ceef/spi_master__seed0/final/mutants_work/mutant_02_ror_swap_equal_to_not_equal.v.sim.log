@@ -1,0 +1,13 @@
+Test 1: Check MOSI high when SS deasserted (idle)
+Test 2: Check MOSI behavior when SS is asserted (active transaction)
+============================================
+Starting REQ_07 tests: Shift register behavior
+============================================
+Running scenario: msb_shift_miso_0_mode0
+========================================
+REQ_04: Prescaler Demultiplexer Verification
+========================================
+Testing prescaler = 0 (expected terminal count = 1)
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spi_master__seed0/final/testbench.sv:787: FAIL: [REQ_12] MOSI should reflect internal signal (not forced high) when SS is asserted
+       Time: 395000 Scope: spi_master_combined_tb.u_REQ_12.check_mosi_toggles_during_transaction
+

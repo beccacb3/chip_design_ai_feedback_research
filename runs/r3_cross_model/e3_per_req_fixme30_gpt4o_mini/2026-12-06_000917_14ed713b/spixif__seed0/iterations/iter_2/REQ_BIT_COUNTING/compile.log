@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:76: warning: task definition for "test_bit_counter_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:101: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:101: Syntax in assignment statement l-value.
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:92: warning: task definition for "test_bit_counter_decrement" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:113: warning: task definition for "test_terminal_count_reached" has an empty port declaration list!

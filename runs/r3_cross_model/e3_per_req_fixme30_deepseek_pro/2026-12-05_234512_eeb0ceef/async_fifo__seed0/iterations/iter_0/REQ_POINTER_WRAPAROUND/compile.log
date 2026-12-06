@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:75: warning: task definition for "reset_all" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:107: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:129: warning: task definition for "check_status" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:180: warning: task definition for "verify_gray_wraparound" has an empty port declaration list!

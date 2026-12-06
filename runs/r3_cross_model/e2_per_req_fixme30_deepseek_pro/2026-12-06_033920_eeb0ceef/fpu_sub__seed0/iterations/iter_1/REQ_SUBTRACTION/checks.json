@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_1/REQ_SUBTRACTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:69: FAIL: [REQ_SUBTRACTION] subtraction_performed_3_minus_2 - diff_2 mismatch: got 00000000000000, expected 80000000000000\n       Time: 35000 Scope: tb_REQ_SUBTRACTION.check_result",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:69: FAIL: [REQ_SUBTRACTION] subtraction_performed_3_minus_2 - diff_2 mismatch: got 00000000000000, expected 80000000000000\n       Time: 35000 Scope: tb_REQ_SUBTRACTION.check_result",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

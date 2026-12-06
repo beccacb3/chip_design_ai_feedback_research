@@ -1,0 +1,4 @@
+Starting REQ_WRITE_OPERATION tests...
+Running: read_when_not_empty
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:1826: FAIL: [REQ_GRAY_BIT_MANAGEMENT] full flag mismatch. Expected 0, got x
+       Time: 15000 Scope: fifo4_combined_tb.u_REQ_GRAY_BIT_MANAGEMENT.check_flags

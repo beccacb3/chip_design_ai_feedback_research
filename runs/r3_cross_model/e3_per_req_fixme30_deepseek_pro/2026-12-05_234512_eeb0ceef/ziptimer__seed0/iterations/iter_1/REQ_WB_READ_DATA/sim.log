@@ -1,0 +1,6 @@
+Test 1: read_zero_timer
+Test 2: read_nonzero_timer
+Test 3: read_auto_reload_enabled
+Test 4: read_auto_reload_disabled
+Test 5: Zero-padding verification with small timer value
+PASS: [REQ_WB_READ_DATA]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:68: warning: task definition for \"apply_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:79: warning: task definition for \"release_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:87: warning: task definition for \"apply_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:97: warning: task definition for \"release_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:125: warning: task definition for \"read_word\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:133: warning: task definition for \"check_write_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:145: warning: task definition for \"check_read_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:156: warning: task definition for \"check_both_released_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:174: warning: task definition for \"verify_post_reset_functionality\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nTEST: REQ_RESET - Reset Verification\n========================================\n--- Scenario 1: Write reset only ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:160: FAIL: [REQ_RESET] Both released: empty should be 1, got x\n       Time: 213344 Scope: tb_REQ_RESET.check_both_released_state",
+    "details": {
+      "stdout": "========================================\nTEST: REQ_RESET - Reset Verification\n========================================\n--- Scenario 1: Write reset only ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:160: FAIL: [REQ_RESET] Both released: empty should be 1, got x\n       Time: 213344 Scope: tb_REQ_RESET.check_both_released_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

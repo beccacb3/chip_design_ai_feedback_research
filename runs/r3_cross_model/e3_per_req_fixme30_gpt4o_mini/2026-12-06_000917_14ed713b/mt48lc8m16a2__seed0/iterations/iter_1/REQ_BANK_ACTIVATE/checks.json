@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/REQ_BANK_ACTIVATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nat time        35 ns ERROR: Bank 0 is not Precharged.\nat time        35 ns ERROR: tRC violation during Activate bank = 0\nat time        65 ns ERROR: Bank 1 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 1\nat time        85 ns ERROR: Bank 1 is not Precharged.\nat time       115 ns ERROR: Bank 2 is not Precharged.\nat time       135 ns ERROR: Bank 2 is not Precharged.\nat time       165 ns ERROR: Bank 3 is not Precharged.\nat time       185 ns ERROR: Bank 3 is not Precharged.\nat time       215 ns ERROR: Bank 0 is not Precharged.\nat time       235 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       285 ns ERROR: Bank 1 is not Precharged.\nat time       305 ns ERROR: Bank 1 is not Precharged.\nat time       325 ns ERROR: Bank 1 is not Precharged.\nat time       355 ns ERROR: Bank 2 is not Precharged.\nat time       375 ns ERROR: Bank 2 is not Precharged.\nat time       395 ns ERROR: Bank 2 is not Precharged.\nat time       425 ns ERROR: Bank 3 is not Precharged.\nat time       445 ns ERROR: Bank 3 is not Precharged.\nat time       465 ns ERROR: Bank 3 is not Precharged.\nat time       485 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BANK_ACTIVATE.sv:144: FAIL: [REQ_BANK_ACTIVATE] Bank 0 should not be active when activated without precharge\n       Time: 500000 Scope: tb_REQ_BANK_ACTIVATE.test_activate_invalid_bank",
+    "details": {
+      "stdout": "at time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nat time        35 ns ERROR: Bank 0 is not Precharged.\nat time        35 ns ERROR: tRC violation during Activate bank = 0\nat time        65 ns ERROR: Bank 1 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 1\nat time        85 ns ERROR: Bank 1 is not Precharged.\nat time       115 ns ERROR: Bank 2 is not Precharged.\nat time       135 ns ERROR: Bank 2 is not Precharged.\nat time       165 ns ERROR: Bank 3 is not Precharged.\nat time       185 ns ERROR: Bank 3 is not Precharged.\nat time       215 ns ERROR: Bank 0 is not Precharged.\nat time       235 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       285 ns ERROR: Bank 1 is not Precharged.\nat time       305 ns ERROR: Bank 1 is not Precharged.\nat time       325 ns ERROR: Bank 1 is not Precharged.\nat time       355 ns ERROR: Bank 2 is not Precharged.\nat time       375 ns ERROR: Bank 2 is not Precharged.\nat time       395 ns ERROR: Bank 2 is not Precharged.\nat time       425 ns ERROR: Bank 3 is not Precharged.\nat time       445 ns ERROR: Bank 3 is not Precharged.\nat time       465 ns ERROR: Bank 3 is not Precharged.\nat time       485 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BANK_ACTIVATE.sv:144: FAIL: [REQ_BANK_ACTIVATE] Bank 0 should not be active when activated without precharge\n       Time: 500000 Scope: tb_REQ_BANK_ACTIVATE.test_activate_invalid_bank",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:nop_command\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__FCOV__:REQ_CMD_DECODE:activate_command\n__COV__:MT48LC8M16A2.v:112\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\nat time        35 ns ERROR: Bank 0 is not Precharged.\nat time        35 ns ERROR: tRC violation during Activate bank = 0\nat time        65 ns ERROR: Bank 1 is not Precharged.\nat time        65 ns ERROR: tRC violation during Activate bank = 1\nat time        85 ns ERROR: Bank 1 is not Precharged.\nat time       115 ns ERROR: Bank 2 is not Precharged.\nat time       135 ns ERROR: Bank 2 is not Precharged.\nat time       165 ns ERROR: Bank 3 is not Precharged.\nat time       185 ns ERROR: Bank 3 is not Precharged.\nat time       215 ns ERROR: Bank 0 is not Precharged.\nat time       235 ns ERROR: Bank 0 is not Precharged.\nat time       255 ns ERROR: Bank 0 is not Precharged.\nat time       285 ns ERROR: Bank 1 is not Precharged.\nat time       305 ns ERROR: Bank 1 is not Precharged.\nat time       325 ns ERROR: Bank 1 is not Precharged.\nat time       355 ns ERROR: Bank 2 is not Precharged.\nat time       375 ns ERROR: Bank 2 is not Precharged.\nat time       395 ns ERROR: Bank 2 is not Precharged.\nat time       425 ns ERROR: Bank 3 is not Precharged.\nat time       445 ns ERROR: Bank 3 is not Precharged.\nat time       465 ns ERROR: Bank 3 is not Precharged.\nat time       485 ns ERROR: Bank 0 is not Precharged.\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_BANK_ACTIVATE.sv:144: FAIL: [REQ_BANK_ACTIVATE] Bank 0 should not be active when activated without precharge\n       Time: 500000 Scope: tb_REQ_BANK_ACTIVATE.test_activate_invalid_bank",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

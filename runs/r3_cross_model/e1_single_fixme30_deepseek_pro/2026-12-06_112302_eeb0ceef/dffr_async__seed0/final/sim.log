@@ -1,0 +1,19 @@
+Test 1: Asynchronous reset assertion
+  Async reset test passed
+Test 2: Normal data capture
+  Normal capture test passed
+Test 3: Scan mode data capture
+  Scan capture test passed
+Test 4: Reset priority over clock
+  Reset priority test passed
+Test 5: Mode switching
+  Mode switching test passed
+Test 6: Corner case data values
+  Corner data values test passed
+Test 7: Reset during scan mode
+  Reset during scan test passed
+Test 8: Multiple clock edges
+  Multiple clock edges test passed
+Test 9: Reset release and capture
+  Reset release and capture test passed
+ALL TESTS PASSED

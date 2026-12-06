@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y2.sv:153: FAIL: [REQ_DEC_Y2] Scenario 'y0_y1_distinct': mix_out_enc mismatch. Input=0x00112233, Expected=0x66334411, Got=0x22770055
+       Time: 15000 Scope: tb_REQ_DEC_Y2.test_y2

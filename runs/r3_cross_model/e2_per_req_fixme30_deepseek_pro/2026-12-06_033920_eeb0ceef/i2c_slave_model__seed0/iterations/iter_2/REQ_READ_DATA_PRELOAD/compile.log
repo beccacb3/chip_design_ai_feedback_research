@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:35: warning: task definition for "i2c_start" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:49: warning: task definition for "i2c_stop" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DATA_PRELOAD.sv:182: warning: task definition for "i2c_init_all_memory" has an empty port declaration list!

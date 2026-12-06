@@ -1,0 +1,3 @@
+Test 1: read_data_shift - Verify data shift out
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:96: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK not received
+       Time: 221000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte

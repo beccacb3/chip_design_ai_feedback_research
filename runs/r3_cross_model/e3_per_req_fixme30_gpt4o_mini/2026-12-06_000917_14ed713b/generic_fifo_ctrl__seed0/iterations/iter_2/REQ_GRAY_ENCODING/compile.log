@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_ENCODING.sv:74: warning: task definition for "test_gray_encoding_write_pointer" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_ENCODING.sv:95: warning: task definition for "test_gray_encoding_read_pointer" has an empty port declaration list!

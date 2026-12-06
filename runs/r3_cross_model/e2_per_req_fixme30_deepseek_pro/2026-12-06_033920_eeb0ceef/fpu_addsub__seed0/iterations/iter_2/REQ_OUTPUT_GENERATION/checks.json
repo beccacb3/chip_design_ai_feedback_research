@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/REQ_OUTPUT_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: output_ready - Normal addition\nPASS: output_ready - ready asserted, normal output produced\nTest 2: output_not_ready - Ready not asserted immediately\nPASS: output_not_ready - ready asserted only after pipeline completion\nTest 3: infinity_output - Positive infinity + normal\nPASS: infinity_output - positive infinity input produces positive infinity output\nTest 3b: infinity_output - Negative infinity + normal\nPASS: infinity_output - negative infinity input produces negative infinity output\nTest 3c: infinity_output - Both operands positive infinity\nPASS: infinity_output - both positive infinity inputs produce positive infinity output\nTest 3d: infinity_output - Positive infinity minus positive infinity\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:248: FAIL: [REQ_OUTPUT_GENERATION] infinity_output: inf - inf produced infinity, expected NaN\n       Time: 1915000 Scope: tb_REQ_OUTPUT_GENERATION",
+    "details": {
+      "stdout": "Test 1: output_ready - Normal addition\nPASS: output_ready - ready asserted, normal output produced\nTest 2: output_not_ready - Ready not asserted immediately\nPASS: output_not_ready - ready asserted only after pipeline completion\nTest 3: infinity_output - Positive infinity + normal\nPASS: infinity_output - positive infinity input produces positive infinity output\nTest 3b: infinity_output - Negative infinity + normal\nPASS: infinity_output - negative infinity input produces negative infinity output\nTest 3c: infinity_output - Both operands positive infinity\nPASS: infinity_output - both positive infinity inputs produce positive infinity output\nTest 3d: infinity_output - Positive infinity minus positive infinity\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:248: FAIL: [REQ_OUTPUT_GENERATION] infinity_output: inf - inf produced infinity, expected NaN\n       Time: 1915000 Scope: tb_REQ_OUTPUT_GENERATION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

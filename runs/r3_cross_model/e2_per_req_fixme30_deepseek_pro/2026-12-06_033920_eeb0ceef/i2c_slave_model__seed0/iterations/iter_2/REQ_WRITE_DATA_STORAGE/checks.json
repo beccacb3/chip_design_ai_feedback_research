@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/REQ_WRITE_DATA_STORAGE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:39: warning: task definition for \"init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:53: warning: task definition for \"bus_release\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:62: warning: task definition for \"i2c_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:78: warning: task definition for \"i2c_stop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                    0\nTest 1: write_data_complete - Single byte write\nDEBUG i2c_slave; start condition detected at               250000\nDEBUG i2c_slave; command byte received (write) at              1127000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3150000\nDEBUG i2c_slave; start condition detected at              3200000\nDEBUG i2c_slave; stop condition detected at              3750000\nDEBUG i2c_slave; start condition detected at              3800000\nDEBUG i2c_slave; command byte received (write) at              4677000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at              5800000\nDEBUG i2c_slave; start condition detected at              5850000\nDEBUG i2c_slave; stop condition detected at              6400000\nDEBUG i2c_slave; start condition detected at              6450000\nDEBUG i2c_slave; command byte received (read) at              7327000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:146: FAIL: [REQ_WRITE_DATA_STORAGE] SDA is high-impedance during read at bit 0\n       Time: 7500000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_receive_byte",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                    0\nTest 1: write_data_complete - Single byte write\nDEBUG i2c_slave; start condition detected at               250000\nDEBUG i2c_slave; command byte received (write) at              1127000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; data block write a5 to address 00\nDEBUG i2c_slave; stop condition detected at              3150000\nDEBUG i2c_slave; start condition detected at              3200000\nDEBUG i2c_slave; stop condition detected at              3750000\nDEBUG i2c_slave; start condition detected at              3800000\nDEBUG i2c_slave; command byte received (write) at              4677000\nDEBUG i2c_slave; address received. adr=00, ack=1\nDEBUG i2c_slave; stop condition detected at              5800000\nDEBUG i2c_slave; start condition detected at              5850000\nDEBUG i2c_slave; stop condition detected at              6400000\nDEBUG i2c_slave; start condition detected at              6450000\nDEBUG i2c_slave; command byte received (read) at              7327000\nDEBUG i2c_slave; data block read a5 from address 00 (1)\nDEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:146: FAIL: [REQ_WRITE_DATA_STORAGE] SDA is high-impedance during read at bit 0\n       Time: 7500000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_receive_byte",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

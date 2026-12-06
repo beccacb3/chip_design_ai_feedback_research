@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:59: FAIL: [REQ_READ_ADDR_GENERATION] Expected read_addr = 0, got 1
+       Time: 400000 Scope: tb_REQ_READ_ADDR_GENERATION.check_read_addr

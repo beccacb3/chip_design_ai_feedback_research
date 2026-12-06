@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/REQ_YEAR_INCREMENT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_YEAR_INCREMENT.sv:52: warning: task definition for \"pulse_ppd\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: year_ones_increment (2019 -> 2020)\nTest: year_tens_increment (2099 -> 2100)\nTest: year_hundreds_increment (2999 -> 3000)\nTest: year_thousands_increment (9999 -> 0000)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_YEAR_INCREMENT.sv:89: FAIL: [REQ_YEAR_INCREMENT] Year mismatch. Expected 0x9999, got 0x1999\n       Time: 470000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+    "details": {
+      "stdout": "Test: year_ones_increment (2019 -> 2020)\nTest: year_tens_increment (2099 -> 2100)\nTest: year_hundreds_increment (2999 -> 3000)\nTest: year_thousands_increment (9999 -> 0000)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_YEAR_INCREMENT.sv:89: FAIL: [REQ_YEAR_INCREMENT] Year mismatch. Expected 0x9999, got 0x1999\n       Time: 470000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

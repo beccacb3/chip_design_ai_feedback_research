@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/REQ_RASTER_STEP_NEG_SLOPE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:76: warning: task definition for \"reset_and_wait_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:181: warning: task definition for \"test_neg_slope_y_major\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:230: warning: task definition for \"test_neg_slope_x_major\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:280: warning: task definition for \"test_neg_slope_inc_minor\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:332: warning: task definition for \"test_neg_slope_no_inc_minor\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nvvp: vthread.cc:871: void* vthread_get_rd_context_item(unsigned int): Assertion `running_thread && running_thread->rd_context' failed.",
+    "details": {
+      "stdout": "",
+      "stderr": "vvp: vthread.cc:871: void* vthread_get_rd_context_item(unsigned int): Assertion `running_thread && running_thread->rd_context' failed."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nvvp: vthread.cc:871: void* vthread_get_rd_context_item(unsigned int): Assertion `running_thread && running_thread->rd_context' failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nvvp: vthread.cc:871: void* vthread_get_rd_context_item(unsigned int): Assertion `running_thread && running_thread->rd_context' failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

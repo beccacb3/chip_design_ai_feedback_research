@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:166: warning: task definition for \"check_memory\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:181: warning: task definition for \"test_wrong_address\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:192: warning: task definition for \"test_repeated_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:213: warning: task definition for \"test_start_stop_robustness\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:234: warning: task definition for \"test_consecutive_writes\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:253: warning: task definition for \"test_read_after_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:263: warning: task definition for \"test_all_addresses\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:276: warning: task definition for \"test_read_with_nack\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:297: warning: task definition for \"test_stop_during_transfer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:325: warning: task definition for \"test_start_during_transfer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:354: warning: task definition for \"test_address_wrapping\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== I2C Slave Model Testbench ===\nTest 1: Wrong address (no ACK)\nDEBUG i2c_slave; stop condition detected at              1000000\nDEBUG i2c_slave; start condition detected at              1500000\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:186: FAIL: ACK received for wrong address\n       Time: 11750000 Scope: tb_i2c_slave_model.test_wrong_address",
+    "details": {
+      "stdout": "=== I2C Slave Model Testbench ===\nTest 1: Wrong address (no ACK)\nDEBUG i2c_slave; stop condition detected at              1000000\nDEBUG i2c_slave; start condition detected at              1500000\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:186: FAIL: ACK received for wrong address\n       Time: 11750000 Scope: tb_i2c_slave_model.test_wrong_address",
+      "stderr": ""
+    }
+  }
+]

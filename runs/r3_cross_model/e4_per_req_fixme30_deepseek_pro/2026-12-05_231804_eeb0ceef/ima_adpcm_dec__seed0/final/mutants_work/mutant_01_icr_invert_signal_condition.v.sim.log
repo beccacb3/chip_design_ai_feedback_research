@@ -1,0 +1,6 @@
+Test: state_load_asserted
+=== Starting REQ_STEP_INDEX_UPDATE tests ===
+Test 1: Step index underflow. Initial=0, PCM=0x0, Expected=0
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:734: FAIL: [REQ_INPUT_READY] After sending first sample, inReady should be 0 (not_ready_when_predictor_valid). Got: 1
+       Time: 50000 Scope: ima_adpcm_dec_combined_tb.u_REQ_INPUT_READY
+

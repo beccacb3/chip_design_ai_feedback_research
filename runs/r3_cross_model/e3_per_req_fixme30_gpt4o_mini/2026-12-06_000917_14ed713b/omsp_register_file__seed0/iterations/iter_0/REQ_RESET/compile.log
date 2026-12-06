@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:76: warning: task definition for "test_reset_behavior" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:110: warning: task definition for "check_registers_zero" has an empty port declaration list!

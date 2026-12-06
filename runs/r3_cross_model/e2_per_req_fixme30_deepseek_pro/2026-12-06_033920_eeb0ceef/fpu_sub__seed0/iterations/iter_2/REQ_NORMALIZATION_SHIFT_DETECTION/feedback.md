@@ -1,0 +1,11 @@
+### Requirement Group `[REQ_NORMALIZATION_SHIFT_DETECTION]`
+Requirement: The module uses a combinational casex block to determine the number of
+leading zeros in the subtraction result diff, which indicates the amount
+by which the result must be shifted left for normalization. The shift
+amount is stored in diff_shift. This detection is performed continuously
+whenever diff changes.
+
+
+### compile feedback
+Compilation failed:
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_NORMALIZATION_SHIFT_DETECTION.sv:58: sorry: break statements not supported.

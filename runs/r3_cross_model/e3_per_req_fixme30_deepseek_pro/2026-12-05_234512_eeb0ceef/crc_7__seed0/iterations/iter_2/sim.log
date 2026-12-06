@@ -1,0 +1,6 @@
+Testing reset_asserted: asserting RST asynchronously
+Testing reset_asserted_with_enable: asserting RST while Enable=1
+Testing reset_asserted_with_bitval: asserting RST while BITVAL=1
+Testing reset_asserted_with_bitval: asserting RST while BITVAL=0
+Testing reset while Enable=0
+PASS: [REQ_ASYNC_RESET]

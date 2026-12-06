@@ -1,0 +1,16 @@
+Running Test 1: wait_rdata_set
+Running test: valid_zero_read_data
+Starting busy_reading_set test...
+busy_reading_set: busy_reading set observed (o_valid && !o_write && i_accepted)
+Test 1 PASSED
+Running Test 2: wait_rdata_clear
+busy_reading_set: busy_reading clear observed (i_rdata_valid asserted)
+Starting busy_reading_clear test (second read transaction)...
+busy_reading_clear: busy_reading set observed (o_valid && !o_write && i_accepted)
+Running test: valid_nonzero_read_data
+busy_reading_clear: busy_reading clear observed (i_rdata_valid asserted)
+busy_reading re-set verified by second read transaction.
+Starting corner case: write request does not set busy_reading...
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/final/testbench.sv:418: FAIL: [REQ_BUSY_READING_STATE] Write request: Expected o_valid && o_write, got o_valid=1 o_write=0
+       Time: 155000 Scope: a25_wishbone_buf_combined_tb.u_REQ_BUSY_READING_STATE
+

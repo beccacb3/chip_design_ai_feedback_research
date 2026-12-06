@@ -1,0 +1,94 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:210: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_1/testbench.sv:242: warning: task definition for \"clear_request\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running Test 1: wait_rdata_set\nRunning test: valid_zero_read_data\nTest 1 PASSED\nRunning Test 2: wait_rdata_clear\nRunning test: valid_nonzero_read_data\nTest 2 PASSED\nPASS: [REQ_WAIT_RDATA_VALID_STATE]\nPASS: [REQ_READ_DATA_FORWARDING]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 10/10 (exercised: 10/10, 100%).\n  - [REQ_WRITE_REQUEST_BUFFERING] (Buffers eligible incoming requests when the buffer has capacity and the push condition is satisfied. Both read and write requests can be buffered. Request fields are stored at the write pointer, which toggles on a push.): PASS\n  - [REQ_BUFFER_POP_FORWARDING] (When the buffer is non-empty and the current output is valid and accepted by the bus,\nthe buffered request is popped. The read pointer toggles to point to the next buffered\nentry, and the buffer used count decrements. This forwards buffered requests to\nthe bus in FIFO order.\n): PASS\n  - [REQ_SIMULTANEOUS_PUSH_POP] (When a push and pop occur simultaneously (a new request is buffered while an existing\nbuffered request is forwarded and accepted), the buffer used count remains unchanged\nsince one entry is added and one is removed.\n): PASS\n  - [REQ_ACK_OWED_MANAGEMENT] (An acknowledgment is owed when a write request is pushed while the output acknowledgment\nis not currently asserted. This occurs when a write is buffered but not immediately\nacknowledged. The owed acknowledgment is cleared when there is no new request and the\noutput acknowledgment is asserted, indicating the pending write has been acknowledged.\n): PASS\n  - [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] (The output data, write flag, address, and byte enable are selected from the buffered\nrequest at the read pointer when the buffer is non-empty. When the buffer is empty,\nthese outputs directly reflect the current input request. For read requests (i_write low),\nthe byte enable output is set to all ones (16'hffff) when the buffer is empty.\n): PASS\n  - [REQ_ACKNOWLEDGMENT_GENERATION] (The acknowledgment output is asserted when a write request is accepted directly (buffer\nempty) or when read data becomes valid for a read request. Additionally, an acknowledgment\nis asserted when a previously owed acknowledgment is satisfied by a pop. This ensures\nthe master is informed of completed transactions.\n): PASS\n  - [REQ_VALID_OUTPUT_CONTROL] (The valid output is asserted when there is a buffered request or a new request, and the\nmodule is not waiting for read data to become valid. This indicates that the current\noutput represents a valid request that should be processed.\n): PASS\n  - [REQ_READ_DATA_FORWARDING] (Read data received from the bus is directly forwarded to the output read data port.\nThis provides the master with the data returned from a read operation.\n): PASS\n  - [REQ_BUSY_READING_STATE] (The busy reading flag is set when a valid read request is output (valid high, write low),\nindicating the module is handling a read transaction. It is cleared when read data\nbecomes valid, indicating the read transaction is complete.\n): PASS\n  - [REQ_WAIT_RDATA_VALID_STATE] (The wait for read data valid flag is set when a valid read request is accepted by the\nbus, indicating the module is waiting for the read data to return. It is cleared when\nread data becomes valid, allowing subsequent requests to proceed.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 10,
+      "exercised_groups": 10,
+      "passing_groups": 10,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_WRITE_REQUEST_BUFFERING": {
+          "description": "Buffers eligible incoming requests when the buffer has capacity and the push condition is satisfied. Both read and write requests can be buffered. Request fields are stored at the write pointer, which toggles on a push.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_BUFFER_POP_FORWARDING": {
+          "description": "When the buffer is non-empty and the current output is valid and accepted by the bus,\nthe buffered request is popped. The read pointer toggles to point to the next buffered\nentry, and the buffer used count decrements. This forwards buffered requests to\nthe bus in FIFO order.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SIMULTANEOUS_PUSH_POP": {
+          "description": "When a push and pop occur simultaneously (a new request is buffered while an existing\nbuffered request is forwarded and accepted), the buffer used count remains unchanged\nsince one entry is added and one is removed.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ACK_OWED_MANAGEMENT": {
+          "description": "An acknowledgment is owed when a write request is pushed while the output acknowledgment\nis not currently asserted. This occurs when a write is buffered but not immediately\nacknowledged. The owed acknowledgment is cleared when there is no new request and the\noutput acknowledgment is asserted, indicating the pending write has been acknowledged.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT": {
+          "description": "The output data, write flag, address, and byte enable are selected from the buffered\nrequest at the read pointer when the buffer is non-empty. When the buffer is empty,\nthese outputs directly reflect the current input request. For read requests (i_write low),\nthe byte enable output is set to all ones (16'hffff) when the buffer is empty.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ACKNOWLEDGMENT_GENERATION": {
+          "description": "The acknowledgment output is asserted when a write request is accepted directly (buffer\nempty) or when read data becomes valid for a read request. Additionally, an acknowledgment\nis asserted when a previously owed acknowledgment is satisfied by a pop. This ensures\nthe master is informed of completed transactions.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_VALID_OUTPUT_CONTROL": {
+          "description": "The valid output is asserted when there is a buffered request or a new request, and the\nmodule is not waiting for read data to become valid. This indicates that the current\noutput represents a valid request that should be processed.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_DATA_FORWARDING": {
+          "description": "Read data received from the bus is directly forwarded to the output read data port.\nThis provides the master with the data returned from a read operation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_BUSY_READING_STATE": {
+          "description": "The busy reading flag is set when a valid read request is output (valid high, write low),\nindicating the module is handling a read transaction. It is cleared when read data\nbecomes valid, indicating the read transaction is complete.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WAIT_RDATA_VALID_STATE": {
+          "description": "The wait for read data valid flag is set when a valid read request is accepted by the\nbus, indicating the module is waiting for the read data to return. It is cleared when\nread data becomes valid, allowing subsequent requests to proceed.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

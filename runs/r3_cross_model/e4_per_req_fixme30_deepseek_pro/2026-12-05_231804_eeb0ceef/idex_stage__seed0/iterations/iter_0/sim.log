@@ -1,0 +1,21 @@
+Running test_reset_active...
+Running scenario: ex_stall_active
+test_reset_active PASSED
+Running test_reset_with_stall...
+Scenario ex_stall_active PASSED
+Running scenario: ex_stall_with_id_stall
+test_reset_with_stall PASSED
+Running test_reset_with_flush...
+test_reset_with_flush PASSED
+Running test_reset_with_stall_and_flush...
+test_reset_with_stall_and_flush PASSED
+Running test_reset_overrides_state...
+Scenario ex_stall_with_id_stall PASSED
+Running scenario: ex_stall_with_flush
+test_reset_overrides_state PASSED
+PASS: [REQ_RESET]
+Scenario ex_stall_with_flush PASSED
+Running scenario: stall_with_changed_operand
+Scenario stall_with_changed_operand PASSED
+PASS: [REQ_EX_STALL]
+ALL TESTS PASSED

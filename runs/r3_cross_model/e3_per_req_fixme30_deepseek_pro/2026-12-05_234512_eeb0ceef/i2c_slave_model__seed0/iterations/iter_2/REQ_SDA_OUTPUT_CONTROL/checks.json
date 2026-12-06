@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:148: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:160: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/REQ_SDA_OUTPUT_CONTROL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:148: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SDA_OUTPUT_CONTROL.sv:160: syntax error"
+    }
+  }
+]

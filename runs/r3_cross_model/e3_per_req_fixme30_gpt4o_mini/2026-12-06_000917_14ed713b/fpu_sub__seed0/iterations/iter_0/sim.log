@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/iterations/iter_0/testbench.sv:65: FAIL: [REQ_RESET] sign should be 0 after reset
+       Time: 5000 Scope: fpu_sub_combined_tb.u_REQ_RESET.reset_asserted

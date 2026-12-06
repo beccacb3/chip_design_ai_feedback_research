@@ -1,0 +1,4 @@
+Test 1: reset_active
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mdio_slave__seed0/final/testbench.sv:49: FAIL: [REQ_RESET] reset_active: reg_addr not cleared after reset (got xxxxx)
+       Time: 15000 Scope: tb_REQ_RESET.check_reset_state
+

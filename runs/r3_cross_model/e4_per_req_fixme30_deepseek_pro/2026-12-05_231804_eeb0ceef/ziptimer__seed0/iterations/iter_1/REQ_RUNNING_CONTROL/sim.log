@@ -1,0 +1,17 @@
+Test: start_with_nonzero
+  start_with_nonzero PASSED
+Test: start_with_zero
+  start_with_zero PASSED
+Test: stop_on_zero_no_reload
+  stop_on_zero_no_reload PASSED
+Test: reset_asserted
+  reset_asserted PASSED
+Test: write_during_running
+  write_during_running PASSED
+Test: write_zero_stops_timer
+  write_zero_stops_timer PASSED
+Test: interrupt_cleared_by_write
+  interrupt_cleared_by_write PASSED
+Test: interrupt_cleared_by_ce
+  interrupt_cleared_by_ce PASSED
+PASS: [REQ_RUNNING_CONTROL]

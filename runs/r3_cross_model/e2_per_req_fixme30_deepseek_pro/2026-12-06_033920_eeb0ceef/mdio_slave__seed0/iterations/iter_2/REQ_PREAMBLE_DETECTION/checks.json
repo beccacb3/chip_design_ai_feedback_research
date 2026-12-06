@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/REQ_PREAMBLE_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:52: warning: task definition for \"clear_strobes\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:66: warning: task definition for \"release_mdio\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:72: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:83: warning: task definition for \"send_preamble_and_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:191: warning: task definition for \"check_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:198: warning: task definition for \"check_write_done\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:208: warning: task definition for \"check_read_done\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: preamble_start\nTest: preamble_ones (31 ones)\nTest: start_bit_zero (invalid second start bit: 0,0)\nTest: start_bit_one (invalid: 0 instead of 1)\nTest: opcode_first_bit (valid read opcode 10)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:210: FAIL: [REQ_PREAMBLE_DETECTION] Read operation not detected\n       Time: 3466000 Scope: tb_REQ_PREAMBLE_DETECTION.check_read_done",
+    "details": {
+      "stdout": "Test: preamble_start\nTest: preamble_ones (31 ones)\nTest: start_bit_zero (invalid second start bit: 0,0)\nTest: start_bit_one (invalid: 0 instead of 1)\nTest: opcode_first_bit (valid read opcode 10)\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:210: FAIL: [REQ_PREAMBLE_DETECTION] Read operation not detected\n       Time: 3466000 Scope: tb_REQ_PREAMBLE_DETECTION.check_read_done",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

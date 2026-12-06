@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/dp_mux2es__seed0/final/testbench.sv:141: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] Output mismatch. Expected: 1010, Got: xxxx
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.check_output
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/dp_mux2es__seed0/final/testbench.sv:216: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] Output mismatch. Expected: xxxx, Got: 1010
+       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.check_output
+

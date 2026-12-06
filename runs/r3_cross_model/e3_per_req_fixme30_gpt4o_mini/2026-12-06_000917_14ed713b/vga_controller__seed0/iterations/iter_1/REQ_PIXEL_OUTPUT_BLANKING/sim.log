@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_PIXEL_OUTPUT_BLANKING.sv:92: FAIL: [REQ_PIXEL_OUTPUT_BLANKING] RGB output not zero during blanking period
+       Time: 240000 Scope: tb_REQ_PIXEL_OUTPUT_BLANKING.test_blanking_period

@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/final/testbench.sv:65: FAIL: [REQ_RESET] reg_addr not cleared on reset
+       Time: 20000 Scope: tb_REQ_RESET.reset_active
+

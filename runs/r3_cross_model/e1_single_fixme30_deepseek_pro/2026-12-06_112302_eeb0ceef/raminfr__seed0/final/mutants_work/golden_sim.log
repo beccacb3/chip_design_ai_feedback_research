@@ -1,0 +1,13 @@
+=== Test 1: Initialize all memory locations with writes ===
+=== Test 2: Read back all initialized locations ===
+=== Test 3: Overwrite same address multiple times ===
+=== Test 4: Write enable = 0 does not modify memory ===
+=== Test 5: Simultaneous read and write to different addresses ===
+=== Test 6: Write to same address as read (read-during-write) ===
+=== Test 7: Corner cases - address boundaries ===
+=== Test 8: Data patterns ===
+=== Test 9: Back-to-back writes ===
+=== Test 10: Read stability while write enable toggles ===
+=== Test 11: Final comprehensive read check ===
+ALL TESTS PASSED
+

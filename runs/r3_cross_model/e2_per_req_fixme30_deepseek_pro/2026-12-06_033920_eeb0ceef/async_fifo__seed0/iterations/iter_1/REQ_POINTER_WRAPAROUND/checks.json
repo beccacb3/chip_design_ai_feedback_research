@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/REQ_POINTER_WRAPAROUND/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:69: warning: task definition for \"wr_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:80: warning: task definition for \"rd_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:102: warning: task definition for \"do_read_check\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:123: warning: task definition for \"wait_wr_stable\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:128: warning: task definition for \"wait_rd_stable\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting write_count_normal test...\nwrite_count_normal PASSED\nStarting read_count_normal test...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:116: FAIL: [REQ_POINTER_WRAPAROUND] Read data mismatch. Expected 0, got 1\n       Time: 623000 Scope: tb_REQ_POINTER_WRAPAROUND.do_read_check",
+    "details": {
+      "stdout": "Starting write_count_normal test...\nwrite_count_normal PASSED\nStarting read_count_normal test...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_POINTER_WRAPAROUND.sv:116: FAIL: [REQ_POINTER_WRAPAROUND] Read data mismatch. Expected 0, got 1\n       Time: 623000 Scope: tb_REQ_POINTER_WRAPAROUND.do_read_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

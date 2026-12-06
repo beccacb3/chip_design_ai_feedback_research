@@ -1,0 +1,9 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:71: warning: task definition for "test_msb_mosi_phase" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:87: warning: task definition for "test_lsb_mosi_phase" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:103: warning: task definition for "test_word_complete" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:119: warning: task definition for "test_word_complete_no_more_data" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:141: warning: task definition for "test_word_complete_queued_data" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:29: error: reg data; cannot be driven by primitives or continuous assignment.
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:29: error: Inout port expression must support continuous assignment.
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:29:      : Port 3 (data) of spi_master is connected to data
+2 error(s) during elaboration.

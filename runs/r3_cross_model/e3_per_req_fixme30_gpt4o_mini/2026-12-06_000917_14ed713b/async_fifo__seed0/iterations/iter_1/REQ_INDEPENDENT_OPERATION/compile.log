@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:63: warning: task definition for "write_only" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:82: warning: task definition for "read_only" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:102: warning: task definition for "both_enabled" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_INDEPENDENT_OPERATION.sv:130: warning: task definition for "both_disabled" has an empty port declaration list!

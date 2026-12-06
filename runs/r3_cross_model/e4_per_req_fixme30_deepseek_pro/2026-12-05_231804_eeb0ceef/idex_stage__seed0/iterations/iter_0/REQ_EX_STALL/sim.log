@@ -1,0 +1,9 @@
+Running scenario: ex_stall_active
+Scenario ex_stall_active PASSED
+Running scenario: ex_stall_with_id_stall
+Scenario ex_stall_with_id_stall PASSED
+Running scenario: ex_stall_with_flush
+Scenario ex_stall_with_flush PASSED
+Running scenario: stall_with_changed_operand
+Scenario stall_with_changed_operand PASSED
+PASS: [REQ_EX_STALL]

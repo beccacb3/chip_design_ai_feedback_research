@@ -1,0 +1,4 @@
+Reset checks passed
+Testing REQ_ALU_OPERAND_SELECTION...
+FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/p16c5x_alu__seed0/final/testbench.sv:191: FAIL [REQ_ALU_OPERAND_SELECTION] a_sel_immediate: DO mismatch. Expected 0x00, got 0xaa
+       Time: 30000 Scope: tb_P16C5x_ALU.check_registered

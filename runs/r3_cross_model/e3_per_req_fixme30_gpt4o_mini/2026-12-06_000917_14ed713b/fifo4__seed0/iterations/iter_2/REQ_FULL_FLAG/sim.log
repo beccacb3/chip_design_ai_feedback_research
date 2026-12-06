@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:82: FAIL: [REQ_FULL_FLAG] Expected full flag: 1, got: 0
+       Time: 110000 Scope: tb_REQ_FULL_FLAG.check_full_flag

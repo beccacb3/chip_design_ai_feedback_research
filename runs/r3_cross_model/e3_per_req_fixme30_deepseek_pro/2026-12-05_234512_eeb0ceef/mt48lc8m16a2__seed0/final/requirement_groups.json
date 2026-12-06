@@ -1,0 +1,87 @@
+{
+  "available": true,
+  "total_groups": 13,
+  "exercised_groups": 8,
+  "passing_groups": 8,
+  "req_group_coverage_score": 0.6154,
+  "groups": {
+    "REQ_CMD_DECODE": {
+      "description": "The module decodes SDRAM commands from the combination of chip select, row address strobe,\ncolumn address strobe, and write enable signals. Each command (activate, auto-refresh,\nburst terminate, load mode register, precharge, read, write) is recognized when the\ncorresponding control signal combination is asserted. This requirement verifies that\ncommand decoding produces the correct internal command enables for each valid command.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_MODE_REGISTER_CONFIG": {
+      "description": "The mode register is loaded with the address bus value when a load mode register command\nis issued and all banks are precharged. The loaded mode register determines burst length\n(1, 2, 4, or 8), CAS latency (2 or 3), burst type (sequential or interleaved), and write\nburst mode. This requirement verifies that the mode register is updated and that the\nderived burst length, CAS latency, and write burst mode signals reflect the loaded value.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_BANK_ACTIVATE": {
+      "description": "An activate command selects a bank via the bank address and latches the row address for\nthat bank. The bank transitions from precharged to active state, and timing checkpoints\nfor RAS and RCD are recorded. Activation is only valid when the target bank is precharged.\nThis requirement verifies that the correct bank state and row address are updated for\neach of the four banks.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_PRECHARGE": {
+      "description": "A precharge command deactivates the selected bank or all banks. When A10 is high, all\nbanks are precharged; when A10 is low, only the bank selected by the bank address is\nprecharged. The bank state registers are updated to precharged, and timing checkpoints\nfor RP are recorded. This requirement verifies that precharge correctly updates bank\nstates for both single-bank and all-bank precharge operations.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_READ_OPERATION": {
+      "description": "A read command is issued to an activated bank. The command is placed in the pipeline\nwith the column address and bank address, and the CAS latency determines the pipeline\nstage. When the read command reaches the head of the pipeline, the data from the\naddressed memory location is read and driven onto the DQ bus after the access time.\nData masking via DQM can inhibit output on individual byte lanes. This requirement\nverifies that read commands are correctly pipelined and that data is read from the\ncorrect bank and column.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_WRITE_OPERATION": {
+      "description": "A write command is issued to an activated bank. The command is placed in the pipeline\nwith the column address and bank address. When the write command reaches the head of\nthe pipeline, data from the DQ bus is written to the addressed memory location. Data\nmasking via DQM prevents individual byte lanes from being written. This requirement\nverifies that write commands are correctly pipelined and that data is written to the\ncorrect bank and column with proper masking.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_AUTO_PRECHARGE_READ": {
+      "description": "When a read command with auto-precharge is issued, the bank is automatically precharged\nafter the read burst completes. The precharge occurs when the burst length has been\nsatisfied and the RAS timing constraint is met, or when an interrupt condition occurs.\nThis requirement verifies that the bank state is updated to precharged and the\nauto-precharge flags are cleared after the read burst.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_AUTO_PRECHARGE_WRITE": {
+      "description": "When a write command with auto-precharge is issued, the bank is automatically precharged\nafter the write burst completes. The precharge occurs when the burst length has been\nsatisfied and the RAS timing constraint is met, or when an interrupt condition occurs.\nThis requirement verifies that the bank state is updated to precharged and the\nauto-precharge flags are cleared after the write burst.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_BURST_OPERATION": {
+      "description": "Burst operations sequence through consecutive column addresses after an initial read or\nwrite command. The burst length is determined by the mode register, and the column\naddress advances sequentially or interleaved based on the burst type. The burst\nterminates when the burst counter reaches the programmed burst length, disabling data\ninput and output. This requirement verifies that burst addressing and termination\noperate correctly for all supported burst lengths.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_BURST_TERMINATE": {
+      "description": "A burst terminate command stops an ongoing burst operation. When issued, the data output\nenable is cleared, and the burst terminate command is placed in the pipeline according\nto the CAS latency. This requirement verifies that burst termination correctly disables\ndata output.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_DATA_BUS_CONTROL": {
+      "description": "The bidirectional data bus is driven by the DQ register during read operations and\nreceives data during write operations. When data output is disabled, the DQ bus is\nplaced in high-impedance state. The data bus is also masked according to the DQM\nsignals during both read and write operations. This requirement verifies that the\ndata bus is correctly driven, tri-stated, and masked.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_CLOCK_ENABLE": {
+      "description": "The clock enable signal controls whether the SDRAM responds to clock edges. When CKE is\nhigh, the internal system clock is generated from the external clock. When CKE is low,\nthe internal system clock is disabled, pausing all synchronous operations. This\nrequirement verifies that the internal system clock follows the clock enable signal.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_AUTO_REFRESH": {
+      "description": "The SDRAM must recognize auto-refresh commands and support refresh operation subject to bank state and timing constraints.",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    }
+  }
+}

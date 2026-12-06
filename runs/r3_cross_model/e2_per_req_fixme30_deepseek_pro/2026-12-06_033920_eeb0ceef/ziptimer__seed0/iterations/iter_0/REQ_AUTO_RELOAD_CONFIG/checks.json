@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/REQ_AUTO_RELOAD_CONFIG/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:98: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:111: warning: task definition for \"check_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:125: warning: task definition for \"test_reload_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:247: warning: task definition for \"test_reload_disabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting tb_REQ_AUTO_RELOAD_CONFIG...\nRunning test_reload_enabled...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:155: FAIL: [REQ_AUTO_RELOAD_CONFIG] After write with auto_reload=1, timer value mismatch. Expected 80000010, got 8000000d\n       Time: 110000 Scope: tb_REQ_AUTO_RELOAD_CONFIG.test_reload_enabled",
+    "details": {
+      "stdout": "Starting tb_REQ_AUTO_RELOAD_CONFIG...\nRunning test_reload_enabled...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:155: FAIL: [REQ_AUTO_RELOAD_CONFIG] After write with auto_reload=1, timer value mismatch. Expected 80000010, got 8000000d\n       Time: 110000 Scope: tb_REQ_AUTO_RELOAD_CONFIG.test_reload_enabled",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

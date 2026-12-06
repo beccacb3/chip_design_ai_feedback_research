@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:43: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:72: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:89: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:127: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/REQ_CLOCK_DIVIDER/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:43: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:72: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:89: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:127: syntax error"
+    }
+  }
+]

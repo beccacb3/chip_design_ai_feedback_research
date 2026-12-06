@@ -1,0 +1,8 @@
+Test: state_load_asserted
+=== Starting REQ_STEP_INDEX_UPDATE tests ===
+Test 1: Step index underflow. Initial=0, PCM=0x0, Expected=0
+  PASSED
+Test 2: Step index overflow. Initial=88, PCM=0x7, Expected=88
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:307: FAIL: [REQ_STATE_LOAD] Output did not change after loading different state
+       Time: 115000 Scope: ima_adpcm_dec_combined_tb.u_REQ_STATE_LOAD.verify_state_load_via_decode
+

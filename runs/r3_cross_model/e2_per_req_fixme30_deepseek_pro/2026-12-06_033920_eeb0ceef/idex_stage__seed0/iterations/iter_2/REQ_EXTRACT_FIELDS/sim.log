@@ -1,0 +1,7 @@
+Test: rd_field_nonzero
+Test: shamt_field_nonzero
+Test: both_fields_zero
+Test: both_fields_nonzero
+Test: sign extension and field extraction
+Test: negative sign extension field extraction
+PASS: [REQ_EXTRACT_FIELDS]

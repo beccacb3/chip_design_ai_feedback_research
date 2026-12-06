@@ -1,0 +1,11 @@
+Test 1: All inputs zero
+Test 2: All inputs one
+Test 3: Individual input toggles
+Test 4: Walking ones pattern
+Test 5: Walking zeros pattern
+Test 6: Independence check (others high)
+Test 7: Independence check (others low)
+Test 8: Random pattern
+Test 9: Complementary random pattern
+ALL TESTS PASSED
+

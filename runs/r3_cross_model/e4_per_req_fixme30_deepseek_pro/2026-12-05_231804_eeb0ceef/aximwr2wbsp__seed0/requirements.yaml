@@ -1,0 +1,258 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:15:43.261517+00:00'
+requirements:
+- id: REQ_RESET
+  description: 'When the active-low reset is asserted, all internal state and output
+
+    control signals must be cleared to their reset values. This includes
+
+    FIFO pointers, length counters, filling flag, Wishbone cycle/strobe,
+
+    error state, and error FIFO. The reset behavior takes precedence over
+
+    any other concurrent operation.
+
+    '
+  rtl_lines:
+  - 50
+  - 104
+  - 105
+  - 106
+  - 114
+  - 129
+  - 130
+  - 131
+  - 132
+  - 133
+  - 175
+  - 188
+  coverpoints:
+    reset_asserted: i_axi_reset_n == 1'b0
+    reset_release: i_axi_reset_n == 1'b1
+- id: REQ_AXI_AW_CHANNEL
+  description: 'The module must accept AXI write address and control information when
+
+    awready and awvalid are both asserted. The address, ID, and burst
+
+    increment flag are captured into the address FIFO. The burst length is
+
+    loaded into the length counter, and the filling flag is set if the
+
+    burst length is non-zero. The address FIFO write pointer advances on
+
+    each accepted address. The address FIFO must not overflow.
+
+    '
+  rtl_lines:
+  - 71
+  - 92
+  - 93
+  - 94
+  - 97
+  - 98
+  - 99
+  - 110
+  - 198
+  coverpoints:
+    aw_handshake: i_axi_reset_n == 1'b1 && o_axi_awready == 1'b1 && i_axi_awvalid == 1'b1
+    aw_burst_len_zero: i_axi_reset_n == 1'b1 && o_axi_awready == 1'b1 && i_axi_awvalid == 1'b1 && i_axi_awlen
+      == 8'h00
+    aw_burst_len_nonzero: i_axi_reset_n == 1'b1 && o_axi_awready == 1'b1 && i_axi_awvalid == 1'b1 && i_axi_awlen
+      != 8'h00
+    aw_fifo_not_full: o_axi_awready == 1'b1 && i_axi_awvalid == 1'b1 && (next_ahead != fifo_tail)
+    aw_backpressure: i_axi_reset_n == 1'b1 && i_axi_awvalid == 1'b1 && o_axi_awready == 1'b0
+- id: REQ_AXI_W_CHANNEL
+  description: 'The module must accept AXI write data when wready and wvalid are both
+
+    asserted. The write data and strobes are captured into the data FIFO,
+
+    and the data FIFO write pointer advances on each accepted beat. The
+
+    data FIFO must not overflow.
+
+    '
+  rtl_lines:
+  - 72
+  - 116
+  - 118
+  - 199
+  coverpoints:
+    w_handshake: i_axi_reset_n == 1'b1 && o_axi_wready == 1'b1 && i_axi_wvalid == 1'b1
+    w_data_nonzero: i_axi_reset_n == 1'b1 && o_axi_wready == 1'b1 && i_axi_wvalid == 1'b1 && i_axi_wdata
+      != 0
+    w_data_zero: i_axi_reset_n == 1'b1 && o_axi_wready == 1'b1 && i_axi_wvalid == 1'b1 && i_axi_wdata
+      == 0
+    w_fifo_not_full: o_axi_wready == 1'b1 && i_axi_wvalid == 1'b1 && (next_dhead != fifo_tail)
+    w_backpressure: i_axi_reset_n == 1'b1 && i_axi_wvalid == 1'b1 && o_axi_wready == 1'b0
+- id: REQ_FIFO_FILLING
+  description: 'When the filling flag is set, the module continues to capture address
+
+    and data beats for the current burst. The length counter decrements on
+
+    each accepted beat, and the address FIFO pointer advances. The filling
+
+    flag is cleared when the last beat of the burst is accepted. The
+
+    address is incremented by the burst increment flag on each beat.
+
+    '
+  rtl_lines:
+  - 84
+  - 86
+  - 87
+  coverpoints:
+    filling_active: filling_fifo == 1'b1
+    filling_last_beat: filling_fifo == 1'b1 && len == 8'h01
+    filling_not_full: filling_fifo == 1'b1 && fifo_full == 1'b0
+    filling_increment: filling_fifo == 1'b1 && incr == 1'b1
+- id: REQ_WB_TRANSACTION_START
+  description: 'When both the address and data FIFOs have entries available (ahead and
+
+    dhead differ from neck), the module must initiate a Wishbone write
+
+    transaction by asserting cyc and stb. The address, data, and byte
+
+    selects presented on the Wishbone bus are taken from the FIFO entries
+
+    at the neck pointer.
+
+    '
+  rtl_lines:
+  - 168
+  - 169
+  - 179
+  - 180
+  - 182
+  - 183
+  - 184
+  coverpoints:
+    wb_start_condition: fifo_ahead != fifo_neck && fifo_dhead != fifo_neck
+    wb_cyc_asserted: o_wb_cyc == 1'b1
+    wb_stb_asserted: o_wb_stb == 1'b1
+    wb_addr_nonzero: o_wb_addr != 26'h0000000
+    wb_data_nonzero: o_wb_data != 32'h00000000
+- id: REQ_WB_TRANSACTION_PROGRESS
+  description: 'While a Wishbone transaction is in progress (stb asserted), the module
+
+    must monitor the Wishbone slave response. On ack, the torso pointer
+
+    advances. On stall, the strobe is held. When the neck pointer catches
+
+    up to the torso, the cycle is deasserted. The neck pointer advances
+
+    when the slave accepts the transfer (no stall) and there is data
+
+    available.
+
+    '
+  rtl_lines:
+  - 145
+  - 147
+  - 149
+  - 162
+  - 164
+  coverpoints:
+    wb_ack_received: i_axi_reset_n == 1'b1 && o_wb_cyc == 1'b1 && i_wb_ack == 1'b1
+    wb_stall_active: i_axi_reset_n == 1'b1 && o_wb_cyc == 1'b1 && o_wb_stb == 1'b1 && i_wb_stall == 1'b1
+    wb_no_stall: i_axi_reset_n == 1'b1 && o_wb_cyc == 1'b1 && o_wb_stb == 1'b1 && i_wb_stall == 1'b0
+    wb_neck_advance: o_wb_stb == 1'b1 && i_wb_stall == 1'b0 && fifo_neck != fifo_ahead && fifo_neck !=
+      fifo_dhead
+    wb_cycle_end: o_wb_stb == 1'b1 && fifo_neck == next_torso
+    wb_ack_after_strobe: i_axi_reset_n == 1'b1 && o_wb_cyc == 1'b1 && o_wb_stb == 1'b0 && i_wb_ack ==
+      1'b1
+- id: REQ_WB_ERROR_HANDLING
+  description: 'If the Wishbone slave asserts err during a transaction, the module must
+
+    terminate the Wishbone cycle and strobe, set the error state, and
+
+    record the error in the error FIFO. The error state is cleared once
+
+    the error response has been propagated through the FIFO. The module
+
+    must not start a new Wishbone transaction while in the error state.
+
+    '
+  rtl_lines:
+  - 138
+  - 139
+  - 140
+  - 152
+  - 153
+  - 154
+  - 156
+  - 158
+  - 177
+  coverpoints:
+    wb_err_during_stb: o_wb_stb == 1'b1 && i_wb_err == 1'b1
+    wb_err_during_cycle: o_wb_cyc == 1'b1 && i_wb_err == 1'b1
+    err_state_active: err_state == 1'b1
+    err_state_clear: err_state == 1'b0 && fifo_neck == next_torso
+- id: REQ_AXI_B_CHANNEL
+  description: 'The module must generate AXI write responses for completed transactions.
+
+    The response ID matches the stored transaction ID, the response code
+
+    indicates success or error based on the error FIFO, and bvalid is
+
+    asserted when there is a completed transaction available. The tail
+
+    pointer advances when the master accepts the response (bvalid and
+
+    bready).
+
+    '
+  rtl_lines:
+  - 73
+  - 190
+  - 192
+  - 194
+  - 195
+  - 196
+  - 197
+  coverpoints:
+    b_handshake: i_axi_reset_n == 1'b1 && o_axi_bvalid == 1'b1 && i_axi_bready == 1'b1
+    b_valid_pending: o_axi_bvalid == 1'b1 && fifo_tail != fifo_torso
+    b_success: i_axi_reset_n == 1'b1 && o_axi_bvalid == 1'b1 && efifo_at_tail == 1'b0
+    b_error: i_axi_reset_n == 1'b1 && o_axi_bvalid == 1'b1 && efifo_at_tail == 1'b1
+    b_id_nonzero: o_axi_bvalid == 1'b1 && afifo_at_tail[(C_AXI_ID_WIDTH+AW)-1:AW] != 6'h00
+    b_backpressure: i_axi_reset_n == 1'b1 && o_axi_bvalid == 1'b1 && i_axi_bready == 1'b0
+- id: REQ_FIFO_FULL_BACKPRESSURE
+  description: 'The module must assert awready and wready only when the corresponding
+
+    FIFO has space available. If either the address or data FIFO is full,
+
+    the module must not accept new address or data beats, preventing
+
+    overflow.
+
+    '
+  rtl_lines:
+  - 75
+  - 198
+  - 199
+  coverpoints:
+    aw_fifo_full: next_ahead == fifo_tail
+    w_fifo_full: next_dhead == fifo_tail
+    aw_ready_when_space: o_axi_awready == 1'b1 && next_ahead != fifo_tail
+    w_ready_when_space: o_axi_wready == 1'b1 && next_dhead != fifo_tail
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:25:28.568128+00:00'
+  review_notes:
+  - Qualified AXI handshakes with reset inactive.
+  - Added address, write-data and response backpressure.
+  - Removed hard-coded data width from zero-data comparisons.
+  - Qualified Wishbone acknowledgement by active cycle.
+  - Included delayed acknowledgement after strobe deassertion.
+  - Handshake occurrence does not prove transaction correctness.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

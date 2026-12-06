@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:85: error: data is not a valid l-value in tb_REQ_06.test_counting_prescaler.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:10:      : data is declared here as wire.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:108: error: data is not a valid l-value in tb_REQ_06.test_prescaler_reached.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:10:      : data is declared here as wire.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/REQ_06/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:85: error: data is not a valid l-value in tb_REQ_06.test_counting_prescaler.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:10:      : data is declared here as wire.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:108: error: data is not a valid l-value in tb_REQ_06.test_prescaler_reached.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_06.sv:10:      : data is declared here as wire.\n2 error(s) during elaboration."
+    }
+  }
+]

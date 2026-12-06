@@ -1,0 +1,19 @@
+=== Test 1: Single byte write to address 0 ===
+DEBUG i2c_slave; start condition detected at               550000
+DEBUG i2c_slave; command byte received (write) at              1427000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; data block write a5 to address 00
+DEBUG i2c_slave; stop condition detected at              3525000
+DEBUG i2c_slave; start condition detected at              3625000
+DEBUG i2c_slave; command byte received (write) at              4502000
+DEBUG i2c_slave; address received. adr=00, ack=1
+DEBUG i2c_slave; start condition detected at              5625000
+DEBUG i2c_slave; command byte received (read) at              6502000
+DEBUG i2c_slave; data block read a5 from address 00 (1)
+DEBUG i2c_slave; memcheck [0]=a5, [1]=xx, [2]=xx
+DEBUG i2c_slave; data block read xx from address 01 (2)
+PASS: Single byte write to address 0
+=== Test 2: Single byte write to address 1 ===
+DEBUG i2c_slave; data block read xx from address 02 (2)
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:133: FAIL: [REQ_WRITE_DATA_STORAGE] No acknowledge for device address
+       Time: 8775000 Scope: tb_REQ_WRITE_DATA_STORAGE.i2c_write_byte

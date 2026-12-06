@@ -1,0 +1,7 @@
+Test: Reset while clock is low
+Test: Reset while clock is high
+Test: Reset in normal mode
+Test: Reset in scan mode
+Test: Reset overrides scan enable
+Test: Reset is level-sensitive
+PASS: [REQ_ASYNC_RESET]

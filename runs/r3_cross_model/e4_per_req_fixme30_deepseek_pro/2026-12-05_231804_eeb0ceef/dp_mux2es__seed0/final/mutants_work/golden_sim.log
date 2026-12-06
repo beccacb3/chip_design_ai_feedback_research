@@ -1,0 +1,329 @@
+==============================================
+Starting REQ_DEFAULT_EQUAL_INPUTS tests
+==============================================
+==============================================
+Starting REQ_SEL_HIGH tests (SIZE=8)
+==============================================
+Test: default_sel_equal_inputs
+==============================================
+Starting REQ_DEFAULT_UNEQUAL_INPUTS tests
+==============================================
+
+Test 1: default_sel_unequal_inputs (sel = 1'bx, in0 != in1)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_basic': sel=1, in0=00, in1=ff, dout=ff
+CHECK PASSED: default_sel_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 2: default_sel_x_unequal_inputs (sel = 1'bx, in0 != in1)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_AA_55': sel=1, in0=aa, in1=55, dout=55
+CHECK PASSED: default_sel_x_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 3: default_sel_z_unequal_inputs (sel = 1'bz, in0 != in1)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_00_01': sel=1, in0=00, in1=01, dout=01
+CHECK PASSED: default_sel_z_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 4: default_sel_x_max_diff (sel = 1'bx, in0=all 1s, in1=all 0s)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_FF_00': sel=1, in0=ff, in1=00, dout=00
+CHECK PASSED: default_sel_x_max_diff - dout = xxxxxxxx (all bits are x)
+
+Test 5: default_sel_z_alt_pattern (sel = 1'bz, in0=0x55, in1=0xAA)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_12_34': sel=1, in0=12, in1=34, dout=34
+CHECK PASSED: default_sel_z_alt_pattern - dout = xxxxxxxx (all bits are x)
+
+Verification: Normal operation check (sel=0)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_7F_80': sel=1, in0=7f, in1=80, dout=80
+Normal operation sel=0: PASSED
+
+Verification: Normal operation check (sel=1)
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit0': sel=1, in0=01, in1=fe, dout=fe
+Normal operation sel=1: PASSED
+
+==============================================
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+==============================================
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit1': sel=1, in0=02, in1=fd, dout=fd
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit2': sel=1, in0=04, in1=fb, dout=fb
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit3': sel=1, in0=08, in1=f7, dout=f7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit4': sel=1, in0=10, in1=ef, dout=ef
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit5': sel=1, in0=20, in1=df, dout=df
+Test: Normal operation verification
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit6': sel=1, in0=40, in1=bf, dout=bf
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_walking_ones_bit7': sel=1, in0=80, in1=7f, dout=7f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_5A_A5': sel=1, in0=5a, in1=a5, dout=a5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_3C_C3': sel=1, in0=3c, in1=c3, dout=c3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_distinct_0F_F0': sel=1, in0=0f, in1=f0, dout=f0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_00': sel=1, in0=00, in1=00, dout=00
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_FF': sel=1, in0=ff, in1=ff, dout=ff
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_AA': sel=1, in0=aa, in1=aa, dout=aa
+==============================================
+PASS: [REQ_DEFAULT_EQUAL_INPUTS]
+==============================================
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_55': sel=1, in0=55, in1=55, dout=55
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_7F': sel=1, in0=7f, in1=7f, dout=7f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_80': sel=1, in0=80, in1=80, dout=80
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000000': sel=1, in0=00, in1=00, dout=00
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000001': sel=1, in0=01, in1=01, dout=01
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000002': sel=1, in0=02, in1=02, dout=02
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000003': sel=1, in0=03, in1=03, dout=03
+PASS: [REQ_SEL_LOW]
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000004': sel=1, in0=04, in1=04, dout=04
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000005': sel=1, in0=05, in1=05, dout=05
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000006': sel=1, in0=06, in1=06, dout=06
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000007': sel=1, in0=07, in1=07, dout=07
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000008': sel=1, in0=08, in1=08, dout=08
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000009': sel=1, in0=09, in1=09, dout=09
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000a': sel=1, in0=0a, in1=0a, dout=0a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000b': sel=1, in0=0b, in1=0b, dout=0b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000c': sel=1, in0=0c, in1=0c, dout=0c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000d': sel=1, in0=0d, in1=0d, dout=0d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000e': sel=1, in0=0e, in1=0e, dout=0e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000000f': sel=1, in0=0f, in1=0f, dout=0f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000010': sel=1, in0=10, in1=10, dout=10
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000011': sel=1, in0=11, in1=11, dout=11
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000012': sel=1, in0=12, in1=12, dout=12
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000013': sel=1, in0=13, in1=13, dout=13
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000014': sel=1, in0=14, in1=14, dout=14
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000015': sel=1, in0=15, in1=15, dout=15
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000016': sel=1, in0=16, in1=16, dout=16
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000017': sel=1, in0=17, in1=17, dout=17
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000018': sel=1, in0=18, in1=18, dout=18
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000019': sel=1, in0=19, in1=19, dout=19
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001a': sel=1, in0=1a, in1=1a, dout=1a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001b': sel=1, in0=1b, in1=1b, dout=1b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001c': sel=1, in0=1c, in1=1c, dout=1c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001d': sel=1, in0=1d, in1=1d, dout=1d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001e': sel=1, in0=1e, in1=1e, dout=1e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000001f': sel=1, in0=1f, in1=1f, dout=1f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000020': sel=1, in0=20, in1=20, dout=20
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000021': sel=1, in0=21, in1=21, dout=21
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000022': sel=1, in0=22, in1=22, dout=22
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000023': sel=1, in0=23, in1=23, dout=23
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000024': sel=1, in0=24, in1=24, dout=24
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000025': sel=1, in0=25, in1=25, dout=25
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000026': sel=1, in0=26, in1=26, dout=26
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000027': sel=1, in0=27, in1=27, dout=27
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000028': sel=1, in0=28, in1=28, dout=28
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000029': sel=1, in0=29, in1=29, dout=29
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002a': sel=1, in0=2a, in1=2a, dout=2a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002b': sel=1, in0=2b, in1=2b, dout=2b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002c': sel=1, in0=2c, in1=2c, dout=2c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002d': sel=1, in0=2d, in1=2d, dout=2d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002e': sel=1, in0=2e, in1=2e, dout=2e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000002f': sel=1, in0=2f, in1=2f, dout=2f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000030': sel=1, in0=30, in1=30, dout=30
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000031': sel=1, in0=31, in1=31, dout=31
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000032': sel=1, in0=32, in1=32, dout=32
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000033': sel=1, in0=33, in1=33, dout=33
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000034': sel=1, in0=34, in1=34, dout=34
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000035': sel=1, in0=35, in1=35, dout=35
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000036': sel=1, in0=36, in1=36, dout=36
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000037': sel=1, in0=37, in1=37, dout=37
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000038': sel=1, in0=38, in1=38, dout=38
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000039': sel=1, in0=39, in1=39, dout=39
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003a': sel=1, in0=3a, in1=3a, dout=3a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003b': sel=1, in0=3b, in1=3b, dout=3b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003c': sel=1, in0=3c, in1=3c, dout=3c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003d': sel=1, in0=3d, in1=3d, dout=3d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003e': sel=1, in0=3e, in1=3e, dout=3e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000003f': sel=1, in0=3f, in1=3f, dout=3f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000040': sel=1, in0=40, in1=40, dout=40
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000041': sel=1, in0=41, in1=41, dout=41
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000042': sel=1, in0=42, in1=42, dout=42
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000043': sel=1, in0=43, in1=43, dout=43
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000044': sel=1, in0=44, in1=44, dout=44
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000045': sel=1, in0=45, in1=45, dout=45
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000046': sel=1, in0=46, in1=46, dout=46
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000047': sel=1, in0=47, in1=47, dout=47
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000048': sel=1, in0=48, in1=48, dout=48
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000049': sel=1, in0=49, in1=49, dout=49
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004a': sel=1, in0=4a, in1=4a, dout=4a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004b': sel=1, in0=4b, in1=4b, dout=4b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004c': sel=1, in0=4c, in1=4c, dout=4c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004d': sel=1, in0=4d, in1=4d, dout=4d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004e': sel=1, in0=4e, in1=4e, dout=4e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000004f': sel=1, in0=4f, in1=4f, dout=4f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000050': sel=1, in0=50, in1=50, dout=50
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000051': sel=1, in0=51, in1=51, dout=51
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000052': sel=1, in0=52, in1=52, dout=52
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000053': sel=1, in0=53, in1=53, dout=53
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000054': sel=1, in0=54, in1=54, dout=54
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000055': sel=1, in0=55, in1=55, dout=55
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000056': sel=1, in0=56, in1=56, dout=56
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000057': sel=1, in0=57, in1=57, dout=57
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000058': sel=1, in0=58, in1=58, dout=58
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000059': sel=1, in0=59, in1=59, dout=59
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005a': sel=1, in0=5a, in1=5a, dout=5a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005b': sel=1, in0=5b, in1=5b, dout=5b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005c': sel=1, in0=5c, in1=5c, dout=5c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005d': sel=1, in0=5d, in1=5d, dout=5d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005e': sel=1, in0=5e, in1=5e, dout=5e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000005f': sel=1, in0=5f, in1=5f, dout=5f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000060': sel=1, in0=60, in1=60, dout=60
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000061': sel=1, in0=61, in1=61, dout=61
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000062': sel=1, in0=62, in1=62, dout=62
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000063': sel=1, in0=63, in1=63, dout=63
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000064': sel=1, in0=64, in1=64, dout=64
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000065': sel=1, in0=65, in1=65, dout=65
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000066': sel=1, in0=66, in1=66, dout=66
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000067': sel=1, in0=67, in1=67, dout=67
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000068': sel=1, in0=68, in1=68, dout=68
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000069': sel=1, in0=69, in1=69, dout=69
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006a': sel=1, in0=6a, in1=6a, dout=6a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006b': sel=1, in0=6b, in1=6b, dout=6b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006c': sel=1, in0=6c, in1=6c, dout=6c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006d': sel=1, in0=6d, in1=6d, dout=6d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006e': sel=1, in0=6e, in1=6e, dout=6e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000006f': sel=1, in0=6f, in1=6f, dout=6f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000070': sel=1, in0=70, in1=70, dout=70
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000071': sel=1, in0=71, in1=71, dout=71
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000072': sel=1, in0=72, in1=72, dout=72
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000073': sel=1, in0=73, in1=73, dout=73
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000074': sel=1, in0=74, in1=74, dout=74
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000075': sel=1, in0=75, in1=75, dout=75
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000076': sel=1, in0=76, in1=76, dout=76
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000077': sel=1, in0=77, in1=77, dout=77
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000078': sel=1, in0=78, in1=78, dout=78
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000079': sel=1, in0=79, in1=79, dout=79
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007a': sel=1, in0=7a, in1=7a, dout=7a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007b': sel=1, in0=7b, in1=7b, dout=7b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007c': sel=1, in0=7c, in1=7c, dout=7c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007d': sel=1, in0=7d, in1=7d, dout=7d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007e': sel=1, in0=7e, in1=7e, dout=7e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000007f': sel=1, in0=7f, in1=7f, dout=7f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000080': sel=1, in0=80, in1=80, dout=80
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000081': sel=1, in0=81, in1=81, dout=81
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000082': sel=1, in0=82, in1=82, dout=82
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000083': sel=1, in0=83, in1=83, dout=83
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000084': sel=1, in0=84, in1=84, dout=84
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000085': sel=1, in0=85, in1=85, dout=85
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000086': sel=1, in0=86, in1=86, dout=86
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000087': sel=1, in0=87, in1=87, dout=87
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000088': sel=1, in0=88, in1=88, dout=88
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000089': sel=1, in0=89, in1=89, dout=89
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008a': sel=1, in0=8a, in1=8a, dout=8a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008b': sel=1, in0=8b, in1=8b, dout=8b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008c': sel=1, in0=8c, in1=8c, dout=8c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008d': sel=1, in0=8d, in1=8d, dout=8d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008e': sel=1, in0=8e, in1=8e, dout=8e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000008f': sel=1, in0=8f, in1=8f, dout=8f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000090': sel=1, in0=90, in1=90, dout=90
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000091': sel=1, in0=91, in1=91, dout=91
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000092': sel=1, in0=92, in1=92, dout=92
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000093': sel=1, in0=93, in1=93, dout=93
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000094': sel=1, in0=94, in1=94, dout=94
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000095': sel=1, in0=95, in1=95, dout=95
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000096': sel=1, in0=96, in1=96, dout=96
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000097': sel=1, in0=97, in1=97, dout=97
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000098': sel=1, in0=98, in1=98, dout=98
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_00000099': sel=1, in0=99, in1=99, dout=99
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009a': sel=1, in0=9a, in1=9a, dout=9a
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009b': sel=1, in0=9b, in1=9b, dout=9b
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009c': sel=1, in0=9c, in1=9c, dout=9c
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009d': sel=1, in0=9d, in1=9d, dout=9d
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009e': sel=1, in0=9e, in1=9e, dout=9e
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_0000009f': sel=1, in0=9f, in1=9f, dout=9f
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a0': sel=1, in0=a0, in1=a0, dout=a0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a1': sel=1, in0=a1, in1=a1, dout=a1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a2': sel=1, in0=a2, in1=a2, dout=a2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a3': sel=1, in0=a3, in1=a3, dout=a3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a4': sel=1, in0=a4, in1=a4, dout=a4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a5': sel=1, in0=a5, in1=a5, dout=a5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a6': sel=1, in0=a6, in1=a6, dout=a6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a7': sel=1, in0=a7, in1=a7, dout=a7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a8': sel=1, in0=a8, in1=a8, dout=a8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000a9': sel=1, in0=a9, in1=a9, dout=a9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000aa': sel=1, in0=aa, in1=aa, dout=aa
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ab': sel=1, in0=ab, in1=ab, dout=ab
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ac': sel=1, in0=ac, in1=ac, dout=ac
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ad': sel=1, in0=ad, in1=ad, dout=ad
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ae': sel=1, in0=ae, in1=ae, dout=ae
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000af': sel=1, in0=af, in1=af, dout=af
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b0': sel=1, in0=b0, in1=b0, dout=b0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b1': sel=1, in0=b1, in1=b1, dout=b1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b2': sel=1, in0=b2, in1=b2, dout=b2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b3': sel=1, in0=b3, in1=b3, dout=b3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b4': sel=1, in0=b4, in1=b4, dout=b4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b5': sel=1, in0=b5, in1=b5, dout=b5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b6': sel=1, in0=b6, in1=b6, dout=b6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b7': sel=1, in0=b7, in1=b7, dout=b7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b8': sel=1, in0=b8, in1=b8, dout=b8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000b9': sel=1, in0=b9, in1=b9, dout=b9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ba': sel=1, in0=ba, in1=ba, dout=ba
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000bb': sel=1, in0=bb, in1=bb, dout=bb
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000bc': sel=1, in0=bc, in1=bc, dout=bc
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000bd': sel=1, in0=bd, in1=bd, dout=bd
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000be': sel=1, in0=be, in1=be, dout=be
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000bf': sel=1, in0=bf, in1=bf, dout=bf
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c0': sel=1, in0=c0, in1=c0, dout=c0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c1': sel=1, in0=c1, in1=c1, dout=c1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c2': sel=1, in0=c2, in1=c2, dout=c2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c3': sel=1, in0=c3, in1=c3, dout=c3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c4': sel=1, in0=c4, in1=c4, dout=c4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c5': sel=1, in0=c5, in1=c5, dout=c5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c6': sel=1, in0=c6, in1=c6, dout=c6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c7': sel=1, in0=c7, in1=c7, dout=c7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c8': sel=1, in0=c8, in1=c8, dout=c8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000c9': sel=1, in0=c9, in1=c9, dout=c9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ca': sel=1, in0=ca, in1=ca, dout=ca
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000cb': sel=1, in0=cb, in1=cb, dout=cb
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000cc': sel=1, in0=cc, in1=cc, dout=cc
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000cd': sel=1, in0=cd, in1=cd, dout=cd
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ce': sel=1, in0=ce, in1=ce, dout=ce
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000cf': sel=1, in0=cf, in1=cf, dout=cf
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d0': sel=1, in0=d0, in1=d0, dout=d0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d1': sel=1, in0=d1, in1=d1, dout=d1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d2': sel=1, in0=d2, in1=d2, dout=d2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d3': sel=1, in0=d3, in1=d3, dout=d3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d4': sel=1, in0=d4, in1=d4, dout=d4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d5': sel=1, in0=d5, in1=d5, dout=d5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d6': sel=1, in0=d6, in1=d6, dout=d6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d7': sel=1, in0=d7, in1=d7, dout=d7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d8': sel=1, in0=d8, in1=d8, dout=d8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000d9': sel=1, in0=d9, in1=d9, dout=d9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000da': sel=1, in0=da, in1=da, dout=da
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000db': sel=1, in0=db, in1=db, dout=db
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000dc': sel=1, in0=dc, in1=dc, dout=dc
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000dd': sel=1, in0=dd, in1=dd, dout=dd
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000de': sel=1, in0=de, in1=de, dout=de
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000df': sel=1, in0=df, in1=df, dout=df
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e0': sel=1, in0=e0, in1=e0, dout=e0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e1': sel=1, in0=e1, in1=e1, dout=e1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e2': sel=1, in0=e2, in1=e2, dout=e2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e3': sel=1, in0=e3, in1=e3, dout=e3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e4': sel=1, in0=e4, in1=e4, dout=e4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e5': sel=1, in0=e5, in1=e5, dout=e5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e6': sel=1, in0=e6, in1=e6, dout=e6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e7': sel=1, in0=e7, in1=e7, dout=e7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e8': sel=1, in0=e8, in1=e8, dout=e8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000e9': sel=1, in0=e9, in1=e9, dout=e9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ea': sel=1, in0=ea, in1=ea, dout=ea
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000eb': sel=1, in0=eb, in1=eb, dout=eb
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ec': sel=1, in0=ec, in1=ec, dout=ec
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ed': sel=1, in0=ed, in1=ed, dout=ed
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ee': sel=1, in0=ee, in1=ee, dout=ee
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ef': sel=1, in0=ef, in1=ef, dout=ef
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f0': sel=1, in0=f0, in1=f0, dout=f0
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f1': sel=1, in0=f1, in1=f1, dout=f1
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f2': sel=1, in0=f2, in1=f2, dout=f2
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f3': sel=1, in0=f3, in1=f3, dout=f3
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f4': sel=1, in0=f4, in1=f4, dout=f4
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f5': sel=1, in0=f5, in1=f5, dout=f5
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f6': sel=1, in0=f6, in1=f6, dout=f6
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f7': sel=1, in0=f7, in1=f7, dout=f7
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f8': sel=1, in0=f8, in1=f8, dout=f8
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000f9': sel=1, in0=f9, in1=f9, dout=f9
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000fa': sel=1, in0=fa, in1=fa, dout=fa
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000fb': sel=1, in0=fb, in1=fb, dout=fb
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000fc': sel=1, in0=fc, in1=fc, dout=fc
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000fd': sel=1, in0=fd, in1=fd, dout=fd
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000fe': sel=1, in0=fe, in1=fe, dout=fe
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_same_exhaustive_000000ff': sel=1, in0=ff, in1=ff, dout=ff
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_corner_min_max': sel=1, in0=00, in1=ff, dout=ff
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_corner_max_min': sel=1, in0=ff, in1=00, dout=00
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_alternating_bits': sel=1, in0=aa, in1=55, dout=55
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_all_ones_vs_zeros': sel=1, in0=ff, in1=00, dout=00
+PASS: [REQ_SEL_HIGH] Scenario 'sel_high_all_zeros_vs_ones': sel=1, in0=00, in1=ff, dout=ff
+==============================================
+PASS: [REQ_SEL_HIGH]
+==============================================
+ALL TESTS PASSED
+

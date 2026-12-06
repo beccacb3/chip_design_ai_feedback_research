@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22: error: reg Dq; cannot be driven by primitives or continuous assignment.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22: error: Inout port expression must support continuous assignment.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22:      : Port 1 (Dq) of mt48lc8m16a2 is connected to Dq\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/REQ_BURST_TERMINATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22: error: reg Dq; cannot be driven by primitives or continuous assignment.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22: error: Inout port expression must support continuous assignment.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_BURST_TERMINATE.sv:22:      : Port 1 (Dq) of mt48lc8m16a2 is connected to Dq\n2 error(s) during elaboration."
+    }
+  }
+]

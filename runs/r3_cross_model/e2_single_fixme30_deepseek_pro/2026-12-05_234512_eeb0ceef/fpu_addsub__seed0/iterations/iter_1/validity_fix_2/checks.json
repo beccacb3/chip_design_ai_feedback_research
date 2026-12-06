@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/testbench.sv:148: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_RESET] Testing reset behavior\n[REQ_SPECIAL_CASE_INFINITY] Testing infinity cases\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/testbench.sv:137: FAIL: [REQ_SPECIAL_CASE_INFINITY] opa +inf, opb normal -> +inf - Timeout waiting for ready (pipeline did not complete)\n       Time: 635000 Scope: tb_fpu_addsub.wait_ready_and_check",
+    "details": {
+      "stdout": "[REQ_RESET] Testing reset behavior\n[REQ_SPECIAL_CASE_INFINITY] Testing infinity cases\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/testbench.sv:137: FAIL: [REQ_SPECIAL_CASE_INFINITY] opa +inf, opb normal -> +inf - Timeout waiting for ready (pipeline did not complete)\n       Time: 635000 Scope: tb_fpu_addsub.wait_ready_and_check",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

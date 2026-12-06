@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:45: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:105: warning: task definition for "check_nonwrite_does_not_update" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_WRITE_DETECTION.sv:142: warning: task definition for "check_partial_signals_no_write" has an empty port declaration list!

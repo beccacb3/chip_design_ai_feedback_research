@@ -1,0 +1,3 @@
+Testing scenario: y0_input_nonzero
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:105: FAIL: [REQ_DEC_Y0_Y1] Scenario 'y0_input_nonzero': expected y[0] is zero, but should be non-zero. col[2]=0x00, col[0]=0x00
+       Time: 10000 Scope: tb_REQ_DEC_Y0_Y1.run_test

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_DIGIT_CARRY_FLAG.sv:67: FAIL: [REQ_ALU_DIGIT_CARRY_FLAG] digit_carry_selected_C3_1 - DC mismatch. Expected 1, got 0
+       Time: 55000 Scope: tb_REQ_ALU_DIGIT_CARRY_FLAG.check_DC

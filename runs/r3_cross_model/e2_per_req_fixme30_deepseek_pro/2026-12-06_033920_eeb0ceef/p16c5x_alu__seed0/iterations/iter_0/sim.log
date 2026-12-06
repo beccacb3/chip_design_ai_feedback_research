@@ -1,0 +1,4 @@
+Running test_pass_b...
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:1673: FAIL: [REQ_ALU_DIGIT_CARRY_FLAG] reset_active - DC mismatch. Expected 0, got x
+       Time: 15000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_DIGIT_CARRY_FLAG.check_DC
+Running: test_reset_active

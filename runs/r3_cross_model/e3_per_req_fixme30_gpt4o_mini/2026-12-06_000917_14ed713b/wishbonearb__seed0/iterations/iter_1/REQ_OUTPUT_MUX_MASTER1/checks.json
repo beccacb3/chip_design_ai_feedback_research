@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/REQ_OUTPUT_MUX_MASTER1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:75: warning: task definition for \"mux_selects_master1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:96: warning: task definition for \"mux_selects_master1_with_strobe\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:119: warning: task definition for \"mux_selects_master1_write\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:142: warning: task definition for \"distinct_master_data\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 not granted access\n       Time: 30000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.mux_selects_master1",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 not granted access\n       Time: 30000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.mux_selects_master1",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:reset_active\n__COV__:wishboneArb.v:69\n__COV__:wishboneArb.v:70\n__COV__:wishboneArb.v:71\n__COV__:wishboneArb.v:72\n__COV__:wishboneArb.v:73\n__COV__:wishboneArb.v:125\n__COV__:wishboneArb.v:126\n__COV__:wishboneArb.v:127\n__COV__:wishboneArb.v:128\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:mux_selects_master0\n__FCOV__:REQ_OUTPUT_MUX_MASTER0:distinct_master_data\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting\n__COV__:wishboneArb.v:81\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1\n__FCOV__:REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1\n__COV__:wishboneArb.v:85\n__FCOV__:REQ_GRANT_MASTER1:master1_granted_with_request\n__FCOV__:REQ_GRANT_MASTER1:grant_acquisition\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_MUX_MASTER1.sv:79: FAIL: [REQ_OUTPUT_MUX_MASTER1] Master 1 not granted access\n       Time: 30000 Scope: tb_REQ_OUTPUT_MUX_MASTER1.mux_selects_master1",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

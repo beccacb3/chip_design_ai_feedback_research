@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_ASYNC_RESET.sv:101: FAIL: [REQ_ASYNC_RESET] reset_asserted: FIFO should not be empty before reset
+       Time: 90000 Scope: tb_REQ_ASYNC_RESET.test_reset_asserted

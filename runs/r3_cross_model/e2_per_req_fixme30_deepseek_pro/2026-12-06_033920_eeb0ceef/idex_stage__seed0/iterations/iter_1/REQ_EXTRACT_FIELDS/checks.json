@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/REQ_EXTRACT_FIELDS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:164: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:172: warning: task definition for \"init_id_inputs\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: rd_field_nonzero\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:228: FAIL: [REQ_EXTRACT_FIELDS] EX_Rd mismatch. ID_SignExtImm=0x05400, Expected=0x15, Got=0x0a\n       Time: 35000 Scope: tb_REQ_EXTRACT_FIELDS.check_extract_fields",
+    "details": {
+      "stdout": "Test: rd_field_nonzero\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_1/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:228: FAIL: [REQ_EXTRACT_FIELDS] EX_Rd mismatch. ID_SignExtImm=0x05400, Expected=0x15, Got=0x0a\n       Time: 35000 Scope: tb_REQ_EXTRACT_FIELDS.check_extract_fields",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

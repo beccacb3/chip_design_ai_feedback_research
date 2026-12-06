@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_2/REQ_GF_MULT_04/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nVerifying DUT aes_mult_02 against reference...\nTesting y0_upper_bits scenarios...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_04.sv:160: FAIL: [REQ_GF_MULT_04] Decryption mismatch. col0=0x3f, col1=0x00, col2=0x00, col3=0x00, Expected=0xdcdca29d, Got=0xdc20a261\n       Time: 269000 Scope: tb_REQ_GF_MULT_04.test_aes_mult_04_via_decryption",
+    "details": {
+      "stdout": "Verifying DUT aes_mult_02 against reference...\nTesting y0_upper_bits scenarios...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_04.sv:160: FAIL: [REQ_GF_MULT_04] Decryption mismatch. col0=0x3f, col1=0x00, col2=0x00, col3=0x00, Expected=0xdcdca29d, Got=0xdc20a261\n       Time: 269000 Scope: tb_REQ_GF_MULT_04.test_aes_mult_04_via_decryption",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

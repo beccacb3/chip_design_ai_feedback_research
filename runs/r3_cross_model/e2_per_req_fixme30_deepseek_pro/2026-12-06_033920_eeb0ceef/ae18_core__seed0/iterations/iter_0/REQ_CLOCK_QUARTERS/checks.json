@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/REQ_CLOCK_QUARTERS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:126: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:173: warning: task definition for \"check_quarter_advance\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:216: warning: task definition for \"check_bus_stall\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:243: warning: task definition for \"check_sleep_stall\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:278: warning: task definition for \"check_quarter_q0\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:305: warning: task definition for \"check_quarter_q1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:326: warning: task definition for \"check_quarter_q2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:342: warning: task definition for \"check_quarter_q3\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:359: warning: task definition for \"check_quarter_cycling\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:393: warning: task definition for \"check_quarter_synchronized_advance\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:501: warning: System task ($fatal) cannot be synthesized in an always_ff process."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\n[REQ_CLOCK_QUARTERS] Starting testbench\n========================================\n[REQ_CLOCK_QUARTERS] Checking quarter advance enabled...\n[REQ_CLOCK_QUARTERS] Quarter advance enabled check passed\n[REQ_CLOCK_QUARTERS] Checking quarter bus stall...\n[REQ_CLOCK_QUARTERS] Quarter bus stall check passed\n[REQ_CLOCK_QUARTERS] Checking quarter sleep stall...\n[REQ_CLOCK_QUARTERS] Quarter sleep stall check passed\n[REQ_CLOCK_QUARTERS] Checking quarter Q0...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:501: FAIL: [REQ_CLOCK_QUARTERS] wb_rst_o not asserted during reset\n       Time: 635000 Scope: tb_REQ_CLOCK_QUARTERS",
+    "details": {
+      "stdout": "========================================\n[REQ_CLOCK_QUARTERS] Starting testbench\n========================================\n[REQ_CLOCK_QUARTERS] Checking quarter advance enabled...\n[REQ_CLOCK_QUARTERS] Quarter advance enabled check passed\n[REQ_CLOCK_QUARTERS] Checking quarter bus stall...\n[REQ_CLOCK_QUARTERS] Quarter bus stall check passed\n[REQ_CLOCK_QUARTERS] Checking quarter sleep stall...\n[REQ_CLOCK_QUARTERS] Quarter sleep stall check passed\n[REQ_CLOCK_QUARTERS] Checking quarter Q0...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_CLOCK_QUARTERS.sv:501: FAIL: [REQ_CLOCK_QUARTERS] wb_rst_o not asserted during reset\n       Time: 635000 Scope: tb_REQ_CLOCK_QUARTERS",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/REQ_START_STOP_DETECTION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:32: warning: task definition for \"sda_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:38: warning: task definition for \"sda_low\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:44: warning: task definition for \"sda_release\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:49: warning: task definition for \"gen_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:58: warning: task definition for \"gen_stop\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:67: warning: task definition for \"wait_delay\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; start condition detected at                20000\nDEBUG i2c_slave; stop condition detected at                30000\nDEBUG i2c_slave; start condition detected at                55000\nPASS: start_detected\nDEBUG i2c_slave; stop condition detected at                80000\nPASS: stop_detected\nDEBUG i2c_slave; start condition detected at                95000\nDEBUG i2c_slave; stop condition detected at               105000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:83: FAIL: [REQ_START_STOP_DETECTION] low_clock_data_zero (SDA falling): sto expected 0, got 1\n       Time: 145000 Scope: tb_REQ_START_STOP_DETECTION.check_signals",
+    "details": {
+      "stdout": "DEBUG i2c_slave; start condition detected at                20000\nDEBUG i2c_slave; stop condition detected at                30000\nDEBUG i2c_slave; start condition detected at                55000\nPASS: start_detected\nDEBUG i2c_slave; stop condition detected at                80000\nPASS: stop_detected\nDEBUG i2c_slave; start condition detected at                95000\nDEBUG i2c_slave; stop condition detected at               105000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:83: FAIL: [REQ_START_STOP_DETECTION] low_clock_data_zero (SDA falling): sto expected 0, got 1\n       Time: 145000 Scope: tb_REQ_START_STOP_DETECTION.check_signals",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                20000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                30000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nDEBUG i2c_slave; start condition detected at                55000\nPASS: start_detected\nDEBUG i2c_slave; stop condition detected at                80000\nPASS: stop_detected\nDEBUG i2c_slave; start condition detected at                95000\nDEBUG i2c_slave; stop condition detected at               105000\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_START_STOP_DETECTION.sv:83: FAIL: [REQ_START_STOP_DETECTION] low_clock_data_zero (SDA falling): sto expected 0, got 1\n       Time: 145000 Scope: tb_REQ_START_STOP_DETECTION.check_signals",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

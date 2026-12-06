@@ -1,0 +1,5 @@
+TEST: b_handshake
+Test 1: wb_ack_received
+Running test_wb_err_during_stb...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:1163: FAIL: [REQ_AXI_B_CHANNEL] BID mismatch. Expected 1, got 0
+       Time: 125000 Scope: aximwr2wbsp_combined_tb.u_REQ_AXI_B_CHANNEL.check_b_response

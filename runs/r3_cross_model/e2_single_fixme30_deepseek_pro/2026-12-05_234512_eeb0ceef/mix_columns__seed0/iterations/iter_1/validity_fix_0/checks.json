@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:145: warning: task definition for \"test_byte_extraction\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:172: warning: task definition for \"test_gf_mult_02\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:219: warning: task definition for \"test_gf_mult_04\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:289: warning: task definition for \"test_enc_sum_partial\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:322: warning: task definition for \"test_enc_mixcolumns\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:361: warning: task definition for \"test_dec_y0_y1\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:388: warning: task definition for \"test_dec_y2\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:414: warning: task definition for \"test_dec_mixcolumns\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nStarting mix_columns testbench\n========================================\n[REQ_BYTE_EXTRACTION] Testing byte extraction...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:118: FAIL [REQ_BYTE_EXTRACTION] byte0_distinct: mix_out_enc mismatch. Input=0x12345678, Expected=0xce709a2c, Got=0x56f802a4\n       Time: 12000 Scope: tb_mix_columns.check_enc",
+    "details": {
+      "stdout": "========================================\nStarting mix_columns testbench\n========================================\n[REQ_BYTE_EXTRACTION] Testing byte extraction...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_1/testbench.sv:118: FAIL [REQ_BYTE_EXTRACTION] byte0_distinct: mix_out_enc mismatch. Input=0x12345678, Expected=0xce709a2c, Got=0x56f802a4\n       Time: 12000 Scope: tb_mix_columns.check_enc",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

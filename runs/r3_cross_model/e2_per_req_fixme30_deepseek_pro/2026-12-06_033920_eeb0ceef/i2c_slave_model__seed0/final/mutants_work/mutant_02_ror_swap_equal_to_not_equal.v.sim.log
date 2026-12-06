@@ -1,0 +1,17 @@
+TB: Releasing SDA (release) at 0
+DEBUG i2c_slave; stop condition detected at                    0
+Test 1: SDA driven low during ACK
+DEBUG i2c_slave; start condition detected at               150000
+=== Test 1: Start condition reset ===
+TB: Generating START condition at 200000
+TB: Releasing SDA (release) at 200000
+TB: Driving SDA low at 300000
+DEBUG i2c_slave; start condition detected at               300000
+TB: Sending byte 0x20 at 500000
+TB: Driving SDA low at 500000
+TB: Driving SDA low at 700000
+TB: Releasing SDA (release) at 900000
+TB: Driving SDA low at 1100000
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/final/testbench.sv:1456: FAIL: [REQ_SDA_OUTPUT_CONTROL] Expected ACK (SDA low) but got 1
+       Time: 1151000 Scope: i2c_slave_model_combined_tb.u_REQ_SDA_OUTPUT_CONTROL.send_byte
+

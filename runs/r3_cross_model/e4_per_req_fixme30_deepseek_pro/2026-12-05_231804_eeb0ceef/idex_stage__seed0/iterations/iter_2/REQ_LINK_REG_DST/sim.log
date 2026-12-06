@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_LINK_REG_DST.sv:219: FAIL: [REQ_LINK_REG_DST] EX_LinkRegDst = 01, expected 10 (ID_Link=0, ID_RegDst=1, EX_Link=0)
+       Time: 116000 Scope: tb_REQ_LINK_REG_DST.check_linkregdst

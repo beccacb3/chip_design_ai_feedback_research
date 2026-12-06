@@ -1,0 +1,13 @@
+Test: state_load_asserted
+  PASSED
+Test: load_positive_predictor
+  PASSED
+Test: load_negative_predictor
+  PASSED
+Test: load_zero_predictor
+  PASSED
+Test: load_priority_over_valid
+  PASSED
+Test: reset_priority_over_state_load
+  PASSED
+PASS: [REQ_STATE_LOAD]

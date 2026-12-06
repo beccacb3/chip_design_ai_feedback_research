@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_2/REQ_PREAMBLE_DETECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:84: FAIL: [REQ_PREAMBLE_DETECTION] Preamble ones detection failed.\n       Time: 25000 Scope: tb_REQ_PREAMBLE_DETECTION.preamble_ones",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:84: FAIL: [REQ_PREAMBLE_DETECTION] Preamble ones detection failed.\n       Time: 25000 Scope: tb_REQ_PREAMBLE_DETECTION.preamble_ones",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:mdio_slave.v:50\n__COV__:mdio_slave.v:51\n__COV__:mdio_slave.v:52\n__COV__:mdio_slave.v:53\n__COV__:mdio_slave.v:54\n__COV__:mdio_slave.v:124\n__COV__:mdio_slave.v:125\n__COV__:mdio_slave.v:126\n__COV__:mdio_slave.v:127\n__COV__:mdio_slave.v:128\n__COV__:mdio_slave.v:129\n__FCOV__:REQ_RESET:reset_active\n__COV__:mdio_slave.v:114\n__COV__:mdio_slave.v:115\n__COV__:mdio_slave.v:104\n__COV__:mdio_slave.v:112\n__COV__:mdio_slave.v:110\n__COV__:mdio_slave.v:108\n__COV__:mdio_slave.v:106\n__COV__:mdio_slave.v:358\n__COV__:mdio_slave.v:354\n__COV__:mdio_slave.v:353\n__COV__:mdio_slave.v:116\n__COV__:mdio_slave.v:355\n__FCOV__:REQ_READ_OPERATION:idle_driver_disabled\n__COV__:mdio_slave.v:359\n__FCOV__:REQ_FRAME_COUNTER:counter_disabled\n__COV__:mdio_slave.v:64\n__COV__:mdio_slave.v:72\n__COV__:mdio_slave.v:80\n__COV__:mdio_slave.v:92\n__COV__:mdio_slave.v:100\n__COV__:mdio_slave.v:154\n__COV__:mdio_slave.v:168\n__COV__:mdio_slave.v:178\n__COV__:mdio_slave.v:186\n__COV__:mdio_slave.v:194\n__COV__:mdio_slave.v:202\n__COV__:mdio_slave.v:211\n__COV__:mdio_slave.v:221\n__COV__:mdio_slave.v:230\n__COV__:mdio_slave.v:238\n__COV__:mdio_slave.v:247\n__COV__:mdio_slave.v:255\n__COV__:mdio_slave.v:264\n__COV__:mdio_slave.v:274\n__COV__:mdio_slave.v:283\n__COV__:mdio_slave.v:291\n__COV__:mdio_slave.v:300\n__COV__:mdio_slave.v:308\n__COV__:mdio_slave.v:319\n__COV__:mdio_slave.v:330\n__COV__:mdio_slave.v:339\n__COV__:mdio_slave.v:349\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_PREAMBLE_DETECTION.sv:84: FAIL: [REQ_PREAMBLE_DETECTION] Preamble ones detection failed.\n       Time: 25000 Scope: tb_REQ_PREAMBLE_DETECTION.preamble_ones",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

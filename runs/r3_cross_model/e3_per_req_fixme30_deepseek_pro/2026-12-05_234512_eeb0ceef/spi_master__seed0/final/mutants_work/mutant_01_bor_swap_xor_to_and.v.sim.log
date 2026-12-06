@@ -1,0 +1,9 @@
+Starting REQ_10 tests...
+Test 1: Read inactive (rd=0) - check high-impedance
+  PASS: Data bus is high-impedance when rd=0
+Test 2: Read active (rd=1) - check output buffer driven
+  PASS: Data bus is driven when rd=1 (value = 0x00)
+Test 3: Read deassertion - bus returns to high-impedance
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/final/testbench.sv:313: FAIL: [REQ_10] Timeout - simulation did not complete
+       Time: 1000000000 Scope: tb_spi_master_req10
+

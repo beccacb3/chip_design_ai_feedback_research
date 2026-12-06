@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:228: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:253: warning: task definition for "wait_idle" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:426: error: Function tb_REQ_TABLE_OPERATIONS.compute_expected port exp_tablat is not an input port.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:426:      : Function arguments must be input ports.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:427: error: Function tb_REQ_TABLE_OPERATIONS.compute_expected port exp_tblptr is not an input port.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_TABLE_OPERATIONS.sv:427:      : Function arguments must be input ports.
+2 error(s) during elaboration.

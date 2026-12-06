@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/REQ_DAY_VALIDATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:73: warning: task definition for \"init_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:82: warning: task definition for \"test_day_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:93: warning: task definition for \"test_day_overflow\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:108: warning: task definition for \"test_day_bcd_invalid\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:68: FAIL: [REQ_DAY_VALIDATION] Day mismatch: expected 15, got 1\n       Time: 110000 Scope: tb_REQ_DAY_VALIDATION.check_day",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_VALIDATION.sv:68: FAIL: [REQ_DAY_VALIDATION] Day mismatch: expected 15, got 1\n       Time: 110000 Scope: tb_REQ_DAY_VALIDATION.check_day",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,9 @@
+Starting REQ_POINTER_WRAPAROUND tests...
+Test: write_count_normal
+Test: read_count_normal
+Test: write_count_wrapped
+Test: read_count_wrapped
+Test: multiple wraparounds
+Test: afull/aempty during wraparound
+Test: full/empty consistency after wraparound
+PASS: [REQ_POINTER_WRAPAROUND]

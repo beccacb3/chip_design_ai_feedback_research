@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting spi_master testbench...\n[REQ_01] Test 1: Reset initialization\n[REQ_01] Reset test passed\n[REQ_02] Test 2: Write when buffer empty\n[REQ_02] Write when empty test passed\n[REQ_03] Test 3: Write when buffer full (send error)\nFAIL: [REQ_03] senderr should be 1 when writing to full buffer at time 1510000\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_1/testbench.sv:131: FAIL: Test failed\n       Time: 1510000 Scope: tb_spi_master.check_fatal",
+    "details": {
+      "stdout": "Starting spi_master testbench...\n[REQ_01] Test 1: Reset initialization\n[REQ_01] Reset test passed\n[REQ_02] Test 2: Write when buffer empty\n[REQ_02] Write when empty test passed\n[REQ_03] Test 3: Write when buffer full (send error)\nFAIL: [REQ_03] senderr should be 1 when writing to full buffer at time 1510000\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_1/testbench.sv:131: FAIL: Test failed\n       Time: 1510000 Scope: tb_spi_master.check_fatal",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/REQ_MONTH_VALIDATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:74: warning: task definition for \"pulse_day\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:83: warning: task definition for \"init_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:92: warning: task definition for \"test_month_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:105: warning: task definition for \"test_month_overflow\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:118: warning: task definition for \"test_month_bcd_invalid\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:156: warning: task definition for \"test_month_continuous_validation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:185: warning: task definition for \"test_month_validation_after_ppd\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_month_zero...\ntest_month_zero PASSED\nRunning test_month_overflow...\ntest_month_overflow PASSED\nRunning test_month_bcd_invalid...\ntest_month_bcd_invalid PASSED\nRunning test_month_continuous_validation...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:68: FAIL: [REQ_MONTH_VALIDATION] Month mismatch. Expected: 12, Got: 1\n       Time: 1140000 Scope: tb_REQ_MONTH_VALIDATION.check_month",
+    "details": {
+      "stdout": "Running test_month_zero...\ntest_month_zero PASSED\nRunning test_month_overflow...\ntest_month_overflow PASSED\nRunning test_month_bcd_invalid...\ntest_month_bcd_invalid PASSED\nRunning test_month_continuous_validation...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:68: FAIL: [REQ_MONTH_VALIDATION] Month mismatch. Expected: 12, Got: 1\n       Time: 1140000 Scope: tb_REQ_MONTH_VALIDATION.check_month",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\nRunning test_month_zero...\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:109\n__COV__:rtcdate.v:86\n__COV__:rtcdate.v:50\n__COV__:rtcdate.v:26\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:leap_year\n__FCOV__:REQ_LAST_DAY_OF_MONTH:invalid_month\n__FCOV__:REQ_MONTH_VALIDATION:month_zero\n__COV__:rtcdate.v:33\n__COV__:rtcdate.v:67\n__FCOV__:REQ_WISHBONE_READ:read_operation\ntest_month_zero PASSED\nRunning test_month_overflow...\ntest_month_overflow PASSED\nRunning test_month_bcd_invalid...\n__FCOV__:REQ_MONTH_VALIDATION:month_bcd_invalid\ntest_month_bcd_invalid PASSED\nRunning test_month_continuous_validation...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:68: FAIL: [REQ_MONTH_VALIDATION] Month mismatch. Expected: 12, Got: 1\n       Time: 1140000 Scope: tb_REQ_MONTH_VALIDATION.check_month",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\nRunning test_month_zero...\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:61\n__COV__:rtcdate.v:78\n__COV__:rtcdate.v:109\n__COV__:rtcdate.v:86\n__COV__:rtcdate.v:50\n__COV__:rtcdate.v:26\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:leap_year\n__FCOV__:REQ_LAST_DAY_OF_MONTH:invalid_month\n__FCOV__:REQ_MONTH_VALIDATION:month_zero\n__COV__:rtcdate.v:33\n__COV__:rtcdate.v:67\n__FCOV__:REQ_WISHBONE_READ:read_operation\ntest_month_zero PASSED\nRunning test_month_overflow...\ntest_month_overflow PASSED\nRunning test_month_bcd_invalid...\n__FCOV__:REQ_MONTH_VALIDATION:month_bcd_invalid\ntest_month_bcd_invalid PASSED\nRunning test_month_continuous_validation...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_MONTH_VALIDATION.sv:68: FAIL: [REQ_MONTH_VALIDATION] Month mismatch. Expected: 12, Got: 1\n       Time: 1140000 Scope: tb_REQ_MONTH_VALIDATION.check_month",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

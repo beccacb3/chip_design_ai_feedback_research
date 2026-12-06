@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:70: warning: task definition for "apply_write_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:83: warning: task definition for "apply_read_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:96: warning: task definition for "apply_both_resets" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:172: warning: task definition for "wait_cdc_sync" has an empty port declaration list!

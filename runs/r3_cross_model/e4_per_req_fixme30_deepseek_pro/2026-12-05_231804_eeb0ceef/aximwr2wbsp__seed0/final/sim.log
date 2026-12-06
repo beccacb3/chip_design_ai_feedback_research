@@ -1,0 +1,4 @@
+Test 1: Reset asserted from idle state
+Running test_wb_start_condition...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:175: FAIL: [REQ_RESET] o_axi_awready not 0 after reset (got 1)
+       Time: 25000 Scope: aximwr2wbsp_combined_tb.u_REQ_RESET.check_reset_values

@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_04.sv:80: warning: Static variable initialization requires explicit lifetime in this context.
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_04.sv:60: error: data Unable to assign to unresolved wires.
+1 error(s) during elaboration.

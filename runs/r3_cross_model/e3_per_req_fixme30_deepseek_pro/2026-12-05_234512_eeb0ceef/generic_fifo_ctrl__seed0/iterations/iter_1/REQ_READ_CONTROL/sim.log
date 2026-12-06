@@ -1,0 +1,3 @@
+Running scenario: read_reset
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:133: FAIL: [REQ_READ_CONTROL] read_reset: pre-reset read: mem_raddr mismatch. Expected  0, got  1
+       Time: 146000 Scope: tb_REQ_READ_CONTROL.do_read_check

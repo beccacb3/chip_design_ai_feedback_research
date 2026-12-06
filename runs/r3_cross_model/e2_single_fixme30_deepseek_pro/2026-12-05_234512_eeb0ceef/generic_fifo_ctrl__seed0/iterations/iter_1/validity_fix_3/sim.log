@@ -1,0 +1,225 @@
+============================================
+Starting generic_fifo_ctrl testbench
+============================================
+
+--- [REQ_WRITE_CONTROL] Write Reset Test ---
+[REQ_WRITE_CONTROL] PASS: Write reset cleared write pointer
+
+--- [REQ_READ_CONTROL] Read Reset Test ---
+[REQ_READ_CONTROL] PASS: Read reset cleared read pointer
+
+--- [REQ_WRITE_DOMAIN_CDC] Write Domain CDC Reset Test ---
+[REQ_WRITE_DOMAIN_CDC] PASS: Write domain CDC reset verified
+
+--- [REQ_READ_DOMAIN_CDC] Read Domain CDC Reset Test ---
+[REQ_READ_DOMAIN_CDC] PASS: Read domain CDC reset verified
+
+--- [REQ_WRITE_CONTROL] Accepted Write Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+
+--- [REQ_READ_CONTROL] Accepted Read Test ---
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+
+--- [REQ_READ_CONTROL] Empty Read Request Test ---
+[REQ_READ_STATUS] PASS: rempty=1 as expected
+[REQ_READ_CONTROL] PASS: Read pointer correctly blocked when empty
+
+--- [REQ_WRITE_CONTROL] Blocked Full Write Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 3
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 4
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 5
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 6
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 7
+[REQ_WRITE_STATUS] PASS: wfull=1 as expected
+[REQ_WRITE_CONTROL] PASS: Write correctly disabled when full
+
+--- [REQ_WRITE_CONTROL] Write Disabled Test ---
+[REQ_WRITE_CONTROL] PASS: Write correctly disabled when wen=0
+
+--- [REQ_READ_CONTROL] Read Disabled Test ---
+[REQ_READ_CONTROL] PASS: Read correctly disabled when ren=0
+
+--- [REQ_WRITE_CONTROL] Write Pointer Wrap Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 3
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 4
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 5
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 6
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 7
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+[REQ_READ_CONTROL] PASS: Read operation correct at address 2
+[REQ_READ_CONTROL] PASS: Read operation correct at address 3
+[REQ_READ_CONTROL] PASS: Read operation correct at address 4
+[REQ_READ_CONTROL] PASS: Read operation correct at address 5
+[REQ_READ_CONTROL] PASS: Read operation correct at address 6
+[REQ_READ_CONTROL] PASS: Read operation correct at address 7
+[REQ_READ_STATUS] PASS: rempty=1 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 8
+[REQ_WRITE_CONTROL] PASS: Write pointer wrapped correctly
+
+--- [REQ_READ_CONTROL] Read Pointer Wrap Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 3
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 4
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 5
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 6
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 7
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+[REQ_READ_CONTROL] PASS: Read operation correct at address 2
+[REQ_READ_CONTROL] PASS: Read operation correct at address 3
+[REQ_READ_CONTROL] PASS: Read operation correct at address 4
+[REQ_READ_CONTROL] PASS: Read operation correct at address 5
+[REQ_READ_CONTROL] PASS: Read operation correct at address 6
+[REQ_READ_CONTROL] PASS: Read operation correct at address 7
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 8
+[REQ_READ_CONTROL] PASS: Read operation correct at address 8
+[REQ_READ_CONTROL] PASS: Read pointer wrapped correctly
+
+--- [REQ_GRAY_ENCODING] Gray Encoding Tests ---
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=0
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=1
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=2
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=3
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=4
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=5
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=6
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=7
+[REQ_GRAY_ENCODING] PASS: Gray encoding correct for binary=8
+
+--- [REQ_GRAY_DECODING] Gray Decoding Tests ---
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=0
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=1
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=3
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=2
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=6
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=7
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=5
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=4
+[REQ_GRAY_DECODING] PASS: Gray decoding correct for gray=12
+
+--- [REQ_WRITE_STATUS] Full and Almost Full Tests ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_STATUS] PASS: walmost_full=0 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 3
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 4
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 5
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 6
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 7
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=1 as expected
+
+--- [REQ_READ_STATUS] Empty and Almost Empty Tests ---
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 2
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 3
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 4
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 5
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 6
+[REQ_READ_STATUS] PASS: ralmost_empty=1 as expected
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_CONTROL] PASS: Read operation correct at address 7
+[REQ_READ_STATUS] PASS: ralmost_empty=1 as expected
+[REQ_READ_STATUS] PASS: rempty=1 as expected
+
+--- [REQ_FIFO_LEVELS] FIFO Level Tests ---
+[REQ_READ_STATUS] PASS: rempty=1 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_FIFO_LEVELS] PASS: Level 0 verified
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_FIFO_LEVELS] PASS: Level 3 verified
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_FIFO_LEVELS] PASS: Level 2 verified
+
+--- [REQ_WRITE_DOMAIN_CDC] Write Domain CDC Tests ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_WRITE_DOMAIN_CDC] PASS: Write pointer correctly synchronized to read domain
+
+--- [REQ_READ_DOMAIN_CDC] Read Domain CDC Tests ---
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_READ_DOMAIN_CDC] PASS: Read pointer correctly synchronized to write domain
+
+--- [REQ_WRITE_STATUS] Almost Full Boundary Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_STATUS] PASS: walmost_full=0 as expected
+[REQ_WRITE_STATUS] PASS: Below almost full threshold
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_STATUS] PASS: walmost_full=1 as expected
+[REQ_WRITE_STATUS] PASS: At almost full boundary
+
+--- [REQ_READ_STATUS] Almost Empty Boundary Test ---
+[REQ_READ_CONTROL] PASS: Read operation correct at address 0
+[REQ_READ_STATUS] PASS: ralmost_empty=1 as expected
+[REQ_READ_STATUS] PASS: At almost empty boundary
+[REQ_READ_CONTROL] PASS: Read operation correct at address 1
+[REQ_READ_STATUS] PASS: rempty=1 as expected
+[REQ_READ_STATUS] PASS: ralmost_empty=1 as expected
+[REQ_READ_STATUS] PASS: At empty with almost empty asserted
+
+--- [REQ_WRITE_STATUS] FIFO Not Full Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 0
+[REQ_WRITE_STATUS] PASS: wfull=0 as expected
+[REQ_WRITE_STATUS] PASS: FIFO not full after single write
+
+--- [REQ_READ_STATUS] FIFO Not Empty Test ---
+[REQ_READ_STATUS] PASS: rempty=0 as expected
+[REQ_READ_STATUS] PASS: FIFO not empty after write
+
+--- [REQ_READ_STATUS] Above Almost Empty Test ---
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 1
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 2
+[REQ_WRITE_CONTROL] PASS: Write operation correct at address 3
+[REQ_READ_STATUS] PASS: ralmost_empty=0 as expected
+[REQ_READ_STATUS] PASS: Above almost empty threshold
+
+--- [REQ_WRITE_STATUS] Below Almost Full Test ---
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_1/testbench.sv:206: [REQ_WRITE_STATUS] FAIL: walmost_full mismatch. Expected=0, Got=1
+       Time: 7595000 Scope: tb_generic_fifo_ctrl.check_almost_full_status

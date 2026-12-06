@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:79: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:170: warning: task definition for "check_fwe_asserted" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_SHIFT_IN.sv:177: warning: task definition for "check_fre_asserted" has an empty port declaration list!

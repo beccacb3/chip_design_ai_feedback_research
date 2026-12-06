@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/final/testbench.sv:42: FAIL: [REQ_ASYNC_RESET] reset_clock_low: q mismatch. Expected 0, got 15
+       Time: 21000 Scope: dffr_async_combined_tb.u_REQ_ASYNC_RESET.check_outputs
+

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:490: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:518: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:539: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:554: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:569: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:619: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:649: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:686: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:717: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:747: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:794: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:824: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:839: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:864: warning: Numeric constant truncated to 6 bits."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== [REQ_RESET] Reset Tests ===\n[REQ_RESET] PASSED\n=== [REQ_AXI_AW_CHANNEL] AW Channel Tests ===\n[REQ_AXI_AW_CHANNEL] aw_handshake PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_zero PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_nonzero PASSED\n[REQ_AXI_AW_CHANNEL] aw_backpressure: filling address FIFO...\n[REQ_AXI_AW_CHANNEL] aw_backpressure: FIFO full detected at iteration 12\n[REQ_AXI_AW_CHANNEL] aw_backpressure PASSED\n=== [REQ_AXI_W_CHANNEL] W Channel Tests ===\n[REQ_AXI_W_CHANNEL] w_handshake PASSED\n[REQ_AXI_W_CHANNEL] w_data_nonzero PASSED\n[REQ_AXI_W_CHANNEL] w_data_zero PASSED\n=== [REQ_FIFO_FILLING] FIFO Filling Tests ===\n[REQ_FIFO_FILLING] filling_active PASSED\n[REQ_FIFO_FILLING] filling_increment PASSED\n=== [REQ_WB_TRANSACTION_START] WB Start Tests ===\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:418: [REQ_WB_TRANSACTION_START] FAIL: wb_cyc not asserted\n       Time: 435000 Scope: tb_aximwr2wbsp.$unm_blk_19",
+    "details": {
+      "stdout": "=== [REQ_RESET] Reset Tests ===\n[REQ_RESET] PASSED\n=== [REQ_AXI_AW_CHANNEL] AW Channel Tests ===\n[REQ_AXI_AW_CHANNEL] aw_handshake PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_zero PASSED\n[REQ_AXI_AW_CHANNEL] aw_burst_len_nonzero PASSED\n[REQ_AXI_AW_CHANNEL] aw_backpressure: filling address FIFO...\n[REQ_AXI_AW_CHANNEL] aw_backpressure: FIFO full detected at iteration 12\n[REQ_AXI_AW_CHANNEL] aw_backpressure PASSED\n=== [REQ_AXI_W_CHANNEL] W Channel Tests ===\n[REQ_AXI_W_CHANNEL] w_handshake PASSED\n[REQ_AXI_W_CHANNEL] w_data_nonzero PASSED\n[REQ_AXI_W_CHANNEL] w_data_zero PASSED\n=== [REQ_FIFO_FILLING] FIFO Filling Tests ===\n[REQ_FIFO_FILLING] filling_active PASSED\n[REQ_FIFO_FILLING] filling_increment PASSED\n=== [REQ_WB_TRANSACTION_START] WB Start Tests ===\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:418: [REQ_WB_TRANSACTION_START] FAIL: wb_cyc not asserted\n       Time: 435000 Scope: tb_aximwr2wbsp.$unm_blk_19",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

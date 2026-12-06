@@ -1,0 +1,3 @@
+DEBUG i2c_slave; stop condition detected at                10000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_START_STOP_DETECTION.sv:101: FAIL: [REQ_START_STOP_DETECTION] after init: sto expected 0, got 1
+       Time: 30000 Scope: tb_REQ_START_STOP_DETECTION.check_signals

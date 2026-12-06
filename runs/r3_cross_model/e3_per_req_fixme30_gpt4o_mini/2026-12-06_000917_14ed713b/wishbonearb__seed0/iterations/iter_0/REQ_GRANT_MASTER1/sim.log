@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER1.sv:80: FAIL: [REQ_GRANT_MASTER1] gnt1 should be asserted when req1 is asserted.
+       Time: 20000 Scope: tb_REQ_GRANT_MASTER1.master1_granted_with_request

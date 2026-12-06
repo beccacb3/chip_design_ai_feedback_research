@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_11.sv:82: error: ss is not a valid l-value in tb_REQ_11.test_spi_mode.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_11.sv:22:      : ss is declared here as wire.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_0/REQ_11/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_11.sv:82: error: ss is not a valid l-value in tb_REQ_11.test_spi_mode.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_11.sv:22:      : ss is declared here as wire.\n1 error(s) during elaboration."
+    }
+  }
+]

@@ -1,0 +1,6 @@
+Running test: reset_asserted
+Running test: reset_asserted_with_enable
+PASS: [REQ_RESET]
+PASS: [REQ_DENORMAL_DETECTION]
+PASS: [REQ_SIGN_DETERMINATION]
+ALL TESTS PASSED

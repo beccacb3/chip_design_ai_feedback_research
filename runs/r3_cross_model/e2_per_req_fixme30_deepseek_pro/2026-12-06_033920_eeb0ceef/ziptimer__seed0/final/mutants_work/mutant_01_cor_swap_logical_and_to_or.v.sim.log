@@ -1,0 +1,9 @@
+Running test: ack_cycle_strobe (write)
+Running test: ack_cycle_strobe (read)
+PASS: [REQ_WB_WRITE_DETECTION] wb_write_asserted check passed
+Running test: no_ack_no_strobe
+Running test: no_ack_no_strobe (cyc without stb)
+Running test: ack_cycle_strobe (back-to-back)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/final/testbench.sv:162: FAIL: [REQ_WB_WRITE_DETECTION] Write occurred when cyc was low
+       Time: 200000 Scope: ziptimer_combined_tb.u_REQ_WB_WRITE_DETECTION.$unm_blk_7
+

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_ERROR_RECOVERY.sv:200: error: Concatenation operand \"(valid_data)&((('sd1)<<(num_data_bits))-('sd1))\" has indefinite width.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/REQ_ERROR_RECOVERY/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_ERROR_RECOVERY.sv:200: error: Concatenation operand \"(valid_data)&((('sd1)<<(num_data_bits))-('sd1))\" has indefinite width.\n1 error(s) during elaboration."
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_ADDITION.sv:96: FAIL: [REQ_ALU_ADDITION] Failed to set W to 04. Got 00
+       Time: 55000 Scope: tb_REQ_ALU_ADDITION.set_w

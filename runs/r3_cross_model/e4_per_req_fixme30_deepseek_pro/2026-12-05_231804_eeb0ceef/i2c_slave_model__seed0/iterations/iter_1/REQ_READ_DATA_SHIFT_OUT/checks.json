@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/REQ_READ_DATA_SHIFT_OUT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:55: warning: task definition for \"gen_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:71: warning: task definition for \"gen_stop\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:190: warning: task definition for \"test_read_data_shift\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:245: warning: task definition for \"test_read_data_complete_valid\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:300: warning: task definition for \"test_read_data_complete_invalid\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_read_data_shift...\nDEBUG i2c_slave; start condition detected at             11000000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:114: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK (SDA low) but got z\n       Time: 112000000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+    "details": {
+      "stdout": "Running test_read_data_shift...\nDEBUG i2c_slave; start condition detected at             11000000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:114: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK (SDA low) but got z\n       Time: 112000000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:173\nRunning test_read_data_shift...\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at             11000000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:114: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK (SDA low) but got z\n       Time: 112000000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:173\nRunning test_read_data_shift...\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at             11000000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:114: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK (SDA low) but got z\n       Time: 112000000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:104: FAIL: [REQ_OUTPUT_GENERATION] Expected output: 4000000000000000, got: 4010000000000000
+       Time: 255000 Scope: tb_REQ_OUTPUT_GENERATION.check_output

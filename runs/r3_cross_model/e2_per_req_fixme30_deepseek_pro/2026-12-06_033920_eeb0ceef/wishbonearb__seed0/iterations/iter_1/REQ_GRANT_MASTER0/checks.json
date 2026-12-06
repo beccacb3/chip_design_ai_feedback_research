@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_1/REQ_GRANT_MASTER0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER0.sv:49: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER0.sv:57: warning: task definition for \"init_masters\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER0.sv:120: FAIL: [REQ_GRANT_MASTER0] master0_granted_with_request: gnt0 mismatch. Expected 1, got 0\n       Time: 25000 Scope: tb_REQ_GRANT_MASTER0.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_GRANT_MASTER0.sv:120: FAIL: [REQ_GRANT_MASTER0] master0_granted_with_request: gnt0 mismatch. Expected 1, got 0\n       Time: 25000 Scope: tb_REQ_GRANT_MASTER0.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

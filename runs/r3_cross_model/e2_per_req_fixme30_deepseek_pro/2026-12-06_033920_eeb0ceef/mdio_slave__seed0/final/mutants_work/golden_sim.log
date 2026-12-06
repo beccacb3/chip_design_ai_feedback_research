@@ -1,0 +1,58 @@
+Test 1: Basic write operation
+Running Test 1: phy_addr_mismatch_during_write
+Test 1: reset_active
+PASS: [REQ_RESET] reset_active: All outputs in reset state
+Test 2: reset_active_mdio_high
+PASS: [REQ_RESET] reset_active_mdio_high: All outputs in reset state
+Test 3: reset_active_mdio_low
+PASS: [REQ_RESET] reset_active_mdio_low: All outputs in reset state
+Test 4: Reset during active write operation
+PASS: [REQ_RESET] reset_during_write_frame: All outputs in reset state
+Test 5: Reset during active read operation
+Write operation verified: reg_addr=10, reg_dout=0xabcd
+Test 2: Write all zeros
+Test 1 PASSED
+Running Test 2: phy_addr_mismatch_during_read
+PASS: [REQ_RESET] reset_during_read_frame: All outputs in reset state
+Test 6: Reset after complete write operation
+Write operation verified: reg_addr=0, reg_dout=0x0000
+Test 3: Write all ones
+Test 2 PASSED
+Running Test 3: sanity_check_matching_address_write
+PASS: [REQ_RESET] reset_after_write: All outputs in reset state
+Test 7: Reset after complete read operation
+Write operation verified: reg_addr=31, reg_dout=0xffff
+Test 4: Write to different register
+Test 3 PASSED (sanity)
+Running Test 4: phy_addr_mismatch_during_read_alt
+PASS: [REQ_RESET] reset_after_read: All outputs in reset state
+Test 8: Reset while DUT is driving mdio
+Write operation verified: reg_addr=21, reg_dout=0x1234
+Test 5: Write with mismatched PHY address
+PASS: [REQ_RESET] reset_while_dut_driving_mdio: All outputs in reset state
+Test 9: Single cycle reset pulse
+Test 4 PASSED
+Running Test 5: phy_addr_mismatch_during_write_alt
+Write correctly ignored for mismatched PHY address
+Test 6: Invalid first turnaround bit (0 instead of 1)
+PASS: [REQ_RESET] single_cycle_reset: All outputs in reset state
+Test 10: Reset with non-matching address frame in progress
+Test 5 PASSED
+PASS: [REQ_ADDRESS_MISMATCH_IGNORE]
+PASS: [REQ_RESET] reset_with_non_matching_addr: All outputs in reset state
+ALL TESTS PASSED
+PASS: [REQ_RESET]
+Write correctly suppressed for invalid first turnaround bit
+Test 7: Invalid second turnaround bit (1 instead of 0)
+Write correctly suppressed for invalid second turnaround bit
+Test 8: Both turnaround bits invalid (00)
+Write correctly suppressed for both turnaround bits invalid
+Test 9: Write after reset
+Write operation verified: reg_addr=16, reg_dout=0x55aa
+Test 10: Consecutive writes
+Write operation verified: reg_addr=1, reg_dout=0x1111
+Write operation verified: reg_addr=2, reg_dout=0x2222
+Write operation verified: reg_addr=3, reg_dout=0x3333
+PASS: [REQ_WRITE_OPERATION]
+ALL TESTS PASSED
+

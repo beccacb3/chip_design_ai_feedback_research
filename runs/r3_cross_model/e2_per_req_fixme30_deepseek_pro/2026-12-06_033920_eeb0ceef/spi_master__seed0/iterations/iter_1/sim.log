@@ -1,0 +1,16 @@
+Starting tb_REQ_07 tests...
+Running test_msb_shift_miso_0...
+Starting SPI Master Testbench for REQ_08
+Testing msb_mosi_phase
+Starting REQ_11 testbench: SCK polarity verification
+==============================================
+Starting REQ_04: Prescaler Demultiplexer Tests
+==============================================
+Testing prescaler = 0 (expected terminal count = 1, expected SCK half-period = 2 clk cycles, full period = 4 clk cycles)
+Test 1: CPOL=0 (mode = 2'b00, CPHA=0)
+=== Testing REQ_02: Write when buffer empty ===
+Test 1: Reset clears senderr
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_1/testbench.sv:147: FAIL: [REQ_02] After write, buffempty should be 0, got 1
+       Time: 45000 Scope: spi_master_combined_tb.u_REQ_02.$unm_blk_24
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_1/testbench.sv:1045: FAIL: [REQ_05] mode_0_msb_first: After write, buffempty expected 0, got 1
+       Time: 45000 Scope: spi_master_combined_tb.u_REQ_05.$unm_blk_89

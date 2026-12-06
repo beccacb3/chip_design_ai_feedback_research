@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/REQ_BIT_COUNTING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:68: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:119: warning: task definition for \"wait_ss_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:135: warning: task definition for \"wait_sck_posedge\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:204: warning: task definition for \"test_bit_counter_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:247: warning: task definition for \"test_bit_counter_decrement\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:291: warning: task definition for \"test_terminal_count_reached\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:344: warning: task definition for \"test_bit_counter_with_rates\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:365: warning: task definition for \"test_bit_counter_lsb_first\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:389: warning: task definition for \"test_bit_counter_multiple_transfers\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:411: warning: task definition for \"test_bit_counter_no_decrement_without_ce\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:454: warning: task definition for \"test_bit_counter_all_modes\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:475: warning: task definition for \"test_fwe_assertion_timing\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n==============================================\n  Starting REQ_BIT_COUNTING Tests\n==============================================\n--- Test: bit_counter_reset ---\n  Sub-test 1: Single transfer bit count\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:191: FAIL: [REQ_BIT_COUNTING] SCK period count = 0, expected 8. Reason: Single transfer should have 8 SCK periods\n       Time: 175000 Scope: tb_REQ_BIT_COUNTING.check_sck_period_count",
+    "details": {
+      "stdout": "==============================================\n  Starting REQ_BIT_COUNTING Tests\n==============================================\n--- Test: bit_counter_reset ---\n  Sub-test 1: Single transfer bit count\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_BIT_COUNTING.sv:191: FAIL: [REQ_BIT_COUNTING] SCK period count = 0, expected 8. Reason: Single transfer should have 8 SCK periods\n       Time: 175000 Scope: tb_REQ_BIT_COUNTING.check_sck_period_count",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:545: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:593: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:153: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/REQ_AXI_AW_CHANNEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:545: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:593: warning: Numeric constant truncated to 6 bits.\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:153: error: Cannot \"return\" from tasks.\n1 error(s) during elaboration."
+    }
+  }
+]

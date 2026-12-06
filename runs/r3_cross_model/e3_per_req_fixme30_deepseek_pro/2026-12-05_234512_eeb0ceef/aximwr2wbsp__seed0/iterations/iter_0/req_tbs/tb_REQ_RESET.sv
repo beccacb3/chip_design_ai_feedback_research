@@ -1,0 +1,544 @@
+// Testbench for REQ_RESET requirement
+// Verifies reset behavior of aximwr2wbsp module
+module tb_REQ_RESET;
+
+    // DUT parameters
+    localparam C_AXI_ID_WIDTH   = 6;
+    localparam C_AXI_DATA_WIDTH = 32;
+    localparam C_AXI_ADDR_WIDTH = 28;
+    localparam AW               = 26;
+    localparam LGFIFO           = 4;
+
+    // Derived parameters
+    localparam DATA_BYTES = C_AXI_DATA_WIDTH / 8;  // 4
+
+    // Clock and reset
+    reg clk;
+    reg rst_n;
+
+    // AXI write address channel
+    reg  [C_AXI_ID_WIDTH-1:0]   awid;
+    reg  [C_AXI_ADDR_WIDTH-1:0] awaddr;
+    reg  [7:0]                  awlen;
+    reg  [2:0]                  awsize;
+    reg  [1:0]                  awburst;
+    reg  [0:0]                  awlock;
+    reg  [3:0]                  awcache;
+    reg  [2:0]                  awprot;
+    reg  [3:0]                  awqos;
+    reg                         awvalid;
+
+    // AXI write data channel
+    reg  [C_AXI_DATA_WIDTH-1:0] wdata;
+    reg  [DATA_BYTES-1:0]       wstrb;
+    reg                         wlast;
+    reg                         wvalid;
+
+    // AXI write response channel
+    reg                         bready;
+
+    // Wishbone inputs
+    reg                         wb_ack;
+    reg                         wb_stall;
+    reg                         wb_err;
+
+    // DUT outputs
+    wire                        awready;
+    wire                        wready;
+    wire [C_AXI_ID_WIDTH-1:0]   bid;
+    wire [1:0]                  bresp;
+    wire                        bvalid;
+    wire                        wb_cyc;
+    wire                        wb_stb;
+    wire [AW-1:0]               wb_addr;
+    wire [C_AXI_DATA_WIDTH-1:0] wb_data;
+    wire [DATA_BYTES-1:0]       wb_sel;
+
+    // Formal debug outputs (unused in testbench but must be connected)
+    wire [LGFIFO-1:0]           f_fifo_ahead;
+    wire [LGFIFO-1:0]           f_fifo_dhead;
+    wire [LGFIFO-1:0]           f_fifo_neck;
+    wire [LGFIFO-1:0]           f_fifo_torso;
+    wire [LGFIFO-1:0]           f_fifo_tail;
+
+    // DUT instantiation
+    aximwr2wbsp #(
+        .C_AXI_ID_WIDTH (C_AXI_ID_WIDTH),
+        .C_AXI_DATA_WIDTH(C_AXI_DATA_WIDTH),
+        .C_AXI_ADDR_WIDTH(C_AXI_ADDR_WIDTH),
+        .AW             (AW),
+        .LGFIFO         (LGFIFO)
+    ) dut (
+        .i_axi_clk      (clk),
+        .i_axi_reset_n  (rst_n),
+        .o_axi_awready  (awready),
+        .i_axi_awid     (awid),
+        .i_axi_awaddr   (awaddr),
+        .i_axi_awlen    (awlen),
+        .i_axi_awsize   (awsize),
+        .i_axi_awburst  (awburst),
+        .i_axi_awlock   (awlock),
+        .i_axi_awcache  (awcache),
+        .i_axi_awprot   (awprot),
+        .i_axi_awqos    (awqos),
+        .i_axi_awvalid  (awvalid),
+        .o_axi_wready   (wready),
+        .i_axi_wdata    (wdata),
+        .i_axi_wstrb    (wstrb),
+        .i_axi_wlast    (wlast),
+        .i_axi_wvalid   (wvalid),
+        .o_axi_bid      (bid),
+        .o_axi_bresp    (bresp),
+        .o_axi_bvalid   (bvalid),
+        .i_axi_bready   (bready),
+        .o_wb_cyc       (wb_cyc),
+        .o_wb_stb       (wb_stb),
+        .o_wb_addr      (wb_addr),
+        .o_wb_data      (wb_data),
+        .o_wb_sel       (wb_sel),
+        .i_wb_ack       (wb_ack),
+        .i_wb_stall     (wb_stall),
+        .i_wb_err       (wb_err),
+        .f_fifo_ahead   (f_fifo_ahead),
+        .f_fifo_dhead   (f_fifo_dhead),
+        .f_fifo_neck    (f_fifo_neck),
+        .f_fifo_torso   (f_fifo_torso),
+        .f_fifo_tail    (f_fifo_tail)
+    );
+
+    // Clock generation: 10ns period
+    always #5 clk = ~clk;
+
+    // Task: Initialize all inputs to inactive state
+    task automatic init_inputs();
+        awid    = '0;
+        awaddr  = '0;
+        awlen   = '0;
+        awsize  = '0;
+        awburst = '0;
+        awlock  = '0;
+        awcache = '0;
+        awprot  = '0;
+        awqos   = '0;
+        awvalid = 1'b0;
+        wdata   = '0;
+        wstrb   = '0;
+        wlast   = 1'b0;
+        wvalid  = 1'b0;
+        bready  = 1'b0;
+        wb_ack  = 1'b0;
+        wb_stall = 1'b0;
+        wb_err  = 1'b0;
+    endtask
+
+    // Task: Wait for N clock cycles
+    task automatic wait_clks(input int n);
+        repeat (n) @(posedge clk);
+    endtask
+
+    // Task: Apply reset
+    task automatic apply_reset();
+        rst_n = 1'b0;
+        wait_clks(5);
+    endtask
+
+    // Task: Release reset
+    task automatic release_reset();
+        rst_n = 1'b1;
+        wait_clks(2);
+    endtask
+
+    // Task: Check all outputs are in reset state
+    task automatic check_reset_state();
+        // Check AXI handshake outputs
+        if (awready !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] awready not 0 during reset, got %b", awready);
+        end
+        if (wready !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] wready not 0 during reset, got %b", wready);
+        end
+
+        // Check AXI response channel
+        if (bvalid !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] bvalid not 0 during reset, got %b", bvalid);
+        end
+        if (bid !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] bid not 0 during reset, got %h", bid);
+        end
+        if (bresp !== 2'b00) begin
+            $fatal(1, "FAIL: [REQ_RESET] bresp not 0 during reset, got %b", bresp);
+        end
+
+        // Check Wishbone outputs
+        if (wb_cyc !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] wb_cyc not 0 during reset, got %b", wb_cyc);
+        end
+        if (wb_stb !== 1'b0) begin
+            $fatal(1, "FAIL: [REQ_RESET] wb_stb not 0 during reset, got %b", wb_stb);
+        end
+
+        // Check internal state via formal debug outputs
+        // FIFO pointers should be zero
+        if (f_fifo_ahead !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] f_fifo_ahead not 0 during reset, got %h", f_fifo_ahead);
+        end
+        if (f_fifo_dhead !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] f_fifo_dhead not 0 during reset, got %h", f_fifo_dhead);
+        end
+        if (f_fifo_neck !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] f_fifo_neck not 0 during reset, got %h", f_fifo_neck);
+        end
+        if (f_fifo_torso !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] f_fifo_torso not 0 during reset, got %h", f_fifo_torso);
+        end
+        if (f_fifo_tail !== '0) begin
+            $fatal(1, "FAIL: [REQ_RESET] f_fifo_tail not 0 during reset, got %h", f_fifo_tail);
+        end
+    endtask
+
+    // Task: Drive a single AXI write transaction (address + data) to fill internal state
+    task automatic drive_axi_write(
+        input [C_AXI_ID_WIDTH-1:0]   id,
+        input [C_AXI_ADDR_WIDTH-1:0] addr,
+        input [7:0]                  len,
+        input [C_AXI_DATA_WIDTH-1:0] data,
+        input [DATA_BYTES-1:0]       strb
+    );
+        // Drive address
+        awid    = id;
+        awaddr  = addr;
+        awlen   = len;
+        awsize  = 3'b010;  // 4 bytes
+        awburst = 2'b01;   // INCR
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+
+        // Wait for awready
+        while (!awready) @(posedge clk);
+        @(posedge clk);
+        awvalid = 1'b0;
+
+        // Drive data
+        wdata  = data;
+        wstrb  = strb;
+        wlast  = 1'b1;
+        wvalid = 1'b1;
+
+        // Wait for wready
+        while (!wready) @(posedge clk);
+        @(posedge clk);
+        wvalid = 1'b0;
+        wlast  = 1'b0;
+    endtask
+
+    // Task: Complete a Wishbone transaction (acknowledge)
+    task automatic complete_wb_transaction();
+        // Wait for wb_cyc and wb_stb
+        while (!(wb_cyc && wb_stb)) @(posedge clk);
+        @(posedge clk);
+        wb_ack  = 1'b1;
+        @(posedge clk);
+        wb_ack  = 1'b0;
+    endtask
+
+    // Task: Accept AXI write response
+    task automatic accept_axi_response();
+        while (!bvalid) @(posedge clk);
+        bready = 1'b1;
+        @(posedge clk);
+        bready = 1'b0;
+    endtask
+
+    // =========================================================================
+    // Main test sequence
+    // =========================================================================
+    initial begin
+        // Initialize
+        clk = 1'b0;
+        rst_n = 1'b1;
+        init_inputs();
+
+        // ---------------------------------------------------------------
+        // Test 1: Reset asserted - check all outputs at reset values
+        // ---------------------------------------------------------------
+        $display("Test 1: Checking reset asserted state");
+        apply_reset();
+        check_reset_state();
+        $display("Test 1 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 2: Reset release - outputs remain at reset values
+        // ---------------------------------------------------------------
+        $display("Test 2: Checking reset release state");
+        release_reset();
+        // After reset release, outputs should still be in reset state
+        check_reset_state();
+        $display("Test 2 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 3: Reset during active AXI transaction
+        // ---------------------------------------------------------------
+        $display("Test 3: Reset during active AXI address phase");
+        // Start an AXI write address phase but don't complete it
+        awid    = 6'h01;
+        awaddr  = 28'h1000;
+        awlen   = 8'h03;
+        awsize  = 3'b010;
+        awburst = 2'b01;
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+
+        @(posedge clk);
+        // Assert reset while awvalid is high
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        // Deassert awvalid while in reset
+        awvalid = 1'b0;
+        $display("Test 3 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 4: Reset during active AXI data phase
+        // ---------------------------------------------------------------
+        $display("Test 4: Reset during active AXI data phase");
+        release_reset();
+        wait_clks(2);
+
+        // Start a transaction: address phase
+        awid    = 6'h02;
+        awaddr  = 28'h2000;
+        awlen   = 8'h01;
+        awsize  = 3'b010;
+        awburst = 2'b01;
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+
+        while (!awready) @(posedge clk);
+        @(posedge clk);
+        awvalid = 1'b0;
+
+        // Start data phase
+        wdata  = 32'hDEADBEEF;
+        wstrb  = 4'hF;
+        wlast  = 1'b1;
+        wvalid = 1'b1;
+
+        @(posedge clk);
+        // Assert reset while wvalid is high
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        wvalid = 1'b0;
+        wlast  = 1'b0;
+        $display("Test 4 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 5: Reset during active Wishbone transaction
+        // ---------------------------------------------------------------
+        $display("Test 5: Reset during active Wishbone transaction");
+        release_reset();
+        wait_clks(2);
+
+        // Complete a full AXI write to start a Wishbone transaction
+        drive_axi_write(6'h03, 28'h3000, 8'h00, 32'hCAFEBABE, 4'hF);
+
+        // Wait for Wishbone transaction to start
+        while (!(wb_cyc && wb_stb)) @(posedge clk);
+        @(posedge clk);
+
+        // Assert reset during Wishbone transaction
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        $display("Test 5 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 6: Reset during AXI response phase
+        // ---------------------------------------------------------------
+        $display("Test 6: Reset during AXI response phase");
+        release_reset();
+        wait_clks(2);
+
+        // Complete a full AXI write and Wishbone transaction
+        drive_axi_write(6'h04, 28'h4000, 8'h00, 32'h12345678, 4'hF);
+        complete_wb_transaction();
+
+        // Wait for bvalid
+        while (!bvalid) @(posedge clk);
+        @(posedge clk);
+
+        // Assert reset while bvalid is high
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        bready = 1'b0;
+        $display("Test 6 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 7: Reset with Wishbone error pending
+        // ---------------------------------------------------------------
+        $display("Test 7: Reset with Wishbone error");
+        release_reset();
+        wait_clks(2);
+
+        // Start a transaction that will get an error
+        drive_axi_write(6'h05, 28'h5000, 8'h00, 32'hAABBCCDD, 4'hF);
+
+        // Wait for Wishbone transaction
+        while (!(wb_cyc && wb_stb)) @(posedge clk);
+        @(posedge clk);
+
+        // Drive error
+        wb_err = 1'b1;
+        wb_ack = 1'b1;
+        @(posedge clk);
+        wb_err = 1'b0;
+        wb_ack = 1'b0;
+
+        // Wait for bvalid with error response
+        while (!bvalid) @(posedge clk);
+        @(posedge clk);
+
+        // Assert reset while error response is pending
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        bready = 1'b0;
+        $display("Test 7 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 8: Reset with multiple entries in FIFOs
+        // ---------------------------------------------------------------
+        $display("Test 8: Reset with multiple FIFO entries");
+        release_reset();
+        wait_clks(2);
+
+        // Drive multiple AXI writes to fill FIFOs
+        // First write
+        awid    = 6'h10;
+        awaddr  = 28'h100;
+        awlen   = 8'h00;
+        awsize  = 3'b010;
+        awburst = 2'b01;
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+        while (!awready) @(posedge clk);
+        @(posedge clk);
+        awvalid = 1'b0;
+
+        wdata  = 32'h11111111;
+        wstrb  = 4'hF;
+        wlast  = 1'b1;
+        wvalid = 1'b1;
+        while (!wready) @(posedge clk);
+        @(posedge clk);
+        wvalid = 1'b0;
+        wlast  = 1'b0;
+
+        // Second write (should be accepted into FIFO)
+        awid    = 6'h11;
+        awaddr  = 28'h200;
+        awlen   = 8'h00;
+        awsize  = 3'b010;
+        awburst = 2'b01;
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+        while (!awready) @(posedge clk);
+        @(posedge clk);
+        awvalid = 1'b0;
+
+        wdata  = 32'h22222222;
+        wstrb  = 4'hF;
+        wlast  = 1'b1;
+        wvalid = 1'b1;
+        while (!wready) @(posedge clk);
+        @(posedge clk);
+        wvalid = 1'b0;
+        wlast  = 1'b0;
+
+        // Now assert reset - should clear all FIFOs
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+        $display("Test 8 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 9: Reset precedence over concurrent operations
+        // ---------------------------------------------------------------
+        $display("Test 9: Reset precedence over concurrent operations");
+        release_reset();
+        wait_clks(2);
+
+        // Drive all AXI inputs simultaneously with reset
+        awid    = 6'h20;
+        awaddr  = 28'h1000;
+        awlen   = 8'h05;
+        awsize  = 3'b010;
+        awburst = 2'b01;
+        awlock  = 1'b0;
+        awcache = 4'b0;
+        awprot  = 3'b0;
+        awqos   = 4'b0;
+        awvalid = 1'b1;
+        wdata   = 32'hFFFFFFFF;
+        wstrb   = 4'hF;
+        wlast   = 1'b1;
+        wvalid  = 1'b1;
+        bready  = 1'b1;
+        wb_ack  = 1'b1;
+        wb_err  = 1'b1;
+
+        @(posedge clk);
+        // Assert reset while all inputs are active
+        rst_n = 1'b0;
+        wait_clks(3);
+        check_reset_state();
+
+        // Clear all inputs
+        init_inputs();
+        $display("Test 9 PASSED");
+
+        // ---------------------------------------------------------------
+        // Test 10: Reset release followed by normal operation
+        // ---------------------------------------------------------------
+        $display("Test 10: Normal operation after reset release");
+        release_reset();
+        wait_clks(2);
+
+        // Verify we can perform a normal transaction after reset
+        drive_axi_write(6'h30, 28'h7000, 8'h00, 32'hBEEF0001, 4'hF);
+        complete_wb_transaction();
+        accept_axi_response();
+
+        // Check response
+        if (bid !== 6'h30) begin
+            $fatal(1, "FAIL: [REQ_RESET] bid mismatch after reset recovery, expected 6'h30, got %h", bid);
+        end
+        if (bresp !== 2'b00) begin
+            $fatal(1, "FAIL: [REQ_RESET] bresp mismatch after reset recovery, expected 2'b00, got %b", bresp);
+        end
+        $display("Test 10 PASSED");
+
+        // ---------------------------------------------------------------
+        // All tests passed
+        // ---------------------------------------------------------------
+        $display("PASS: [REQ_RESET]");
+        $finish;
+    end
+
+endmodule

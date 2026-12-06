@@ -1,0 +1,8 @@
+Starting REQ_DEFAULT_EQUAL_INPUTS tests...
+Running: default_sel_unequal_inputs
+Running: default_sel_x_unequal_inputs
+Running: default_sel_z_unequal_inputs
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:157: FAIL: [REQ_SEL_LOW] sel_low_distinct_data_1: Expected dout=0xa5, Got dout=0xxx
+       Time: 4000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW.check_output
+Running: default_sel_x_unequal_inputs (one bit diff)
+

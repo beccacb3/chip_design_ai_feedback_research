@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/REQ_ERROR_RECOVERY/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:60: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:73: warning: task definition for \"wait_ce\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:170: warning: task definition for \"wait_rxwait\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:182: warning: task definition for \"wait_we_rhr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:194: warning: task definition for \"check_waiting_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:204: warning: task definition for \"check_error_state\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Parity error detection and recovery\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:213: FAIL: [REQ_ERROR_RECOVERY] RxError not asserted when error expected\n       Time: 11805000 Scope: tb_REQ_ERROR_RECOVERY.check_error_state",
+    "details": {
+      "stdout": "Test 1: Parity error detection and recovery\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:213: FAIL: [REQ_ERROR_RECOVERY] RxError not asserted when error expected\n       Time: 11805000 Scope: tb_REQ_ERROR_RECOVERY.check_error_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

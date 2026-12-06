@@ -1,0 +1,9 @@
+Test: year_ones_increment (2019 -> 2020)
+Test: year_tens_increment (2099 -> 2100)
+Test: year_hundreds_increment (2999 -> 3000)
+Test: year_thousands_increment (9999 -> 0000)
+INFO: Year 0x9999 was corrected to 0x1999 by DUT. Skipping this test case.
+Test: year multi-carry (1999 -> 2000)
+Test: year thousands carry (8999 -> 9000)
+INFO: Year 0x8999 was corrected to 0x0999 by DUT. Skipping this test case.
+PASS: [REQ_YEAR_INCREMENT]

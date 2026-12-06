@@ -1,0 +1,10 @@
+Test: month_zero
+Test: month_overflow (0x13)
+Test: month_overflow (0x99)
+Test: month_bcd_invalid (0x1A)
+Test: month_bcd_invalid (0xA0)
+Test: month_bcd_invalid (0x0A)
+Test: valid month (0x05)
+Test: valid month (0x10)
+Test: valid month (0x12)
+PASS: [REQ_MONTH_VALIDATION]

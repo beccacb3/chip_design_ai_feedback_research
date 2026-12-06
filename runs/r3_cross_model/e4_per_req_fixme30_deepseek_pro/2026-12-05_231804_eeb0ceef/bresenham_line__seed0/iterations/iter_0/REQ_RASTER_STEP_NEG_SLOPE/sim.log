@@ -1,0 +1,1 @@
+vvp: vthread.cc:871: void* vthread_get_rd_context_item(unsigned int): Assertion `running_thread && running_thread->rd_context' failed.

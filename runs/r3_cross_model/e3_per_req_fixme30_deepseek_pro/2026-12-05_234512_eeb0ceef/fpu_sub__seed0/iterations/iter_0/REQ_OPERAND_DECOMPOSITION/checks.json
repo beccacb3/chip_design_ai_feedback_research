@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/REQ_OPERAND_DECOMPOSITION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:130: warning: task definition for \"check_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:149: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_a not cleared after reset: got xxx\n       Time: 5000 Scope: tb_REQ_OPERAND_DECOMPOSITION.check_reset",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:149: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_a not cleared after reset: got xxx\n       Time: 5000 Scope: tb_REQ_OPERAND_DECOMPOSITION.check_reset",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fpu_sub.v:36\n__FCOV__:REQ_RESET:reset_asserted\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:149: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_a not cleared after reset: got xxx\n       Time: 5000 Scope: tb_REQ_OPERAND_DECOMPOSITION.check_reset\n__COV__:fpu_sub.v:49",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

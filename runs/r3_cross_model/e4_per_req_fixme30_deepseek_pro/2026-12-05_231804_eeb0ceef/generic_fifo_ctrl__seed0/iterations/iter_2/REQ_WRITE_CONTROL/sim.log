@@ -1,0 +1,3 @@
+Running scenario: write_reset
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_CONTROL.sv:135: FAIL: [REQ_WRITE_CONTROL] write_reset: pre-reset write 1: mem_waddr mismatch. Expected 1, got 0
+       Time: 195000 Scope: tb_REQ_WRITE_CONTROL.do_write_and_check

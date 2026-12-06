@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/vga_controller__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:291: [REQ_PIXEL_OUTPUT_BLANKING] FAIL: RGB not black during reset\n       Time: 191000 Scope: tb_vga_controller",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:291: [REQ_PIXEL_OUTPUT_BLANKING] FAIL: RGB not black during reset\n       Time: 191000 Scope: tb_vga_controller",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:vga_controller.v:26\n__COV__:vga_controller.v:68\n__COV__:vga_controller.v:69\n__COV__:vga_controller.v:35\n__COV__:vga_controller.v:36\n__COV__:vga_controller.v:37\n__FCOV__:REQ_CLK_DIV_RESET:reset_active\n__FCOV__:REQ_HORIZONTAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_VERTICAL_COUNTER_RESET:reset_active\n__FCOV__:REQ_LED_STATUS_OUTPUT:switch_status\n__COV__:vga_controller.v:22\n__COV__:vga_controller.v:21\n__COV__:vga_controller.v:125\n__COV__:vga_controller.v:126\n__FCOV__:REQ_READ_ADDR_GENERATION:read_addr_active\n__FCOV__:REQ_VISIBLE_REGION_DETECTION:visible_region\n__COV__:vga_controller.v:133\n__FCOV__:REQ_PIXEL_OUTPUT_VISIBLE:test_pattern_area\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:291: [REQ_PIXEL_OUTPUT_BLANKING] FAIL: RGB not black during reset\n       Time: 191000 Scope: tb_vga_controller",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

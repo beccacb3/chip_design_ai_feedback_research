@@ -1,0 +1,23 @@
+Running Test 1: wait_rdata_set
+Running test: valid_zero_read_data
+Starting busy_reading_set test...
+Test 1 PASSED
+Running Test 2: wait_rdata_clear
+busy_reading_set: busy_reading set observed (o_valid && !o_write && i_accepted)
+busy_reading_set: busy_reading clear observed (i_rdata_valid asserted)
+Starting busy_reading_clear test (second read transaction)...
+Running test: valid_nonzero_read_data
+busy_reading_clear: busy_reading set observed (o_valid && !o_write && i_accepted)
+busy_reading_clear: busy_reading clear observed (i_rdata_valid asserted)
+busy_reading re-set verified by second read transaction.
+Starting corner case: write request does not set busy_reading...
+Write request accepted, busy_reading correctly not set (o_write=1).
+Draining write buffer after write request...
+Test 2 PASSED
+PASS: [REQ_WAIT_RDATA_VALID_STATE]
+PASS: [REQ_READ_DATA_FORWARDING]
+Write buffer drained, DUT is idle.
+Starting corner case: spurious rdata_valid when not busy_reading...
+Spurious rdata_valid handled correctly, no unexpected outputs.
+PASS: [REQ_BUSY_READING_STATE]
+ALL TESTS PASSED

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_FRAME_COMPLETION.sv:174: FAIL: [REQ_FRAME_COMPLETION] SS not high after reset
+       Time: 55000 Scope: tb_REQ_FRAME_COMPLETION

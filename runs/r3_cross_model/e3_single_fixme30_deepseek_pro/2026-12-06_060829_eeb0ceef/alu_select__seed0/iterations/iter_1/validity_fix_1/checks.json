@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:110: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:110: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:142: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:142: error: Syntax error in task/function port declaration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:110: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:110: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:142: syntax error\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/alu_select__seed0/iterations/iter_1/testbench.sv:142: error: Syntax error in task/function port declaration."
+    }
+  }
+]

@@ -1,0 +1,7 @@
+Running: grant_acquisition
+Running: master1_granted_with_request
+Running: grant_retention_under_contention
+Running: master1_granted_request_released
+Running: grant_release
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER1.sv:220: FAIL: [REQ_GRANT_MASTER1] Expected gnt2=1 after req2, got 0
+       Time: 135000 Scope: tb_REQ_GRANT_MASTER1

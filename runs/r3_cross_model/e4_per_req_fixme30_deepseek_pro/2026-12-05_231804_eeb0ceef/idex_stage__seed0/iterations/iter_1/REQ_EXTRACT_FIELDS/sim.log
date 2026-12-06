@@ -1,0 +1,10 @@
+=== Starting REQ_EXTRACT_FIELDS tests ===
+Test 1: rd_field_nonzero (rd=0x15, shamt=0x00)
+Test 2: shamt_field_nonzero (rd=0x00, shamt=0x19)
+Test 3: both_fields_zero (rd=0x00, shamt=0x00)
+Test 4: both_fields_nonzero (rd=0x1F, shamt=0x1F)
+Test 5: negative_sign_extend (rd=0x0A, shamt=0x15)
+Test 6: all_ones (rd=0x1F, shamt=0x1F)
+Test 7: lower_bits_ones (rd=0x06, shamt=0x09)
+Test 8: alternating_pattern (rd=0x15, shamt=0x0A)
+PASS: [REQ_EXTRACT_FIELDS]

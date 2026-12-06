@@ -1,0 +1,6 @@
+Running: master2_granted_with_request
+PASS: master2_granted_with_request
+Running: master2_granted_request_released
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/wishbonearb__seed0/final/testbench.sv:513: FAIL: [REQ_OUTPUT_MUX_MASTER0] mux_selects_master0: gnt0 not asserted within timeout
+       Time: 225000 Scope: wishbonearb_combined_tb.u_REQ_OUTPUT_MUX_MASTER0.wait_grant_and_check
+

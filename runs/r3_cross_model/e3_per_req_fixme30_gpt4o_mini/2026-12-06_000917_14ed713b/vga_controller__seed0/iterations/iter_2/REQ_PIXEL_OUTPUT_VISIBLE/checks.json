@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:74: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:74: error: malformed statement\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:78: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:78: error: malformed statement",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/REQ_PIXEL_OUTPUT_VISIBLE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:74: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:74: error: malformed statement\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:78: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:78: error: malformed statement"
+    }
+  }
+]

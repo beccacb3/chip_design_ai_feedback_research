@@ -1,0 +1,11 @@
+=== Scenario: read_reset ===
+PASS: read_reset scenario
+=== Scenario: accepted_read ===
+PASS: accepted_read scenario
+=== Scenario: empty_read_request ===
+PASS: empty_read_request scenario
+=== Scenario: read_disabled ===
+PASS: read_disabled scenario
+=== Scenario: read_pointer_wrap ===
+PASS: read_pointer_wrap scenario
+PASS: [REQ_READ_CONTROL]

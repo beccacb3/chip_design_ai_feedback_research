@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/REQ_MODE_REGISTER_CONFIG/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:162: warning: task definition for \"test_load_mode_register_all_banks_precharged\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:195: warning: task definition for \"test_burst_length_1_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:223: warning: task definition for \"test_burst_length_2_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:257: warning: task definition for \"test_burst_length_4_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:303: warning: task definition for \"test_burst_length_8_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:373: warning: task definition for \"test_cas_latency_2_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:402: warning: task definition for \"test_cas_latency_3_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:431: warning: task definition for \"test_write_burst_mode_single_location\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:477: warning: task definition for \"test_sequential_burst_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:523: warning: task definition for \"test_interleaved_burst_configured\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:572: warning: task definition for \"test_write_burst_mode_programmed_length\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTEST: load_mode_register_all_banks_precharged\nat time       145 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       245 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:188: FAIL: [REQ_MODE_REGISTER_CONFIG] load_mode_register_all_banks_precharged: Expected 16'hABCD, got zzzz\n       Time: 325000 Scope: tb_REQ_MODE_REGISTER_CONFIG.test_load_mode_register_all_banks_precharged",
+    "details": {
+      "stdout": "TEST: load_mode_register_all_banks_precharged\nat time       145 ns ERROR: all banks must be Precharge before Load Mode Register\nat time       245 ns ERROR: tWR violation during Precharge bank 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_0/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:188: FAIL: [REQ_MODE_REGISTER_CONFIG] load_mode_register_all_banks_precharged: Expected 16'hABCD, got zzzz\n       Time: 325000 Scope: tb_REQ_MODE_REGISTER_CONFIG.test_load_mode_register_all_banks_precharged",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

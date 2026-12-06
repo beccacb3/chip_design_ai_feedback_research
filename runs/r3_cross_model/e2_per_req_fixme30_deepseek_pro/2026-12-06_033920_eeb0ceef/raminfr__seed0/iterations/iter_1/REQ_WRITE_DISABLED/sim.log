@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/raminfr__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DISABLED.sv:65: FAIL: [REQ_WRITE_DISABLED] Read mismatch at address 0. Expected a0, got xx
+       Time: 166000 Scope: tb_REQ_WRITE_DISABLED.check_read

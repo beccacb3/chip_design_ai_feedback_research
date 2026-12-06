@@ -1,0 +1,3 @@
+Test: pop_buffered_request
+Test: pop_with_multiple_buffered
+PASS: [REQ_BUFFER_POP_FORWARDING]

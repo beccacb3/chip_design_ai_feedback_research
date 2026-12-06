@@ -1,0 +1,7 @@
+==============================================
+Starting REQ_INTERRUPT_HANDLING tests
+==============================================
+TEST: High priority interrupt pending
+FAIL: [REQ_INTERRUPT_HANDLING] Timeout waiting for PC to reach vector 0x00000008
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_INTERRUPT_HANDLING.sv:367: FAIL: [REQ_INTERRUPT_HANDLING] Timeout waiting for PC to reach vector
+       Time: 2266000 Scope: tb_REQ_INTERRUPT_HANDLING.verify_pc_at_vector

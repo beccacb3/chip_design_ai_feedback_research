@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:93: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:107: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:123: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:137: sorry: break statements not supported.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/REQ_FIFO_LEVELS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:93: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:107: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:123: sorry: break statements not supported.\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:137: sorry: break statements not supported."
+    }
+  }
+]

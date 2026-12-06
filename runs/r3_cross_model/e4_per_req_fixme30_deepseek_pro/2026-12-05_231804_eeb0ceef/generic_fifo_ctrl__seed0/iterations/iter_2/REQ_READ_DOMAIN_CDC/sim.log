@@ -1,0 +1,5 @@
+Starting REQ_READ_DOMAIN_CDC testbench...
+Test 1: read_domain_reset
+Test 1 PASSED: read_domain_reset
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:257: FAIL: [REQ_READ_DOMAIN_CDC] read_domain_reset: rempty not asserted after read reset release. Expected 1, got 0
+       Time: 483000 Scope: tb_REQ_READ_DOMAIN_CDC

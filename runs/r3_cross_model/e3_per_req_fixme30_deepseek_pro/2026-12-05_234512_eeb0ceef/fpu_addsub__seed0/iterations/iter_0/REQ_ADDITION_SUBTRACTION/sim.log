@@ -1,0 +1,6 @@
+==============================================
+Starting REQ_ADDITION_SUBTRACTION testbench
+==============================================
+Running test_addition_operation...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_SUBTRACTION.sv:90: FAIL: [REQ_ADDITION_SUBTRACTION] Timeout waiting for ready signal
+       Time: 1045000 Scope: tb_REQ_ADDITION_SUBTRACTION.wait_ready

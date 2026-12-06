@@ -1,0 +1,21 @@
+============================================================
+Starting testbench: tb_REQ_DEFAULT_UNEQUAL_INPUTS
+Target: REQ_DEFAULT_UNEQUAL_INPUTS
+============================================================
+--- Scenario: default_sel_unequal_inputs (sel = 1'bx) ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'default_sel_unequal_inputs': dout=xxxxxxxx matches expected=xxxxxxxx
+--- Scenario: default_sel_x_unequal_inputs (sel = 1'bx) ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'default_sel_x_unequal_inputs': dout=xxxxxxxx matches expected=xxxxxxxx
+--- Scenario: default_sel_z_unequal_inputs (sel = 1'bz) ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'default_sel_z_unequal_inputs': dout=xxxxxxxx matches expected=xxxxxxxx
+--- Additional corner: sel = 1'bx, in0=8'hA5, in1=8'h5A ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'corner_sel_x_diff_inputs': dout=xxxxxxxx matches expected=xxxxxxxx
+--- Additional corner: sel = 1'bz, in0=8'h00, in1=8'hFF ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'corner_sel_z_max_diff': dout=xxxxxxxx matches expected=xxxxxxxx
+--- Sanity check: Normal operation sel=0 ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'normal_sel_0': dout=00111100 matches expected=00111100
+--- Sanity check: Normal operation sel=1 ---
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS] Scenario 'normal_sel_1': dout=11000011 matches expected=11000011
+============================================================
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+============================================================

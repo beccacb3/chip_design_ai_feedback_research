@@ -1,0 +1,314 @@
+module tb_REQ_11;
+
+    // DUT parameters
+    localparam WORD_LEN = 8;
+    localparam PRESCALLER_SIZE = 8;
+
+    // DUT signals
+    logic clk;
+    logic rst;
+    wire [WORD_LEN-1:0] data;
+    logic wr;
+    logic rd;
+    wire buffempty;
+    logic [2:0] prescaller;
+    wire sck;
+    wire mosi;
+    logic miso;
+    wire ss;
+    logic lsbfirst;
+    logic [1:0] mode;
+    wire senderr;
+    logic res_senderr;
+    wire charreceived;
+
+    // Bidirectional data bus
+    logic [WORD_LEN-1:0] data_drv;
+    logic data_oe;
+    assign data = data_oe ? data_drv : {WORD_LEN{1'bz}};
+
+    // Instantiate DUT
+    spi_master #(
+        .WORD_LEN(WORD_LEN),
+        .PRESCALLER_SIZE(PRESCALLER_SIZE)
+    ) dut (
+        .clk(clk),
+        .rst(rst),
+        .data(data),
+        .wr(wr),
+        .rd(rd),
+        .buffempty(buffempty),
+        .prescaller(prescaller),
+        .sck(sck),
+        .mosi(mosi),
+        .miso(miso),
+        .ss(ss),
+        .lsbfirst(lsbfirst),
+        .mode(mode),
+        .senderr(senderr),
+        .res_senderr(res_senderr),
+        .charreceived(charreceived)
+    );
+
+    // Clock generation: 100MHz (10ns period)
+    initial clk = 0;
+    always #5 clk = ~clk;
+
+    // Test control
+    integer test_num;
+    integer bit_cnt;
+    integer half_period;
+    integer i;
+    logic expected_sck_polarity;
+    logic sck_prev;
+    logic sck_curr;
+    logic sck_rising;
+    logic sck_falling;
+    logic sck_toggled;
+
+    // Task: Apply reset
+    task automatic apply_reset();
+        rst = 1;
+        wr = 0;
+        rd = 0;
+        data_oe = 0;
+        data_drv = 0;
+        prescaller = 3'b000;
+        lsbfirst = 0;
+        mode = 2'b00;
+        miso = 0;
+        res_senderr = 0;
+        @(posedge clk);
+        rst = 0;
+        @(posedge clk);
+    endtask
+
+    // Task: Write data to DUT buffer
+    task automatic write_data(input logic [WORD_LEN-1:0] value);
+        @(negedge clk);
+        data_oe = 1;
+        data_drv = value;
+        wr = 1;
+        @(negedge clk);
+        wr = 0;
+        data_oe = 0;
+        @(posedge clk);
+    endtask
+
+    // Task: Wait for transaction to complete (charreceived toggles)
+    task automatic wait_transaction_done();
+        logic prev_charreceived;
+        prev_charreceived = charreceived;
+        // Wait for charreceived to change, indicating completion
+        // Timeout after 10000 cycles
+        repeat (10000) begin
+            @(posedge clk);
+            if (charreceived != prev_charreceived) break;
+        end
+        if (charreceived == prev_charreceived) begin
+            $fatal(1, "FAIL: [REQ_11] Timeout waiting for transaction completion");
+        end
+    endtask
+
+    // Task: Verify SCK idle polarity
+    task automatic check_sck_idle_polarity(input logic expected_pol);
+        // After reset and before any transaction, SCK should be at idle polarity
+        // Idle polarity: CPOL=0 -> SCK=0, CPOL=1 -> SCK=1
+        if (sck !== expected_pol) begin
+            $fatal(1, "FAIL: [REQ_11] SCK idle polarity mismatch. Expected %b, got %b", expected_pol, sck);
+        end
+    endtask
+
+    // Task: Monitor SCK during transaction and verify polarity
+    task automatic monitor_sck_during_transaction(input logic expected_cpol);
+        // We'll sample SCK edges and verify that:
+        // - When CPOL=0: SCK idles low, first edge is rising
+        // - When CPOL=1: SCK idles high, first edge is falling
+        // We'll also verify that SCK toggles during transaction
+
+        logic [31:0] sck_high_time;
+        logic [31:0] sck_low_time;
+        logic sck_stable;
+        integer edge_count;
+        logic first_edge_rising;
+        logic first_edge_falling;
+        logic first_edge_detected;
+
+        sck_high_time = 0;
+        sck_low_time = 0;
+        edge_count = 0;
+        first_edge_detected = 0;
+        first_edge_rising = 0;
+        first_edge_falling = 0;
+
+        // Wait for SS to go low (transaction start)
+        repeat (1000) begin
+            @(posedge clk);
+            if (ss == 1'b0) break;
+        end
+        if (ss != 1'b0) begin
+            $fatal(1, "FAIL: [REQ_11] SS did not go low during transaction");
+        end
+
+        // Monitor SCK while SS is low
+        sck_prev = sck;
+        while (ss == 1'b0) begin
+            @(posedge clk);
+            sck_curr = sck;
+            if (sck_curr != sck_prev) begin
+                edge_count++;
+                if (!first_edge_detected) begin
+                    first_edge_detected = 1;
+                    if (sck_curr == 1'b1) first_edge_rising = 1;
+                    else first_edge_falling = 1;
+                end
+            end
+            sck_prev = sck_curr;
+            // Timeout
+            if (edge_count > 20) break;
+        end
+
+        // Verify SCK toggled
+        if (edge_count < 2) begin
+            $fatal(1, "FAIL: [REQ_11] SCK did not toggle during transaction (edges: %0d)", edge_count);
+        end
+
+        // Verify first edge matches CPOL
+        if (expected_cpol == 1'b0) begin
+            // CPOL=0: idle low, first edge should be rising
+            if (!first_edge_rising) begin
+                $fatal(1, "FAIL: [REQ_11] CPOL=0: Expected first SCK edge to be rising, got falling");
+            end
+        end else begin
+            // CPOL=1: idle high, first edge should be falling
+            if (!first_edge_falling) begin
+                $fatal(1, "FAIL: [REQ_11] CPOL=1: Expected first SCK edge to be falling, got rising");
+            end
+        end
+    endtask
+
+    // Main test sequence
+    initial begin
+        $display("Starting REQ_11 testbench: SCK polarity verification");
+
+        // Initialize
+        apply_reset();
+
+        // ============================================
+        // Test 1: CPOL=0 (mode[1]=0)
+        // ============================================
+        $display("Test 1: CPOL=0 (mode = 2'b00, CPHA=0)");
+        mode = 2'b00; // CPOL=0, CPHA=0
+        prescaller = 3'b000; // Fastest clock
+        lsbfirst = 0; // MSB first
+        miso = 1'b0;
+
+        // Check idle polarity after reset
+        check_sck_idle_polarity(1'b0);
+
+        // Start a transaction
+        write_data(8'hA5);
+        // Monitor SCK during transaction
+        monitor_sck_during_transaction(1'b0);
+        wait_transaction_done();
+
+        // Check idle polarity after transaction
+        check_sck_idle_polarity(1'b0);
+
+        $display("Test 1 PASSED");
+
+        // ============================================
+        // Test 2: CPOL=1 (mode[1]=1)
+        // ============================================
+        $display("Test 2: CPOL=1 (mode = 2'b10, CPHA=0)");
+        apply_reset();
+        mode = 2'b10; // CPOL=1, CPHA=0
+        prescaller = 3'b000;
+        lsbfirst = 0;
+        miso = 1'b0;
+
+        // Check idle polarity after reset with CPOL=1
+        check_sck_idle_polarity(1'b1);
+
+        // Start a transaction
+        write_data(8'h5A);
+        // Monitor SCK during transaction
+        monitor_sck_during_transaction(1'b1);
+        wait_transaction_done();
+
+        // Check idle polarity after transaction
+        check_sck_idle_polarity(1'b1);
+
+        $display("Test 2 PASSED");
+
+        // ============================================
+        // Test 3: CPOL=0 with CPHA=1 (mode=2'b01)
+        // ============================================
+        $display("Test 3: CPOL=0, CPHA=1 (mode = 2'b01)");
+        apply_reset();
+        mode = 2'b01; // CPOL=0, CPHA=1
+        prescaller = 3'b000;
+        lsbfirst = 0;
+        miso = 1'b0;
+
+        check_sck_idle_polarity(1'b0);
+        write_data(8'h33);
+        monitor_sck_during_transaction(1'b0);
+        wait_transaction_done();
+        check_sck_idle_polarity(1'b0);
+
+        $display("Test 3 PASSED");
+
+        // ============================================
+        // Test 4: CPOL=1 with CPHA=1 (mode=2'b11)
+        // ============================================
+        $display("Test 4: CPOL=1, CPHA=1 (mode = 2'b11)");
+        apply_reset();
+        mode = 2'b11; // CPOL=1, CPHA=1
+        prescaller = 3'b000;
+        lsbfirst = 0;
+        miso = 1'b0;
+
+        check_sck_idle_polarity(1'b1);
+        write_data(8'hCC);
+        monitor_sck_during_transaction(1'b1);
+        wait_transaction_done();
+        check_sck_idle_polarity(1'b1);
+
+        $display("Test 4 PASSED");
+
+        // ============================================
+        // Test 5: Verify SCK inversion with prescaler
+        // ============================================
+        $display("Test 5: CPOL=0 and CPOL=1 with prescaler=3'b001");
+        apply_reset();
+
+        // CPOL=0 with prescaler
+        mode = 2'b00;
+        prescaller = 3'b001;
+        check_sck_idle_polarity(1'b0);
+        write_data(8'h0F);
+        monitor_sck_during_transaction(1'b0);
+        wait_transaction_done();
+        check_sck_idle_polarity(1'b0);
+
+        // CPOL=1 with prescaler
+        apply_reset();
+        mode = 2'b10;
+        prescaller = 3'b001;
+        check_sck_idle_polarity(1'b1);
+        write_data(8'hF0);
+        monitor_sck_during_transaction(1'b1);
+        wait_transaction_done();
+        check_sck_idle_polarity(1'b1);
+
+        $display("Test 5 PASSED");
+
+        // ============================================
+        // All tests passed
+        // ============================================
+        $display("PASS: [REQ_11]");
+        $finish;
+    end
+
+endmodule

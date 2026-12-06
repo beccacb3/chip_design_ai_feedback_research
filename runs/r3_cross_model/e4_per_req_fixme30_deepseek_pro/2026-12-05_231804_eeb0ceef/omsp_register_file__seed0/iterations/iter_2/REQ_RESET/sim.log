@@ -1,0 +1,5 @@
+--- Scenario: puc_asserted ---
+PASS: puc_asserted
+--- Scenario: puc_with_dest_write ---
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:122: FAIL: [REQ_RESET] r1 after post-puc write expected 0xbeef, got 0xbeee
+       Time: 500000 Scope: tb_REQ_RESET.check_register

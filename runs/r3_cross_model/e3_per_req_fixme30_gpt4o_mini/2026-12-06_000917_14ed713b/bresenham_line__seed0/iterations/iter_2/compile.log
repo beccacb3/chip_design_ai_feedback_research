@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_2/testbench.sv:184: warning: task definition for "test_pos_slope_x_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_2/testbench.sv:213: warning: task definition for "test_pos_slope_y_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_2/testbench.sv:242: warning: task definition for "test_pos_slope_inc_minor" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_2/testbench.sv:271: warning: task definition for "test_pos_slope_no_inc_minor" has an empty port declaration list!

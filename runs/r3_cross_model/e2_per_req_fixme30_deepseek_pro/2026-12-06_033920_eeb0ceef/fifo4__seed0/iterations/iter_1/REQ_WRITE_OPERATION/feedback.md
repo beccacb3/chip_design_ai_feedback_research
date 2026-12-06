@@ -1,0 +1,13 @@
+### Requirement Group `[REQ_WRITE_OPERATION]`
+Requirement: When the write enable (we) is asserted and the FIFO is not full, the data
+on din must be written to the memory location pointed to by the write
+pointer (wp). The write pointer must then be incremented (wrapping around
+due to its 2-bit width) to point to the next write location. The write
+pointer increment is calculated as wp_p1 = wp + 1.
+
+
+### simulate feedback
+Simulation failed on the reference RTL (assertion failure or runtime error):
+Test 1: write_when_empty (write to first slot)
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:108: FAIL: [REQ_WRITE_OPERATION] Test 1: full flag mismatch. Expected 0, got x
+       Time: 26000 Scope: tb_REQ_WRITE_OPERATION.write_check

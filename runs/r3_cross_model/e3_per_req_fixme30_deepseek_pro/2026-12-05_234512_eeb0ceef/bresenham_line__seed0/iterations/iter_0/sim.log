@@ -1,0 +1,5 @@
+Test 1: x_major_selected
+Test 2: y_major_selected
+Test 3: equal_axis_deltas
+Test 4: x_major with negative coordinates
+PASS: [REQ_LINE_PREP]

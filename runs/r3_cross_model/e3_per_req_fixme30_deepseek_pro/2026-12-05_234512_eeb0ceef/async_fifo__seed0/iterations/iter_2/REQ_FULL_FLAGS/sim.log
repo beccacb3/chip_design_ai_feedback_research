@@ -1,0 +1,7 @@
+Test: full_asserted - Filling FIFO to full
+Test: full_deasserted - Reading to deassert full
+Test: almost_full - Verifying afull assertion at DP-1
+Test: not_almost_full - Verifying afull deassertion
+Test: Corner case - Reset while full
+Test: Write to full FIFO
+                8125tb_REQ_FULL_FLAGS.dut Error! afifo overflow!

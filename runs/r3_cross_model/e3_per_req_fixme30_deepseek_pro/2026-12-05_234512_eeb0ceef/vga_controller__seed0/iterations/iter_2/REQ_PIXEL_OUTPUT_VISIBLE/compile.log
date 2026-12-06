@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:125: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:124: error: Syntax error defining function.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:134: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:133: error: Syntax error defining function.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:177: sorry: break statements not supported.

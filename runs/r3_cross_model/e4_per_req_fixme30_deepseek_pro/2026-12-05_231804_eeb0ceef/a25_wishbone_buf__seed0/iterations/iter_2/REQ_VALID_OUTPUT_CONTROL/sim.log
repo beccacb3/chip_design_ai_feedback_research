@@ -1,0 +1,5 @@
+Test 1: valid_with_buffered
+Test 2: valid_with_new_request
+Test 3: valid_suppressed_waiting_rdata
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:75: FAIL: [REQ_VALID_OUTPUT_CONTROL] valid_suppressed_waiting_rdata_new_write: o_valid expected 1, got 0
+       Time: 225000 Scope: tb_REQ_VALID_OUTPUT_CONTROL.check_valid

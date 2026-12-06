@@ -1,0 +1,321 @@
+{
+  "design": "alu_adder",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 3,
+  "mutation_score": 1.0,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 1.0,
+  "golden_tb_functional_coverage": 1.0,
+  "missed_scenarios_vs_golden": [],
+  "extra_scenarios_over_golden": [],
+  "turns": 3,
+  "num_llm_calls": 18,
+  "total_tokens": 131844,
+  "total_cost_usd": 0.078126,
+  "llm_wall_time_s": 270.1004,
+  "sim_wall_time_s": 20.7307,
+  "killed_list": [
+    "mutant_01_bor_swap_xor_to_and.v",
+    "mutant_02_ror_invert_less_to_greater.v",
+    "mutant_03_aor_off_by_one_sub_instead_of_add.v"
+  ],
+  "survived_list": [],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": true,
+      "summary": "Killed 3/3 mutants (100%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 3,
+        "mutants_survived": 0,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 1.0,
+        "killed_list": [
+          "mutant_01_bor_swap_xor_to_and.v",
+          "mutant_02_ror_invert_less_to_greater.v",
+          "mutant_03_aor_off_by_one_sub_instead_of_add.v"
+        ],
+        "survived_list": [],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 9/9 (100%, target 100%).\n  - [REQ_BITWISE_AND] code coverage: 2/2 (100%)\n  - [REQ_BITWISE_OR] code coverage: 2/2 (100%)\n  - [REQ_BITWISE_XOR] code coverage: 2/2 (100%)\n  - [REQ_CARRY_IN_INIT] code coverage: 1/1 (100%)\n  - [REQ_ADDITION_WITH_XORSEL] code coverage: 1/1 (100%)\n  - [REQ_CARRY_PROPAGATION_WITH_ORSEL] code coverage: 1/1 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 9,
+        "covered_points": 9,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_BITWISE_AND": {
+            "rtl_lines": [
+              35,
+              33
+            ],
+            "covered_lines": [
+              35,
+              33
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_BITWISE_OR": {
+            "rtl_lines": [
+              36,
+              32
+            ],
+            "covered_lines": [
+              36,
+              32
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_BITWISE_XOR": {
+            "rtl_lines": [
+              34,
+              31
+            ],
+            "covered_lines": [
+              34,
+              31
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_CARRY_IN_INIT": {
+            "rtl_lines": [
+              39
+            ],
+            "covered_lines": [
+              39
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_ADDITION_WITH_XORSEL": {
+            "rtl_lines": [
+              42
+            ],
+            "covered_lines": [
+              42
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL": {
+            "rtl_lines": [
+              43
+            ],
+            "covered_lines": [
+              43
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 6/6 (exercised: 6/6, 100%).\n  - [REQ_BITWISE_AND] (Computes the bitwise AND of input operands x and y and drives it to the\nand_result output. The operation is combinational and updates whenever\nx or y changes.\n): PASS\n  - [REQ_BITWISE_OR] (Computes the bitwise OR of input operands x and y and drives it to the\nor_result output. The operation is combinational and updates whenever\nx or y changes.\n): PASS\n  - [REQ_BITWISE_XOR] (Computes the bitwise XOR of input operands x and y and drives it to the\nxor_result output. The operation is combinational and updates whenever\nx or y changes.\n): PASS\n  - [REQ_CARRY_IN_INIT] (Initializes the carry chain by assigning the carry_in input to the\nleast significant bit of the carry_out register. This establishes the\nstarting carry value for the addition operation.\n): PASS\n  - [REQ_ADDITION_WITH_XORSEL] (Computes each bit of the sum output z as the XOR of the bitwise XOR of\nthe operands and the carry bit, conditionally gated by XORsel. When\nXORsel is 1, the carry propagates into the sum; when XORsel is 0, the\nsum is simply the bitwise XOR of the operands.\n): PASS\n  - [REQ_CARRY_PROPAGATION_WITH_ORSEL] (Each carry bit is computed from the operand AND, operand OR, incoming carry, and ORsel. When ORsel is zero, the standard carry recurrence is used. When ORsel is one, the next carry equals the bitwise OR of the corresponding operand bits.): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 6,
+        "exercised_groups": 6,
+        "passing_groups": 6,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_BITWISE_AND": {
+            "description": "Computes the bitwise AND of input operands x and y and drives it to the\nand_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_BITWISE_OR": {
+            "description": "Computes the bitwise OR of input operands x and y and drives it to the\nor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_BITWISE_XOR": {
+            "description": "Computes the bitwise XOR of input operands x and y and drives it to the\nxor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_CARRY_IN_INIT": {
+            "description": "Initializes the carry chain by assigning the carry_in input to the\nleast significant bit of the carry_out register. This establishes the\nstarting carry value for the addition operation.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_ADDITION_WITH_XORSEL": {
+            "description": "Computes each bit of the sum output z as the XOR of the bitwise XOR of\nthe operands and the carry bit, conditionally gated by XORsel. When\nXORsel is 1, the carry propagates into the sum; when XORsel is 0, the\nsum is simply the bitwise XOR of the operands.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL": {
+            "description": "Each carry bit is computed from the operand AND, operand OR, incoming carry, and ORsel. When ORsel is zero, the standard carry recurrence is used. When ORsel is one, the next carry equals the bitwise OR of the corresponding operand bits.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": true,
+      "summary": "Specification functional coverage: 21/21 (100%, target 100%).\n  - [REQ_BITWISE_AND] functional coverage: 3/3 (100%)\n  - [REQ_BITWISE_OR] functional coverage: 3/3 (100%)\n  - [REQ_BITWISE_XOR] functional coverage: 3/3 (100%)\n  - [REQ_CARRY_IN_INIT] functional coverage: 2/2 (100%)\n  - [REQ_ADDITION_WITH_XORSEL] functional coverage: 4/4 (100%)\n  - [REQ_CARRY_PROPAGATION_WITH_ORSEL] functional coverage: 6/6 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 21,
+        "hit_coverpoints_count": 21,
+        "functional_coverage_score": 1.0,
+        "hit_coverpoints": [
+          "REQ_BITWISE_AND:and_operands_nonzero",
+          "REQ_BITWISE_AND:and_operand_zero",
+          "REQ_BITWISE_AND:and_all_ones",
+          "REQ_BITWISE_OR:or_operands_nonzero",
+          "REQ_BITWISE_OR:or_operand_zero",
+          "REQ_BITWISE_OR:or_all_ones",
+          "REQ_BITWISE_XOR:xor_operands_equal",
+          "REQ_BITWISE_XOR:xor_operands_different",
+          "REQ_BITWISE_XOR:xor_operand_zero",
+          "REQ_CARRY_IN_INIT:carry_in_zero",
+          "REQ_CARRY_IN_INIT:carry_in_one",
+          "REQ_ADDITION_WITH_XORSEL:xorsel_enabled",
+          "REQ_ADDITION_WITH_XORSEL:xorsel_disabled",
+          "REQ_ADDITION_WITH_XORSEL:xorsel_enabled_with_carry",
+          "REQ_ADDITION_WITH_XORSEL:xorsel_disabled_with_carry",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_generate",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_propagate",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_nonzero",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_zero",
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL:or_mode_without_incoming_carry"
+        ],
+        "missed_coverpoints": [],
+        "per_requirement_group": {
+          "REQ_BITWISE_AND": {
+            "description": "Computes the bitwise AND of input operands x and y and drives it to the\nand_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "hit_coverpoints": [
+              "and_operands_nonzero",
+              "and_operand_zero",
+              "and_all_ones"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_BITWISE_OR": {
+            "description": "Computes the bitwise OR of input operands x and y and drives it to the\nor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "hit_coverpoints": [
+              "or_operands_nonzero",
+              "or_operand_zero",
+              "or_all_ones"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_BITWISE_XOR": {
+            "description": "Computes the bitwise XOR of input operands x and y and drives it to the\nxor_result output. The operation is combinational and updates whenever\nx or y changes.\n",
+            "hit_coverpoints": [
+              "xor_operands_equal",
+              "xor_operands_different",
+              "xor_operand_zero"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_CARRY_IN_INIT": {
+            "description": "Initializes the carry chain by assigning the carry_in input to the\nleast significant bit of the carry_out register. This establishes the\nstarting carry value for the addition operation.\n",
+            "hit_coverpoints": [
+              "carry_in_zero",
+              "carry_in_one"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_ADDITION_WITH_XORSEL": {
+            "description": "Computes each bit of the sum output z as the XOR of the bitwise XOR of\nthe operands and the carry bit, conditionally gated by XORsel. When\nXORsel is 1, the carry propagates into the sum; when XORsel is 0, the\nsum is simply the bitwise XOR of the operands.\n",
+            "hit_coverpoints": [
+              "xorsel_enabled",
+              "xorsel_disabled",
+              "xorsel_enabled_with_carry",
+              "xorsel_disabled_with_carry"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_CARRY_PROPAGATION_WITH_ORSEL": {
+            "description": "Each carry bit is computed from the operand AND, operand OR, incoming carry, and ORsel. When ORsel is zero, the standard carry recurrence is used. When ORsel is one, the next carry equals the bitwise OR of the corresponding operand bits.",
+            "hit_coverpoints": [
+              "normal_carry_generate",
+              "normal_carry_propagate",
+              "normal_carry_kill",
+              "or_mode_nonzero",
+              "or_mode_zero",
+              "or_mode_without_incoming_carry"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": true,
+      "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=100%, reference=100%; missed scenarios=[]; extra scenarios=[].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 1.0,
+        "generated_functional_coverage": 1.0,
+        "missed_scenarios_vs_golden": [],
+        "extra_scenarios_over_golden": []
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=3, LLM calls=18, tokens=131844, cost=$0.078126, llm_time=270.10s, sim_time=20.73s.",
+      "details": {
+        "turns": 3,
+        "num_llm_calls": 18,
+        "total_tokens": 131844,
+        "total_cost_usd": 0.078126,
+        "llm_wall_time_s": 270.1004,
+        "sim_wall_time_s": 20.7307
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

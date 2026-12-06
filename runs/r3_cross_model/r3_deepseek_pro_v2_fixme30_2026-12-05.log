@@ -1,0 +1,751 @@
+=== R3 DEEPSEEK-V4-PRO (FIXME30, REASONING=FALSE @ eeb0ceef) STARTED 2026-12-05T19:03:54Z ===
+
+>>> STARTING configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml attempt 1/6 at 2026-12-05T19:03:54Z <<<
+[e4_single_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_single_fixme30_deepseek_pro] running raminfr (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_single_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e4_single_fixme30_deepseek_pro] running rtcdate (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running idex_stage (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running spixif (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_single_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running spi_master (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running ae18_core (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 880, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 534, in run_design
+    current_tb_code, new_calls, history = _call_repair(
+                                          ^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 168, in _call_repair
+    fix_call = _call_with_truncation_retry(llm_fn, config.model, list(active_msgs), seed=seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 279, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: length
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-05T23:07:21Z >>>
+... transient failure; waiting 25s before retry 2/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef) attempt 2/6 at 2026-12-05T23:07:46Z <<<
+[e4_single_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_single_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_single_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e4_single_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running spixif (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_single_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running spi_master (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] running ae18_core (seed=0)...
+  -> incomplete trial at ae18_core__seed0; archiving to ae18_core__seed0__incomplete_20261205_230747 and re-running
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=2
+[e4_single_fixme30_deepseek_pro] finished -> runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef
+<<< ATTEMPT 2 FINISHED configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml (rc=0) at 2026-12-05T23:18:04Z >>>
+
+>>> STARTING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml attempt 1/6 at 2026-12-05T23:18:04Z <<<
+[e4_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=95%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=137) at 2026-12-05T23:45:12Z >>>
+... transient failure; waiting 25s before retry 2/6 ...
+=== WORKER STARTED 2026-12-05T23:45:12Z ===
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 1/6 at 2026-12-05T23:45:12Z <<<
+[e4_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=95%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> incomplete trial at fifo4__seed0; archiving to fifo4__seed0__incomplete_20261205_234512 and re-running
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_per_req_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 877, in main
+    run_experiment(pos[0], resume=Path(pos[1]), auto_archive=auto_archive)
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 350, in _run_design_per_requirement_files
+    req_tb_path.write_text(new_code)
+  File "/usr/local/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T00:13:18Z >>>
+... transient failure; waiting 25s before retry 2/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 2/6 at 2026-12-06T00:13:43Z <<<
+[e4_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=95%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_per_req_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=67%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> incomplete trial at a25_wishbone_buf__seed0; archiving to a25_wishbone_buf__seed0__incomplete_20261206_001344 and re-running
+OSError: [Errno 28] No space left on device
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 877, in main
+    run_experiment(pos[0], resume=Path(pos[1]), auto_archive=auto_archive)
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 274, in _run_design_per_requirement_files
+    req_tb_path.write_text(tb_code)
+  File "/usr/local/lib/python3.12/pathlib.py", line 1047, in write_text
+    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+<<< ATTEMPT 2 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T00:15:26Z >>>
+... transient failure; waiting 25s before retry 3/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 3/6 at 2026-12-06T00:15:51Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-1886396256: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 3 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:15:51Z >>>
+... transient failure; waiting 25s before retry 4/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 4/6 at 2026-12-06T00:16:16Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-3377403214: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 4 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:16:17Z >>>
+... transient failure; waiting 25s before retry 5/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 5/6 at 2026-12-06T00:16:42Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-2681966491: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 5 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:16:42Z >>>
+... transient failure; waiting 25s before retry 6/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 6/6 at 2026-12-06T00:17:07Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-4258548514: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 6 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:17:07Z=== WORKER RESTARTED (100MB fsize cap + 512MB tmpfs) 2026-12-06T03:39:19Z ===
+
+>>> RESUMING configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef) attempt 1/6 at 2026-12-06T03:39:19Z <<<
+[e4_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=90%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=95%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_per_req_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=67%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> incomplete trial at a25_wishbone_buf__seed0; archiving to a25_wishbone_buf__seed0__incomplete_20261206_033921 and re-running
+  -> golden_accept=True, mutation_score=67%, code_cov=95%, req_cov=100%, func_cov=92%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e4_per_req_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=55%, req_cov=82%, func_cov=51%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=84%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=59%, req_cov=64%, func_cov=31%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=73%, req_cov=90%, func_cov=48%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=94%, req_cov=100%, func_cov=92%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=59%, req_cov=50%, func_cov=14%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running spixif (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=77%, req_cov=70%, func_cov=33%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=57%, req_cov=100%, func_cov=98%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  -> golden_accept=True, mutation_score=67%, code_cov=95%, req_cov=100%, func_cov=96%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=97%, req_cov=100%, func_cov=98%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=74%, req_cov=67%, func_cov=57%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running spi_master (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=95%, req_cov=100%, func_cov=93%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=80%, req_cov=88%, func_cov=72%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=97%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_per_req_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=99%, req_cov=89%, func_cov=35%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=94%, req_cov=88%, func_cov=66%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=69%, req_cov=92%, func_cov=63%, turns=3
+[e4_per_req_fixme30_deepseek_pro] running ae18_core (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e4_per_req_fixme30_deepseek_pro] finished -> runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml (rc=0) at 2026-12-06T11:23:01Z >>>
+
+>>> STARTING configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml attempt 1/6 at 2026-12-06T11:23:01Z <<<
+[e1_single_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e1_single_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spixif (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spi_master (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ae18_core (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 880, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 469, in run_design
+    call_rec = _call_with_truncation_retry(llm_fn, config.model, list(history), seed=seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 279, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: length
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T13:44:30Z >>>
+... transient failure; waiting 25s before retry 2/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef) attempt 2/6 at 2026-12-06T13:44:55Z <<<
+[e1_single_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e1_single_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spixif (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spi_master (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ae18_core (seed=0)...
+  -> incomplete trial at ae18_core__seed0; archiving to ae18_core__seed0__incomplete_20261206_134456 and re-running
+[API] Truncated response; retrying once with identical request settings.
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 877, in main
+    run_experiment(pos[0], resume=Path(pos[1]), auto_archive=auto_archive)
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 469, in run_design
+    call_rec = _call_with_truncation_retry(llm_fn, config.model, list(history), seed=seed)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 84, in _call_with_truncation_retry
+    return llm_fn(model, list(messages), seed=seed)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/llm.py", line 279, in call_llm
+    raise RuntimeError(f"Incomplete model response: {choice.get('finish_reason')}")
+RuntimeError: Incomplete model response: length
+<<< ATTEMPT 2 FINISHED configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T13:50:48Z >>>
+... transient failure; waiting 25s before retry 3/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef) attempt 3/6 at 2026-12-06T13:51:13Z <<<
+[e1_single_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e1_single_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e1_single_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ziptimer (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e1_single_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spixif (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running spi_master (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] running ae18_core (seed=0)...
+  -> incomplete trial at ae18_core__seed0; archiving to ae18_core__seed0__incomplete_20261206_135114 and re-running
+  [STOP] Repair budget exhausted (4/4)
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=5
+[e1_single_fixme30_deepseek_pro] finished -> runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef
+<<< ATTEMPT 3 FINISHED configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml (rc=0) at 2026-12-06T13:57:06Z >>>
+=== WORKER COMPLETE 2026-12-06T13:57:06Z ===

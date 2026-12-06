@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:253: error: Return from tb_REQ_AXI_W_CHANNEL.fill_data_fifo requires a return value expression.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:255: error: Functions cannot enable/call tasks.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/REQ_AXI_W_CHANNEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:253: error: Return from tb_REQ_AXI_W_CHANNEL.fill_data_fifo requires a return value expression.\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:255: error: Functions cannot enable/call tasks.\n2 error(s) during elaboration."
+    }
+  }
+]

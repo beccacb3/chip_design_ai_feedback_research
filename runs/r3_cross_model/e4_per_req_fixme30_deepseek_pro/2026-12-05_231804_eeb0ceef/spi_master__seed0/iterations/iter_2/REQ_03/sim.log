@@ -1,0 +1,3 @@
+Running test: write_when_full
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_03.sv:127: FAIL: [REQ_03] buffempty not 0 after first write
+       Time: 70000 Scope: tb_REQ_03.test_write_when_full

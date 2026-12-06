@@ -1,0 +1,7 @@
+Running: reset_active
+Running: master0_granted_with_request
+Running: master2_granted_with_request
+Running: mux_selects_master1
+Running: mux_selects_master2
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/testbench.sv:106: FAIL: [REQ_RESET] Precondition: gnt1 not asserted before reset test
+       Time: 20000 Scope: wishbonearb_combined_tb.u_REQ_RESET

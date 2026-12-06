@@ -1,0 +1,13 @@
+Starting REQ_SIMULTANEOUS_PUSH_POP test...
+Test: output_from_buffer
+Running test_ack_direct_write...
+test_ack_direct_write PASSED
+Running test_ack_read_data_valid...
+PASS: [REQ_READ_DATA_FORWARDING] valid_zero_read_data
+test_ack_read_data_valid PASSED
+Running test_ack_owed_pop...
+PASS: [REQ_SIMULTANEOUS_PUSH_POP]
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/final/testbench.sv:792: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_owed_pop: o_ack not asserted when buffered write popped (owed ack)
+       Time: 155000 Scope: a25_wishbone_buf_combined_tb.u_REQ_ACKNOWLEDGMENT_GENERATION.test_ack_owed_pop
+PASS: [REQ_READ_DATA_FORWARDING] valid_nonzero_read_data
+

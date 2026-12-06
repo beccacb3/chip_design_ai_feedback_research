@@ -1,0 +1,7 @@
+TEST: load_mode_register_all_banks_precharged
+at time       365 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       455 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       545 ns ERROR: all banks must be Precharge before Load Mode Register
+at time       695 ns ERROR: tWR violation during Precharge bank 0
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_MODE_REGISTER_CONFIG.sv:226: FAIL: [REQ_MODE_REGISTER_CONFIG] load_mode_register_all_banks_precharged: Expected 16'hABCD, got zzzz
+       Time: 805000 Scope: tb_REQ_MODE_REGISTER_CONFIG.test_load_mode_register_all_banks_precharged

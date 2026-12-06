@@ -1,0 +1,3 @@
+Running test_wb_err_during_stb...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/req_tbs/tb_REQ_WB_ERROR_HANDLING.sv:248: FAIL: [REQ_WB_ERROR_HANDLING] wb_err_during_stb: Expected SLVERR (2'b10), got 11
+       Time: 225000 Scope: tb_REQ_WB_ERROR_HANDLING.test_wb_err_during_stb

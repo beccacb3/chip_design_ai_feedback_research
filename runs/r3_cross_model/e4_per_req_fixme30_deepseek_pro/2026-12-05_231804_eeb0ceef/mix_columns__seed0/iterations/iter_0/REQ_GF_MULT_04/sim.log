@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:89: FAIL: [REQ_GF_MULT_04] Scenario y0_upper_bits_01: Decryption output mismatch. Input=40000000, Expected=6d76766d, Got=ad766df6
+       Time: 12000 Scope: tb_REQ_GF_MULT_04.test_scenario

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/REQ_FIFO_WRITE_ENABLE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:50: warning: task definition for \"do_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:223: warning: task definition for \"test_fifo_write_ready\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:285: warning: task definition for \"test_fifo_write_not_ready\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:371: warning: task definition for \"test_fifo_write_multiple_transactions\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:404: warning: task definition for \"test_fifo_write_edge_cases\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================\nStarting REQ_FIFO_WRITE_ENABLE tests\n============================================\nRunning test_fifo_write_not_ready...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:119: FAIL: [REQ_FIFO_WRITE_ENABLE] Timeout waiting for SCK edge (bit 0)\n       Time: 1000225000 Scope: tb_REQ_FIFO_WRITE_ENABLE.drive_miso_transaction",
+    "details": {
+      "stdout": "============================================\nStarting REQ_FIFO_WRITE_ENABLE tests\n============================================\nRunning test_fifo_write_not_ready...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:119: FAIL: [REQ_FIFO_WRITE_ENABLE] Timeout waiting for SCK edge (bit 0)\n       Time: 1000225000 Scope: tb_REQ_FIFO_WRITE_ENABLE.drive_miso_transaction",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

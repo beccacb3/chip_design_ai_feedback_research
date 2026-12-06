@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_POINTER_WRITE.sv:150: FAIL: [REQ_STACK_POINTER_WRITE] incr_alone_byte: r1 mismatch. Expected 0x1003, got 0x1002
+       Time: 237000 Scope: tb_REQ_STACK_POINTER_WRITE.check_r1

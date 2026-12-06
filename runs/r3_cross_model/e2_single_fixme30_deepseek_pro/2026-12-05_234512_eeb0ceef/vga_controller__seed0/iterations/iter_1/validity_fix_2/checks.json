@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:439: warning: Numeric constant truncated to 11 bits."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n[REQ_CLK_DIV_RESET] Testing clock division and reset...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:140: [REQ_PIXEL_OUTPUT_VISIBLE] FAIL: VGA_R mismatch. Expected 0, got x at hc=0 vc=0\n       Time: 111000 Scope: tb_vga_controller.check_outputs",
+    "details": {
+      "stdout": "[REQ_CLK_DIV_RESET] Testing clock division and reset...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/vga_controller__seed0/iterations/iter_1/testbench.sv:140: [REQ_PIXEL_OUTPUT_VISIBLE] FAIL: VGA_R mismatch. Expected 0, got x at hc=0 vc=0\n       Time: 111000 Scope: tb_vga_controller.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

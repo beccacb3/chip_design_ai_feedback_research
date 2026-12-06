@@ -1,0 +1,7 @@
+Test 1: Reset active from idle state
+Starting REQ_LINE_PREP tests...
+Test 1 PASSED
+Test 2: Reset release and operation check
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/final/testbench.sv:618: FAIL: [REQ_LINE_STATE_INIT] x_major_init_left_inside: x_major_o mismatch. Expected 1, got 0
+       Time: 45000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.verify_line_state
+

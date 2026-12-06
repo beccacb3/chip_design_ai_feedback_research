@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SIGN_DETERMINATION.sv:62: FAIL: [REQ_SIGN_DETERMINATION] opa=c000000000000000 opb=c010000000000000 fpu_op=010 expected_sign=1 got=0
+       Time: 136000 Scope: tb_REQ_SIGN_DETERMINATION.check_sign

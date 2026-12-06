@@ -1,0 +1,161 @@
+at time       105 ns PRE  : Bank = 0
+at time       135 ns AREF : Auto Refresh
+at time       135 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       165 ns AREF : Auto Refresh
+at time       165 ns ERROR: tRC violation during Auto Refresh
+at time       165 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       195 ns ERROR: all banks must be Precharge before Load Mode Register
+at time       195 ns ERROR: tRC violation during Load Mode Register
+Testing auto-precharge write for Bank 0...
+at time       225 ns ACT  : Bank = 0 Row =    0
+at time       225 ns ERROR: tRC violation during Activate bank = 0
+at time       255 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       265 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = aaaa, Dqm = 00
+at time       275 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       285 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       295 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       305 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       315 ns ERROR: Bank 0 is not Precharged.
+at time       315 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       325 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       335 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       345 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       355 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time       365 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       375 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       385 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       395 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       405 ns ERROR: Bank 0 is not Precharged.
+at time       405 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       415 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       425 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+Bank 0 auto-precharge write passed.
+Testing auto-precharge write for Bank 1...
+at time       495 ns ERROR: Bank 0 is not Precharged.
+at time       525 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       535 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = bbbb, Dqm = 00
+at time       545 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       555 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       565 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       575 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       585 ns ERROR: Bank 0 is not Precharged.
+at time       585 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       595 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       605 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       615 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       625 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time       635 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       645 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       655 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       665 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       675 ns ERROR: Bank 0 is not Precharged.
+at time       675 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       685 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       695 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+Bank 1 auto-precharge write passed.
+Testing auto-precharge write for Bank 2...
+at time       765 ns ERROR: Bank 0 is not Precharged.
+at time       795 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       805 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = cccc, Dqm = 00
+at time       815 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       825 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       835 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       845 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       855 ns ERROR: Bank 0 is not Precharged.
+at time       855 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       865 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       875 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       885 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time       895 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time       905 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       915 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       925 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       935 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       945 ns ERROR: Bank 0 is not Precharged.
+at time       945 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       955 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time       965 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+Bank 2 auto-precharge write passed.
+Testing auto-precharge write for Bank 3...
+at time      1035 ns ERROR: Bank 0 is not Precharged.
+at time      1065 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1075 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = dddd, Dqm = 00
+at time      1085 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1095 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1105 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1115 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1125 ns ERROR: Bank 0 is not Precharged.
+at time      1125 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1135 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1145 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1155 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1165 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time      1175 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1185 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1195 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1205 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1215 ns ERROR: Bank 0 is not Precharged.
+at time      1215 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1225 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1235 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+Bank 3 auto-precharge write passed.
+Testing auto-precharge write with BL=4...
+at time      1305 ns PRE  : Bank = 0
+at time      1335 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      1365 ns ACT  : Bank = 0 Row =    0
+at time      1395 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1405 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = 1000, Dqm = 00
+at time      1415 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = 1001, Dqm = 00
+at time      1425 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = 1002, Dqm = 00
+at time      1435 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = 1003, Dqm = 00
+at time      1445 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1455 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1465 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1475 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1485 ns ERROR: Bank 0 is not Precharged.
+at time      1485 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1495 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1505 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1515 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1525 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time      1535 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1545 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1555 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1565 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1575 ns ERROR: Bank 0 is not Precharged.
+at time      1575 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1585 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1595 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+BL=4 auto-precharge write passed.
+Testing pending auto-precharge...
+at time      1665 ns ERROR: Bank 0 is not Precharged.
+at time      1695 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1705 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = eeee, Dqm = 00
+at time      1715 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1725 ns ERROR: Bank 0 is not Precharged.
+at time      1725 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1735 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1745 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1755 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1765 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = ffff, Dqm = 00
+at time      1775 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1785 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1795 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1805 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1815 ns ERROR: Bank 0 is not Precharged.
+at time      1815 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1825 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1835 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1845 ns WRITE: Bank = 0 Row =    0, Col =   0, Data = zzzz, Dqm = 00
+at time      1855 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = abcd, Dqm = 00
+at time      1865 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1875 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1885 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1895 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1905 ns ERROR: Bank 0 is not Precharged.
+at time      1905 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1915 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+at time      1925 ns WRITE: Bank = 0 Row =    0, Col =   x, Data = zzzz, Dqm = 00
+Pending auto-precharge test passed.
+PASS: [REQ_AUTO_PRECHARGE_WRITE]
+

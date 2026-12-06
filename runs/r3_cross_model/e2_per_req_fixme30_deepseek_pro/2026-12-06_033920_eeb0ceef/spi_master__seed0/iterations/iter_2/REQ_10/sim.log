@@ -1,0 +1,5 @@
+=== REQ_10: Data port output buffer drive test ===
+Test 1: read_inactive - data port should be high-impedance when rd=0
+Test 2: read_active - data port should drive output buffer when rd=1
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_10.sv:378: FAIL: [REQ_10] Simulation timeout - tests did not complete
+       Time: 100000000 Scope: tb_REQ_10

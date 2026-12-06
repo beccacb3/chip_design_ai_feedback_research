@@ -1,0 +1,6 @@
+Running check_reset_init...
+PASS: [REQ_RESET_INIT] All outputs at correct reset values.
+Running check_reset_after_activity...
+PASS: [REQ_RESET_INIT] All outputs return to correct reset values after activity.
+ALL TESTS PASSED
+

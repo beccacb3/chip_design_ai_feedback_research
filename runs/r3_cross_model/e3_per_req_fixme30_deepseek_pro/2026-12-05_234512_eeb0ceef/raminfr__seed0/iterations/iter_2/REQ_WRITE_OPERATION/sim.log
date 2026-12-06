@@ -1,0 +1,7 @@
+Running: write_first_address
+Running: write_last_address
+Running: write_zero_data
+Running: write_nonzero_data
+Running: write_no_aliasing_check
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/raminfr__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:79: FAIL: [REQ_WRITE_OPERATION] write_no_aliasing_check (addr 3) - Read mismatch at address 3. Expected: 0, Got: xx
+       Time: 57000 Scope: tb_REQ_WRITE_OPERATION.check_read

@@ -1,0 +1,3 @@
+Running test: idle_without_data
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_LOAD_AND_START.sv:55: FAIL: [REQ_LOAD_AND_START] SS not high after reset
+       Time: 1175000 Scope: tb_REQ_LOAD_AND_START.apply_reset

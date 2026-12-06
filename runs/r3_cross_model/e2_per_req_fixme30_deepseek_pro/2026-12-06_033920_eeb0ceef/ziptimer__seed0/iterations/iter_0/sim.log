@@ -1,0 +1,8 @@
+Running test: ack_cycle_strobe (write)
+Running test: ack_cycle_strobe (read)
+Running test: no_ack_no_strobe
+Running test: no_ack_no_strobe (cyc without stb)
+Running test: ack_cycle_strobe (back-to-back)
+PASS: [REQ_WB_ACKNOWLEDGE]
+PASS: [REQ_WB_STALL]
+ALL TESTS PASSED

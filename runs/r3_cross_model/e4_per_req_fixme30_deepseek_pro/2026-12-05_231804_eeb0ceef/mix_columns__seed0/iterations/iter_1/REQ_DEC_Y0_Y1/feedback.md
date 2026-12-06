@@ -1,0 +1,11 @@
+### Requirement Group `[REQ_DEC_Y0_Y1]`
+Requirement: The module computes intermediate decryption values y[0] and y[1] by 
+applying aes_mult_04 to the XOR of specific column pairs: y[0] = 
+aes_mult_04(col[2] ^ col[0]) and y[1] = aes_mult_04(col[3] ^ col[1]). 
+These values are used in the inverse MixColumns transformation.
+
+
+### compile feedback
+Compilation failed:
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_Y0_Y1.sv:94: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_DEC_Y0_Y1.sv:94: error: malformed statement

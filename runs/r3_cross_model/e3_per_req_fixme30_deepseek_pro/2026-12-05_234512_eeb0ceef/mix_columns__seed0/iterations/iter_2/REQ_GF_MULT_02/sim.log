@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_02.sv:88: FAIL: [REQ_GF_MULT_02] aes_mult_02(01) in byte1 failed. Expected 02010103, got 01030201
+       Time: 6000 Scope: tb_REQ_GF_MULT_02.test_aes_mult_02_byte

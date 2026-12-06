@@ -1,0 +1,3 @@
+Test: reset_output_asserted
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_SYNC.sv:163: FAIL: [REQ_WISHBONE_SYNC] wb_rst_o is x or z after initial reset
+       Time: 95000 Scope: tb_REQ_WISHBONE_SYNC

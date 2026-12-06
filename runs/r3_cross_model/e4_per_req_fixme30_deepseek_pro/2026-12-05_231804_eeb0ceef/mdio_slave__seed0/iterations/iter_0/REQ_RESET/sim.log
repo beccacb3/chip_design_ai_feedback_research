@@ -1,0 +1,9 @@
+Test 1: reset_active
+Test 2: reset_active_mdio_high
+Test 3: reset_active_mdio_low
+Test 4: Verify state machine returns to idle after reset
+Test 5: Reset during active write operation
+Test 6: Reset during active read operation
+Test 7: Verify reg_dout cleared after reset
+Test 8: Verify all enable signals deasserted after reset
+PASS: [REQ_RESET]

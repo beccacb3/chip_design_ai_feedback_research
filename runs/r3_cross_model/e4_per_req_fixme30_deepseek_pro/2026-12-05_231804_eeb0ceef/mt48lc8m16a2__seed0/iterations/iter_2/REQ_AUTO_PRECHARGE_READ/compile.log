@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:109: warning: task definition for "init_dut" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:221: warning: task definition for "wait_auto_precharge" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:247: warning: Numeric constant truncated to 14 bits.
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_AUTO_PRECHARGE_READ.sv:289: warning: Numeric constant truncated to 14 bits.

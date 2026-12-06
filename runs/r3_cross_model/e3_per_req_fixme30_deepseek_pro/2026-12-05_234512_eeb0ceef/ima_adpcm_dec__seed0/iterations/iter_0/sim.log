@@ -1,0 +1,10 @@
+Test 1: After reset, check predValid is cleared
+Test 2: After state load, then no valid input
+Test 3: After valid input, then no valid input
+Test 4: Multiple cycles of no valid input
+PASS: [REQ_OUTPUT_INVALID]
+Test 5: Core scenario - no_valid_input
+Test 6: predValid stays 0 across multiple idle cycles
+Test 7: After reset deassertion, no valid input
+PASS: [REQ_PREDICTOR_INVALID]
+ALL TESTS PASSED

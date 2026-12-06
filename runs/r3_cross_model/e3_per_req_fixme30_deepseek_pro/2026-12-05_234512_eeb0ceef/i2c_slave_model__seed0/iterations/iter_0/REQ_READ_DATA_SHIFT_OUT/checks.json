@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/REQ_READ_DATA_SHIFT_OUT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:39: warning: task definition for \"gen_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:56: warning: task definition for \"gen_stop\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:169: warning: task definition for \"end_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:177: warning: task definition for \"check_memory\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: read_data_shift - Verify data shift out\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:96: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK not received\n       Time: 221000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+    "details": {
+      "stdout": "Test 1: read_data_shift - Verify data shift out\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:96: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK not received\n       Time: 221000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:173\nTest 1: read_data_shift - Verify data shift out\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DATA_SHIFT_OUT.sv:96: FAIL: [REQ_READ_DATA_SHIFT_OUT] Expected ACK not received\n       Time: 221000 Scope: tb_REQ_READ_DATA_SHIFT_OUT.send_byte",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

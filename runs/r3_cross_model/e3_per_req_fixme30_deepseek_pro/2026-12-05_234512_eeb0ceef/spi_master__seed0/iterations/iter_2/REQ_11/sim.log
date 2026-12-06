@@ -1,0 +1,26 @@
+============================================
+SPI Master Testbench - REQ_11: SCK CPOL Test
+============================================
+Running test: CPOL0_CPHA0_PRE1 (mode=00, prescaller=000)
+PASS: CPOL0_CPHA0_PRE1 - SCK behavior verified (edges=         18, idle=0)
+Running test: CPOL0_CPHA1_PRE1 (mode=01, prescaller=000)
+PASS: CPOL0_CPHA1_PRE1 - SCK behavior verified (edges=         16, idle=0)
+Running test: CPOL1_CPHA0_PRE1 (mode=10, prescaller=000)
+PASS: CPOL1_CPHA0_PRE1 - SCK behavior verified (edges=         18, idle=1)
+Running test: CPOL1_CPHA1_PRE1 (mode=11, prescaller=000)
+PASS: CPOL1_CPHA1_PRE1 - SCK behavior verified (edges=         16, idle=1)
+Running test: CPOL0_CPHA0_PRE2 (mode=00, prescaller=001)
+PASS: CPOL0_CPHA0_PRE2 - SCK behavior verified (edges=         18, idle=0)
+Running test: CPOL1_CPHA0_PRE2 (mode=10, prescaller=001)
+PASS: CPOL1_CPHA0_PRE2 - SCK behavior verified (edges=         18, idle=1)
+Running test: CPOL0_CPHA0_PRE8 (mode=00, prescaller=011)
+PASS: CPOL0_CPHA0_PRE8 - SCK behavior verified (edges=         18, idle=0)
+Running test: CPOL1_CPHA0_PRE8 (mode=10, prescaller=011)
+PASS: CPOL1_CPHA0_PRE8 - SCK behavior verified (edges=         18, idle=1)
+Running test: CPOL_IDLE_CHANGE
+PASS: CPOL_IDLE_CHANGE - SCK idle level tracks CPOL changes after transactions
+Running test: CPOL1_MULTI_XFER
+PASS: CPOL1_MULTI_XFER - SCK maintains CPOL=1 idle level across multiple transactions
+Running test: CPOL_INVERSION_CHECK
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_11.sv:426: FAIL: [REQ_11] CPOL_INVERSION_CHECK - SCK inversion mismatch at sample           0. CPOL0=00000000, CPOL1=00000001
+       Time: 11686000 Scope: tb_REQ_11.$unm_blk_50

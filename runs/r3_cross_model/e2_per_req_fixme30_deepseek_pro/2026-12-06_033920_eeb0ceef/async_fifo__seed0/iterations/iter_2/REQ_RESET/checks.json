@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:73: warning: task definition for \"apply_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:82: warning: task definition for \"release_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:89: warning: task definition for \"apply_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:97: warning: task definition for \"release_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:104: warning: task definition for \"apply_both_resets\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:123: warning: task definition for \"release_both_resets\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:151: warning: task definition for \"wait_sync_settle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:177: warning: task definition for \"check_write_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:190: warning: task definition for \"check_read_reset_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:203: warning: task definition for \"check_both_released_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:223: warning: task definition for \"check_write_domain_after_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:234: warning: task definition for \"check_read_domain_after_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:244: warning: task definition for \"verify_post_reset_functionality\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nTEST: REQ_RESET - Reset Verification\n========================================\n--- Scenario 1: Write reset only ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:330: FAIL: [REQ_RESET] Write reset only: aempty should be 1 after sync, got 0\n       Time: 613364 Scope: tb_REQ_RESET",
+    "details": {
+      "stdout": "========================================\nTEST: REQ_RESET - Reset Verification\n========================================\n--- Scenario 1: Write reset only ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/async_fifo__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:330: FAIL: [REQ_RESET] Write reset only: aempty should be 1 after sync, got 0\n       Time: 613364 Scope: tb_REQ_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

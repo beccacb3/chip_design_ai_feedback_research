@@ -1,0 +1,20 @@
+Test 1: Start condition reset
+TEST 1: GMA_ACK to DATA transition for WRITE operation
+DEBUG i2c_slave; stop condition detected at               100000
+DEBUG i2c_slave; start condition detected at               600000
+Starting REQ_READ_DATA_PRELOAD tests...
+DEBUG i2c_slave; stop condition detected at              1000000
+DEBUG i2c_slave; start condition detected at              1500000
+=== Test 1: Write operation - verify transition to get_mem_adr state ===
+DEBUG i2c_slave; stop condition detected at              2000000
+DEBUG i2c_slave; start condition detected at              2100000
+DEBUG i2c_slave; start condition detected at              2600000
+DEBUG i2c_slave; stop condition detected at              5100000
+DEBUG i2c_slave; start condition detected at              6100000
+DEBUG i2c_slave; command byte received (write) at              9902000
+Running test_read_data_shift...
+DEBUG i2c_slave; command byte received (write) at             10502000
+DEBUG i2c_slave; start condition detected at             11000000
+DEBUG i2c_slave; stop condition detected at             11100000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:691: FAIL: [REQ_SLAVE_ACK_STATE] Expected ACK (SDA low) but got z
+       Time: 12100000 Scope: i2c_slave_model_combined_tb.u_REQ_SLAVE_ACK_STATE.send_byte

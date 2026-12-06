@@ -1,0 +1,14 @@
+Test 1: implemented_memory_address - Write with valid address 0x02
+DEBUG i2c_slave; stop condition detected at               100000
+DEBUG i2c_slave; start condition detected at               600000
+DEBUG i2c_slave; command byte received (write) at             13102000
+DEBUG i2c_slave; address received. adr=02, ack=1
+DEBUG i2c_slave; data block write aa to address 02
+DEBUG i2c_slave; stop condition detected at             43100000
+Test 1 PASSED
+Test 2: acknowledged_out_of_range_address - Write with address 0x10
+DEBUG i2c_slave; start condition detected at             44600000
+DEBUG i2c_slave; command byte received (write) at             57102000
+DEBUG i2c_slave; address received. adr=10, ack=1
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_MEMORY_ADDRESS_RECEPTION.sv:172: FAIL: [REQ_MEMORY_ADDRESS_RECEPTION] Slave did not NACK out-of-range address 0x10 (expected NACK=1, got ACK=z)
+       Time: 72600000 Scope: tb_REQ_MEMORY_ADDRESS_RECEPTION.$unm_blk_27

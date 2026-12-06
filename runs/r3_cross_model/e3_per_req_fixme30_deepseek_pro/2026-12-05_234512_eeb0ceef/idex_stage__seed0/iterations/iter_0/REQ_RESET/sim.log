@@ -1,0 +1,7 @@
+Running test: reset_active
+PASS: reset_active
+Running test: reset_with_stall
+PASS: reset_with_stall
+Running test: reset_with_flush
+PASS: reset_with_flush
+PASS: [REQ_RESET]

@@ -1,0 +1,5 @@
+--- [REQ_RESET] Scenario: reset_active ---
+--- [REQ_RESET] Scenario: reset_active_with_master0_request ---
+--- [REQ_RESET] Scenario: reset_active_with_master1_request ---
+--- [REQ_RESET] Scenario: reset_active_with_master2_request ---
+PASS: [REQ_RESET]

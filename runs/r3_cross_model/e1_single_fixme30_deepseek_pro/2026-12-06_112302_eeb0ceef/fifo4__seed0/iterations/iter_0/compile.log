@@ -1,0 +1,9 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:51: warning: task definition for "update_expected_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:62: warning: task definition for "update_expected_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:73: warning: task definition for "compute_expected_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:79: warning: task definition for "init_expected_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:91: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:100: warning: task definition for "apply_clear" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:120: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:144: warning: task definition for "check_outputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fifo4__seed0/iterations/iter_0/testbench.sv:165: warning: task definition for "wait_and_check" has an empty port declaration list!

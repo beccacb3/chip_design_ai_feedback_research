@@ -1,0 +1,18 @@
+After reset, checking initial quarter state
+=== Test: quarter_advance_enabled ===
+PASS: quarter_advance_enabled - Core advances through quarters
+=== Test: quarter_bus_stall ===
+PASS: quarter_bus_stall - Core stalls when bus not acknowledged
+=== Test: quarter_sleep_stall ===
+PASS: quarter_sleep_stall - Core operates normally when not in sleep
+=== Test: quarter_q0 ===
+PASS: quarter_q0 - Core starts in Q0 and fetches instructions
+=== Test: quarter_q1 ===
+PASS: quarter_q1 - Core progresses through Q1
+=== Test: quarter_q2 ===
+PASS: quarter_q2 - Core progresses through Q2
+=== Test: quarter_q3 ===
+PASS: quarter_q3 - Core progresses through Q3 and wraps to Q0
+=== Test: Complete quarter sequence ===
+PASS: Complete quarter sequence - Core operates continuously
+PASS: [REQ_CLOCK_QUARTERS]

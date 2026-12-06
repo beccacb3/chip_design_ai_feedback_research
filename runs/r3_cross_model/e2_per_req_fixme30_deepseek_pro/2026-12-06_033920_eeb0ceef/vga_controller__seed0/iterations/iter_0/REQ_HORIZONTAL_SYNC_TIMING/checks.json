@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/REQ_HORIZONTAL_SYNC_TIMING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:44: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:69: warning: task definition for \"advance_25mhz_cycle\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTesting visible region (hc 0..639)...\nTesting front porch (hc 640..655)...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:158: FAIL: [REQ_HORIZONTAL_SYNC_TIMING] VGA_HS should be high in front porch at hc=656\n       Time: 26290000 Scope: tb_REQ_HORIZONTAL_SYNC_TIMING",
+    "details": {
+      "stdout": "Testing visible region (hc 0..639)...\nTesting front porch (hc 640..655)...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:158: FAIL: [REQ_HORIZONTAL_SYNC_TIMING] VGA_HS should be high in front porch at hc=656\n       Time: 26290000 Scope: tb_REQ_HORIZONTAL_SYNC_TIMING",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

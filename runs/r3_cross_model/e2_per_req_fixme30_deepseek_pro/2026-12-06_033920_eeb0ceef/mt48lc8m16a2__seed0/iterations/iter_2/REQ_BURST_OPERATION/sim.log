@@ -1,0 +1,8 @@
+at time    200045 ns ERROR: All banks must be Precharge before Auto Refresh
+at time    200135 ns ERROR: All banks must be Precharge before Auto Refresh
+at time    200225 ns ERROR: all banks must be Precharge before Load Mode Register
+Test: read_burst_length_1
+at time    200295 ns ERROR: all banks must be Precharge before Load Mode Register
+at time    200415 ns ERROR: tWR violation during Precharge bank 0
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BURST_OPERATION.sv:341: FAIL: [REQ_BURST_OPERATION] Read burst data mismatch at beat 0. Expected 0x1000, got 0xzzzz at time 200516 ns
+       Time: 200516000 Scope: tb_REQ_BURST_OPERATION.test_read_burst

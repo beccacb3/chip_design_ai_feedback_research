@@ -1,0 +1,28 @@
+==============================================
+Starting REQ_DEFAULT_UNEQUAL_INPUTS tests
+==============================================
+
+Test 1: default_sel_unequal_inputs (sel = 1'bx, in0 != in1)
+CHECK PASSED: default_sel_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 2: default_sel_x_unequal_inputs (sel = 1'bx, in0 != in1)
+CHECK PASSED: default_sel_x_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 3: default_sel_z_unequal_inputs (sel = 1'bz, in0 != in1)
+CHECK PASSED: default_sel_z_unequal_inputs - dout = xxxxxxxx (all bits are x)
+
+Test 4: default_sel_x_max_diff (sel = 1'bx, in0=all 1s, in1=all 0s)
+CHECK PASSED: default_sel_x_max_diff - dout = xxxxxxxx (all bits are x)
+
+Test 5: default_sel_z_alt_pattern (sel = 1'bz, in0=0x55, in1=0xAA)
+CHECK PASSED: default_sel_z_alt_pattern - dout = xxxxxxxx (all bits are x)
+
+Verification: Normal operation check (sel=0)
+Normal operation sel=0: PASSED
+
+Verification: Normal operation check (sel=1)
+Normal operation sel=1: PASSED
+
+==============================================
+PASS: [REQ_DEFAULT_UNEQUAL_INPUTS]
+==============================================

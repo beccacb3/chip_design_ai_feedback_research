@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:116: FAIL: [REQ_STATUS_OUTPUTS] GIE output not set correctly
+       Time: 30000 Scope: tb_REQ_STATUS_OUTPUTS.test_gie_output_set

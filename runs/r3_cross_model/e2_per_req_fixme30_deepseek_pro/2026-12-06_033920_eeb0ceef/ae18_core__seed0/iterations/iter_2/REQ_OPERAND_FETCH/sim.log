@@ -1,0 +1,3 @@
+Test: operand_from_wreg
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_FETCH.sv:247: FAIL: [REQ_OPERAND_FETCH] operand_from_wreg: DUT did not fetch from 0x00000 after reset
+       Time: 790000 Scope: tb_REQ_OPERAND_FETCH.test_operand_from_wreg

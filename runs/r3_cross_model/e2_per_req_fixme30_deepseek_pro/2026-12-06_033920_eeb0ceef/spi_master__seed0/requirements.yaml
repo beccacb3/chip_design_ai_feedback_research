@@ -1,0 +1,226 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:14:53.974874+00:00'
+requirements:
+- id: REQ_01
+  description: Reset initializes all internal state, including buffer flags, SPI control signals, shift
+    registers, counters, and output signals.
+  rtl_lines:
+  - 66
+  - 67
+  - 68
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 121
+  - 122
+  - 123
+  - 124
+  - 125
+  - 126
+  - 127
+  - 128
+  - 208
+  coverpoints:
+    reset_active: rst == 1'b1
+    reset_released: rst == 1'b0
+- id: REQ_02
+  description: When a write is requested and the input buffer is empty, the data is captured into the
+    input buffer and the buffer-full flag is toggled, along with storing the prescaler value.
+  rtl_lines:
+  - 55
+  - 76
+  - 77
+  coverpoints:
+    write_when_empty: rst == 1'b0 && res_senderr == 1'b0 && wr == 1'b1 && buffempty == 1'b1
+- id: REQ_03
+  description: A send error is asserted when a write is attempted while the input buffer is not empty,
+    and is cleared on reset or when res_senderr is asserted.
+  rtl_lines:
+  - 67
+  - 72
+  - 81
+  coverpoints:
+    write_when_full: rst == 1'b0 && res_senderr == 1'b0 && wr == 1'b1 && buffempty == 1'b0
+    clear_error: res_senderr == 1'b1 && senderr == 1'b1
+    reset_clear_error: rst == 1'b1 && senderr == 1'b1
+- id: REQ_04
+  description: The prescaler demultiplexer maps values 0 through 7 to terminal counts 1, 3, 7, 15, 31,
+    63, 127 and 255. The counter advances from zero to the terminal count before advancing the SPI clock
+    counter. The fallback terminal count is one.
+  rtl_lines:
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 103
+  - 104
+  - 108
+  coverpoints:
+    prescaler_zero: prescallerint == 3'b000
+    prescaler_one: prescallerint == 3'b001
+    prescaler_two: prescallerint == 3'b010
+    prescaler_three: prescallerint == 3'b011
+    prescaler_four: prescallerint == 3'b100
+    prescaler_five: prescallerint == 3'b101
+    prescaler_six: prescallerint == 3'b110
+    prescaler_seven: prescallerint == 3'b111
+- id: REQ_05
+  description: When the module is idle and the input buffer contains data, the module transitions to busy,
+    asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the
+    shift register, also setting the first MOSI bit based on mode and bit order.
+  rtl_lines:
+  - 137
+  - 138
+  - 139
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 148
+  - 150
+  coverpoints:
+    idle_with_data: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln
+    mode_0_msb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b00
+      && lsbfirst == 1'b0
+    mode_0_lsb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b00
+      && lsbfirst == 1'b1
+    mode_1_msb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b01
+      && lsbfirst == 1'b0
+    mode_1_lsb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b01
+      && lsbfirst == 1'b1
+    mode_2_msb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b10
+      && lsbfirst == 1'b0
+    mode_2_lsb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b10
+      && lsbfirst == 1'b1
+    mode_3_msb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b11
+      && lsbfirst == 1'b0
+    mode_3_lsb_first: rst == 1'b0 && state == state_idle && inbufffullp != inbufffulln && mode == 2'b11
+      && lsbfirst == 1'b1
+- id: REQ_06
+  description: During busy state, the prescaler counter increments until it reaches the demultiplexed
+    prescaler value, then resets and increments the SPI clock counter.
+  rtl_lines:
+  - 158
+  - 162
+  - 163
+  coverpoints:
+    counting_prescaler: state == state_busy && prescaller_cnt != prescdemux
+    prescaler_reached: state == state_busy && prescaller_cnt == prescdemux
+- id: REQ_07
+  description: During busy state, on the appropriate SPI clock phase, data is shifted in from MISO and
+    shifted out through the shift register, with the bit order determining the direction of shifting.
+  rtl_lines:
+  - 168
+  - 169
+  - 173
+  - 174
+  coverpoints:
+    msb_shift_miso_0: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      == modeint[0] && lsbfirstint == 1'b0 && miso == 1'b0
+    msb_shift_miso_1: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      == modeint[0] && lsbfirstint == 1'b0 && miso == 1'b1
+    lsb_shift_miso_0: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      == modeint[0] && lsbfirstint == 1'b1 && miso == 1'b0
+    lsb_shift_miso_1: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      == modeint[0] && lsbfirstint == 1'b1 && miso == 1'b1
+- id: REQ_08
+  description: During busy state, on the opposite SPI clock phase, the next MOSI bit is driven from the
+    shift register, and when the word length is complete, the received data is captured, slave select
+    is deasserted if no more data, and the module returns to idle.
+  rtl_lines:
+  - 180
+  - 182
+  - 185
+  - 188
+  - 190
+  - 192
+  - 193
+  coverpoints:
+    msb_mosi_phase: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0] !=
+      modeint[0] && lsbfirstint == 1'b0
+    lsb_mosi_phase: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0] !=
+      modeint[0] && lsbfirstint == 1'b1
+    word_complete: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0] !=
+      modeint[0] && sckint[4:1] == WORD_LEN
+    word_complete_no_more_data: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux &&
+      sckint[0] != modeint[0] && sckint[4:1] == WORD_LEN && inbufffullp == inbufffulln
+    word_complete_queued_data: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      != modeint[0] && sckint[4:1] == WORD_LEN && inbufffullp != inbufffulln
+- id: REQ_09
+  description: On word completion, the producer flag toggles only if no previous character is pending.
+    A read event acknowledges a pending character by toggling the consumer flag.
+  rtl_lines:
+  - 192
+  - 211
+  coverpoints:
+    char_received_toggle: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux && sckint[0]
+      != modeint[0] && sckint[4:1] == WORD_LEN && charreceivedp == charreceivedn
+    completion_with_unread_character: rst == 1'b0 && state == state_busy && prescaller_cnt == prescdemux
+      && sckint[0] != modeint[0] && sckint[4:1] == WORD_LEN && charreceivedp != charreceivedn
+    read_clears_char: rst == 1'b0 && rd == 1'b1 && charreceivedp != charreceivedn
+- id: REQ_10
+  description: The data output port drives the output buffer when read is asserted, otherwise it is high-impedance.
+  rtl_lines:
+  - 213
+  coverpoints:
+    read_active: rd == 1'b1
+    read_inactive: rd == 1'b0
+- id: REQ_11
+  description: The SPI clock output is generated from the internal clock counter, inverted when the clock
+    polarity bit of the mode is set.
+  rtl_lines:
+  - 214
+  coverpoints:
+    cpol_zero: modeint[1] == 1'b0
+    cpol_one: modeint[1] == 1'b1
+- id: REQ_12
+  description: The MOSI output is driven high when slave select is deasserted, otherwise it reflects the
+    internal MOSI signal.
+  rtl_lines:
+  - 215
+  coverpoints:
+    ss_high: ss == 1'b1
+    ss_low: ss == 1'b0
+- id: REQ_13
+  description: The character received output is the XOR of the two character received flags, indicating
+    a pending received character.
+  rtl_lines:
+  - 216
+  coverpoints:
+    char_pending: charreceivedp != charreceivedn
+    no_char_pending: charreceivedp == charreceivedn
+metadata:
+  parameter_scope:
+    WORD_LEN: 8
+    PRESCALLER_SIZE: 8
+  excluded_unreachable_coverpoints:
+  - requirement: REQ_04
+    name: prescaler_overflow
+    expression: prescallerint >= PRESCALLER_SIZE
+    reason: prescallerint is three bits wide and cannot reach the default PRESCALLER_SIZE of eight.
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:24:35.225331+00:00'
+  review_notes:
+  - Excluded unreachable prescaler overflow under default parameters.
+  - Corrected prescaler terminal-count description.
+  - Added all four SPI modes and both bit orders.
+  - Gated shift and completion scenarios by actual RTL conditions.
+  - Distinguished queued transfers from transaction termination.
+  - Distinguished pending-character acknowledgement from completion.
+  - Coverpoints measure state occurrence rather than edge timing proofs.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

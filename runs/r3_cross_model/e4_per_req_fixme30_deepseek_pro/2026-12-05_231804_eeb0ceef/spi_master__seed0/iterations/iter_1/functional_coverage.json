@@ -1,0 +1,196 @@
+{
+  "available": true,
+  "total_coverpoints": 45,
+  "hit_coverpoints_count": 41,
+  "functional_coverage_score": 0.9111,
+  "hit_coverpoints": [
+    "REQ_01:reset_active",
+    "REQ_01:reset_released",
+    "REQ_02:write_when_empty",
+    "REQ_03:write_when_full",
+    "REQ_04:prescaler_zero",
+    "REQ_04:prescaler_one",
+    "REQ_04:prescaler_two",
+    "REQ_04:prescaler_three",
+    "REQ_04:prescaler_four",
+    "REQ_04:prescaler_five",
+    "REQ_04:prescaler_six",
+    "REQ_04:prescaler_seven",
+    "REQ_05:idle_with_data",
+    "REQ_05:mode_0_msb_first",
+    "REQ_05:mode_0_lsb_first",
+    "REQ_05:mode_1_msb_first",
+    "REQ_05:mode_1_lsb_first",
+    "REQ_05:mode_2_msb_first",
+    "REQ_05:mode_2_lsb_first",
+    "REQ_05:mode_3_msb_first",
+    "REQ_05:mode_3_lsb_first",
+    "REQ_06:counting_prescaler",
+    "REQ_06:prescaler_reached",
+    "REQ_07:msb_shift_miso_0",
+    "REQ_07:msb_shift_miso_1",
+    "REQ_07:lsb_shift_miso_0",
+    "REQ_07:lsb_shift_miso_1",
+    "REQ_08:msb_mosi_phase",
+    "REQ_08:lsb_mosi_phase",
+    "REQ_08:word_complete",
+    "REQ_08:word_complete_no_more_data",
+    "REQ_09:char_received_toggle",
+    "REQ_09:read_clears_char",
+    "REQ_10:read_active",
+    "REQ_10:read_inactive",
+    "REQ_11:cpol_zero",
+    "REQ_11:cpol_one",
+    "REQ_12:ss_high",
+    "REQ_12:ss_low",
+    "REQ_13:char_pending",
+    "REQ_13:no_char_pending"
+  ],
+  "missed_coverpoints": [
+    "REQ_03:clear_error",
+    "REQ_03:reset_clear_error",
+    "REQ_08:word_complete_queued_data",
+    "REQ_09:completion_with_unread_character"
+  ],
+  "per_requirement_group": {
+    "REQ_01": {
+      "description": "Reset initializes all internal state, including buffer flags, SPI control signals, shift registers, counters, and output signals.",
+      "hit_coverpoints": [
+        "reset_active",
+        "reset_released"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_02": {
+      "description": "When a write is requested and the input buffer is empty, the data is captured into the input buffer and the buffer-full flag is toggled, along with storing the prescaler value.",
+      "hit_coverpoints": [
+        "write_when_empty"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_03": {
+      "description": "A send error is asserted when a write is attempted while the input buffer is not empty, and is cleared on reset or when res_senderr is asserted.",
+      "hit_coverpoints": [
+        "write_when_full"
+      ],
+      "missed_coverpoints": [
+        "clear_error",
+        "reset_clear_error"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_04": {
+      "description": "The prescaler demultiplexer maps values 0 through 7 to terminal counts 1, 3, 7, 15, 31, 63, 127 and 255. The counter advances from zero to the terminal count before advancing the SPI clock counter. The fallback terminal count is one.",
+      "hit_coverpoints": [
+        "prescaler_zero",
+        "prescaler_one",
+        "prescaler_two",
+        "prescaler_three",
+        "prescaler_four",
+        "prescaler_five",
+        "prescaler_six",
+        "prescaler_seven"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_05": {
+      "description": "When the module is idle and the input buffer contains data, the module transitions to busy, asserts slave select, captures the prescaler, bit order, mode, and loads the input buffer into the shift register, also setting the first MOSI bit based on mode and bit order.",
+      "hit_coverpoints": [
+        "idle_with_data",
+        "mode_0_msb_first",
+        "mode_0_lsb_first",
+        "mode_1_msb_first",
+        "mode_1_lsb_first",
+        "mode_2_msb_first",
+        "mode_2_lsb_first",
+        "mode_3_msb_first",
+        "mode_3_lsb_first"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_06": {
+      "description": "During busy state, the prescaler counter increments until it reaches the demultiplexed prescaler value, then resets and increments the SPI clock counter.",
+      "hit_coverpoints": [
+        "counting_prescaler",
+        "prescaler_reached"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_07": {
+      "description": "During busy state, on the appropriate SPI clock phase, data is shifted in from MISO and shifted out through the shift register, with the bit order determining the direction of shifting.",
+      "hit_coverpoints": [
+        "msb_shift_miso_0",
+        "msb_shift_miso_1",
+        "lsb_shift_miso_0",
+        "lsb_shift_miso_1"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_08": {
+      "description": "During busy state, on the opposite SPI clock phase, the next MOSI bit is driven from the shift register, and when the word length is complete, the received data is captured, slave select is deasserted if no more data, and the module returns to idle.",
+      "hit_coverpoints": [
+        "msb_mosi_phase",
+        "lsb_mosi_phase",
+        "word_complete",
+        "word_complete_no_more_data"
+      ],
+      "missed_coverpoints": [
+        "word_complete_queued_data"
+      ],
+      "functional_coverage_score": 0.8
+    },
+    "REQ_09": {
+      "description": "On word completion, the producer flag toggles only if no previous character is pending. A read event acknowledges a pending character by toggling the consumer flag.",
+      "hit_coverpoints": [
+        "char_received_toggle",
+        "read_clears_char"
+      ],
+      "missed_coverpoints": [
+        "completion_with_unread_character"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_10": {
+      "description": "The data output port drives the output buffer when read is asserted, otherwise it is high-impedance.",
+      "hit_coverpoints": [
+        "read_active",
+        "read_inactive"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_11": {
+      "description": "The SPI clock output is generated from the internal clock counter, inverted when the clock polarity bit of the mode is set.",
+      "hit_coverpoints": [
+        "cpol_zero",
+        "cpol_one"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_12": {
+      "description": "The MOSI output is driven high when slave select is deasserted, otherwise it reflects the internal MOSI signal.",
+      "hit_coverpoints": [
+        "ss_high",
+        "ss_low"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_13": {
+      "description": "The character received output is the XOR of the two character received flags, indicating a pending received character.",
+      "hit_coverpoints": [
+        "char_pending",
+        "no_char_pending"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

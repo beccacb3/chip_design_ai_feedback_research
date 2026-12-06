@@ -1,0 +1,265 @@
+module tb_REQ_OUTPUT_ENABLES;
+
+    // DUT inputs (reg for driving)
+    reg ctl_alu_oe;
+    reg ctl_alu_shift_oe;
+    reg ctl_alu_op2_oe;
+    reg ctl_alu_res_oe;
+    reg ctl_alu_op1_oe;
+    reg ctl_alu_bs_oe;
+    reg ctl_alu_op1_sel_bus;
+    reg ctl_alu_op1_sel_low;
+    reg ctl_alu_op1_sel_zero;
+    reg ctl_alu_op2_sel_zero;
+    reg ctl_alu_op2_sel_bus;
+    reg ctl_alu_op2_sel_lq;
+    reg ctl_alu_sel_op2_neg;
+    reg ctl_alu_sel_op2_high;
+    reg ctl_alu_core_R;
+    reg ctl_alu_core_V;
+    reg ctl_alu_core_S;
+
+    // DUT outputs (wire for monitoring)
+    wire alu_oe;
+    wire alu_shift_oe;
+    wire alu_op2_oe;
+    wire alu_res_oe;
+    wire alu_op1_oe;
+    wire alu_bs_oe;
+    wire alu_op1_sel_bus;
+    wire alu_op1_sel_low;
+    wire alu_op1_sel_zero;
+    wire alu_op2_sel_zero;
+    wire alu_op2_sel_bus;
+    wire alu_op2_sel_lq;
+    wire alu_sel_op2_neg;
+    wire alu_sel_op2_high;
+    wire alu_core_R;
+    wire alu_core_V;
+    wire alu_core_S;
+
+    // Instantiate DUT
+    alu_select dut (
+        .ctl_alu_oe(ctl_alu_oe),
+        .ctl_alu_shift_oe(ctl_alu_shift_oe),
+        .ctl_alu_op2_oe(ctl_alu_op2_oe),
+        .ctl_alu_res_oe(ctl_alu_res_oe),
+        .ctl_alu_op1_oe(ctl_alu_op1_oe),
+        .ctl_alu_bs_oe(ctl_alu_bs_oe),
+        .ctl_alu_op1_sel_bus(ctl_alu_op1_sel_bus),
+        .ctl_alu_op1_sel_low(ctl_alu_op1_sel_low),
+        .ctl_alu_op1_sel_zero(ctl_alu_op1_sel_zero),
+        .ctl_alu_op2_sel_zero(ctl_alu_op2_sel_zero),
+        .ctl_alu_op2_sel_bus(ctl_alu_op2_sel_bus),
+        .ctl_alu_op2_sel_lq(ctl_alu_op2_sel_lq),
+        .ctl_alu_sel_op2_neg(ctl_alu_sel_op2_neg),
+        .ctl_alu_sel_op2_high(ctl_alu_sel_op2_high),
+        .ctl_alu_core_R(ctl_alu_core_R),
+        .ctl_alu_core_V(ctl_alu_core_V),
+        .ctl_alu_core_S(ctl_alu_core_S),
+        .alu_oe(alu_oe),
+        .alu_shift_oe(alu_shift_oe),
+        .alu_op2_oe(alu_op2_oe),
+        .alu_res_oe(alu_res_oe),
+        .alu_op1_oe(alu_op1_oe),
+        .alu_bs_oe(alu_bs_oe),
+        .alu_op1_sel_bus(alu_op1_sel_bus),
+        .alu_op1_sel_low(alu_op1_sel_low),
+        .alu_op1_sel_zero(alu_op1_sel_zero),
+        .alu_op2_sel_zero(alu_op2_sel_zero),
+        .alu_op2_sel_bus(alu_op2_sel_bus),
+        .alu_op2_sel_lq(alu_op2_sel_lq),
+        .alu_sel_op2_neg(alu_sel_op2_neg),
+        .alu_sel_op2_high(alu_sel_op2_high),
+        .alu_core_R(alu_core_R),
+        .alu_core_V(alu_core_V),
+        .alu_core_S(alu_core_S)
+    );
+
+    // Task to set all inputs to a given value
+    task set_all_inputs(input logic val);
+        ctl_alu_oe = val;
+        ctl_alu_shift_oe = val;
+        ctl_alu_op2_oe = val;
+        ctl_alu_res_oe = val;
+        ctl_alu_op1_oe = val;
+        ctl_alu_bs_oe = val;
+        ctl_alu_op1_sel_bus = val;
+        ctl_alu_op1_sel_low = val;
+        ctl_alu_op1_sel_zero = val;
+        ctl_alu_op2_sel_zero = val;
+        ctl_alu_op2_sel_bus = val;
+        ctl_alu_op2_sel_lq = val;
+        ctl_alu_sel_op2_neg = val;
+        ctl_alu_sel_op2_high = val;
+        ctl_alu_core_R = val;
+        ctl_alu_core_V = val;
+        ctl_alu_core_S = val;
+    endtask
+
+    // Task to check a single output against expected value
+    task check_output(input wire actual, input logic expected, input string signal_name);
+        if (actual !== expected) begin
+            $fatal(1, "FAIL: [REQ_OUTPUT_ENABLES] Signal %s mismatch: expected %b, got %b",
+                   signal_name, expected, actual);
+        end
+    endtask
+
+    // Task to check all outputs against expected values
+    task check_all_outputs(
+        input logic exp_alu_oe,
+        input logic exp_alu_shift_oe,
+        input logic exp_alu_op2_oe,
+        input logic exp_alu_res_oe,
+        input logic exp_alu_op1_oe,
+        input logic exp_alu_bs_oe,
+        input logic exp_alu_op1_sel_bus,
+        input logic exp_alu_op1_sel_low,
+        input logic exp_alu_op1_sel_zero,
+        input logic exp_alu_op2_sel_zero,
+        input logic exp_alu_op2_sel_bus,
+        input logic exp_alu_op2_sel_lq,
+        input logic exp_alu_sel_op2_neg,
+        input logic exp_alu_sel_op2_high,
+        input logic exp_alu_core_R,
+        input logic exp_alu_core_V,
+        input logic exp_alu_core_S
+    );
+        #1; // Allow propagation delay
+        check_output(alu_oe, exp_alu_oe, "alu_oe");
+        check_output(alu_shift_oe, exp_alu_shift_oe, "alu_shift_oe");
+        check_output(alu_op2_oe, exp_alu_op2_oe, "alu_op2_oe");
+        check_output(alu_res_oe, exp_alu_res_oe, "alu_res_oe");
+        check_output(alu_op1_oe, exp_alu_op1_oe, "alu_op1_oe");
+        check_output(alu_bs_oe, exp_alu_bs_oe, "alu_bs_oe");
+        check_output(alu_op1_sel_bus, exp_alu_op1_sel_bus, "alu_op1_sel_bus");
+        check_output(alu_op1_sel_low, exp_alu_op1_sel_low, "alu_op1_sel_low");
+        check_output(alu_op1_sel_zero, exp_alu_op1_sel_zero, "alu_op1_sel_zero");
+        check_output(alu_op2_sel_zero, exp_alu_op2_sel_zero, "alu_op2_sel_zero");
+        check_output(alu_op2_sel_bus, exp_alu_op2_sel_bus, "alu_op2_sel_bus");
+        check_output(alu_op2_sel_lq, exp_alu_op2_sel_lq, "alu_op2_sel_lq");
+        check_output(alu_sel_op2_neg, exp_alu_sel_op2_neg, "alu_sel_op2_neg");
+        check_output(alu_sel_op2_high, exp_alu_sel_op2_high, "alu_sel_op2_high");
+        check_output(alu_core_R, exp_alu_core_R, "alu_core_R");
+        check_output(alu_core_V, exp_alu_core_V, "alu_core_V");
+        check_output(alu_core_S, exp_alu_core_S, "alu_core_S");
+    endtask
+
+    // Task to test a single output enable signal in isolation
+    task test_single_oe(
+        input string signal_name,
+        ref reg ctl_signal,
+        ref wire alu_signal
+    );
+        // Test with 0
+        set_all_inputs(1'b0);
+        ctl_signal = 1'b0;
+        #1;
+        check_output(alu_signal, 1'b0, signal_name);
+
+        // Test with 1
+        set_all_inputs(1'b0);
+        ctl_signal = 1'b1;
+        #1;
+        check_output(alu_signal, 1'b1, signal_name);
+    endtask
+
+    // Main test sequence
+    initial begin
+        // Initialize all inputs to 0
+        set_all_inputs(1'b0);
+        #10;
+
+        // Test each output enable signal individually
+        $display("Testing alu_oe_0 and alu_oe_1");
+        test_single_oe("alu_oe", ctl_alu_oe, alu_oe);
+
+        $display("Testing alu_shift_oe_0 and alu_shift_oe_1");
+        test_single_oe("alu_shift_oe", ctl_alu_shift_oe, alu_shift_oe);
+
+        $display("Testing alu_op2_oe_0 and alu_op2_oe_1");
+        test_single_oe("alu_op2_oe", ctl_alu_op2_oe, alu_op2_oe);
+
+        $display("Testing alu_res_oe_0 and alu_res_oe_1");
+        test_single_oe("alu_res_oe", ctl_alu_res_oe, alu_res_oe);
+
+        $display("Testing alu_op1_oe_0 and alu_op1_oe_1");
+        test_single_oe("alu_op1_oe", ctl_alu_op1_oe, alu_op1_oe);
+
+        $display("Testing alu_bs_oe_0 and alu_bs_oe_1");
+        test_single_oe("alu_bs_oe", ctl_alu_bs_oe, alu_bs_oe);
+
+        // Test all_low scenario
+        $display("Testing all_low");
+        set_all_inputs(1'b0);
+        check_all_outputs(
+            1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0,
+            1'b0, 1'b0, 1'b0, 1'b0, 1'b0, 1'b0,
+            1'b0, 1'b0, 1'b0, 1'b0, 1'b0
+        );
+
+        // Test all_high scenario
+        $display("Testing all_high");
+        set_all_inputs(1'b1);
+        check_all_outputs(
+            1'b1, 1'b1, 1'b1, 1'b1, 1'b1, 1'b1,
+            1'b1, 1'b1, 1'b1, 1'b1, 1'b1, 1'b1,
+            1'b1, 1'b1, 1'b1, 1'b1, 1'b1
+        );
+
+        // Test alternating_0 pattern (even-indexed signals 0, odd-indexed 1)
+        $display("Testing alternating_0");
+        ctl_alu_oe = 1'b0;
+        ctl_alu_shift_oe = 1'b1;
+        ctl_alu_op2_oe = 1'b0;
+        ctl_alu_res_oe = 1'b1;
+        ctl_alu_op1_oe = 1'b0;
+        ctl_alu_bs_oe = 1'b1;
+        ctl_alu_op1_sel_bus = 1'b0;
+        ctl_alu_op1_sel_low = 1'b1;
+        ctl_alu_op1_sel_zero = 1'b0;
+        ctl_alu_op2_sel_zero = 1'b1;
+        ctl_alu_op2_sel_bus = 1'b0;
+        ctl_alu_op2_sel_lq = 1'b1;
+        ctl_alu_sel_op2_neg = 1'b0;
+        ctl_alu_sel_op2_high = 1'b1;
+        ctl_alu_core_R = 1'b0;
+        ctl_alu_core_V = 1'b1;
+        ctl_alu_core_S = 1'b0;
+        check_all_outputs(
+            1'b0, 1'b1, 1'b0, 1'b1, 1'b0, 1'b1,
+            1'b0, 1'b1, 1'b0, 1'b1, 1'b0, 1'b1,
+            1'b0, 1'b1, 1'b0, 1'b1, 1'b0
+        );
+
+        // Test alternating_1 pattern (even-indexed signals 1, odd-indexed 0)
+        $display("Testing alternating_1");
+        ctl_alu_oe = 1'b1;
+        ctl_alu_shift_oe = 1'b0;
+        ctl_alu_op2_oe = 1'b1;
+        ctl_alu_res_oe = 1'b0;
+        ctl_alu_op1_oe = 1'b1;
+        ctl_alu_bs_oe = 1'b0;
+        ctl_alu_op1_sel_bus = 1'b1;
+        ctl_alu_op1_sel_low = 1'b0;
+        ctl_alu_op1_sel_zero = 1'b1;
+        ctl_alu_op2_sel_zero = 1'b0;
+        ctl_alu_op2_sel_bus = 1'b1;
+        ctl_alu_op2_sel_lq = 1'b0;
+        ctl_alu_sel_op2_neg = 1'b1;
+        ctl_alu_sel_op2_high = 1'b0;
+        ctl_alu_core_R = 1'b1;
+        ctl_alu_core_V = 1'b0;
+        ctl_alu_core_S = 1'b1;
+        check_all_outputs(
+            1'b1, 1'b0, 1'b1, 1'b0, 1'b1, 1'b0,
+            1'b1, 1'b0, 1'b1, 1'b0, 1'b1, 1'b0,
+            1'b1, 1'b0, 1'b1, 1'b0, 1'b1
+        );
+
+        // All tests passed
+        $display("PASS: [REQ_OUTPUT_ENABLES]");
+        $finish;
+    end
+
+endmodule

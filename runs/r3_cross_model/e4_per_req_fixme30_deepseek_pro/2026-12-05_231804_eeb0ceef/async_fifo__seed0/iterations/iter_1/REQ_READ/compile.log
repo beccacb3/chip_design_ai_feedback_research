@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_READ.sv:85: warning: task definition for "update_expected_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_READ.sv:103: warning: task definition for "reset_all" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_READ.sv:140: warning: task definition for "do_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_READ.sv:166: warning: task definition for "check_empty_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_READ.sv:179: warning: task definition for "check_full_flags" has an empty port declaration list!

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:176: sorry: break statements not supported.\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:261: sorry: break statements not supported.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/REQ_RECEIVE_OUTPUT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:176: sorry: break statements not supported.\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:261: sorry: break statements not supported."
+    }
+  }
+]

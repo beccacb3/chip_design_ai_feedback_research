@@ -1,0 +1,7 @@
+Test 1: write_domain_reset
+Test 1 PASSED
+Test 2: read_pointer_crossing
+Test 2 PASSED
+Test 3: read_pointer_settled
+Test 3 PASSED
+PASS: [REQ_WRITE_DOMAIN_CDC]

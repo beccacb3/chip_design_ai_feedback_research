@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_FINAL_RESULT_COMPOSITION.sv:70: FAIL: [REQ_FINAL_RESULT_COMPOSITION] Normal output exponent mismatch
+       Time: 30000 Scope: tb_REQ_FINAL_RESULT_COMPOSITION.normal_output

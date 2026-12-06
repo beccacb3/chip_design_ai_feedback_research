@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/REQ_ALU_OUTPUT_SELECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Starting REQ_ALU_OUTPUT_SELECTION tests ===\nTest 1: reset_active\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OUTPUT_SELECTION.sv:120: FAIL: [REQ_ALU_OUTPUT_SELECTION] Test 1 pre-condition: Expected DO=8'h55, got 00\n       Time: 37000 Scope: tb_REQ_ALU_OUTPUT_SELECTION",
+    "details": {
+      "stdout": "=== Starting REQ_ALU_OUTPUT_SELECTION tests ===\nTest 1: reset_active\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_OUTPUT_SELECTION.sv:120: FAIL: [REQ_ALU_OUTPUT_SELECTION] Test 1 pre-condition: Expected DO=8'h55, got 00\n       Time: 37000 Scope: tb_REQ_ALU_OUTPUT_SELECTION",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

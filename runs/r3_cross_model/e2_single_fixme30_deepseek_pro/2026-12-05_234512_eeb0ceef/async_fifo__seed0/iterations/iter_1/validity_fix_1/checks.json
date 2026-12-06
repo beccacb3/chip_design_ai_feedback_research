@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:86: warning: task definition for \"init_tb\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:106: warning: task definition for \"apply_full_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:129: warning: task definition for \"apply_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:143: warning: task definition for \"apply_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:172: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:186: warning: task definition for \"wait_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:253: warning: task definition for \"test_both_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:271: warning: task definition for \"test_write_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:307: warning: task definition for \"test_read_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:341: warning: task definition for \"test_write_operations\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:376: warning: task definition for \"test_read_operations\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:409: warning: task definition for \"test_full_flags\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:458: warning: task definition for \"test_empty_flags\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:502: warning: task definition for \"test_clock_domain_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:533: warning: task definition for \"test_pointer_wraparound\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:568: warning: task definition for \"test_independent_operation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:629: warning: task definition for \"test_write_when_full\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:661: warning: task definition for \"test_read_when_empty\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================\nStarting async_fifo self-checking testbench\nParameters: W=8, DP=4\n============================================\n[REQ_RESET] Testing both domains reset...\n[REQ_RESET] Both reset test passed\n[REQ_RESET] Testing write domain reset...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:243: FAIL [REQ_READ]: Post-reset write data should be readable - rd_data=xx, expected=bb\n       Time: 1521076 Scope: tb_async_fifo.check_rd_data",
+    "details": {
+      "stdout": "============================================\nStarting async_fifo self-checking testbench\nParameters: W=8, DP=4\n============================================\n[REQ_RESET] Testing both domains reset...\n[REQ_RESET] Both reset test passed\n[REQ_RESET] Testing write domain reset...\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:243: FAIL [REQ_READ]: Post-reset write data should be readable - rd_data=xx, expected=bb\n       Time: 1521076 Scope: tb_async_fifo.check_rd_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

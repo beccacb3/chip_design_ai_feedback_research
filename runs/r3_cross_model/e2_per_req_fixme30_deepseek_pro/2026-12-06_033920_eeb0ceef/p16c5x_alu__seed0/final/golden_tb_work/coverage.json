@@ -1,0 +1,181 @@
+{
+  "available": true,
+  "total_points": 39,
+  "covered_points": 39,
+  "coverage_score": 1.0,
+  "uncovered_lines": [],
+  "per_requirement_group": {
+    "REQ_ALU_OPERAND_SELECTION": {
+      "rtl_lines": [
+        34,
+        35,
+        36
+      ],
+      "covered_lines": [
+        34,
+        35,
+        36
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_ADDITION": {
+      "rtl_lines": [
+        30,
+        34,
+        36,
+        86
+      ],
+      "covered_lines": [
+        30,
+        34,
+        36,
+        86
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_LOGICAL_OPERATIONS": {
+      "rtl_lines": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "covered_lines": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_SHIFT_ROTATE": {
+      "rtl_lines": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "covered_lines": [
+        53,
+        54,
+        55,
+        56
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_BIT_MANIPULATION": {
+      "rtl_lines": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76
+      ],
+      "covered_lines": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        75,
+        76
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_BIT_TEST": {
+      "rtl_lines": [
+        77
+      ],
+      "covered_lines": [
+        77
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_OUTPUT_SELECTION": {
+      "rtl_lines": [
+        83,
+        86,
+        87,
+        88,
+        89
+      ],
+      "covered_lines": [
+        83,
+        86,
+        87,
+        88,
+        89
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_W_REGISTER_UPDATE": {
+      "rtl_lines": [
+        96,
+        98
+      ],
+      "covered_lines": [
+        96,
+        98
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_ZERO_FLAG": {
+      "rtl_lines": [
+        100,
+        101,
+        105
+      ],
+      "covered_lines": [
+        100,
+        101,
+        105
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_DIGIT_CARRY_FLAG": {
+      "rtl_lines": [
+        110,
+        114
+      ],
+      "covered_lines": [
+        110,
+        114
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ALU_CARRY_FLAG": {
+      "rtl_lines": [
+        119,
+        120,
+        121,
+        126
+      ],
+      "covered_lines": [
+        119,
+        120,
+        121,
+        126
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

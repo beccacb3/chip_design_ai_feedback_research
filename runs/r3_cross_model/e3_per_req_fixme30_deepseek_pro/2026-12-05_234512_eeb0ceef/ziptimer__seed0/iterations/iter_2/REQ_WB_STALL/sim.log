@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_WB_STALL.sv:160: FAIL: [REQ_WB_STALL] Timeout waiting for o_int
+       Time: 10340000 Scope: tb_REQ_WB_STALL.$unm_blk_8

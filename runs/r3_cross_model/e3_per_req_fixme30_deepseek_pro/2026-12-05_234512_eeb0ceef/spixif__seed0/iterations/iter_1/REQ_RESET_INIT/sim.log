@@ -1,0 +1,4 @@
+Test 1: Basic reset initialization
+Test 2: Reset with LSB=1, Mode=01, Rate=111
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:196: FAIL: [REQ_RESET_INIT] SCK changed after reset release with config. Expected 0, got 1
+       Time: 255000 Scope: tb_REQ_RESET_INIT.test_reset_with_config

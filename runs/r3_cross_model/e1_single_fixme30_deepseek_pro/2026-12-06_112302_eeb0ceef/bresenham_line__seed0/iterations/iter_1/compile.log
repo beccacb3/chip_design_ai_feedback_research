@@ -1,0 +1,193 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:66: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for "wait_not_busy" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:256: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:277: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:277: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:278: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:278: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:272: warning: task definition for "test_horizontal_line" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:287: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:287: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:288: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:288: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:282: warning: task definition for "test_vertical_line" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:297: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:297: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:297: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:297: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:298: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:298: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:298: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:298: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:292: warning: task definition for "test_diagonal_x_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:307: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:307: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:307: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:307: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:308: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:308: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:308: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:308: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:302: warning: task definition for "test_diagonal_y_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:317: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:317: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:317: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:317: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:318: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:318: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:318: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:318: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:312: warning: task definition for "test_negative_slope_x_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:327: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:327: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:327: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:327: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:328: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:328: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:328: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:328: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:322: warning: task definition for "test_negative_slope_y_major" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:337: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:337: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:338: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:338: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:332: warning: task definition for "test_right_to_left" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:347: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:347: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:348: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:348: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:342: warning: task definition for "test_bottom_to_top" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:357: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:358: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:352: warning: task definition for "test_single_pixel" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:369: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:369: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:362: warning: task definition for "test_busy_behavior" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:397: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:397: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:412: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:412: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:413: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:413: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:390: warning: task definition for "test_draw_while_busy" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:423: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:423: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:423: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:423: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:423: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:424: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:424: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:424: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:424: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:424: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:417: warning: task definition for "test_subpixel_precision" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:433: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:433: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:433: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:433: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:434: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:434: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:434: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:434: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:428: warning: task definition for "test_negative_coordinates" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:443: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:443: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:443: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:443: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:444: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:444: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:444: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:444: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:438: warning: task definition for "test_steep_line" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:453: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:453: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:453: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:453: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:454: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:454: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:454: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:454: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:448: warning: task definition for "test_shallow_line" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:458: warning: task definition for "test_read_without_valid" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:484: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:484: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:485: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:485: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:488: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:488: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:489: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:489: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:492: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:493: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:477: warning: task definition for "test_multiple_lines" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:502: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:502: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:502: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:502: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:503: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:503: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:503: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:503: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:497: warning: task definition for "test_45_degree" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:512: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:513: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:507: warning: task definition for "test_large_coordinates" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:522: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:523: warning: Numeric constant truncated to 16 bits.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:517: warning: task definition for "test_zero_length_subpixel" has an empty port declaration list!

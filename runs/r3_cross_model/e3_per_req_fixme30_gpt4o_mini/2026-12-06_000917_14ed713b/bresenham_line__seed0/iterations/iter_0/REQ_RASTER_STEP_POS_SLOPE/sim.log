@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:81: FAIL: [REQ_RASTER_STEP_POS_SLOPE] Expected (5,3) but got (0,0)
+       Time: 40000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.test_pos_slope_x_major

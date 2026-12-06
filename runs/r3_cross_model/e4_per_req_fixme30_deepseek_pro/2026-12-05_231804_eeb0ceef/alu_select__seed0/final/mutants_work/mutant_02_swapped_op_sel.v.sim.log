@@ -1,0 +1,7 @@
+Test: all_low
+Test: all_high
+Test: alu_oe_0
+Test: alu_oe_1
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/alu_select__seed0/final/testbench.sv:404: FAIL: [REQ_OPERAND_SELECTS] alu_op1_sel_bus mismatch: expected 1, got 0
+       Time: 3000 Scope: alu_select_combined_tb.u_REQ_OPERAND_SELECTS.check_all
+

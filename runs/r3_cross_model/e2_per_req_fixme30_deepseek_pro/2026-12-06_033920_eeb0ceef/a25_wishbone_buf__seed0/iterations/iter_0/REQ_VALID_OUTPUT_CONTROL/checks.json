@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/REQ_VALID_OUTPUT_CONTROL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:101: warning: task definition for \"clear_request\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:107: warning: task definition for \"accept_request\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:130: warning: task definition for \"test_valid_with_buffered\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:189: warning: task definition for \"test_valid_with_new_request\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:273: warning: task definition for \"test_valid_suppressed_waiting_rdata\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_valid_with_buffered...\ntest_valid_with_buffered PASSED\nRunning test_valid_with_new_request...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:230: FAIL: [REQ_VALID_OUTPUT_CONTROL] valid_with_new_request: o_valid expected 0 after request accepted and cleared, got 1\n       Time: 185000 Scope: tb_REQ_VALID_OUTPUT_CONTROL.test_valid_with_new_request",
+    "details": {
+      "stdout": "Running test_valid_with_buffered...\ntest_valid_with_buffered PASSED\nRunning test_valid_with_new_request...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:230: FAIL: [REQ_VALID_OUTPUT_CONTROL] valid_with_new_request: o_valid expected 0 after request accepted and cleared, got 1\n       Time: 185000 Scope: tb_REQ_VALID_OUTPUT_CONTROL.test_valid_with_new_request",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

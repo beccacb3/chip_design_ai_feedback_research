@@ -1,0 +1,21 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:130: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:130: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:130: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:147: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:147: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:147: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:171: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:171: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:171: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:201: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:201: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:201: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:250: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:250: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:250: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:268: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:268: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:268: error: Invalid event control.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:301: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:301: error: Malformed event control expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_01.sv:301: error: Invalid event control.

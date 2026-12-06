@@ -1,0 +1,52 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/dffr_async__seed0/iterations/iter_0/REQ_SCAN_CAPTURE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/dffr_async__seed0/iterations/iter_0/req_tbs/tb_REQ_SCAN_CAPTURE.sv:38: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "INFO: Reset verified, starting scan capture tests\nPASS: [REQ_SCAN_CAPTURE] scan_zero check passed (si=00, q=00, so=00)\nPASS: [REQ_SCAN_CAPTURE] scan_nonzero check passed (si=a5, q=a5, so=a5)\nPASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_FF_vs_00 check passed (si=ff, q=ff, so=ff)\nPASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_00_vs_FF check passed (si=00, q=00, so=00)\nPASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_33_vs_CC check passed (si=33, q=33, so=33)\nPASS: [REQ_SCAN_CAPTURE] scan_distinct_inputs_CC_vs_33 check passed (si=cc, q=cc, so=cc)\nPASS: [REQ_SCAN_CAPTURE] scan_after_normal_op check passed (si=cd, q=cd, so=cd)\nPASS: [REQ_SCAN_CAPTURE] scan_consecutive_first check passed (si=11, q=11, so=11)\nPASS: [REQ_SCAN_CAPTURE] scan_consecutive_second check passed (si=22, q=22, so=22)\nPASS: [REQ_SCAN_CAPTURE] scan_all_ones check passed (si=ff, q=ff, so=ff)\nPASS: [REQ_SCAN_CAPTURE] scan_all_zeros check passed (si=00, q=00, so=00)\nPASS: [REQ_SCAN_CAPTURE] scan_alternating_55 check passed (si=55, q=55, so=55)\nPASS: [REQ_SCAN_CAPTURE] scan_alternating_AA check passed (si=aa, q=aa, so=aa)\nPASS: [REQ_SCAN_CAPTURE] scan_boundary_01 check passed (si=01, q=01, so=01)\nPASS: [REQ_SCAN_CAPTURE] scan_boundary_80 check passed (si=80, q=80, so=80)\nPASS: [REQ_SCAN_CAPTURE]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 3/3 (exercised: 3/3, 100%).\n  - [REQ_ASYNC_RESET] (Active-high asynchronous reset (rst=1) immediately clears q and so to 0.): PASS\n  - [REQ_NORMAL_CAPTURE] (On posedge clk when rst=0 and se=0, q captures din and drives so=q.): PASS\n  - [REQ_SCAN_CAPTURE] (On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 3,
+      "exercised_groups": 3,
+      "passing_groups": 3,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_ASYNC_RESET": {
+          "description": "Active-high asynchronous reset (rst=1) immediately clears q and so to 0.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=0, q captures din and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SCAN_CAPTURE": {
+          "description": "On posedge clk when rst=0 and se=1, q captures scan input si and drives so=q.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

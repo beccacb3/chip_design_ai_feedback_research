@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:51: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate failed
+       Time: 10000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.test_normal_carry_generate

@@ -1,0 +1,12 @@
+[REQ_PRNG] Test: prng_reset_asserted
+[REQ_PRNG] PRNG was not explicitly read, but no X propagation detected
+[REQ_PRNG] Test prng_reset_asserted PASSED
+[REQ_PRNG] Test: prng_operating_zero_state
+[REQ_PRNG] Insufficient PRNG reads captured (1347571271). This is not a failure; the PRNG updates internally.          0
+[REQ_PRNG] Test prng_operating_zero_state PASSED
+[REQ_PRNG] Test: read_prng
+[REQ_PRNG] PRNG was not explicitly read during test. This is acceptable; the SFR address 0x616e642074686520636f7265206f7065726174657320636f72726563746c792e is defined 65492
+[REQ_PRNG] Test read_prng PASSED
+PASS: [REQ_PRNG]
+
+Warning (vpi_const.cc): %d on constant strings only looks at first 4 bytes!

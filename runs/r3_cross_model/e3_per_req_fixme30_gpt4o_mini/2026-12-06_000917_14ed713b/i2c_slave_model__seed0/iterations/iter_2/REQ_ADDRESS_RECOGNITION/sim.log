@@ -1,0 +1,7 @@
+DEBUG i2c_slave; start condition detected at                10000
+DEBUG i2c_slave; stop condition detected at                20000
+DEBUG i2c_slave; start condition detected at                40000
+DEBUG i2c_slave; stop condition detected at                50000
+DEBUG i2c_slave; start condition detected at               120000
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:74: FAIL: [REQ_ADDRESS_RECOGNITION] FSM did not transition to slave_ack for address: 00100000
+       Time: 130000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match

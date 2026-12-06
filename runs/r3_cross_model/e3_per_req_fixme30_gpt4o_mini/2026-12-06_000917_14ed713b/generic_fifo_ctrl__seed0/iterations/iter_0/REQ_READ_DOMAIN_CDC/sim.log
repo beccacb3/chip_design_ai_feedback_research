@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:97: FAIL: [REQ_READ_DOMAIN_CDC] write pointer not synchronized correctly
+       Time: 210000 Scope: tb_REQ_READ_DOMAIN_CDC

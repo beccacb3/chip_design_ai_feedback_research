@@ -1,0 +1,20 @@
+DEBUG i2c_slave; stop condition detected at                    0
+[REQ_START_STOP_DETECTION] Testing start condition detection
+DEBUG i2c_slave; start condition detected at                21000
+[REQ_START_STOP_DETECTION] start_detected PASSED
+[REQ_START_STOP_DETECTION] Testing stop condition detection
+DEBUG i2c_slave; stop condition detected at                51000
+[REQ_START_STOP_DETECTION] stop_detected PASSED
+[REQ_RESET_ON_START_STOP] Testing reset on start
+DEBUG i2c_slave; start condition detected at                71000
+DEBUG i2c_slave; stop condition detected at               131000
+DEBUG i2c_slave; start condition detected at               141000
+[REQ_RESET_ON_START_STOP] start_reset PASSED
+[REQ_RESET_ON_START_STOP] Testing reset on stop
+DEBUG i2c_slave; start condition detected at               161000
+DEBUG i2c_slave; stop condition detected at               231000
+[REQ_RESET_ON_START_STOP] stop_reset PASSED
+[REQ_ADDRESS_RECOGNITION] Testing address match (write)
+DEBUG i2c_slave; start condition detected at               251000
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/i2c_slave_model__seed0/iterations/iter_1/testbench.sv:509: FAIL: Expected ACK (SDA low) but got SDA high
+       Time: 352000 Scope: tb_i2c_slave_model.send_byte

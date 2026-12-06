@@ -1,0 +1,181 @@
+{
+  "available": true,
+  "total_coverpoints": 43,
+  "hit_coverpoints_count": 26,
+  "functional_coverage_score": 0.6047,
+  "hit_coverpoints": [
+    "REQ_DAY_INCREMENT:last_day_reset",
+    "REQ_MONTH_INCREMENT:year_end_reset",
+    "REQ_YEAR_INCREMENT:year_ones_increment",
+    "REQ_YEAR_INCREMENT:year_tens_increment",
+    "REQ_YEAR_INCREMENT:year_hundreds_increment",
+    "REQ_YEAR_INCREMENT:year_thousands_increment",
+    "REQ_LAST_DAY_OF_MONTH:december_last_day",
+    "REQ_LAST_DAY_OF_MONTH:invalid_month",
+    "REQ_LAST_DAY_OF_YEAR:december_last_day",
+    "REQ_LAST_DAY_OF_YEAR:not_december",
+    "REQ_LEAP_YEAR_CALCULATION:leap_year",
+    "REQ_LEAP_YEAR_CALCULATION:century_leap_year",
+    "REQ_LEAP_YEAR_CALCULATION:century_nonleap_year",
+    "REQ_LEAP_YEAR_CALCULATION:nonleap_year",
+    "REQ_DAY_VALIDATION:day_zero",
+    "REQ_MONTH_VALIDATION:month_zero",
+    "REQ_MONTH_VALIDATION:month_overflow",
+    "REQ_MONTH_VALIDATION:month_bcd_invalid",
+    "REQ_YEAR_BCD_VALIDATION:year_ones_invalid",
+    "REQ_YEAR_BCD_VALIDATION:year_hundreds_invalid",
+    "REQ_WISHBONE_WRITE:write_day",
+    "REQ_WISHBONE_WRITE:write_month",
+    "REQ_WISHBONE_WRITE:write_year",
+    "REQ_WISHBONE_READ:read_operation",
+    "REQ_WISHBONE_READ:ack_asserted",
+    "REQ_WISHBONE_READ:no_stall"
+  ],
+  "missed_coverpoints": [
+    "REQ_DAY_INCREMENT:normal_day_increment",
+    "REQ_DAY_INCREMENT:day_tens_increment",
+    "REQ_MONTH_INCREMENT:month_increment",
+    "REQ_MONTH_INCREMENT:month_tens_increment",
+    "REQ_LAST_DAY_OF_MONTH:january_last_day",
+    "REQ_LAST_DAY_OF_MONTH:february_leap_last_day",
+    "REQ_LAST_DAY_OF_MONTH:february_nonleap_last_day",
+    "REQ_LAST_DAY_OF_MONTH:april_last_day",
+    "REQ_LAST_DAY_OF_MONTH:february_leap_not_last_day",
+    "REQ_LAST_DAY_OF_MONTH:ordinary_non_last_day",
+    "REQ_DAY_VALIDATION:day_overflow",
+    "REQ_DAY_VALIDATION:day_bcd_invalid",
+    "REQ_YEAR_BCD_VALIDATION:year_tens_invalid",
+    "REQ_WISHBONE_WRITE:write_day_disabled",
+    "REQ_WISHBONE_WRITE:write_month_disabled",
+    "REQ_WISHBONE_WRITE:write_year_disabled",
+    "REQ_WISHBONE_WRITE:write_all_disabled"
+  ],
+  "per_requirement_group": {
+    "REQ_DAY_INCREMENT": {
+      "description": "On each i_ppd pulse, the day register increments by one. If the current day is the last day of the month, the day resets to 1. The day is represented as two BCD digits (r_day[3:0] is the ones digit, r_day[5:4] is the tens digit). When the ones digit is 9, incrementing wraps it to 0 and increments the tens digit.\n",
+      "hit_coverpoints": [
+        "last_day_reset"
+      ],
+      "missed_coverpoints": [
+        "normal_day_increment",
+        "day_tens_increment"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_MONTH_INCREMENT": {
+      "description": "On each i_ppd pulse, if the current day is the last day of the month, the month register increments by one. If the current day is the last day of the year (December 31), the month resets to 1 (January). The month is represented as two BCD digits (r_mon[3:0] is the ones digit, r_mon[4] is the tens digit). When the ones digit is 9, incrementing wraps it to 0 and increments the tens digit.\n",
+      "hit_coverpoints": [
+        "year_end_reset"
+      ],
+      "missed_coverpoints": [
+        "month_increment",
+        "month_tens_increment"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_YEAR_INCREMENT": {
+      "description": "On each i_ppd pulse, if the current day is the last day of the year (December 31), the year register increments by one. The year is represented as four BCD digits (r_year[3:0] is the ones digit, r_year[7:4] is the tens digit, r_year[11:8] is the hundreds digit, r_year[13:12] is the thousands digit). When a digit is 9, incrementing wraps it to 0 and carries to the next higher digit.\n",
+      "hit_coverpoints": [
+        "year_ones_increment",
+        "year_tens_increment",
+        "year_hundreds_increment",
+        "year_thousands_increment"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_LAST_DAY_OF_MONTH": {
+      "description": "The last_day_of_month flag is computed based on the current month and day. For months with 31 days (January, March, May, July, August, October, December), the last day is when r_day >= 31. For months with 30 days (April, June, September, November), the last day is when r_day >= 30. For February, the last day is when r_day >= 29, or when it is not a leap year and r_day == 28. For invalid month values, the flag is 0.\n",
+      "hit_coverpoints": [
+        "december_last_day",
+        "invalid_month"
+      ],
+      "missed_coverpoints": [
+        "january_last_day",
+        "february_leap_last_day",
+        "february_nonleap_last_day",
+        "april_last_day",
+        "february_leap_not_last_day",
+        "ordinary_non_last_day"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_LAST_DAY_OF_YEAR": {
+      "description": "The last_day_of_year flag is asserted when the current day is the last day of the month and the current month is December (12).\n",
+      "hit_coverpoints": [
+        "december_last_day",
+        "not_december"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_LEAP_YEAR_CALCULATION": {
+      "description": "The is_leap_year flag is computed from the year register. A year is a leap year if it is divisible by 4, and either not a century year (not divisible by 100) or a four-century year (divisible by 400). The intermediate flags year_divisible_by_four, century_year, and four_century_year are used in this calculation.\n",
+      "hit_coverpoints": [
+        "leap_year",
+        "century_leap_year",
+        "century_nonleap_year",
+        "nonleap_year"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_DAY_VALIDATION": {
+      "description": "The day register is validated on every clock cycle. If the day value is 0, greater than 31, or has a BCD ones digit greater than 9, the day is reset to 1.\n",
+      "hit_coverpoints": [
+        "day_zero"
+      ],
+      "missed_coverpoints": [
+        "day_overflow",
+        "day_bcd_invalid"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_MONTH_VALIDATION": {
+      "description": "The month register is validated on every clock cycle. If the month value is 0, greater than 12, or has a BCD ones digit greater than 9, the month is reset to 1.\n",
+      "hit_coverpoints": [
+        "month_zero",
+        "month_overflow",
+        "month_bcd_invalid"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_YEAR_BCD_VALIDATION": {
+      "description": "The year register is validated on every clock cycle. If any BCD digit (ones, tens, or hundreds) is greater than 9, that digit is reset to 0.\n",
+      "hit_coverpoints": [
+        "year_ones_invalid",
+        "year_hundreds_invalid"
+      ],
+      "missed_coverpoints": [
+        "year_tens_invalid"
+      ],
+      "functional_coverage_score": 0.6667
+    },
+    "REQ_WISHBONE_WRITE": {
+      "description": "When a valid Wishbone write operation occurs (i_wb_cyc, i_wb_stb, and i_wb_we are all asserted), the day, month, and year registers are updated from the write data. The day is taken from bits [5:0], the month from bits [12:8], and the year from bits [29:16]. If the corresponding byte of write data is 0xFF, that register is not updated.\n",
+      "hit_coverpoints": [
+        "write_day",
+        "write_month",
+        "write_year"
+      ],
+      "missed_coverpoints": [
+        "write_day_disabled",
+        "write_month_disabled",
+        "write_year_disabled",
+        "write_all_disabled"
+      ],
+      "functional_coverage_score": 0.4286
+    },
+    "REQ_WISHBONE_READ": {
+      "description": "The Wishbone interface provides read access to the current date. The output data bus presents the year, month, and day in a packed format: {2'h0, r_year, 3'h0, r_mon, 2'h0, r_day}. The acknowledge signal is asserted when a valid bus cycle and strobe are present. The stall signal is always deasserted.\n",
+      "hit_coverpoints": [
+        "read_operation",
+        "ack_asserted",
+        "no_stall"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

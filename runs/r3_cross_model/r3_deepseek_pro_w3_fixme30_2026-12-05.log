@@ -1,0 +1,194 @@
+=== WORKER STARTED 2026-12-05T23:45:12Z ===
+
+>>> STARTING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml attempt 1/6 at 2026-12-05T23:45:12Z <<<
+[e3_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 880, in main
+    run_experiment(args[0])
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 274, in _run_design_per_requirement_files
+    req_tb_path.write_text(tb_code)
+  File "/usr/local/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T00:12:46Z >>>
+... transient failure; waiting 25s before retry 2/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 2/6 at 2026-12-06T00:13:11Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-2027610239: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 2 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:13:11Z >>>
+... transient failure; waiting 25s before retry 3/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 3/6 at 2026-12-06T00:13:36Z <<<
+[e3_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> incomplete trial at fifo4__seed0; archiving to fifo4__seed0__incomplete_20261206_001337 and re-running
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/work/framework/control_loop.py", line 887, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/framework/control_loop.py", line 877, in main
+    run_experiment(pos[0], resume=Path(pos[1]), auto_archive=auto_archive)
+  File "/work/framework/control_loop.py", line 798, in run_experiment
+    _, eval_res = run_design(config, design, seed, trial_dir, llm_fn=llm_fn)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 445, in run_design
+    return _run_design_per_requirement_files(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/framework/control_loop.py", line 274, in _run_design_per_requirement_files
+    req_tb_path.write_text(tb_code)
+  File "/usr/local/lib/python3.12/pathlib.py", line 1048, in write_text
+    return f.write(data)
+           ^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device
+<<< ATTEMPT 3 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=1) at 2026-12-06T00:15:44Z >>>
+... transient failure; waiting 25s before retry 4/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 4/6 at 2026-12-06T00:16:09Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-2822844989: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 4 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:16:09Z >>>
+... transient failure; waiting 25s before retry 5/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 5/6 at 2026-12-06T00:16:34Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-2309132025: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 5 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:16:34Z >>>
+... transient failure; waiting 25s before retry 6/6 ...
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 6/6 at 2026-12-06T00:17:00Z <<<
+docker: Error response from daemon: failed to create prepare snapshot dir: failed to create temp dir: mkdir /var/lib/containerd/io.containerd.snapshotter.v1.overlayfs/snapshots/new-8971287: no space left on device
+
+Run 'docker run --help' for more information
+<<< ATTEMPT 6 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=125) at 2026-12-06T00:17:00Z >>>
+=== WORKER COMPLETE 2026-12-06T00:17:00Z ===
+=== WORKER RESTARTED (100MB fsize cap + 512MB tmpfs) 2026-12-06T03:39:19Z ===
+
+>>> RESUMING configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef) attempt 1/6 at 2026-12-06T03:39:19Z <<<
+[e3_per_req_fixme30_deepseek_pro] running dffr_async (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=2
+[e3_per_req_fixme30_deepseek_pro] running raminfr (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=94%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running dp_mux2es (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=1
+[e3_per_req_fixme30_deepseek_pro] running crc_7 (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=33%, code_cov=100%, req_cov=100%, func_cov=88%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running mix_columns (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running alu_adder (seed=0)...
+  -> reusing completed trial
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running fifo4 (seed=0)...
+  -> incomplete trial at fifo4__seed0; archiving to fifo4__seed0__incomplete_20261206_033921 and re-running
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=62%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running ziptimer (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  -> golden_accept=True, mutation_score=33%, code_cov=90%, req_cov=90%, func_cov=80%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running a25_wishbone_buf (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=96%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running alu_select (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=100%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running rtcdate (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=62%, req_cov=55%, func_cov=35%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running idex_stage (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=100%, req_cov=100%, func_cov=80%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running p16c5x_alu (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running vga_controller (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running wishbonearb (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=100%, req_cov=100%, func_cov=79%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running uart_rxsm (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running generic_fifo_ctrl (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=100%, req_cov=100%, func_cov=97%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running spixif (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running fpu_sub (seed=0)...
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  -> golden_accept=True, mutation_score=33%, code_cov=57%, req_cov=100%, func_cov=96%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running i2c_slave_model (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=67%, code_cov=95%, req_cov=100%, func_cov=88%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running ima_adpcm_dec (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=71%, req_cov=100%, func_cov=65%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running omsp_register_file (seed=0)...
+  -> golden_accept=True, mutation_score=100%, code_cov=75%, req_cov=100%, func_cov=60%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running spi_master (seed=0)...
+  -> golden_accept=True, mutation_score=N/A, code_cov=77%, req_cov=100%, func_cov=53%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running bresenham_line (seed=0)...
+  -> golden_accept=True, mutation_score=33%, code_cov=70%, req_cov=88%, func_cov=62%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running async_fifo (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running aximwr2wbsp (seed=0)...
+  -> golden_accept=False, mutation_score=N/A, code_cov=N/A, req_cov=N/A, func_cov=N/A, turns=3
+[e3_per_req_fixme30_deepseek_pro] running fpu_addsub (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+[WARN] OpenRouter network error (<urlopen error [Errno -3] Temporary failure in name resolution>); retrying in 15.0s (attempt 1/5)...
+  -> golden_accept=True, mutation_score=33%, code_cov=88%, req_cov=56%, func_cov=42%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running mdio_slave (seed=0)...
+  -> golden_accept=True, mutation_score=0%, code_cov=100%, req_cov=88%, func_cov=81%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running mt48lc8m16a2 (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=0%, code_cov=19%, req_cov=62%, func_cov=19%, turns=3
+[e3_per_req_fixme30_deepseek_pro] running ae18_core (seed=0)...
+[API] Truncated response; retrying once with identical request settings.
+[API] Truncated response; retrying once with identical request settings.
+[API] Repeated length truncation on [REQ_BRANCH_SKIP]; retrying once with conciseness constraint.
+[API] Truncated response; retrying once with identical request settings.
+  -> golden_accept=True, mutation_score=0%, code_cov=63%, req_cov=65%, func_cov=17%, turns=3
+[e3_per_req_fixme30_deepseek_pro] finished -> runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef
+<<< ATTEMPT 1 FINISHED configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml (rc=0) at 2026-12-06T12:27:54Z >>>
+=== WORKER COMPLETE 2026-12-06T12:27:54Z ===

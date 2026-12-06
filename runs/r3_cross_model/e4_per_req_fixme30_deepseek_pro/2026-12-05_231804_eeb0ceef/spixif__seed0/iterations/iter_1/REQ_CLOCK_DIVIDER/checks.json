@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/REQ_CLOCK_DIVIDER/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning test_rate_zero_reload...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:105: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: SCK did not toggle when CE expected every cycle.\n       Time: 195000 Scope: tb_REQ_CLOCK_DIVIDER.test_rate_zero_reload",
+    "details": {
+      "stdout": "Running test_rate_zero_reload...\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:105: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: SCK did not toggle when CE expected every cycle.\n       Time: 195000 Scope: tb_REQ_CLOCK_DIVIDER.test_rate_zero_reload",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__FCOV__:REQ_CONFIG_CAPTURE:msb_first_selected\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\n__COV__:SPIxIF.v:156\n__COV__:SPIxIF.v:149\n__COV__:SPIxIF.v:66\n__COV__:SPIxIF.v:59\n__COV__:SPIxIF.v:52\n__COV__:SPIxIF.v:43\n__COV__:SPIxIF.v:44\n__COV__:SPIxIF.v:35\n__FCOV__:REQ_CONFIG_CAPTURE:mode_zero\n__FCOV__:REQ_LOAD_AND_START:idle_without_data\nRunning test_rate_zero_reload...\n__FCOV__:REQ_LOAD_AND_START:new_data_available\n__FCOV__:REQ_CLOCK_DIVIDER:rate_zero_reload\n__FCOV__:REQ_BIT_COUNTING:bit_counter_reset\n__COV__:SPIxIF.v:76\n__COV__:SPIxIF.v:105\n__COV__:SPIxIF.v:135\n__COV__:SPIxIF.v:142\n__FCOV__:REQ_CLOCK_DIVIDER:counter_reached_zero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:105: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: SCK did not toggle when CE expected every cycle.\n       Time: 195000 Scope: tb_REQ_CLOCK_DIVIDER.test_rate_zero_reload",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__FCOV__:REQ_CONFIG_CAPTURE:msb_first_selected\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\n__COV__:SPIxIF.v:156\n__COV__:SPIxIF.v:149\n__COV__:SPIxIF.v:66\n__COV__:SPIxIF.v:59\n__COV__:SPIxIF.v:52\n__COV__:SPIxIF.v:43\n__COV__:SPIxIF.v:44\n__COV__:SPIxIF.v:35\n__FCOV__:REQ_CONFIG_CAPTURE:mode_zero\n__FCOV__:REQ_LOAD_AND_START:idle_without_data\nRunning test_rate_zero_reload...\n__FCOV__:REQ_LOAD_AND_START:new_data_available\n__FCOV__:REQ_CLOCK_DIVIDER:rate_zero_reload\n__FCOV__:REQ_BIT_COUNTING:bit_counter_reset\n__COV__:SPIxIF.v:76\n__COV__:SPIxIF.v:105\n__COV__:SPIxIF.v:135\n__COV__:SPIxIF.v:142\n__FCOV__:REQ_CLOCK_DIVIDER:counter_reached_zero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:105: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: SCK did not toggle when CE expected every cycle.\n       Time: 195000 Scope: tb_REQ_CLOCK_DIVIDER.test_rate_zero_reload",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,23 @@
+PASS: [REQ_BRANCH_SKIP] skip_if_zero
+PASS: [REQ_BRANCH_SKIP] skip_if_not_zero
+PASS: [REQ_BRANCH_SKIP] skip_if_not_carry
+PASS: [REQ_BRANCH_SKIP] skip_unconditional
+PASS: [REQ_BRANCH_SKIP] skip_if_bcc
+PASS: [REQ_BRANCH_SKIP] bz_condition_true
+PASS: [REQ_BRANCH_SKIP] bz_condition_false
+PASS: [REQ_BRANCH_SKIP] bnz_condition_true
+PASS: [REQ_BRANCH_SKIP] bnz_condition_false
+PASS: [REQ_BRANCH_SKIP] bc_condition_true
+PASS: [REQ_BRANCH_SKIP] bc_condition_false
+PASS: [REQ_BRANCH_SKIP] bnc_condition_true
+PASS: [REQ_BRANCH_SKIP] bnc_condition_false
+PASS: [REQ_BRANCH_SKIP] bov_condition_true
+PASS: [REQ_BRANCH_SKIP] bov_condition_false
+PASS: [REQ_BRANCH_SKIP] bnov_condition_true
+PASS: [REQ_BRANCH_SKIP] bnov_condition_false
+PASS: [REQ_BRANCH_SKIP] bn_condition_true
+PASS: [REQ_BRANCH_SKIP] bn_condition_false
+PASS: [REQ_BRANCH_SKIP] bnn_condition_true
+PASS: [REQ_BRANCH_SKIP] bnn_condition_false
+ALL TESTS PASSED
+PASS: [REQ_BRANCH_SKIP]

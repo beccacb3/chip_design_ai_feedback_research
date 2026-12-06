@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:80: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:95: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/REQ_GRAY_BIT_MANAGEMENT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:80: syntax error\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:95: syntax error"
+    }
+  }
+]

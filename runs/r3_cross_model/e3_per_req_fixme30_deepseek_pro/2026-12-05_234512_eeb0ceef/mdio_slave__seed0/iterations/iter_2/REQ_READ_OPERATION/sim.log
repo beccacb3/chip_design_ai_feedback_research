@@ -1,0 +1,3 @@
+Running test_read_opcode_second_bit...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:132: FAIL: [REQ_READ_OPERATION] reg_read not asserted during read data phase
+       Time: 561000 Scope: tb_REQ_READ_OPERATION.check_reg_read_asserted

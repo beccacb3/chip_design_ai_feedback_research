@@ -1,0 +1,4 @@
+Test 1: Reset active check
+Test 2: Reset release check
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET.sv:63: FAIL: [REQ_RESET] busy_o not deasserted. Expected 0, got 1
+       Time: 66000 Scope: tb_REQ_RESET.check_reset_state

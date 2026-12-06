@@ -1,0 +1,9 @@
+========================================
+Starting REQ_CLOCK_ENABLE tests
+========================================
+[TEST] external_clock_high_enabled
+at time      2055 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2145 ns ERROR: All banks must be Precharge before Auto Refresh
+at time      2235 ns ERROR: all banks must be Precharge before Load Mode Register
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_ENABLE.sv:201: FAIL: [REQ_CLOCK_ENABLE] external_clock_high_enabled: Read data mismatch. Expected 16'hABCD, got zzzz
+       Time: 2375000 Scope: tb_REQ_CLOCK_ENABLE.test_external_clock_high_enabled

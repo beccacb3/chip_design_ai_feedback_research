@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_MONTH.sv:128: FAIL: [REQ_LAST_DAY_OF_MONTH] Month did not increment on last day. Expected 2, got 1
+       Time: 130000 Scope: tb_REQ_LAST_DAY_OF_MONTH.check_last_day_of_month

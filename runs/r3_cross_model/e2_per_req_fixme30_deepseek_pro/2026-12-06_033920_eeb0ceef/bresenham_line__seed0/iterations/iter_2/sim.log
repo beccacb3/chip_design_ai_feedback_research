@@ -1,0 +1,24 @@
+Test 1: Checking reset state after initial reset
+Test 2: Checking reset from active state
+Running test_line_complete...
+Running test_x_major_selected...
+PASS: test_x_major_selected
+Running test_y_major_selected...
+Test 3: Checking sustained reset
+Test 4: Checking immediate reset effect
+PASS: test_y_major_selected
+Running test_equal_axis_deltas...
+PASS: test_equal_axis_deltas
+Running test_transition_to_line_state...
+test_line_complete PASSED
+Running test_line_complete_no_read...
+Test 5: Reset during line_prep_state
+PASS: test_transition_to_line_state
+PASS: [REQ_LINE_PREP]
+Test 6: Reset during line_state
+Test 7: Reset during raster_state
+Test 8: Reset release and immediate operation
+test_line_complete_no_read PASSED
+PASS: [REQ_RASTER_DONE]
+PASS: [REQ_RESET]
+ALL TESTS PASSED

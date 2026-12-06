@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_EX_STALL.sv:163: warning: task definition for "init_id_inputs" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_EX_STALL.sv:203: warning: task definition for "set_pattern_a" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_EX_STALL.sv:240: warning: task definition for "set_pattern_b" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_EX_STALL.sv:463: warning: task definition for "apply_reset" has an empty port declaration list!

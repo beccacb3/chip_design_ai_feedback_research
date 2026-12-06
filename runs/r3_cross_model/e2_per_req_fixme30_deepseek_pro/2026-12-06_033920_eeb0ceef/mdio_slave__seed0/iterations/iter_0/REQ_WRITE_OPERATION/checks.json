@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/REQ_WRITE_OPERATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:57: warning: task definition for \"release_mdio\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:120: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Basic write operation\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:143: FAIL: [REQ_WRITE_OPERATION] reg_write not asserted after write frame. Test: 1\n       Time: 685000 Scope: tb_REQ_WRITE_OPERATION.check_write_complete",
+    "details": {
+      "stdout": "Test 1: Basic write operation\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_WRITE_OPERATION.sv:143: FAIL: [REQ_WRITE_OPERATION] reg_write not asserted after write frame. Test: 1\n       Time: 685000 Scope: tb_REQ_WRITE_OPERATION.check_write_complete",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

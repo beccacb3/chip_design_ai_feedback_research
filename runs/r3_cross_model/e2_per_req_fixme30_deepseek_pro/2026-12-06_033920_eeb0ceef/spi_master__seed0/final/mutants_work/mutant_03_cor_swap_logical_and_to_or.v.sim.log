@@ -1,0 +1,24 @@
+Starting tb_REQ_07 tests...
+Running test_msb_shift_miso_0...
+Test 1: Check MOSI high when SS is deasserted
+Test 2: Check MOSI with Mode 0, MSB first, data 0xA5
+Test 3: Check MOSI with all-zero data (Mode 0, MSB first)
+PASS: msb_shift_miso_0
+Running test_msb_shift_miso_1...
+Test 4: Check MOSI with all-ones data (Mode 0, MSB first)
+Test 5: Check MOSI with LSB first, data 0xC3
+PASS: msb_shift_miso_1
+Running test_lsb_shift_miso_0...
+Test 6: Check MOSI with Mode 1, MSB first, data 0x5A
+Test 7: Check MOSI with Mode 2, MSB first, data 0x3C
+Test 8: Check MOSI with Mode 3, MSB first, data 0x99
+PASS: lsb_shift_miso_0
+Running test_lsb_shift_miso_1...
+Test 9: Check MOSI with Mode 3, LSB first, data 0x0F
+Test 10: Check MOSI stays high during idle between transactions
+PASS: lsb_shift_miso_1
+PASS: [REQ_07]
+Test 11: Check MOSI high after reconfiguration
+PASS: [REQ_12]
+ALL TESTS PASSED
+

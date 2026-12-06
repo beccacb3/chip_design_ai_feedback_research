@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:82: warning: task definition for "do_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:182: error: Concatenation operand "(write_val[(VW)-('sd1):'sd0])-('sd3)" has indefinite width.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:210: error: Concatenation operand "('sd16'(write_val[(VW)-('sd1):'sd0]))-('sd2)" has indefinite width.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:233: error: Concatenation operand "(write_val[(VW)-('sd1):'sd0])-('sd1)" has indefinite width.
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:283: error: Concatenation operand "(write_val[(VW)-('sd1):'sd0])-('sd1)" has indefinite width.
+4 error(s) during elaboration.

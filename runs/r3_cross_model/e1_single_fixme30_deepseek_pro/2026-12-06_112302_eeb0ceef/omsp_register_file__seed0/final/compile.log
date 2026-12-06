@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:79: warning: task definition for "apply_stimulus" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:84: warning: task definition for "wait_sample_edge" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:90: warning: task definition for "finish_cycle" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:95: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:127: warning: task definition for "init_inputs" has an empty port declaration list!

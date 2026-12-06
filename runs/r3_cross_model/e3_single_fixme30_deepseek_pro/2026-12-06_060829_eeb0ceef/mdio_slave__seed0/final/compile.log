@@ -1,0 +1,12 @@
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:57: warning: task definition for "release_mdio" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:64: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:73: warning: task definition for "send_preamble_and_start" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:145: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:202: warning: task definition for "test_preamble" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:251: warning: task definition for "test_phy_address" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:310: warning: task definition for "test_reg_address" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:369: warning: task definition for "test_read_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:433: warning: task definition for "test_write_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:503: warning: task definition for "test_address_mismatch_ignore" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:536: warning: task definition for "test_frame_counter" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/mdio_slave__seed0/final/testbench.sv:592: warning: task definition for "test_invalid_opcodes" has an empty port declaration list!

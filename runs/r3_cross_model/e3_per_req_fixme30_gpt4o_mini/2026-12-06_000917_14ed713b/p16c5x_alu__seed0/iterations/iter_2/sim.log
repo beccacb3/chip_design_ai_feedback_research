@@ -1,0 +1,10 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:234: FAIL: [REQ_ALU_ADDITION] lower nibble addition failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_ADDITION.test_lower_nibble_add
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:552: FAIL: [REQ_ALU_SHIFT_ROTATE] Swap nibbles operation failed
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_SHIFT_ROTATE.test_swap_nibbles
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:678: FAIL: [REQ_ALU_BIT_TEST] test_set_bit_present failed, expected g = 1
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_BIT_TEST.test_set_bit_present
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:829: FAIL: [REQ_ALU_OUTPUT_SELECTION] Expected DO = 08, got 05
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_OUTPUT_SELECTION.check_output
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:1162: FAIL: [REQ_ALU_DIGIT_CARRY_FLAG] DC not set when DC_Sel is active
+       Time: 30000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_DIGIT_CARRY_FLAG

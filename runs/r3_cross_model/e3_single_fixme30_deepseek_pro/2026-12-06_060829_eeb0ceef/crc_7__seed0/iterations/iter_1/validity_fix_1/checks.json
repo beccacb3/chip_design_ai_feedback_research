@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/crc_7__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning [REQ_ASYNC_RESET] tests...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:69: FAIL: CRC mismatch. Expected 0001101, got 0011011\n       Time: 46000 Scope: tb_CRC_7.apply_cycle",
+    "details": {
+      "stdout": "Running [REQ_ASYNC_RESET] tests...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:69: FAIL: CRC mismatch. Expected 0001101, got 0011011\n       Time: 46000 Scope: tb_CRC_7.apply_cycle",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ENABLE_GATING:disabled_with_bitval_zero\n__COV__:CRC_7.v:13\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero\n__COV__:CRC_7.v:10\nRunning [REQ_ASYNC_RESET] tests...\n__FCOV__:REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one\n__FCOV__:REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one\n__COV__:CRC_7.v:17\n__COV__:CRC_7.v:18\n__COV__:CRC_7.v:19\n__COV__:CRC_7.v:20\n__COV__:CRC_7.v:21\n__COV__:CRC_7.v:22\n__COV__:CRC_7.v:23\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:69: FAIL: CRC mismatch. Expected 0001101, got 0011011\n       Time: 46000 Scope: tb_CRC_7.apply_cycle",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

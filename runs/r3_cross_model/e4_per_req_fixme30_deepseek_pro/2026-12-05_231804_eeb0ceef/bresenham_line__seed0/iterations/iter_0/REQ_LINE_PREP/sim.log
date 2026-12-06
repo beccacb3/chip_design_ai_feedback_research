@@ -1,0 +1,4 @@
+Starting REQ_LINE_PREP tests...
+PASS: x_major_selected check passed
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_PREP.sv:141: FAIL: [REQ_LINE_PREP] y_major_selected: x_major_o expected 0, got 1
+       Time: 85000 Scope: tb_REQ_LINE_PREP.check_y_major_selected

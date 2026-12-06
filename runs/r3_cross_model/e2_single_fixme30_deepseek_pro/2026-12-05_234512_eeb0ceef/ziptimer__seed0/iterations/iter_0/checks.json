@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:58: warning: task definition for \"init_signals\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:76: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:185: warning: task definition for \"check_stall\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting ziptimer testbench...\nTest 1: Reset behavior\nTest 2: Write detection\nTest 3: Start with non-zero value\nTest 4: Countdown operation\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:203: FAIL: [REQ_TIMER_VALUE_LOAD] After countdown to 2 - Expected timer value 00000002, got 00000000\n       Time: 210000 Scope: tb_ziptimer.check_timer_value",
+    "details": {
+      "stdout": "Starting ziptimer testbench...\nTest 1: Reset behavior\nTest 2: Write detection\nTest 3: Start with non-zero value\nTest 4: Countdown operation\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/iterations/iter_0/testbench.sv:203: FAIL: [REQ_TIMER_VALUE_LOAD] After countdown to 2 - Expected timer value 00000002, got 00000000\n       Time: 210000 Scope: tb_ziptimer.check_timer_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

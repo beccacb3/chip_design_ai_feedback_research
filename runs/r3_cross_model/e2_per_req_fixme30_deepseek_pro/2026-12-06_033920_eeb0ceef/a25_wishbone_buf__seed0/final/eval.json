@@ -1,0 +1,453 @@
+{
+  "design": "a25_wishbone_buf",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 2,
+  "mutation_score": 0.6667,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 0.88,
+  "golden_tb_functional_coverage": 1.0,
+  "missed_scenarios_vs_golden": [
+    "REQ_BUFFER_POP_FORWARDING:pop_with_multiple_buffered",
+    "REQ_VALID_OUTPUT_CONTROL:valid_suppressed_waiting_rdata",
+    "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_full"
+  ],
+  "extra_scenarios_over_golden": [],
+  "turns": 3,
+  "num_llm_calls": 46,
+  "total_tokens": 444839,
+  "total_cost_usd": 0.25159,
+  "llm_wall_time_s": 1025.6782,
+  "sim_wall_time_s": 21.1741,
+  "killed_list": [
+    "mutant_01_cor_swap_logical_and_to_or.v",
+    "mutant_03_icr_invert_signal_condition.v"
+  ],
+  "survived_list": [
+    "mutant_02_ror_swap_equal_to_not_equal.v"
+  ],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": false,
+      "summary": "Killed 2/3 mutants (67%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 2,
+        "mutants_survived": 1,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 0.6667,
+        "killed_list": [
+          "mutant_01_cor_swap_logical_and_to_or.v",
+          "mutant_03_icr_invert_signal_condition.v"
+        ],
+        "survived_list": [
+          "mutant_02_ror_swap_equal_to_not_equal.v"
+        ],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 22/22 (100%, target 100%).\n  - [REQ_WRITE_REQUEST_BUFFERING] code coverage: 6/6 (100%)\n  - [REQ_BUFFER_POP_FORWARDING] code coverage: 2/2 (100%)\n  - [REQ_SIMULTANEOUS_PUSH_POP] code coverage: 1/1 (100%)\n  - [REQ_ACK_OWED_MANAGEMENT] code coverage: 2/2 (100%)\n  - [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] code coverage: 4/4 (100%)\n  - [REQ_ACKNOWLEDGMENT_GENERATION] code coverage: 1/1 (100%)\n  - [REQ_VALID_OUTPUT_CONTROL] code coverage: 1/1 (100%)\n  - [REQ_READ_DATA_FORWARDING] code coverage: 1/1 (100%)\n  - [REQ_BUSY_READING_STATE] code coverage: 2/2 (100%)\n  - [REQ_WAIT_RDATA_VALID_STATE] code coverage: 2/2 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 22,
+        "covered_points": 22,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_WRITE_REQUEST_BUFFERING": {
+            "rtl_lines": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              38
+            ],
+            "covered_lines": [
+              49,
+              50,
+              51,
+              52,
+              53,
+              38
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_BUFFER_POP_FORWARDING": {
+            "rtl_lines": [
+              57,
+              40
+            ],
+            "covered_lines": [
+              57,
+              40
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_SIMULTANEOUS_PUSH_POP": {
+            "rtl_lines": [
+              36
+            ],
+            "covered_lines": [
+              36
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_ACK_OWED_MANAGEMENT": {
+            "rtl_lines": [
+              43,
+              45
+            ],
+            "covered_lines": [
+              43,
+              45
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT": {
+            "rtl_lines": [
+              58,
+              59,
+              60,
+              61
+            ],
+            "covered_lines": [
+              58,
+              59,
+              60,
+              61
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_ACKNOWLEDGMENT_GENERATION": {
+            "rtl_lines": [
+              62
+            ],
+            "covered_lines": [
+              62
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_VALID_OUTPUT_CONTROL": {
+            "rtl_lines": [
+              63
+            ],
+            "covered_lines": [
+              63
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_READ_DATA_FORWARDING": {
+            "rtl_lines": [
+              64
+            ],
+            "covered_lines": [
+              64
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_BUSY_READING_STATE": {
+            "rtl_lines": [
+              67,
+              69
+            ],
+            "covered_lines": [
+              67,
+              69
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_WAIT_RDATA_VALID_STATE": {
+            "rtl_lines": [
+              72,
+              74
+            ],
+            "covered_lines": [
+              72,
+              74
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 10/10 (exercised: 10/10, 100%).\n  - [REQ_WRITE_REQUEST_BUFFERING] (Buffers eligible incoming requests when the buffer has capacity and the push condition is satisfied. Both read and write requests can be buffered. Request fields are stored at the write pointer, which toggles on a push.): PASS\n  - [REQ_BUFFER_POP_FORWARDING] (When the buffer is non-empty and the current output is valid and accepted by the bus,\nthe buffered request is popped. The read pointer toggles to point to the next buffered\nentry, and the buffer used count decrements. This forwards buffered requests to\nthe bus in FIFO order.\n): PASS\n  - [REQ_SIMULTANEOUS_PUSH_POP] (When a push and pop occur simultaneously (a new request is buffered while an existing\nbuffered request is forwarded and accepted), the buffer used count remains unchanged\nsince one entry is added and one is removed.\n): PASS\n  - [REQ_ACK_OWED_MANAGEMENT] (An acknowledgment is owed when a write request is pushed while the output acknowledgment\nis not currently asserted. This occurs when a write is buffered but not immediately\nacknowledged. The owed acknowledgment is cleared when there is no new request and the\noutput acknowledgment is asserted, indicating the pending write has been acknowledged.\n): PASS\n  - [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] (The output data, write flag, address, and byte enable are selected from the buffered\nrequest at the read pointer when the buffer is non-empty. When the buffer is empty,\nthese outputs directly reflect the current input request. For read requests (i_write low),\nthe byte enable output is set to all ones (16'hffff) when the buffer is empty.\n): PASS\n  - [REQ_ACKNOWLEDGMENT_GENERATION] (The acknowledgment output is asserted when a write request is accepted directly (buffer\nempty) or when read data becomes valid for a read request. Additionally, an acknowledgment\nis asserted when a previously owed acknowledgment is satisfied by a pop. This ensures\nthe master is informed of completed transactions.\n): PASS\n  - [REQ_VALID_OUTPUT_CONTROL] (The valid output is asserted when there is a buffered request or a new request, and the\nmodule is not waiting for read data to become valid. This indicates that the current\noutput represents a valid request that should be processed.\n): PASS\n  - [REQ_READ_DATA_FORWARDING] (Read data received from the bus is directly forwarded to the output read data port.\nThis provides the master with the data returned from a read operation.\n): PASS\n  - [REQ_BUSY_READING_STATE] (The busy reading flag is set when a valid read request is output (valid high, write low),\nindicating the module is handling a read transaction. It is cleared when read data\nbecomes valid, indicating the read transaction is complete.\n): PASS\n  - [REQ_WAIT_RDATA_VALID_STATE] (The wait for read data valid flag is set when a valid read request is accepted by the\nbus, indicating the module is waiting for the read data to return. It is cleared when\nread data becomes valid, allowing subsequent requests to proceed.\n): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 10,
+        "exercised_groups": 10,
+        "passing_groups": 10,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_WRITE_REQUEST_BUFFERING": {
+            "description": "Buffers eligible incoming requests when the buffer has capacity and the push condition is satisfied. Both read and write requests can be buffered. Request fields are stored at the write pointer, which toggles on a push.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_BUFFER_POP_FORWARDING": {
+            "description": "When the buffer is non-empty and the current output is valid and accepted by the bus,\nthe buffered request is popped. The read pointer toggles to point to the next buffered\nentry, and the buffer used count decrements. This forwards buffered requests to\nthe bus in FIFO order.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_SIMULTANEOUS_PUSH_POP": {
+            "description": "When a push and pop occur simultaneously (a new request is buffered while an existing\nbuffered request is forwarded and accepted), the buffer used count remains unchanged\nsince one entry is added and one is removed.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_ACK_OWED_MANAGEMENT": {
+            "description": "An acknowledgment is owed when a write request is pushed while the output acknowledgment\nis not currently asserted. This occurs when a write is buffered but not immediately\nacknowledged. The owed acknowledgment is cleared when there is no new request and the\noutput acknowledgment is asserted, indicating the pending write has been acknowledged.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT": {
+            "description": "The output data, write flag, address, and byte enable are selected from the buffered\nrequest at the read pointer when the buffer is non-empty. When the buffer is empty,\nthese outputs directly reflect the current input request. For read requests (i_write low),\nthe byte enable output is set to all ones (16'hffff) when the buffer is empty.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_ACKNOWLEDGMENT_GENERATION": {
+            "description": "The acknowledgment output is asserted when a write request is accepted directly (buffer\nempty) or when read data becomes valid for a read request. Additionally, an acknowledgment\nis asserted when a previously owed acknowledgment is satisfied by a pop. This ensures\nthe master is informed of completed transactions.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_VALID_OUTPUT_CONTROL": {
+            "description": "The valid output is asserted when there is a buffered request or a new request, and the\nmodule is not waiting for read data to become valid. This indicates that the current\noutput represents a valid request that should be processed.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_READ_DATA_FORWARDING": {
+            "description": "Read data received from the bus is directly forwarded to the output read data port.\nThis provides the master with the data returned from a read operation.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_BUSY_READING_STATE": {
+            "description": "The busy reading flag is set when a valid read request is output (valid high, write low),\nindicating the module is handling a read transaction. It is cleared when read data\nbecomes valid, indicating the read transaction is complete.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_WAIT_RDATA_VALID_STATE": {
+            "description": "The wait for read data valid flag is set when a valid read request is accepted by the\nbus, indicating the module is waiting for the read data to return. It is cleared when\nread data becomes valid, allowing subsequent requests to proceed.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": false,
+      "summary": "Specification functional coverage: 22/25 (88%, target 100%).\n  - [REQ_WRITE_REQUEST_BUFFERING] functional coverage: 4/5 (80%) -- missed scenarios: ['write_request_buffer_full']\n  - [REQ_BUFFER_POP_FORWARDING] functional coverage: 1/2 (50%) -- missed scenarios: ['pop_with_multiple_buffered']\n  - [REQ_SIMULTANEOUS_PUSH_POP] functional coverage: 1/1 (100%)\n  - [REQ_ACK_OWED_MANAGEMENT] functional coverage: 2/2 (100%)\n  - [REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT] functional coverage: 3/3 (100%)\n  - [REQ_ACKNOWLEDGMENT_GENERATION] functional coverage: 3/3 (100%)\n  - [REQ_VALID_OUTPUT_CONTROL] functional coverage: 2/3 (67%) -- missed scenarios: ['valid_suppressed_waiting_rdata']\n  - [REQ_READ_DATA_FORWARDING] functional coverage: 2/2 (100%)\n  - [REQ_BUSY_READING_STATE] functional coverage: 2/2 (100%)\n  - [REQ_WAIT_RDATA_VALID_STATE] functional coverage: 2/2 (100%)",
+      "details": {
+        "available": true,
+        "total_coverpoints": 25,
+        "hit_coverpoints_count": 22,
+        "functional_coverage_score": 0.88,
+        "hit_coverpoints": [
+          "REQ_WRITE_REQUEST_BUFFERING:write_request_with_buffer_space",
+          "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_one_slot",
+          "REQ_WRITE_REQUEST_BUFFERING:buffered_read_request",
+          "REQ_WRITE_REQUEST_BUFFERING:buffered_write_request",
+          "REQ_BUFFER_POP_FORWARDING:pop_buffered_request",
+          "REQ_SIMULTANEOUS_PUSH_POP:simultaneous_push_pop",
+          "REQ_ACK_OWED_MANAGEMENT:ack_owed_set",
+          "REQ_ACK_OWED_MANAGEMENT:ack_owed_clear",
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_from_buffer",
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_write",
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT:output_direct_read",
+          "REQ_ACKNOWLEDGMENT_GENERATION:ack_direct_write",
+          "REQ_ACKNOWLEDGMENT_GENERATION:ack_read_data_valid",
+          "REQ_ACKNOWLEDGMENT_GENERATION:ack_owed_pop",
+          "REQ_VALID_OUTPUT_CONTROL:valid_with_buffered",
+          "REQ_VALID_OUTPUT_CONTROL:valid_with_new_request",
+          "REQ_READ_DATA_FORWARDING:valid_zero_read_data",
+          "REQ_READ_DATA_FORWARDING:valid_nonzero_read_data",
+          "REQ_BUSY_READING_STATE:busy_reading_set",
+          "REQ_BUSY_READING_STATE:busy_reading_clear",
+          "REQ_WAIT_RDATA_VALID_STATE:wait_rdata_set",
+          "REQ_WAIT_RDATA_VALID_STATE:wait_rdata_clear"
+        ],
+        "missed_coverpoints": [
+          "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_full",
+          "REQ_BUFFER_POP_FORWARDING:pop_with_multiple_buffered",
+          "REQ_VALID_OUTPUT_CONTROL:valid_suppressed_waiting_rdata"
+        ],
+        "per_requirement_group": {
+          "REQ_WRITE_REQUEST_BUFFERING": {
+            "description": "Buffers eligible incoming requests when the buffer has capacity and the push condition is satisfied. Both read and write requests can be buffered. Request fields are stored at the write pointer, which toggles on a push.",
+            "hit_coverpoints": [
+              "write_request_with_buffer_space",
+              "write_request_buffer_one_slot",
+              "buffered_read_request",
+              "buffered_write_request"
+            ],
+            "missed_coverpoints": [
+              "write_request_buffer_full"
+            ],
+            "functional_coverage_score": 0.8
+          },
+          "REQ_BUFFER_POP_FORWARDING": {
+            "description": "When the buffer is non-empty and the current output is valid and accepted by the bus,\nthe buffered request is popped. The read pointer toggles to point to the next buffered\nentry, and the buffer used count decrements. This forwards buffered requests to\nthe bus in FIFO order.\n",
+            "hit_coverpoints": [
+              "pop_buffered_request"
+            ],
+            "missed_coverpoints": [
+              "pop_with_multiple_buffered"
+            ],
+            "functional_coverage_score": 0.5
+          },
+          "REQ_SIMULTANEOUS_PUSH_POP": {
+            "description": "When a push and pop occur simultaneously (a new request is buffered while an existing\nbuffered request is forwarded and accepted), the buffer used count remains unchanged\nsince one entry is added and one is removed.\n",
+            "hit_coverpoints": [
+              "simultaneous_push_pop"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_ACK_OWED_MANAGEMENT": {
+            "description": "An acknowledgment is owed when a write request is pushed while the output acknowledgment\nis not currently asserted. This occurs when a write is buffered but not immediately\nacknowledged. The owed acknowledgment is cleared when there is no new request and the\noutput acknowledgment is asserted, indicating the pending write has been acknowledged.\n",
+            "hit_coverpoints": [
+              "ack_owed_set",
+              "ack_owed_clear"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT": {
+            "description": "The output data, write flag, address, and byte enable are selected from the buffered\nrequest at the read pointer when the buffer is non-empty. When the buffer is empty,\nthese outputs directly reflect the current input request. For read requests (i_write low),\nthe byte enable output is set to all ones (16'hffff) when the buffer is empty.\n",
+            "hit_coverpoints": [
+              "output_from_buffer",
+              "output_direct_write",
+              "output_direct_read"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_ACKNOWLEDGMENT_GENERATION": {
+            "description": "The acknowledgment output is asserted when a write request is accepted directly (buffer\nempty) or when read data becomes valid for a read request. Additionally, an acknowledgment\nis asserted when a previously owed acknowledgment is satisfied by a pop. This ensures\nthe master is informed of completed transactions.\n",
+            "hit_coverpoints": [
+              "ack_direct_write",
+              "ack_read_data_valid",
+              "ack_owed_pop"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_VALID_OUTPUT_CONTROL": {
+            "description": "The valid output is asserted when there is a buffered request or a new request, and the\nmodule is not waiting for read data to become valid. This indicates that the current\noutput represents a valid request that should be processed.\n",
+            "hit_coverpoints": [
+              "valid_with_buffered",
+              "valid_with_new_request"
+            ],
+            "missed_coverpoints": [
+              "valid_suppressed_waiting_rdata"
+            ],
+            "functional_coverage_score": 0.6667
+          },
+          "REQ_READ_DATA_FORWARDING": {
+            "description": "Read data received from the bus is directly forwarded to the output read data port.\nThis provides the master with the data returned from a read operation.\n",
+            "hit_coverpoints": [
+              "valid_zero_read_data",
+              "valid_nonzero_read_data"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_BUSY_READING_STATE": {
+            "description": "The busy reading flag is set when a valid read request is output (valid high, write low),\nindicating the module is handling a read transaction. It is cleared when read data\nbecomes valid, indicating the read transaction is complete.\n",
+            "hit_coverpoints": [
+              "busy_reading_set",
+              "busy_reading_clear"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_WAIT_RDATA_VALID_STATE": {
+            "description": "The wait for read data valid flag is set when a valid read request is accepted by the\nbus, indicating the module is waiting for the read data to return. It is cleared when\nread data becomes valid, allowing subsequent requests to proceed.\n",
+            "hit_coverpoints": [
+              "wait_rdata_set",
+              "wait_rdata_clear"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": false,
+      "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=88%, reference=100%; missed scenarios=['REQ_BUFFER_POP_FORWARDING:pop_with_multiple_buffered', 'REQ_VALID_OUTPUT_CONTROL:valid_suppressed_waiting_rdata', 'REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_full']; extra scenarios=[].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 1.0,
+        "generated_functional_coverage": 0.88,
+        "missed_scenarios_vs_golden": [
+          "REQ_BUFFER_POP_FORWARDING:pop_with_multiple_buffered",
+          "REQ_VALID_OUTPUT_CONTROL:valid_suppressed_waiting_rdata",
+          "REQ_WRITE_REQUEST_BUFFERING:write_request_buffer_full"
+        ],
+        "extra_scenarios_over_golden": []
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=3, LLM calls=46, tokens=444839, cost=$0.251590, llm_time=1025.68s, sim_time=21.17s.",
+      "details": {
+        "turns": 3,
+        "num_llm_calls": 46,
+        "total_tokens": 444839,
+        "total_cost_usd": 0.25159,
+        "llm_wall_time_s": 1025.6782,
+        "sim_wall_time_s": 21.1741
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

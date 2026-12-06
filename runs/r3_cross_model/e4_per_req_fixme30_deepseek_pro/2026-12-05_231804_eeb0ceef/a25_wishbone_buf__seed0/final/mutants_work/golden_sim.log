@@ -1,0 +1,31 @@
+Test: pop_buffered_request
+Running test: valid_zero_read_data
+Test: pop_with_multiple_buffered
+=== Test: busy_reading_set ===
+[CHECK] busy_reading SET detected at time 105000 (addr=0x10000000)
+Running test: valid_nonzero_read_data
+[CHECK] busy_reading CLEAR detected (ack received) at time 135000
+=== busy_reading_set test passed ===
+=== Test: busy_reading_clear ===
+[CHECK] busy_reading SET detected at time 155000 (addr=0x20000000)
+Running test: valid_all_ones_read_data
+[CHECK] busy_reading CLEAR detected (ack received) at time 185000
+[CHECK] busy_reading SET detected at time 205000 (addr=0x30000000)
+PASS: [REQ_BUFFER_POP_FORWARDING]
+Running test: valid_alternating_read_data
+[CHECK] busy_reading CLEAR detected (ack received) at time 235000
+=== busy_reading_clear test passed ===
+=== Test: back-to-back reads ===
+[CHECK] busy_reading SET detected at time 255000 (addr=0x40000000)
+[CHECK] busy_reading CLEAR detected (ack received) at time 285000
+PASS: [REQ_READ_DATA_FORWARDING]
+[CHECK] busy_reading SET detected at time 305000 (addr=0x50000000)
+[CHECK] busy_reading CLEAR detected (ack received) at time 335000
+=== back-to-back reads test passed ===
+=== Test: delayed i_accepted ===
+[CHECK] busy_reading SET detected (delayed accepted) at time 355000
+[CHECK] busy_reading CLEAR detected (delayed accepted) at time 415000
+=== delayed i_accepted test passed ===
+PASS: [REQ_BUSY_READING_STATE]
+ALL TESTS PASSED
+

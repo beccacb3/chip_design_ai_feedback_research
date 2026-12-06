@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COMPLETION.sv:73: warning: task definition for "frame_complete_with_data" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COMPLETION.sv:106: warning: task definition for "frame_complete_no_data" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COMPLETION.sv:130: warning: task definition for "ss_deasserted" has an empty port declaration list!

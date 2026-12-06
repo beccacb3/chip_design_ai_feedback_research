@@ -1,0 +1,3 @@
+Running reload_enabled_write test...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_AUTO_RELOAD_CONFIG.sv:160: FAIL: [REQ_AUTO_RELOAD_CONFIG] Timer value after reload exceeds initial value. Got: 0x80000007
+       Time: 310000 Scope: tb_REQ_AUTO_RELOAD_CONFIG.$unm_blk_6

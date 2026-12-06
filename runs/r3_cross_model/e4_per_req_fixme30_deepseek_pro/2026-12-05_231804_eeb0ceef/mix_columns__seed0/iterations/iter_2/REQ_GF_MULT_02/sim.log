@@ -1,0 +1,3 @@
+Starting REQ_GF_MULT_02 verification...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_02.sv:129: FAIL: [REQ_GF_MULT_02] For byte=0x01 at pos=0, expected mix_out_enc=0x01010102, got 0x01010302
+       Time: 5000 Scope: tb_REQ_GF_MULT_02.test_single_byte

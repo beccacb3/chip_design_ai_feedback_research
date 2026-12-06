@@ -1,0 +1,5 @@
+Starting RESET ASSERTED scenario
+Running test_wb_ack_received...
+TEST: b_handshake
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/final/testbench.sv:149: FAIL: [REQ_RESET] o_axi_awready not 0 during reset, got 1
+       Time: 45000 Scope: aximwr2wbsp_combined_tb.u_REQ_RESET.check_reset_values

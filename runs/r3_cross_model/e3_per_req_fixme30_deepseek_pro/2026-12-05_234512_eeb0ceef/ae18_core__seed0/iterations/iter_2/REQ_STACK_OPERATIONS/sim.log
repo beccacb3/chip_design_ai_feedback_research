@@ -1,0 +1,3 @@
+Running test_stack_push...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STACK_OPERATIONS.sv:98: FAIL: [REQ_STACK_OPERATIONS] Simulation timed out after 10000 cycles
+       Time: 100015000 Scope: tb_REQ_STACK_OPERATIONS

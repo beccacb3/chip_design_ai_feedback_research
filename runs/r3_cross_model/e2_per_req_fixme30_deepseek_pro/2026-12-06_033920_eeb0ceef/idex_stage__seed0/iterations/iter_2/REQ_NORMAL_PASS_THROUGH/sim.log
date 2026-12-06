@@ -1,0 +1,4 @@
+PASS: Normal test 'all_zeros' passed.
+PASS: Normal test 'all_ones' passed.
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_NORMAL_PASS_THROUGH.sv:414: FAIL: [REQ_NORMAL_PASS_THROUGH] EX_Rd mismatch: got 10101, expected 00000
+       Time: 56000 Scope: tb_REQ_NORMAL_PASS_THROUGH.check_ex_outputs

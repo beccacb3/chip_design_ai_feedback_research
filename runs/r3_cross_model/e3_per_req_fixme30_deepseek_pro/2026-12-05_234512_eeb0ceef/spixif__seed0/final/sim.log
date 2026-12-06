@@ -1,0 +1,9 @@
+Test 1: Basic reset initialization (Mode=00)
+Test 1: LSB-first capture, MISO pattern 0x55
+Testing fifo_write_ready with Mode 0, MSB-first
+Test 2: Reset with LSB=1, Mode=01, Rate=111
+Running test_bit_counter_reset...
+Running test_lsb_first_shift...
+Test 3: Reset with Mode=10 (CPOL=1)
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/final/testbench.sv:2800: FAIL: [REQ_BIT_COUNTING] SS not high after reset
+       Time: 265000 Scope: spixif_combined_tb.u_REQ_BIT_COUNTING.apply_reset

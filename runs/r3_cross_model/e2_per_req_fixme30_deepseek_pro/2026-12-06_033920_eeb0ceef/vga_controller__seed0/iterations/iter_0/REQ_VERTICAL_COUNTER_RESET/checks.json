@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/REQ_VERTICAL_COUNTER_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VERTICAL_COUNTER_RESET.sv:76: FAIL: [REQ_VERTICAL_COUNTER_RESET] VGA_VS not active (0) when vc=0 after reset. Got 1\n       Time: 20110000 Scope: tb_REQ_VERTICAL_COUNTER_RESET",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_VERTICAL_COUNTER_RESET.sv:76: FAIL: [REQ_VERTICAL_COUNTER_RESET] VGA_VS not active (0) when vc=0 after reset. Got 1\n       Time: 20110000 Scope: tb_REQ_VERTICAL_COUNTER_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:89: FAIL: [REQ_HORIZONTAL_SYNC_TIMING] hc=654: VGA_HS expected 1, got 0
+       Time: 26350000 Scope: tb_REQ_HORIZONTAL_SYNC_TIMING.check_vga_hs

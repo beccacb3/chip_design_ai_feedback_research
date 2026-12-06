@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STATE_LOAD.sv:305: error: Could not find variable ``expected_out'' in ``tb_REQ_STATE_LOAD''
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STATE_LOAD.sv:306: error: Unable to bind wire/reg/memory `expected_out' in `tb_REQ_STATE_LOAD'
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_STATE_LOAD.sv:306: error: Unable to elaborate condition expression.
+3 error(s) during elaboration.

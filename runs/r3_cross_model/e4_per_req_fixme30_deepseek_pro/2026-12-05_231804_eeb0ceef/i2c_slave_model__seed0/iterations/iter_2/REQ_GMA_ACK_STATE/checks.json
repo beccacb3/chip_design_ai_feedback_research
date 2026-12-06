@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/REQ_GMA_ACK_STATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:42: warning: task definition for \"gen_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:56: warning: task definition for \"gen_stop\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:105: warning: task definition for \"send_ack\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:119: warning: task definition for \"send_nack\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:134: warning: task definition for \"check_ack\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:226: warning: task definition for \"check_gma_ack_before_ack\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTEST 1: GMA_ACK to DATA transition for WRITE operation (detailed)\nDEBUG i2c_slave; stop condition detected at               100000\nDEBUG i2c_slave; start condition detected at               600000\nDEBUG i2c_slave; command byte received (write) at              9902000\nDEBUG i2c_slave; address received. adr=02, ack=1\nDEBUG i2c_slave; data block write aa to address 02\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:180: FAIL: [REQ_GMA_ACK_STATE] After receiving first data byte bits, should be in data state - Expected state=4 but got state=5\n       Time: 29820000 Scope: tb_REQ_GMA_ACK_STATE.check_state",
+    "details": {
+      "stdout": "TEST 1: GMA_ACK to DATA transition for WRITE operation (detailed)\nDEBUG i2c_slave; stop condition detected at               100000\nDEBUG i2c_slave; start condition detected at               600000\nDEBUG i2c_slave; command byte received (write) at              9902000\nDEBUG i2c_slave; address received. adr=02, ack=1\nDEBUG i2c_slave; data block write aa to address 02\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:180: FAIL: [REQ_GMA_ACK_STATE] After receiving first data byte bits, should be in data state - Expected state=4 but got state=5\n       Time: 29820000 Scope: tb_REQ_GMA_ACK_STATE.check_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:173\nTEST 1: GMA_ACK to DATA transition for WRITE operation (detailed)\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at               100000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at               600000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:35\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at              9902000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\n__FCOV__:REQ_MEMORY_ADDRESS_RECEPTION:implemented_memory_address\n__COV__:i2c_slave_model.v:114\n__COV__:i2c_slave_model.v:115\n__COV__:i2c_slave_model.v:116\nDEBUG i2c_slave; address received. adr=02, ack=1\n__FCOV__:REQ_GMA_ACK_STATE:gma_ack_active\n__COV__:i2c_slave_model.v:122\n__COV__:i2c_slave_model.v:123\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_in_progress\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_complete\n__COV__:i2c_slave_model.v:131\n__COV__:i2c_slave_model.v:132\n__COV__:i2c_slave_model.v:133\n__COV__:i2c_slave_model.v:142\n__FCOV__:REQ_DATA_ACK_STATE:write_continue\nDEBUG i2c_slave; data block write aa to address 02\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:180: FAIL: [REQ_GMA_ACK_STATE] After receiving first data byte bits, should be in data state - Expected state=4 but got state=5\n       Time: 29820000 Scope: tb_REQ_GMA_ACK_STATE.check_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:173\nTEST 1: GMA_ACK to DATA transition for WRITE operation (detailed)\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at               100000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at               600000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:35\n__COV__:i2c_slave_model.v:65\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\n__COV__:i2c_slave_model.v:53\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at              9902000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\n__FCOV__:REQ_MEMORY_ADDRESS_RECEPTION:implemented_memory_address\n__COV__:i2c_slave_model.v:114\n__COV__:i2c_slave_model.v:115\n__COV__:i2c_slave_model.v:116\nDEBUG i2c_slave; address received. adr=02, ack=1\n__FCOV__:REQ_GMA_ACK_STATE:gma_ack_active\n__COV__:i2c_slave_model.v:122\n__COV__:i2c_slave_model.v:123\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_in_progress\n__FCOV__:REQ_WRITE_DATA_STORAGE:write_data_complete\n__COV__:i2c_slave_model.v:131\n__COV__:i2c_slave_model.v:132\n__COV__:i2c_slave_model.v:133\n__COV__:i2c_slave_model.v:142\n__FCOV__:REQ_DATA_ACK_STATE:write_continue\nDEBUG i2c_slave; data block write aa to address 02\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_GMA_ACK_STATE.sv:180: FAIL: [REQ_GMA_ACK_STATE] After receiving first data byte bits, should be in data state - Expected state=4 but got state=5\n       Time: 29820000 Scope: tb_REQ_GMA_ACK_STATE.check_state",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

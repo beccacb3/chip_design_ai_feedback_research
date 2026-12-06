@@ -1,0 +1,3 @@
+Running: read_when_not_empty
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_OPERATION.sv:59: FAIL: [REQ_READ_OPERATION] After reset, empty flag not asserted
+       Time: 15000 Scope: tb_REQ_READ_OPERATION.do_reset

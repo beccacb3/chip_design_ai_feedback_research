@@ -1,0 +1,5 @@
+Running scenario: clear_asserted
+Running scenario: clear_asserted_with_we
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fifo4__seed0/final/testbench.sv:120: FAIL: [REQ_CLEAR_OPERATION] clear_asserted_with_we: after writes: empty flag mismatch. Expected 0, got 1
+       Time: 100000 Scope: tb_REQ_CLEAR_OPERATION.check_state
+

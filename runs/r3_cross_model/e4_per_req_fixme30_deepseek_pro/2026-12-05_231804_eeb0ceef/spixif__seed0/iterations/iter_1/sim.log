@@ -1,0 +1,8 @@
+============================================
+Starting REQ_FRAME_COMPLETION tests
+============================================
+--- Test: bit_counter_reset ---
+Running check_reset_init...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_1/testbench.sv:402: FAIL: [REQ_CONFIG_CAPTURE] SS not high after reset
+       Time: 55000 Scope: spixif_combined_tb.u_REQ_CONFIG_CAPTURE
+Running test_rate_zero_reload...

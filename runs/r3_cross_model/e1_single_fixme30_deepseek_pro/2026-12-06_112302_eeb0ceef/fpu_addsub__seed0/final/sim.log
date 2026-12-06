@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/fpu_addsub__seed0/final/testbench.sv:117: FAIL: Timeout waiting for ready signal
+       Time: 2045000 Scope: tb_fpu_addsub.wait_ready

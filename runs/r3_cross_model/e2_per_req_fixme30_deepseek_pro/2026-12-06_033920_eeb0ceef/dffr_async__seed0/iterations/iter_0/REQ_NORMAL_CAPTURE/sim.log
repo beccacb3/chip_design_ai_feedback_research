@@ -1,0 +1,7 @@
+Running test: normal_zero
+Running test: normal_nonzero
+Running test: normal_distinct_inputs
+Running test: se isolation
+Running test: consecutive captures
+Running test: q and so tracking
+PASS: [REQ_NORMAL_CAPTURE]

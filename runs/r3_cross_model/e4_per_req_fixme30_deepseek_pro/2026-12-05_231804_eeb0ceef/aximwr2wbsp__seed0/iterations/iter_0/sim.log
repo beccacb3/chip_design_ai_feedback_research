@@ -1,0 +1,8 @@
+Running test_wb_start_condition...
+Test 1: filling_active
+Running test_w_handshake...
+Test 1: wb_ack_received
+Test 1 PASSED: filling_active
+Test 2: filling_last_beat
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_0/testbench.sv:1422: FAIL: [REQ_WB_TRANSACTION_START] wb_start_condition: o_wb_stb not asserted when FIFOs have entries
+       Time: 115000 Scope: aximwr2wbsp_combined_tb.u_REQ_WB_TRANSACTION_START.test_wb_start_condition

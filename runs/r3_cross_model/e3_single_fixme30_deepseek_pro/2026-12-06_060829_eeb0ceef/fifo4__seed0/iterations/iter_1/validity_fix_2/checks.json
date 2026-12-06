@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:49: warning: task definition for \"init_expected_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:62: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:74: warning: task definition for \"apply_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:110: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:129: warning: task definition for \"update_expected_flags\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning [REQ_ASYNC_RESET] tests...\nRunning [REQ_CLEAR_OPERATION] tests...\nRunning [REQ_WRITE_OPERATION] tests...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:140: FAIL [REQ_WRITE_OPERATION_write_when_empty_test          7]: empty flag mismatch. Expected 0, got 1\n       Time: 276000 Scope: tb_fifo4.check_outputs",
+    "details": {
+      "stdout": "Running [REQ_ASYNC_RESET] tests...\nRunning [REQ_CLEAR_OPERATION] tests...\nRunning [REQ_WRITE_OPERATION] tests...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:140: FAIL [REQ_WRITE_OPERATION_write_when_empty_test          7]: empty flag mismatch. Expected 0, got 1\n       Time: 276000 Scope: tb_fifo4.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\nRunning [REQ_ASYNC_RESET] tests...\n__FCOV__:REQ_WRITE_OPERATION:write_when_not_full\n__FCOV__:REQ_WRITE_OPERATION:write_to_first_slot\n__FCOV__:REQ_WRITE_OPERATION:write_when_empty\n__COV__:fifo4.v:24\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_we\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nRunning [REQ_CLEAR_OPERATION] tests...\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted\n__COV__:fifo4.v:30\n__COV__:fifo4.v:22\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_we\n__FCOV__:REQ_CLEAR_OPERATION:clear_asserted_with_re\nRunning [REQ_WRITE_OPERATION] tests...\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/iterations/iter_1/testbench.sv:140: FAIL [REQ_WRITE_OPERATION_write_when_empty_test          7]: empty flag mismatch. Expected 0, got 1\n       Time: 276000 Scope: tb_fifo4.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

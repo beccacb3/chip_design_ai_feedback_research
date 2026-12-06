@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/final/testbench.sv:49: warning: task definition for "init_expected_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/final/testbench.sv:62: warning: task definition for "apply_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/final/testbench.sv:74: warning: task definition for "apply_clear" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/final/testbench.sv:86: warning: task definition for "update_expected_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_deepseek_pro/2026-12-06_060829_eeb0ceef/fifo4__seed0/final/testbench.sv:116: warning: task definition for "do_read" has an empty port declaration list!

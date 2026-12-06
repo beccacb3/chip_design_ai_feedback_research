@@ -1,0 +1,160 @@
+{
+  "available": true,
+  "total_points": 35,
+  "covered_points": 20,
+  "coverage_score": 0.5714,
+  "uncovered_lines": [
+    "wishboneArb.v:79: arbSt <= `GNT_0;",
+    "wishboneArb.v:87: arbSt <= `REQ_2;",
+    "wishboneArb.v:91: arbSt <= `GNT_2;",
+    "wishboneArb.v:96: gnt0 <= 1'b1;",
+    "wishboneArb.v:97: muxSel <= 2'b00;",
+    "wishboneArb.v:99: arbSt <= `REQ_1;",
+    "wishboneArb.v:100: gnt0 <= 1'b0;",
+    "wishboneArb.v:112: gnt2 <= 1'b1;",
+    "wishboneArb.v:113: muxSel <= 2'b10;",
+    "wishboneArb.v:115: arbSt <= `REQ_0;",
+    "wishboneArb.v:116: gnt2 <= 1'b0;",
+    "wishboneArb.v:137: addr_o <= addr2_i;",
+    "wishboneArb.v:138: data_o <= data2_i;",
+    "wishboneArb.v:139: stb_o <= stb2_i;",
+    "wishboneArb.v:140: we_o <= we2_i;"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "covered_lines": [
+        69,
+        70,
+        71,
+        72,
+        73
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_REQUEST_STATE_TRANSITIONS": {
+      "rtl_lines": [
+        79,
+        81,
+        85,
+        87,
+        91,
+        93
+      ],
+      "covered_lines": [
+        81,
+        85,
+        93
+      ],
+      "uncovered_lines": [
+        79,
+        87,
+        91
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_GRANT_MASTER0": {
+      "rtl_lines": [
+        96,
+        97,
+        99,
+        100
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        96,
+        97,
+        99,
+        100
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_GRANT_MASTER1": {
+      "rtl_lines": [
+        104,
+        105,
+        107,
+        108
+      ],
+      "covered_lines": [
+        104,
+        105,
+        107,
+        108
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_GRANT_MASTER2": {
+      "rtl_lines": [
+        112,
+        113,
+        115,
+        116
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        112,
+        113,
+        115,
+        116
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_OUTPUT_MUX_MASTER0": {
+      "rtl_lines": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "covered_lines": [
+        125,
+        126,
+        127,
+        128
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_OUTPUT_MUX_MASTER1": {
+      "rtl_lines": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "covered_lines": [
+        131,
+        132,
+        133,
+        134
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_OUTPUT_MUX_MASTER2": {
+      "rtl_lines": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        137,
+        138,
+        139,
+        140
+      ],
+      "coverage_score": 0.0
+    }
+  }
+}

@@ -1,0 +1,8 @@
+Running test: reset_active
+Running test: clock_toggle
+Running test: reset_active_again
+PASS: [REQ_CLK_DIV_RESET]
+PASS: [REQ_LED_STATUS_OUTPUT]
+PASS: [REQ_HORIZONTAL_COUNTER_RESET]
+PASS: [REQ_VERTICAL_COUNTER_RESET]
+ALL TESTS PASSED

@@ -1,0 +1,154 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/REQ_SPECIAL_FUNCTION_REGISTERS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:187: warning: task definition for \"do_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:731: warning: task definition for \"read_wdtcon\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:738: warning: task definition for \"read_status\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:745: warning: task definition for \"read_fsr2l\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:752: warning: task definition for \"read_fsr2h\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:759: warning: task definition for \"read_bsr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:766: warning: task definition for \"read_fsr1l\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:773: warning: task definition for \"read_fsr1h\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:780: warning: task definition for \"read_wreg\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:787: warning: task definition for \"read_fsr0l\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:794: warning: task definition for \"read_fsr0h\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:801: warning: task definition for \"read_prodl\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:808: warning: task definition for \"read_prodh\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:815: warning: task definition for \"read_prng\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:822: warning: task definition for \"read_tablat\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:829: warning: task definition for \"read_tblptrl\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:836: warning: task definition for \"read_tblptrh\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:843: warning: task definition for \"read_tblptru\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:850: warning: task definition for \"read_pcl\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:857: warning: task definition for \"read_pclath\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:864: warning: task definition for \"read_pclatu\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:871: warning: task definition for \"read_stkptr\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:878: warning: task definition for \"read_tosu\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:885: warning: task definition for \"read_tosh\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:892: warning: task definition for \"read_tosl\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_SPECIAL_FUNCTION_REGISTERS.sv:899: warning: task definition for \"sfr_region_read\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Test 1: Reading SFRs after reset\nSetting up SFR test values in data memory...\nVerifying SFR reads from data memory...\n  WDTCON: 0xa1\n  STATUS: 0xb2\n  FSR2L: 0xc3\n  FSR2H: 0xd4\n  BSR: 0xe5\n  FSR1L: 0xf6\n  FSR1H: 0x07\n  WREG: 0x18\n  FSR0L: 0x29\n  FSR0H: 0x3a\n  PRODL: 0x4b\n  PRODH: 0x5c\n  PRNG: 0x6d\n  TABLAT: 0x7e\n  TBLPTRL: 0x8f\n  TBLPTRH: 0x90\n  TBLPTRU: 0xa1\n  PCL: 0xb2\n  PCLATH: 0xc3\n  PCLATU: 0xd4\n  STKPTR: 0xe5\n  TOSU: 0x18\n  TOSH: 0x07\n  TOSL: 0xf6\nTest 2: Writing new values to SFRs\n  WDTCON: 0x11\n  STATUS: 0x22\n  FSR2L: 0x33\n  FSR2H: 0x44\n  BSR: 0x55\n  FSR1L: 0x66\n  FSR1H: 0x77\n  WREG: 0x88\n  FSR0L: 0x99\n  FSR0H: 0xaa\n  PRODL: 0xbb\n  PRODH: 0xcc\n  PRNG: 0xdd\n  TABLAT: 0xee\n  TBLPTRL: 0xff\n  TBLPTRH: 0x00\n  TBLPTRU: 0x11\n  PCL: 0x22\n  PCLATH: 0x33\n  PCLATU: 0x44\n  STKPTR: 0x55\n  TOSU: 0x88\n  TOSH: 0x77\n  TOSL: 0x66\nTest 3: SFR region read test\n  WDTCON: 0x01\n  STATUS: 0x02\n  FSR2L: 0x03\n  FSR2H: 0x04\n  BSR: 0x05\n  FSR1L: 0x06\n  FSR1H: 0x07\n  WREG: 0x08\n  FSR0L: 0x09\n  FSR0H: 0x0a\n  PRODL: 0x0b\n  PRODH: 0x0c\n  PRNG: 0x0d\n  TABLAT: 0x0e\n  TBLPTRL: 0x0f\n  TBLPTRH: 0x10\n  TBLPTRU: 0x11\n  PCL: 0x12\n  PCLATH: 0x13\n  PCLATU: 0x14\n  STKPTR: 0x15\n  TOSU: 0x18\n  TOSH: 0x17\n  TOSL: 0x16\nTest 4: Write all zeros to SFRs\n  WDTCON: 0x00\n  STATUS: 0x00\n  FSR2L: 0x00\n  FSR2H: 0x00\n  BSR: 0x00\n  FSR1L: 0x00\n  FSR1H: 0x00\n  WREG: 0x00\n  FSR0L: 0x00\n  FSR0H: 0x00\n  PRODL: 0x00\n  PRODH: 0x00\n  PRNG: 0x00\n  TABLAT: 0x00\n  TBLPTRL: 0x00\n  TBLPTRH: 0x00\n  TBLPTRU: 0x00\n  PCL: 0x00\n  PCLATH: 0x00\n  PCLATU: 0x00\n  STKPTR: 0x00\n  TOSU: 0x00\n  TOSH: 0x00\n  TOSL: 0x00\nTest 5: Write all ones to SFRs\n  WDTCON: 0xff\n  STATUS: 0xff\n  FSR2L: 0xff\n  FSR2H: 0xff\n  BSR: 0xff\n  FSR1L: 0xff\n  FSR1H: 0xff\n  WREG: 0xff\n  FSR0L: 0xff\n  FSR0H: 0xff\n  PRODL: 0xff\n  PRODH: 0xff\n  PRNG: 0xff\n  TABLAT: 0xff\n  TBLPTRL: 0xff\n  TBLPTRH: 0xff\n  TBLPTRU: 0xff\n  PCL: 0xff\n  PCLATH: 0xff\n  PCLATU: 0xff\n  STKPTR: 0xff\n  TOSU: 0xff\n  TOSH: 0xff\n  TOSL: 0xff\nPASS: [REQ_SPECIAL_FUNCTION_REGISTERS]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 9/20 (exercised: 9/20, 45%).\n  - [REQ_RESET] (The core must initialize all internal state on reset. This includes the watchdog timer, PRNG, interrupt flags, FSM state, instruction fetch pipeline, data bus control, program counter, status flags, working register, bank select register, FSRs, product registers, table pointer, table latch, stack pointer, and stack-related registers. The reset output wb_rst_o is asserted (high) while the internal reset is active.\n): PASS\n  - [REQ_INSTRUCTION_FETCH] (The core fetches instructions from instruction memory via the Wishbone bus. It drives the instruction address, strobe, and byte selects during the fetch sequence. The fetched data is latched into the instruction pipeline registers (rROMLAT, rIREG). The instruction fetch address is updated based on the current program counter or interrupt vector.\n): PASS\n  - [REQ_INSTRUCTION_DECODE] (The core decodes the fetched instruction and generates control signals for operand selection, ALU operation, destination, skip conditions, next PC selection, status flag updates, stack operations, and table operations. The decoded control signals are latched into the rMX* registers during the appropriate clock phase.\n): NOT EXERCISED\n  - [REQ_OPERAND_FETCH] (The core fetches operands for instruction execution. Operands can come from the working register, file registers (via data memory), immediate values, or bit masks. The effective address for file register access is computed based on the bank select register, sign extension, or literal address. The data memory bus is driven with the appropriate address and strobe for file register reads.\n): PASS\n  - [REQ_ALU_EXECUTION] (The core executes arithmetic and logical operations on the fetched operands. Supported operations include add, add with carry, subtract, subtract with borrow, negate, rotate left/right with/without carry, swap, AND, OR, XOR, and multiply. The result is stored in rRESULT and the carry flag is computed for operations that affect it.\n): NOT EXERCISED\n  - [REQ_STATUS_FLAGS] (The core updates the status flags (N, OV, Z, DC, C) based on the result of executed operations. The flags are updated according to the instruction's status mask. The flags can also be written directly via the STATUS special function register or restored from the saved context on return from interrupt.\n): NOT EXERCISED\n  - [REQ_DATA_MEMORY_WRITE] (The core writes results to data memory or special function registers via the data Wishbone bus. The data bus address, strobe, and write enable are driven during the write phase. The result is placed on the data output bus.\n): NOT EXERCISED\n  - [REQ_PROGRAM_COUNTER] (The core updates the program counter based on the instruction type. The next PC can be incremented, set to a branch target, call target, return address, interrupt vector, or reset vector. The PC is also writable via the PCL special function register.\n): PASS\n  - [REQ_BRANCH_SKIP] (The core evaluates branch conditions and skip conditions. Branch conditions are based on the status flags. Skip conditions are based on the result of the operation (zero, non-zero, carry) or the branch condition. The skip flag rNSKP controls whether the next instruction is executed or skipped.\n): NOT EXERCISED\n  - [REQ_INTERRUPT_HANDLING] (The core handles interrupts from two priority levels (high and low). Interrupt requests are synchronized and filtered. When an interrupt is enabled and pending, the core transitions to the interrupt service routine state, saves the current context, and jumps to the appropriate interrupt vector. On return from interrupt, the context is restored.\n): NOT EXERCISED\n  - [REQ_STACK_OPERATIONS] (The core supports stack push and pop operations for subroutine calls and returns. The stack pointer is incremented on push and decremented on pop. The top of stack registers hold the return address. The stack can also be written directly via the STKPTR and TOS registers. Stack overflow and underflow flags are maintained.\n): PASS\n  - [REQ_WATCHDOG_TIMER] (The core implements a programmable watchdog timer. The timer increments when enabled and is cleared by the CLRWDT instruction or when entering sleep mode. If the timer overflows, it triggers a system reset. The watchdog timer enable bit can be written via the WDTCON special function register.\n): PASS\n  - [REQ_SLEEP_MODE] (The core can enter sleep mode via the SLEEP instruction. In sleep mode, the core stops fetching instructions. The watchdog timer is cleared when entering sleep. The core wakes from sleep on an interrupt request.\n): NOT EXERCISED\n  - [REQ_SPECIAL_FUNCTION_REGISTERS] (The core provides access to special function registers (SFRs) through the data memory address space. SFRs include STATUS, WREG, BSR, FSRs, PROD, PRNG, TABLAT, TBLPTR, PCL, PCLATH, PCLATU, STKPTR, TOS, and WDTCON. Reads from SFRs return the current register values, and writes update the corresponding registers.\n): PASS\n  - [REQ_TABLE_OPERATIONS] (The core supports table read and write operations to instruction memory. Table operations can read or write bytes, with optional increment or decrement of the table pointer. The table pointer can be pre-incremented or post-incremented/decremented. The table latch holds the data being transferred.\n): NOT EXERCISED\n  - [REQ_FSR_OPERATIONS] (The core supports indirect addressing through FSR0, FSR1, and FSR2. The FSRs can be pre-incremented, post-incremented, post-decremented, or used with an offset from the W register. The FSRs can also be loaded via the LFSR instruction or written directly through their SFR addresses.\n): NOT EXERCISED\n  - [REQ_MULTIPLY] (The core supports 8x8 unsigned multiplication. The product is stored in the PRODH and PRODL registers. The product registers can also be written directly through their SFR addresses.\n): NOT EXERCISED\n  - [REQ_PRNG] (The core includes a pseudo-random number generator (PRNG) that shifts and XORs its bits on each clock cycle. The PRNG value can be read via its SFR address.\n): PASS\n  - [REQ_CLOCK_QUARTERS] (The core generates four clock quarters (Q0-Q3) for sequencing operations. The quarter counter advances when the Wishbone buses are synchronized and the core is not in sleep mode. The quarter clock is used to enable different pipeline stages.\n): NOT EXERCISED\n  - [REQ_WISHBONE_SYNC] (The core synchronizes with the Wishbone buses. The core waits for the instruction and data bus acknowledgments to match the strobe signals before advancing. The clock and reset outputs are driven to external components.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 20,
+      "exercised_groups": 9,
+      "passing_groups": 9,
+      "req_group_coverage_score": 0.45,
+      "groups": {
+        "REQ_RESET": {
+          "description": "The core must initialize all internal state on reset. This includes the watchdog timer, PRNG, interrupt flags, FSM state, instruction fetch pipeline, data bus control, program counter, status flags, working register, bank select register, FSRs, product registers, table pointer, table latch, stack pointer, and stack-related registers. The reset output wb_rst_o is asserted (high) while the internal reset is active.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_INSTRUCTION_FETCH": {
+          "description": "The core fetches instructions from instruction memory via the Wishbone bus. It drives the instruction address, strobe, and byte selects during the fetch sequence. The fetched data is latched into the instruction pipeline registers (rROMLAT, rIREG). The instruction fetch address is updated based on the current program counter or interrupt vector.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_INSTRUCTION_DECODE": {
+          "description": "The core decodes the fetched instruction and generates control signals for operand selection, ALU operation, destination, skip conditions, next PC selection, status flag updates, stack operations, and table operations. The decoded control signals are latched into the rMX* registers during the appropriate clock phase.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_FETCH": {
+          "description": "The core fetches operands for instruction execution. Operands can come from the working register, file registers (via data memory), immediate values, or bit masks. The effective address for file register access is computed based on the bank select register, sign extension, or literal address. The data memory bus is driven with the appropriate address and strobe for file register reads.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ALU_EXECUTION": {
+          "description": "The core executes arithmetic and logical operations on the fetched operands. Supported operations include add, add with carry, subtract, subtract with borrow, negate, rotate left/right with/without carry, swap, AND, OR, XOR, and multiply. The result is stored in rRESULT and the carry flag is computed for operations that affect it.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_STATUS_FLAGS": {
+          "description": "The core updates the status flags (N, OV, Z, DC, C) based on the result of executed operations. The flags are updated according to the instruction's status mask. The flags can also be written directly via the STATUS special function register or restored from the saved context on return from interrupt.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_DATA_MEMORY_WRITE": {
+          "description": "The core writes results to data memory or special function registers via the data Wishbone bus. The data bus address, strobe, and write enable are driven during the write phase. The result is placed on the data output bus.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_PROGRAM_COUNTER": {
+          "description": "The core updates the program counter based on the instruction type. The next PC can be incremented, set to a branch target, call target, return address, interrupt vector, or reset vector. The PC is also writable via the PCL special function register.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_BRANCH_SKIP": {
+          "description": "The core evaluates branch conditions and skip conditions. Branch conditions are based on the status flags. Skip conditions are based on the result of the operation (zero, non-zero, carry) or the branch condition. The skip flag rNSKP controls whether the next instruction is executed or skipped.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_INTERRUPT_HANDLING": {
+          "description": "The core handles interrupts from two priority levels (high and low). Interrupt requests are synchronized and filtered. When an interrupt is enabled and pending, the core transitions to the interrupt service routine state, saves the current context, and jumps to the appropriate interrupt vector. On return from interrupt, the context is restored.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_STACK_OPERATIONS": {
+          "description": "The core supports stack push and pop operations for subroutine calls and returns. The stack pointer is incremented on push and decremented on pop. The top of stack registers hold the return address. The stack can also be written directly via the STKPTR and TOS registers. Stack overflow and underflow flags are maintained.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WATCHDOG_TIMER": {
+          "description": "The core implements a programmable watchdog timer. The timer increments when enabled and is cleared by the CLRWDT instruction or when entering sleep mode. If the timer overflows, it triggers a system reset. The watchdog timer enable bit can be written via the WDTCON special function register.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SLEEP_MODE": {
+          "description": "The core can enter sleep mode via the SLEEP instruction. In sleep mode, the core stops fetching instructions. The watchdog timer is cleared when entering sleep. The core wakes from sleep on an interrupt request.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_SPECIAL_FUNCTION_REGISTERS": {
+          "description": "The core provides access to special function registers (SFRs) through the data memory address space. SFRs include STATUS, WREG, BSR, FSRs, PROD, PRNG, TABLAT, TBLPTR, PCL, PCLATH, PCLATU, STKPTR, TOS, and WDTCON. Reads from SFRs return the current register values, and writes update the corresponding registers.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TABLE_OPERATIONS": {
+          "description": "The core supports table read and write operations to instruction memory. Table operations can read or write bytes, with optional increment or decrement of the table pointer. The table pointer can be pre-incremented or post-incremented/decremented. The table latch holds the data being transferred.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_FSR_OPERATIONS": {
+          "description": "The core supports indirect addressing through FSR0, FSR1, and FSR2. The FSRs can be pre-incremented, post-incremented, post-decremented, or used with an offset from the W register. The FSRs can also be loaded via the LFSR instruction or written directly through their SFR addresses.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_MULTIPLY": {
+          "description": "The core supports 8x8 unsigned multiplication. The product is stored in the PRODH and PRODL registers. The product registers can also be written directly through their SFR addresses.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_PRNG": {
+          "description": "The core includes a pseudo-random number generator (PRNG) that shifts and XORs its bits on each clock cycle. The PRNG value can be read via its SFR address.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_CLOCK_QUARTERS": {
+          "description": "The core generates four clock quarters (Q0-Q3) for sequencing operations. The quarter counter advances when the Wishbone buses are synchronized and the core is not in sleep mode. The quarter clock is used to enable different pipeline stages.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_WISHBONE_SYNC": {
+          "description": "The core synchronizes with the Wishbone buses. The core waits for the instruction and data bus acknowledgments to match the strobe signals before advancing. The clock and reset outputs are driven to external components.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

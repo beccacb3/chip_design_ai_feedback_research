@@ -1,0 +1,17 @@
+Reset state verified.
+Test: read_pointer_pending
+read_pointer_pending scenario passed.
+Test: read_pointer_aligned
+read_pointer_aligned scenario passed.
+Test: write_pointer_pending
+write_pointer_pending scenario passed.
+Test: Full FIFO pointer synchronization
+Full FIFO synchronization passed.
+Test: Empty FIFO pointer synchronization
+Empty FIFO synchronization passed.
+Test: Wrap-around pointer synchronization
+Wrap-around synchronization passed.
+Test: Almost full/empty with pointer synchronization
+Almost full/empty synchronization passed.
+ALL TESTS PASSED
+PASS: [REQ_CLOCK_DOMAIN_SYNC]

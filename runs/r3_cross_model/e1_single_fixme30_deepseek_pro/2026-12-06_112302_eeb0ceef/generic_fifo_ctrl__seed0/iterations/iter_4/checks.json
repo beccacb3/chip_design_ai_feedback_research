@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_4/testbench.sv:180: syntax error\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_4/testbench.sv:186: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_4/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_4/testbench.sv:180: syntax error\n/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_4/testbench.sv:186: syntax error"
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/REQ_OPERAND_DECOMPOSITION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:46: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest: enabled_operation\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:105: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_2 is X/Z after enabled operation\n       Time: 25000 Scope: tb_REQ_OPERAND_DECOMPOSITION.verify_decomposition_through_subtraction",
+    "details": {
+      "stdout": "Test: enabled_operation\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:105: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_2 is X/Z after enabled operation\n       Time: 25000 Scope: tb_REQ_OPERAND_DECOMPOSITION.verify_decomposition_through_subtraction",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fpu_sub.v:36\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_OPERAND_DECOMPOSITION:pipeline_disabled\nTest: enabled_operation\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_with_nonzero_operands\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_operation\n__FCOV__:REQ_SUBTRACTION:subtraction_performed\n__COV__:fpu_sub.v:81\n__COV__:fpu_sub.v:82\n__COV__:fpu_sub.v:83\n__COV__:fpu_sub.v:84\n__COV__:fpu_sub.v:85\n__COV__:fpu_sub.v:86\n__COV__:fpu_sub.v:87\n__COV__:fpu_sub.v:88\n__COV__:fpu_sub.v:89\n__COV__:fpu_sub.v:90\n__COV__:fpu_sub.v:91\n__COV__:fpu_sub.v:92\n__COV__:fpu_sub.v:93\n__COV__:fpu_sub.v:94\n__COV__:fpu_sub.v:95\n__COV__:fpu_sub.v:96\n__COV__:fpu_sub.v:97\n__COV__:fpu_sub.v:98\n__COV__:fpu_sub.v:99\n__COV__:fpu_sub.v:100\n__COV__:fpu_sub.v:101\n__COV__:fpu_sub.v:102\n__COV__:fpu_sub.v:103\n__COV__:fpu_sub.v:104\n__COV__:fpu_sub.v:105\n__COV__:fpu_sub.v:106\n__COV__:fpu_sub.v:107\n__COV__:fpu_sub.v:108\n__COV__:fpu_sub.v:109\n__COV__:fpu_sub.v:110\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:105: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_2 is X/Z after enabled operation\n       Time: 25000 Scope: tb_REQ_OPERAND_DECOMPOSITION.verify_decomposition_through_subtraction\n__FCOV__:REQ_OPERAND_COMPARISON:exponent_a_less",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

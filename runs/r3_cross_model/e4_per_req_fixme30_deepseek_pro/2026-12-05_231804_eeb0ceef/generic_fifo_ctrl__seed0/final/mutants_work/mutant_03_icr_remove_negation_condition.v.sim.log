@@ -1,0 +1,7 @@
+Starting REQ_GRAY_ENCODING tests...
+Running test_write_gray_zero...
+Test 1: write_domain_reset
+=== Scenario: read_reset ===
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/generic_fifo_ctrl__seed0/final/testbench.sv:885: FAIL: [REQ_GRAY_DECODING] write_gray_zero: FIFO should not be empty after write
+       Time: 133000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_GRAY_DECODING.test_write_gray_zero
+

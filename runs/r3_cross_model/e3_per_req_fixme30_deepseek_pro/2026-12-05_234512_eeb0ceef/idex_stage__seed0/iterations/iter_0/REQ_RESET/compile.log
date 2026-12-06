@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:160: warning: task definition for "apply_nonzero_stimulus" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:200: warning: task definition for "check_all_outputs_zero" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:274: warning: task definition for "apply_clock_cycle" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:281: warning: task definition for "apply_reset_and_check" has an empty port declaration list!

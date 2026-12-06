@@ -1,0 +1,3 @@
+Running test_small_operand_denormal...
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_DENORMAL_DETECTION.sv:82: FAIL: [REQ_DENORMAL_DETECTION] small_operand_denormal: result is zero, denormal operand may have been treated as zero.
+       Time: 115000 Scope: tb_REQ_DENORMAL_DETECTION.test_small_operand_denormal

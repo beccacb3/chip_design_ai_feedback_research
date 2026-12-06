@@ -1,0 +1,6 @@
+============================================================
+TEST: [REQ_SPECIAL_CASE_INFINITY] Starting tests...
+============================================================
+  Test: opa_infinity (pos inf + pos one, addition)
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_SPECIAL_CASE_INFINITY.sv:66: FAIL: [REQ_SPECIAL_CASE_INFINITY] Timeout waiting for ready signal
+       Time: 1085000 Scope: tb_REQ_SPECIAL_CASE_INFINITY.wait_ready

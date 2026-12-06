@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_EMPTY_FLAG.sv:114: FAIL: [REQ_EMPTY_FLAG] Empty flag mismatch. Expected 1, got x at time                15000
+       Time: 15000 Scope: tb_REQ_EMPTY_FLAG.check_empty

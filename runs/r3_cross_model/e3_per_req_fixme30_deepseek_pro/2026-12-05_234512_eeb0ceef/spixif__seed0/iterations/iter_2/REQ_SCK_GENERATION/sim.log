@@ -1,0 +1,4 @@
+=== Starting REQ_SCK_GENERATION tests ===
+Test 1: SCK idle level verification
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_SCK_GENERATION.sv:95: FAIL: [REQ_SCK_GENERATION] SCK is undriven (z/x) after reset
+       Time: 10595000 Scope: tb_REQ_SCK_GENERATION.wait_sck_driven

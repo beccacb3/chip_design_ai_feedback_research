@@ -1,0 +1,77 @@
+name: e2_per_req_fixme30_deepseek_pro
+max_iterations: 3
+seeds:
+- 0
+model:
+  name: deepseek_v4_pro
+  model_id: deepseek/deepseek-v4-pro
+  temperature: 0.0
+  max_tokens: 16384
+  token_file: ~/.tokens
+designs:
+  name: fixme30
+  paths:
+  - designs/fixme/dffr_async
+  - designs/fixme/raminfr
+  - designs/fixme/dp_mux2es
+  - designs/fixme/crc_7
+  - designs/fixme/mix_columns
+  - designs/fixme/alu_adder
+  - designs/fixme/fifo4
+  - designs/fixme/ziptimer
+  - designs/fixme/a25_wishbone_buf
+  - designs/fixme/alu_select
+  - designs/fixme/rtcdate
+  - designs/fixme/idex_stage
+  - designs/fixme/p16c5x_alu
+  - designs/fixme/vga_controller
+  - designs/fixme/wishbonearb
+  - designs/fixme/uart_rxsm
+  - designs/fixme/generic_fifo_ctrl
+  - designs/fixme/spixif
+  - designs/fixme/fpu_sub
+  - designs/fixme/i2c_slave_model
+  - designs/fixme/ima_adpcm_dec
+  - designs/fixme/omsp_register_file
+  - designs/fixme/spi_master
+  - designs/fixme/bresenham_line
+  - designs/fixme/async_fifo
+  - designs/fixme/aximwr2wbsp
+  - designs/fixme/fpu_addsub
+  - designs/fixme/mdio_slave
+  - designs/fixme/mt48lc8m16a2
+  - designs/fixme/ae18_core
+simulation:
+  name: iverilog_isolated
+  tool: iverilog
+  args:
+  - -g2012
+  timeout_s: 10
+  isolate_cwd: true
+testing:
+- name: compile
+  options: {}
+- name: simulate
+  options:
+    timeout_s: 10
+- name: requirement_groups
+  options: {}
+feedback:
+  name: e2_per_requirement_files
+  generate_prompt: prompts/generate_testbench.md
+  fix_prompt: prompts/fix_testbench.md
+  root_cause_prompt: prompts/find_root_cause.md
+  decompose_requirements: true
+  per_requirement_files: true
+  history: full
+  max_error_lines: 100
+final_eval:
+  name: standard
+  metrics:
+  - golden_tb_comparison
+  - mutation_testing
+  - golden_rtl_acceptance
+  - computational_cost
+  - code_coverage
+  - requirement_group_coverage
+  - functional_coverage

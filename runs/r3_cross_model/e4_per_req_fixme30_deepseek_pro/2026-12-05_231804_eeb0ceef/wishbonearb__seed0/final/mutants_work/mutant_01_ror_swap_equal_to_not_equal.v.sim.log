@@ -1,0 +1,7 @@
+Running: mux_selects_master1
+Running: mux_selects_master2
+--- [REQ_RESET] Scenario: reset_active ---
+--- [REQ_RESET] Scenario: reset_active_with_master0_request ---
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/wishbonearb__seed0/final/testbench.sv:151: FAIL: [REQ_RESET] reset_active_with_master0_request: gnt0 is 1, expected 0
+       Time: 115000 Scope: wishbonearb_combined_tb.u_REQ_RESET.check_reset_state
+

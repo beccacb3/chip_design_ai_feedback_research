@@ -1,0 +1,5 @@
+Testing fifo_write_ready with Mode 0, MSB-first
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:207: FAIL: [REQ_FIFO_WRITE_ENABLE] Timeout monitoring FWE during transaction
+       Time: 500095000 Scope: tb_REQ_FIFO_WRITE_ENABLE.run_transaction_and_check_fwe
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:131: FAIL: [REQ_FIFO_WRITE_ENABLE] Timeout waiting for SCK edge
+       Time: 500095000 Scope: tb_REQ_FIFO_WRITE_ENABLE.wait_sck_edge

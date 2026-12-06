@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/REQ_RESET_ON_START_STOP/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:55: warning: task definition for \"release_sda\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:60: warning: task definition for \"i2c_start\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:72: warning: task definition for \"i2c_stop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Start condition reset\nDEBUG i2c_slave; start condition detected at              2600000\nDEBUG i2c_slave; command byte received (write) at             90102000\nDEBUG i2c_slave; stop condition detected at            100100000\nDEBUG i2c_slave; stop condition detected at            100101000\nDEBUG i2c_slave; start condition detected at            102600000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:130: FAIL: [REQ_RESET_ON_START_STOP] ld after pulse: ld expected 0, got 1\n       Time: 110200000 Scope: tb_REQ_RESET_ON_START_STOP.check_ld",
+    "details": {
+      "stdout": "Test 1: Start condition reset\nDEBUG i2c_slave; start condition detected at              2600000\nDEBUG i2c_slave; command byte received (write) at             90102000\nDEBUG i2c_slave; stop condition detected at            100100000\nDEBUG i2c_slave; stop condition detected at            100101000\nDEBUG i2c_slave; start condition detected at            102600000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:130: FAIL: [REQ_RESET_ON_START_STOP] ld after pulse: ld expected 0, got 1\n       Time: 110200000 Scope: tb_REQ_RESET_ON_START_STOP.check_ld",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\nTest 1: Start condition reset\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at              2600000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at             90102000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at            100100000\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nDEBUG i2c_slave; stop condition detected at            100101000\nDEBUG i2c_slave; start condition detected at            102600000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:130: FAIL: [REQ_RESET_ON_START_STOP] ld after pulse: ld expected 0, got 1\n       Time: 110200000 Scope: tb_REQ_RESET_ON_START_STOP.check_ld",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_one\nTest 1: Start condition reset\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at              2600000\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:35\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_mismatch\n__FCOV__:REQ_ADDRESS_RECOGNITION:address_match_write\n__COV__:i2c_slave_model.v:82\n__COV__:i2c_slave_model.v:83\n__COV__:i2c_slave_model.v:84\n__FCOV__:REQ_SLAVE_ACK_STATE:write_after_ack\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_driven_low\nDEBUG i2c_slave; command byte received (write) at             90102000\n__COV__:i2c_slave_model.v:108\n__COV__:i2c_slave_model.v:109\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at            100100000\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nDEBUG i2c_slave; stop condition detected at            100101000\nDEBUG i2c_slave; start condition detected at            102600000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_ON_START_STOP.sv:130: FAIL: [REQ_RESET_ON_START_STOP] ld after pulse: ld expected 0, got 1\n       Time: 110200000 Scope: tb_REQ_RESET_ON_START_STOP.check_ld",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

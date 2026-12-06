@@ -1,0 +1,7 @@
+Starting ziptimer testbench...
+Test 1: Reset behavior
+Test 2: Write detection
+Test 3: Start with non-zero value
+Test 4: Countdown operation
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ziptimer__seed0/final/testbench.sv:201: FAIL: [REQ_INTERRUPT_GENERATION] Interrupt on zero - Expected int=1, got 0
+       Time: 280000 Scope: tb_ziptimer.check_int

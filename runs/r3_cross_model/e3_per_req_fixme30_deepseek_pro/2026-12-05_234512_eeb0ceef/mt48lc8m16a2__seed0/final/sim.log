@@ -1,0 +1,37 @@
+at time       135 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       165 ns ERROR: tRC violation during Auto Refresh
+at time       165 ns ERROR: All banks must be Precharge before Auto Refresh
+at time       195 ns ERROR: all banks must be Precharge before Load Mode Register
+at time       195 ns ERROR: tRC violation during Load Mode Register
+Testing auto-precharge write for Bank 0...
+at time       225 ns ERROR: tRC violation during Activate bank = 0
+at time       315 ns ERROR: Bank 0 is not Precharged.
+at time       405 ns ERROR: Bank 0 is not Precharged.
+Bank 0 auto-precharge write passed.
+Testing auto-precharge write for Bank 1...
+at time       495 ns ERROR: Bank 0 is not Precharged.
+at time       585 ns ERROR: Bank 0 is not Precharged.
+at time       675 ns ERROR: Bank 0 is not Precharged.
+Bank 1 auto-precharge write passed.
+Testing auto-precharge write for Bank 2...
+at time       765 ns ERROR: Bank 0 is not Precharged.
+at time       855 ns ERROR: Bank 0 is not Precharged.
+at time       945 ns ERROR: Bank 0 is not Precharged.
+Bank 2 auto-precharge write passed.
+Testing auto-precharge write for Bank 3...
+at time      1035 ns ERROR: Bank 0 is not Precharged.
+at time      1125 ns ERROR: Bank 0 is not Precharged.
+at time      1215 ns ERROR: Bank 0 is not Precharged.
+Bank 3 auto-precharge write passed.
+Testing auto-precharge write with BL=4...
+at time      1335 ns ERROR: all banks must be Precharge before Load Mode Register
+at time      1485 ns ERROR: Bank 0 is not Precharged.
+at time      1575 ns ERROR: Bank 0 is not Precharged.
+BL=4 auto-precharge write passed.
+Testing pending auto-precharge...
+at time      1665 ns ERROR: Bank 0 is not Precharged.
+at time      1725 ns ERROR: Bank 0 is not Precharged.
+at time      1815 ns ERROR: Bank 0 is not Precharged.
+at time      1905 ns ERROR: Bank 0 is not Precharged.
+Pending auto-precharge test passed.
+PASS: [REQ_AUTO_PRECHARGE_WRITE]

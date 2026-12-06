@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:58: warning: task definition for "reset_active" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:78: warning: task definition for "reset_active_mdio_high" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:93: warning: task definition for "reset_active_mdio_low" has an empty port declaration list!

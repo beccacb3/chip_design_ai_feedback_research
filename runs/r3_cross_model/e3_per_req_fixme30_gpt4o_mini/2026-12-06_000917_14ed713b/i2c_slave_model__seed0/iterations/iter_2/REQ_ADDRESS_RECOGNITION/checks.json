@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/REQ_ADDRESS_RECOGNITION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:79: warning: task definition for \"test_address_mismatch\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; start condition detected at                10000\nDEBUG i2c_slave; stop condition detected at                20000\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; stop condition detected at                50000\nDEBUG i2c_slave; start condition detected at               120000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:74: FAIL: [REQ_ADDRESS_RECOGNITION] FSM did not transition to slave_ack for address: 00100000\n       Time: 130000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match",
+    "details": {
+      "stdout": "DEBUG i2c_slave; start condition detected at                10000\nDEBUG i2c_slave; stop condition detected at                20000\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; stop condition detected at                50000\nDEBUG i2c_slave; start condition detected at               120000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:74: FAIL: [REQ_ADDRESS_RECOGNITION] FSM did not transition to slave_ack for address: 00100000\n       Time: 130000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:46\n__COV__:i2c_slave_model.v:47\n__COV__:i2c_slave_model.v:48\nDEBUG i2c_slave; start condition detected at                10000\n__COV__:i2c_slave_model.v:173\n__FCOV__:REQ_START_STOP_DETECTION:start_detected\n__FCOV__:REQ_RESET_ON_START_STOP:start_reset\n__COV__:i2c_slave_model.v:66\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                20000\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\nDEBUG i2c_slave; start condition detected at                40000\nDEBUG i2c_slave; stop condition detected at                50000\n__COV__:i2c_slave_model.v:35\nDEBUG i2c_slave; start condition detected at               120000\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:74: FAIL: [REQ_ADDRESS_RECOGNITION] FSM did not transition to slave_ack for address: 00100000\n       Time: 130000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

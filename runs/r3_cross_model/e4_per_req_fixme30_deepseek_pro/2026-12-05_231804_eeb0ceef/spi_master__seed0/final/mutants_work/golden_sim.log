@@ -1,0 +1,161 @@
+Test 1: Check MOSI high when SS deasserted (idle)
+Test 2: Check MOSI behavior when SS is asserted (active transaction)
+============================================
+Starting REQ_07 tests: Shift register behavior
+============================================
+Running scenario: msb_shift_miso_0_mode0
+========================================
+REQ_04: Prescaler Demultiplexer Verification
+========================================
+Testing prescaler = 0 (expected terminal count = 1)
+Test 3: Multiple transactions - MOSI behavior consistency
+  PASS: msb_shift_miso_0_mode0 - Received data 0x00 matches expected 0x00
+Running scenario: msb_shift_miso_1_mode0
+  Prescaler 0 PASSED
+Testing prescaler = 1 (expected terminal count = 3)
+  PASS: msb_shift_miso_1_mode0 - Received data 0xff matches expected 0xff
+Running scenario: lsb_shift_miso_0_mode0
+  PASS: lsb_shift_miso_0_mode0 - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_mode0
+  Prescaler 1 PASSED
+Testing prescaler = 2 (expected terminal count = 7)
+Test 4: MOSI behavior across different SPI modes
+  PASS: lsb_shift_miso_1_mode0 - Received data 0xff matches expected 0xff
+Running scenario: msb_shift_miso_0_mode1
+  PASS: msb_shift_miso_0_mode1 - Received data 0x00 matches expected 0x00
+Running scenario: msb_shift_miso_1_mode1
+  PASS: msb_shift_miso_1_mode1 - Received data 0xff matches expected 0xff
+Running scenario: lsb_shift_miso_0_mode1
+  PASS: lsb_shift_miso_0_mode1 - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_mode1
+  Prescaler 2 PASSED
+Testing prescaler = 3 (expected terminal count = 15)
+Test 5: MOSI behavior with LSB first
+  PASS: lsb_shift_miso_1_mode1 - Received data 0xff matches expected 0xff
+Running scenario: msb_shift_miso_0_mode2
+Test 6: MOSI behavior during back-to-back transactions
+  PASS: msb_shift_miso_0_mode2 - Received data 0x00 matches expected 0x00
+Running scenario: msb_shift_miso_1_mode2
+  PASS: msb_shift_miso_1_mode2 - Received data 0xff matches expected 0xff
+Running scenario: lsb_shift_miso_0_mode2
+Test 7: MOSI behavior during reset
+PASS: [REQ_12]
+  PASS: lsb_shift_miso_0_mode2 - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_mode2
+  PASS: lsb_shift_miso_1_mode2 - Received data 0xff matches expected 0xff
+Running scenario: msb_shift_miso_0_mode3
+  PASS: msb_shift_miso_0_mode3 - Received data 0x00 matches expected 0x00
+Running scenario: msb_shift_miso_1_mode3
+  PASS: msb_shift_miso_1_mode3 - Received data 0xff matches expected 0xff
+Running scenario: lsb_shift_miso_0_mode3
+  Prescaler 3 PASSED
+Testing prescaler = 4 (expected terminal count = 31)
+  PASS: lsb_shift_miso_0_mode3 - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_mode3
+  PASS: lsb_shift_miso_1_mode3 - Received data 0xff matches expected 0xff
+Running MOSI sequence check: mosi_seq_msb_mode0
+  PASS: mosi_seq_msb_mode0 - MOSI sequence 0xa5 matches TX data 0xa5, RX data 0x00
+Running MOSI sequence check: mosi_seq_lsb_mode0
+  PASS: mosi_seq_lsb_mode0 - MOSI sequence 0xa5 matches TX data 0xa5, RX data 0x00
+Running MOSI sequence check: mosi_seq_msb_mode3
+  PASS: mosi_seq_msb_mode3 - MOSI sequence 0x5a matches TX data 0x5a, RX data 0xff
+Running MOSI sequence check: mosi_seq_lsb_mode3
+  PASS: mosi_seq_lsb_mode3 - MOSI sequence 0x5a matches TX data 0x5a, RX data 0xff
+Running scenario: msb_shift_miso_0_allzero
+  PASS: msb_shift_miso_0_allzero - Received data 0x00 matches expected 0x00
+Running scenario: msb_shift_miso_1_allones
+  PASS: msb_shift_miso_1_allones - Received data 0xff matches expected 0xff
+Running scenario: lsb_shift_miso_0_allzero
+  PASS: lsb_shift_miso_0_allzero - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_allones
+  PASS: lsb_shift_miso_1_allones - Received data 0xff matches expected 0xff
+Running scenario: msb_shift_miso_0_alt
+  PASS: msb_shift_miso_0_alt - Received data 0x00 matches expected 0x00
+Running scenario: lsb_shift_miso_1_alt
+  PASS: lsb_shift_miso_1_alt - Received data 0xff matches expected 0xff
+============================================
+PASS: [REQ_07]
+============================================
+  Prescaler 4 PASSED
+Testing prescaler = 5 (expected terminal count = 63)
+  Prescaler 5 PASSED
+Testing prescaler = 6 (expected terminal count = 127)
+  Prescaler 6 PASSED
+Testing prescaler = 7 (expected terminal count = 255)
+  Prescaler 7 PASSED
+----------------------------------------
+Testing all prescaler values in all SPI modes
+----------------------------------------
+Testing prescaler = 0, mode = 0
+  Prescaler 0, mode 0 PASSED
+Testing prescaler = 0, mode = 1
+  Prescaler 0, mode 1 PASSED
+Testing prescaler = 0, mode = 2
+  Prescaler 0, mode 2 PASSED
+Testing prescaler = 0, mode = 3
+  Prescaler 0, mode 3 PASSED
+Testing prescaler = 1, mode = 0
+  Prescaler 1, mode 0 PASSED
+Testing prescaler = 1, mode = 1
+  Prescaler 1, mode 1 PASSED
+Testing prescaler = 1, mode = 2
+  Prescaler 1, mode 2 PASSED
+Testing prescaler = 1, mode = 3
+  Prescaler 1, mode 3 PASSED
+Testing prescaler = 2, mode = 0
+  Prescaler 2, mode 0 PASSED
+Testing prescaler = 2, mode = 1
+  Prescaler 2, mode 1 PASSED
+Testing prescaler = 2, mode = 2
+  Prescaler 2, mode 2 PASSED
+Testing prescaler = 2, mode = 3
+  Prescaler 2, mode 3 PASSED
+Testing prescaler = 3, mode = 0
+  Prescaler 3, mode 0 PASSED
+Testing prescaler = 3, mode = 1
+  Prescaler 3, mode 1 PASSED
+Testing prescaler = 3, mode = 2
+  Prescaler 3, mode 2 PASSED
+Testing prescaler = 3, mode = 3
+  Prescaler 3, mode 3 PASSED
+Testing prescaler = 4, mode = 0
+  Prescaler 4, mode 0 PASSED
+Testing prescaler = 4, mode = 1
+  Prescaler 4, mode 1 PASSED
+Testing prescaler = 4, mode = 2
+  Prescaler 4, mode 2 PASSED
+Testing prescaler = 4, mode = 3
+  Prescaler 4, mode 3 PASSED
+Testing prescaler = 5, mode = 0
+  Prescaler 5, mode 0 PASSED
+Testing prescaler = 5, mode = 1
+  Prescaler 5, mode 1 PASSED
+Testing prescaler = 5, mode = 2
+  Prescaler 5, mode 2 PASSED
+Testing prescaler = 5, mode = 3
+  Prescaler 5, mode 3 PASSED
+Testing prescaler = 6, mode = 0
+  Prescaler 6, mode 0 PASSED
+Testing prescaler = 6, mode = 1
+  Prescaler 6, mode 1 PASSED
+Testing prescaler = 6, mode = 2
+  Prescaler 6, mode 2 PASSED
+Testing prescaler = 6, mode = 3
+  Prescaler 6, mode 3 PASSED
+Testing prescaler = 7, mode = 0
+  Prescaler 7, mode 0 PASSED
+Testing prescaler = 7, mode = 1
+  Prescaler 7, mode 1 PASSED
+Testing prescaler = 7, mode = 2
+  Prescaler 7, mode 2 PASSED
+Testing prescaler = 7, mode = 3
+  Prescaler 7, mode 3 PASSED
+----------------------------------------
+Note: Fallback terminal count = 1 verified via prescaler=0 test
+Default case (line 108) is structurally unreachable (3-bit input)
+----------------------------------------
+========================================
+PASS: [REQ_04]
+========================================
+ALL TESTS PASSED
+

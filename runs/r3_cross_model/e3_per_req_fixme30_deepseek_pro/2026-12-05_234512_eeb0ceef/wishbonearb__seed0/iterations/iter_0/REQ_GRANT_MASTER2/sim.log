@@ -1,0 +1,3 @@
+Running: master2_granted_with_request
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_GRANT_MASTER2.sv:81: FAIL: [REQ_GRANT_MASTER2] gnt2 not asserted when req2 is active
+       Time: 25000 Scope: tb_REQ_GRANT_MASTER2.check_master2_granted

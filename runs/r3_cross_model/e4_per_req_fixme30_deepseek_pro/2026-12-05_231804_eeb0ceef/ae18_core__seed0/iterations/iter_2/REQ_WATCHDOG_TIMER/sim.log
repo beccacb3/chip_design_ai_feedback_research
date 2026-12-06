@@ -1,0 +1,6 @@
+========================================
+Starting REQ_WATCHDOG_TIMER tests
+========================================
+Running test: wdt_disabled
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_WATCHDOG_TIMER.sv:179: FAIL: [REQ_WATCHDOG_TIMER] wdt_disabled - wb_rst_o should be deasserted when WDT disabled - wb_rst_o expected 0, got 1
+       Time: 5395000 Scope: tb_REQ_WATCHDOG_TIMER.check_wb_rst_o
