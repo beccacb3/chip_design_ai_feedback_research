@@ -4,9 +4,9 @@ A config-driven experimental framework evaluating how **localized, specification
 
 ---
 
-## Documentation & Artifact Map
+## Project Docs
 
-| Document / Artifact | Purpose |
+| Document | Description |
 | :--- | :--- |
 | **Phase 2\_3 Research Ideation Report (Proposal)** | [Google Doc](https://docs.google.com/document/d/1e-iE2tZ_PjXUmcsaox_FkN8hZUYj909ze8gNukg219E/edit?tab=t.0#heading=h.zbjs7zyhjnha) — Gap statement, R1–R3 experimental plan (§2.3), and §4.1 evaluation metrics |
 | **Phase 2\_2 State-of-the-Art Critique Report** | [Google Doc](https://docs.google.com/document/d/1cQSQqJEJlWYoiBCev0xtpvcPGk5M4IZyx0uO-MyA7vk/edit?tab=t.6xadbu25koxn#heading=h.qom2o355zw38) — Literature critique motivating the feedback comparison gap |
@@ -20,22 +20,22 @@ A config-driven experimental framework evaluating how **localized, specification
 
 ---
 
-## Proposal-to-Repository Alignment (§2.3, §2.4 & §4.1)
+## Experiments
 
-All **28/28** proposal-aligned experiments and **30/30** reference validations are complete and committed:
-
-| Proposal Section | Config Folder | Run Folder | Status | Scope |
+| Experiment | Configs | Runs | Testbenches Generated | Variables |
 | :--- | :--- | :--- | :---: | :--- |
-| **R1 (§2.3.1)** Base single-file feedback ladder (E1–E4) | [`configs/experiments/r1_single_file/`](configs/experiments/r1_single_file/) | [`runs/r1_single_file/`](runs/r1_single_file/) | **4/4 Done** | `deepseek/deepseek-v4-flash-0731` on `fixme30` (`max_iterations=5`, `temperature=0`, `seed=0`) |
-| **R2 (§2.3.2)** Modular per-requirement decomposition (E2–E4) | [`configs/experiments/r2_per_requirement/`](configs/experiments/r2_per_requirement/) | [`runs/r2_per_requirement/`](runs/r2_per_requirement/) | **3/3 Done** | `deepseek/deepseek-v4-flash-0731` with isolated `tb_<REQ_ID>.sv` files on `fixme30` (`max_iterations=3`) |
-| **R3 (§2.3.3)** Cross-model comparisons (Single E1–E4 + Modular E2–E4) | [`configs/experiments/r3_cross_model/`](configs/experiments/r3_cross_model/) | [`runs/r3_cross_model/`](runs/r3_cross_model/) | **21/21 Done** | `openai/gpt-4o-mini` (`fixme30`, 7/7), `deepseek/deepseek-v4-pro` (`fixme30`, 7/7), `anthropic/claude-sonnet-5.5` (`fixme15`, 7/7) |
-| **§4.1.1** Reference testbench & mutant validation | [`reference_validation/`](reference_validation/) | [`runs/reference_validation/`](runs/reference_validation/) | **30/30 Done** | 30/30 compile & golden pass; 75/86 mutants detected; 96.4% code / 98.8% req / 95.3% func cov |
+| **R1** (§2.3.1) | [`configs/experiments/r1_single_file/`](configs/experiments/r1_single_file/) | [`runs/r1_single_file/`](runs/r1_single_file/) | 4/4 | Monolithic (single-file E1–E4), DeepSeek V4 Flash, FixMe-30 (30 designs), max 5 iterations |
+| **R2** (§2.3.2) | [`configs/experiments/r2_per_requirement/`](configs/experiments/r2_per_requirement/) | [`runs/r2_per_requirement/`](runs/r2_per_requirement/) | 3/3 | Modular (per-requirement E2–E4), DeepSeek V4 Flash, FixMe-30 (30 designs), max 3 iterations |
+| **R3A** (§2.3.3) | [`configs/experiments/r3_cross_model/r3a_gpt4o_mini/`](configs/experiments/r3_cross_model/r3a_gpt4o_mini/) | [`runs/r3_cross_model/r3a_gpt4o_mini/`](runs/r3_cross_model/r3a_gpt4o_mini/) | 7/7 | Monolithic (E1–E4) + Modular (E2–E4), GPT-4o-mini, FixMe-30 (30 designs) |
+| **R3B** (§2.3.3) | [`configs/experiments/r3_cross_model/r3b_deepseek_pro/`](configs/experiments/r3_cross_model/r3b_deepseek_pro/) | [`runs/r3_cross_model/r3b_deepseek_pro/`](runs/r3_cross_model/r3b_deepseek_pro/) | 7/7 | Monolithic (E1–E4) + Modular (E2–E4), DeepSeek V4 Pro (`reasoning.enabled=false`), FixMe-30 (30 designs) |
+| **R3C** (§2.3.3) | [`configs/experiments/r3_cross_model/r3c_claude_sonnet_5_5/`](configs/experiments/r3_cross_model/r3c_claude_sonnet_5_5/) | [`runs/r3_cross_model/r3c_claude_sonnet_5_5/`](runs/r3_cross_model/r3c_claude_sonnet_5_5/) | 7/7 | Monolithic (E1–E4) + Modular (E2–E4), Claude Sonnet 5.5 (`reasoning.effort="low"`), FixMe-15 (15 designs) |
+| **Reference Validation** (§4.1.1) | [`reference_validation/`](reference_validation/) | [`runs/reference_validation/`](runs/reference_validation/) | 30/30 | Reference `golden/tb/` suites, FixMe-30 (30 designs), 86 rule-based mutants |
 
-> **Proposal §2.4 Model & Budget Alignment Note:** While the initial ideation report listed `deepseek-v4-flash`, `claude-sonnet-4.5`, and `gemini-2.5-pro`, the completed R3 matrix evaluates **four distinct capability tiers** (`gpt-4o-mini`, `deepseek-v4-flash`, `deepseek-v4-pro`, and the upgraded frontier `claude-sonnet-5.5`). To stay within our $100 API budget (**$90.78 total spend**) and prevent OpenRouter reasoning-token truncation, `deepseek-v4-pro` ran with `reasoning.enabled=false` and `claude-sonnet-5.5` ran on the balanced 15-design stratified subset [`fixme15`](configs/designs/fixme15.yaml) (5 L1, 5 L2, 5 L3; 43 mutants) with `reasoning.effort="low"`.
+> **Model & budget note:** All runs use `temperature=0` and `seed=0`. Compared to the initial §2.4 model list (`deepseek-v4-flash`, `claude-sonnet-4.5`, `gemini-2.5-pro`), R3 covers four model tiers (`gpt-4o-mini`, `deepseek-v4-flash`, `deepseek-v4-pro`, and `claude-sonnet-5.5`). To stay under a $100 API budget ($90.78 total) and avoid OpenRouter reasoning-token truncation, `deepseek-v4-pro` disables reasoning tokens and `claude-sonnet-5.5` runs on the balanced 15-design subset [`fixme15`](configs/designs/fixme15.yaml) (5 L1, 5 L2, 5 L3; 43 mutants) with `reasoning.effort="low"`.
 
 ---
 
-## Headline Final Results
+## Key Results
 
 Full 7-metric tables (§4.1.1–§4.1.7) are in [`docs/experiment_results.md`](docs/experiment_results.md). On the apples-to-apples **`fixme15`** slice (`n=15` designs, 43 held-out mutants):
 
