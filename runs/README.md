@@ -1,5 +1,7 @@
 # Experiment Runs Index (Aligned to Research Ideation Report §2.3 — All 28/28 Runs Complete)
 
+> **Final analysis:** [final_analysis/](final_analysis/README.md) contains the standardized evaluation summaries and adjudicated trial-level results for all 735 saved testbenches. The original run directories and results below are unchanged.
+
 Run directories mirror [`configs/experiments/`](../configs/experiments/). All **28/28** proposal-aligned experiments (4 R1 + 3 R2 + 21 R3) plus the 30-design reference validation are complete and committed. New runs launched via `python3 -m framework.control_loop configs/experiments/<group>/<config>.yaml` automatically save to `runs/<group>/<experiment>/<timestamp>_<git_sha>/`, and `make report` (`python3 -m evaluation.report runs/`) recursively aggregates all subfolders.
 
 ### Folder Map

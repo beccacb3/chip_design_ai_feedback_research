@@ -1,0 +1,17 @@
+[
+  "alu_select",
+  "async_fifo",
+  "bresenham_line",
+  "crc_7",
+  "dffr_async",
+  "dp_mux2es",
+  "fpu_sub",
+  "generic_fifo_ctrl",
+  "idex_stage",
+  "ima_adpcm_dec",
+  "mdio_slave",
+  "omsp_register_file",
+  "uart_rxsm",
+  "wishbonearb",
+  "ziptimer"
+]

@@ -1,5 +1,7 @@
 # chip_design_ai_feedback_research
 
+> **Standardized final evaluation:** The original run results below are retained for provenance. See [final analysis](runs/final_analysis/README.md) for the independently reevaluated and adjudicated results across all 735 trials, including matched-design comparisons and reference-based mutation metrics.
+
 A config-driven experimental framework evaluating how **localized, specification-grounded feedback** (`E1` → `E4`) and **modular per-requirement testbench decomposition** (`R2`) affect the specification fidelity, fault-detection strength, and computational cost of LLM-generated SystemVerilog testbenches across the 30-design **FixMe-30** RTL benchmark suite (`CSCE 689` Tier A Final Project).
 
 ---
