@@ -11,7 +11,7 @@ from framework.control_loop import run_design
 from framework.models import CheckResult, LLMCall
 
 design = load_design(
-    Path("designs/examples/counter4")
+    Path("tests/smoke/designs/counter4")
 )
 
 config = replace(
@@ -22,7 +22,7 @@ config = replace(
 )
 
 golden_tb = Path(
-    "designs/examples/counter4/golden/tb/counter4_tb.sv"
+    "tests/smoke/designs/counter4/golden/tb/counter4_tb.sv"
 ).read_text()
 
 calls = []

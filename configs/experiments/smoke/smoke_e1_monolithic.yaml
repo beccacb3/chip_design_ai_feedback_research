@@ -1,3 +1,0 @@
-extends: configs/experiments/pilots/pilot_e1_monolithic.yaml
-name: smoke_e1_monolithic
-designs: configs/designs/fixme_smoke.yaml

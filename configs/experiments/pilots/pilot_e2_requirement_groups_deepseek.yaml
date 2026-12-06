@@ -1,3 +1,0 @@
-extends: configs/experiments/pilots/pilot_e2_requirement_groups.yaml
-name: pilot_e2_requirement_groups_deepseek
-model: configs/models/deepseek_v4_flash.yaml

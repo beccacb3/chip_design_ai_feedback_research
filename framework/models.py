@@ -24,7 +24,7 @@ class ModelConfig:
 class DesignsConfig:
     """configs/designs/*.yaml -> designs/standardize.py."""
     name: str
-    paths: list[str]               # design folders (e.g. "designs/fixme/mux")
+    paths: list[str]               # design folders (e.g. "designs/fixme/dffr_async")
 
 
 @dataclass

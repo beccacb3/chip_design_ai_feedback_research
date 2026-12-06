@@ -4,6 +4,6 @@ extends: configs/experiments/r1_single_file/e4_functional_coverage_deepseek.yaml
 name: smoke_e4_per_req_deepseek
 max_iterations: 2
 seeds: [0]
-designs: configs/designs/examples.yaml
+designs: tests/smoke/configs/designs/examples.yaml
 simulation: configs/simulation/iverilog_isolated.yaml
 feedback: configs/feedback/e2_per_requirement_files.yaml

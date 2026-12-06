@@ -26,11 +26,11 @@ from framework.testing import run_iteration_checks
 def test_atomic_checks_on_golden_tb():
     sim = SimulationConfig(name="iverilog", tool="iverilog", args=["-g2012"], timeout_s=10)
     design_dirs = [
-        "designs/examples/counter4",
+        "tests/smoke/designs/counter4",
         "designs/fixme/alu_select",
         "designs/fixme/dffr_async",
-        "designs/fixme/mux",
-        "designs/fixme/syncrstz",
+        "tests/smoke/designs/mux",
+        "tests/smoke/designs/syncrstz",
     ]
 
     with TemporaryDirectory() as tmp:
@@ -79,7 +79,7 @@ def test_incomplete_tb_triggers_e2_e3_e4_feedback():
       - fails E3 (req_code_coverage: line 9 uncovered),
       - fails E4 (req_functional_coverage: increment, hold, wrap coverpoints missed).
     """
-    design = load_design(Path("designs/examples/counter4"))
+    design = load_design(Path("tests/smoke/designs/counter4"))
     e1 = load_experiment("configs/experiments/r1_single_file/e1_monolithic.yaml")
     e4 = load_experiment("configs/experiments/r1_single_file/e4_functional_coverage.yaml")
 

@@ -272,9 +272,6 @@ def main():
             design_dirs = [REPO_ROOT / p for p in paths]
         else:
             design_dirs = sorted((REPO_ROOT / "designs" / "fixme").iterdir())
-        example_counter = REPO_ROOT / "designs" / "examples" / "counter4"
-        if example_counter.is_dir():
-            design_dirs.append(example_counter)
     else:
         design_dirs = []
         for name in design_names:

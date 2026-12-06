@@ -30,7 +30,7 @@ endmodule
 
 
 def test_llm_requirement_decomposition():
-    design = load_design(Path("designs/examples/counter4"))
+    design = load_design(Path("tests/smoke/designs/counter4"))
     model = ModelConfig(name="gpt4o", model_id="openai/gpt-4o-2024-08-06")
 
     def fake_decomp_llm(m, prompt, seed=None):
@@ -67,7 +67,7 @@ requirements:
 
 def test_final_only_evaluations():
     sim = SimulationConfig(name="iverilog", tool="iverilog", args=["-g2012"], timeout_s=10)
-    design = load_design(Path("designs/examples/counter4"))
+    design = load_design(Path("tests/smoke/designs/counter4"))
 
     with TemporaryDirectory() as tmp:
         run_dir = Path(tmp)
@@ -121,9 +121,9 @@ def test_e4_per_requirement_group_loop_and_final_stage():
           * repairs the testbench so all requirement groups pass.
       - Final stage runs all 7 Section 4.1 evaluations (4.1.1 - 4.1.7).
     """
-    design = load_design(Path("designs/examples/counter4"))
+    design = load_design(Path("tests/smoke/designs/counter4"))
     config = load_experiment("configs/experiments/r1_single_file/e4_functional_coverage.yaml")
-    golden_tb = Path("designs/examples/counter4/golden/tb/counter4_tb.sv").read_text()
+    golden_tb = Path("tests/smoke/designs/counter4/golden/tb/counter4_tb.sv").read_text()
 
     responses = [
         f"```systemverilog\n{WEAK_TB}\n```",
@@ -200,12 +200,12 @@ def test_resume_auto_recovery_of_incomplete_trial():
         tmp_dir = Path(tmp)
         test_cfg_path = tmp_dir / "test_exp.yaml"
         test_cfg_path.write_text("""extends: configs/experiments/r1_single_file/e1_monolithic.yaml
-designs: configs/designs/examples.yaml
+designs: tests/smoke/configs/designs/examples.yaml
 max_iterations: 1
 """)
         config = load_experiment(str(test_cfg_path))
 
-        good_tb = Path("designs/examples/counter4/golden/tb/counter4_tb.sv").read_text()
+        good_tb = Path("tests/smoke/designs/counter4/golden/tb/counter4_tb.sv").read_text()
 
         def fake_llm(m, msgs, seed=None):
             return LLMCall(
