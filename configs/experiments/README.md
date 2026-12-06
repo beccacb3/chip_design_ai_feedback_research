@@ -11,8 +11,8 @@ Experiment configs are organized into subfolders mirroring the Research Ideation
 | [`r3_cross_model/r3c_claude_sonnet_5_5/`](r3_cross_model/r3c_claude_sonnet_5_5/) | **R3C (§2.3.3)** | Cross-model E1–E4 single-file & E2–E4 modular configs for `anthropic/claude-sonnet-5.5` ([`fixme15`](../designs/fixme15.yaml), 7 configs). |
 | [`profiles/`](profiles/) | Shared templates | Composable per-requirement profiles (`fixme30_per_req_deepseek.yaml`, `fixme30_per_req_gpt4o_mini.yaml`, `fixme30_per_req_deepseek_pro.yaml`, `fixme15_per_req_claude_sonnet_5_5.yaml`) referenced via multi-parent `extends:`. |
 
-### Internal Test Fixtures
-- [`pilots/`](pilots/) and [`smoke/`](smoke/): Minimal 1–3 design fixtures used by the unit test suite (`tests/`).
+### Smoke Test Config
+- [`smoke/`](smoke/): Single-design smoke config (`smoke_e1_deepseek.yaml` on `dffr_async`) for quick manual verification. Unit-test-only configs and dummy designs live under [`tests/smoke/`](../../tests/smoke/).
 
 ## Quick Examples
 

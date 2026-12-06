@@ -131,7 +131,7 @@ endmodule
 def test_counter4(folder):
     print("\n========== TEST 4: COUNTER4 RTL & MUTANTS ==========")
 
-    base = Path("designs/examples/counter4/golden")
+    base = Path("tests/smoke/designs/counter4/golden")
     tb = base / "tb/counter4_tb.sv"
 
     designs = [
@@ -234,7 +234,7 @@ def test_fixme_alu_select(folder):
 
 
 def test_fixme_mux(folder):
-    base = Path("designs/fixme/mux/golden")
+    base = Path("tests/smoke/designs/mux/golden")
     run_design_and_mutants(
         folder,
         "TEST 9: FIXME MUX & MUTANTS",
@@ -249,7 +249,7 @@ def test_fixme_mux(folder):
 
 
 def test_fixme_syncrstz(folder):
-    base = Path("designs/fixme/syncrstz/golden")
+    base = Path("tests/smoke/designs/syncrstz/golden")
     run_design_and_mutants(
         folder,
         "TEST 10: FIXME SYNCRSTZ & MUTANTS",

@@ -54,9 +54,9 @@ configs/
     r2_per_requirement/     R2 modular per-requirement E2–E4 DeepSeek V4 Flash configs
     r3_cross_model/         R3 21 cross-model configs: r3a_gpt4o_mini/, r3b_deepseek_pro/, r3c_claude_sonnet_5_5/
     profiles/               Reusable multi-parent `extends:` profiles for modular runs
-    pilots/ & smoke/        Minimal 1–3 design fixtures used by the unit test suite
+    smoke/                  Single-design smoke config (smoke_e1_deepseek.yaml on dffr_async)
   models/                   base.yaml + deepseek_v4_flash, deepseek_v4_pro, claude_sonnet_5_5, gpt4o_mini (plus gpt4o, gemini_flash_lite test fixtures)
-  designs/                  fixme30.yaml (30 designs), fixme15.yaml (15 stratified designs), plus examples/pilot/smoke test sets
+  designs/                  fixme30.yaml (30 designs), fixme15.yaml (15 stratified designs), fixme_smoke.yaml (1-design smoke check)
   simulation/               iverilog.yaml, iverilog_isolated.yaml (`isolate_cwd: true`)
   testing/                  compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage
   feedback/                 e1_monolithic, e2_requirement_groups, e2_per_requirement_files (`per_requirement_files: true`)
@@ -66,7 +66,7 @@ prompts/                    generate_testbench.md, fix_testbench.md, find_root_c
 
 designs/                    Ground-truth benchmark inputs (read-only during experiments)
   standardize.py            Validates design directory schema (`make check`)
-  fixme/<name>/             30 FixMe-30 designs (plus `mux`, `syncrstz` unit-test fixtures)
+  fixme/<name>/             All 30 FixMe-30 benchmark designs
     design.yaml             Design metadata (name, top_module, original_name, complexity level)
     requirements.yaml       Validated requirement groups, RTL line mappings, and functional coverpoints
     spec.md                 Unmodified natural-language specification
@@ -94,5 +94,5 @@ reference_validation/       §4.1.1 reference testbench validation scripts, runt
 scripts/                    Utilities: screen_fixme.py, decompose_validated.py, validate_requirements.py, generate_mutants.py
 docs/                       design.md, experiment_results.md, fixme30_issues.md, refinement_strategies.md
 runs/                       Committed artifacts for all 28 R1/R2/R3 runs + reference validation (`runs/README.md`)
-tests/                      18 unit/integration test modules (93 tests via `make test`)
+tests/                      18 unit/integration test modules (93 tests via `make test`) + `tests/smoke/` test-only designs & configs
 ```

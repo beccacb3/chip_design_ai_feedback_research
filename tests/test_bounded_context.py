@@ -13,7 +13,7 @@ for experiment in [
     "pilot_e4_functional_coverage",
 ]:
     config = load_experiment(
-        f"configs/experiments/pilots/{experiment}.yaml"
+        f"tests/smoke/configs/experiments/{experiment}.yaml"
     )
 
     history = [
