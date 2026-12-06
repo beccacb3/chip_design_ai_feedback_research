@@ -16,7 +16,6 @@ Usage:
     python3 designs/standardize.py decompose [<design_folder> ...]
     python3 designs/standardize.py import-verilogeval <source_folder> <group> [--apply]
 """
-import hashlib
 import re
 import shutil
 import sys
@@ -70,7 +69,6 @@ def load_design(folder: Path) -> Design:
         golden_rtl=[rel(p) for p in sorted((folder / "golden" / "rtl").glob("*.*v"))],
         golden_tb=[rel(p) for p in sorted((folder / "golden" / "tb").glob("*.*v"))],
         golden_mutants=[rel(p) for p in sorted((folder / "golden" / "mutants").glob("*.*v"))],
-        feedback_mutants=[rel(p) for p in sorted((folder / "feedback_mutants").glob("*.*v"))],
         requirements=reqs,
     )
 
@@ -108,18 +106,9 @@ def check_design(folder):
     if rtl_files and info.get("top_module") not in modules:
         problems.append(f"top_module '{info.get('top_module')}' not found in golden/rtl/ (found {modules})")
 
-    golden_mutant_files = sorted((folder / "golden" / "mutants").glob("*.*v"))
-    golden_hashes = set()
-    for mutant in golden_mutant_files:
+    for mutant in sorted((folder / "golden" / "mutants").glob("*.*v")):
         if info.get("top_module") not in module_names(mutant):
             problems.append(f"mutant {mutant.name} does not define top_module '{info.get('top_module')}'")
-        golden_hashes.add(hashlib.sha256(mutant.read_bytes()).hexdigest())
-
-    for fb_mutant in sorted((folder / "feedback_mutants").glob("*.*v")):
-        if info.get("top_module") not in module_names(fb_mutant):
-            problems.append(f"feedback mutant {fb_mutant.name} does not define top_module '{info.get('top_module')}'")
-        if hashlib.sha256(fb_mutant.read_bytes()).hexdigest() in golden_hashes:
-            problems.append(f"feedback mutant {fb_mutant.name} duplicates a held-out golden/mutants/ file (train/eval leakage)")
 
     req_file = folder / "requirements.yaml"
     if req_file.is_file():

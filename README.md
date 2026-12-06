@@ -77,7 +77,7 @@ make check
 # Print the resolved ExperimentConfig (after multi-parent `extends:` resolution)
 make show-config CONFIG=configs/experiments/r2_per_requirement/e4_per_req_fixme30_deepseek.yaml
 
-# Run the full Python unittest suite (98 tests) inside Docker image `spec-fidelity`
+# Run the full Python unittest suite (93 tests) inside Docker image `spec-fidelity`
 make test
 
 # Aggregate a Markdown comparison table across all 28 saved runs under runs/

@@ -1,6 +1,0 @@
-# E5+ (Composable): Black-box requirement-localized mutation feedback using ONLY
-# the disjoint `feedback_mutants/` pool (never held-out `golden/mutants/`).
-# Can be added to any experiment's `testing:` list (e.g., E1+mut, E2+mut, E4+mut).
-name: req_mutation_testing
-options:
-  min_kill_rate: 1.0
