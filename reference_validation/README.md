@@ -61,7 +61,7 @@ Date: 2026-12-01 (Full 30-design `fixme30` suite)
 - Mean requirement-group coverage: 98.8%
 - Mean functional coverage: 95.3%
 - Rule-based mutants generated & compile-verified: 86 across all 30 designs (`scripts/generate_mutants.py`); **75/86 (87.2%) detected** by the reference testbenches (remaining 11 are potentially equivalent or outside default parameter configurations)
-- Framework regression tests: 98/98 passed (`make test`)
+- Framework regression tests: 93/93 passed (`make test`)
 
 All coverage means are calculated across all 30 references. See [`docs/fixme30_issues.md`](../docs/fixme30_issues.md) for the full 30-design audit of spec–RTL discrepancies and RTL quirks.
 

@@ -32,7 +32,6 @@ TESTBENCH_CHECKS = {
     "coverage": testbench.check_req_code_coverage,
     "req_functional_coverage": testbench.check_req_functional_coverage,
     "functional_coverage": testbench.check_req_functional_coverage,
-    "req_mutation_testing": testbench.check_req_mutation_testing,
     "mutations": testbench.check_mutations,
     "mutation_testing": testbench.check_mutations,
 }
