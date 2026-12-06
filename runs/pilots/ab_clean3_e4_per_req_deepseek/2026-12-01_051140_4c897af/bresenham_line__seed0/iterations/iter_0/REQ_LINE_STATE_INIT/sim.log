@@ -1,3 +1,0 @@
-Starting REQ_LINE_STATE_INIT tests...
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_LINE_STATE_INIT.sv:104: FAIL: [REQ_LINE_STATE_INIT]                   x_major_inside: major_o mismatch. Expected 2, got 0
-       Time: 46000 Scope: tb_REQ_LINE_STATE_INIT.check_line_state

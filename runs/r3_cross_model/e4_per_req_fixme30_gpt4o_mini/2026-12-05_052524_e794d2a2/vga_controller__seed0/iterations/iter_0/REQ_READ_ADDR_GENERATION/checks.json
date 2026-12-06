@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:75: error: read_addr is not a valid l-value in tb_REQ_READ_ADDR_GENERATION.test_read_addr_active.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:20:      : read_addr is declared here as wire.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:96: error: read_addr is not a valid l-value in tb_REQ_READ_ADDR_GENERATION.test_read_addr_inactive.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:20:      : read_addr is declared here as wire.\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/REQ_READ_ADDR_GENERATION/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:75: error: read_addr is not a valid l-value in tb_REQ_READ_ADDR_GENERATION.test_read_addr_active.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:20:      : read_addr is declared here as wire.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:96: error: read_addr is not a valid l-value in tb_REQ_READ_ADDR_GENERATION.test_read_addr_inactive.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:20:      : read_addr is declared here as wire.\n2 error(s) during elaboration."
+    }
+  }
+]

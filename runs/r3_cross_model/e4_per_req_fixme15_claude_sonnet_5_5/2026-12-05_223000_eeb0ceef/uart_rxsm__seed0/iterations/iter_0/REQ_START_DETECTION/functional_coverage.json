@@ -1,0 +1,148 @@
+{
+  "available": true,
+  "total_coverpoints": 37,
+  "hit_coverpoints_count": 13,
+  "functional_coverage_score": 0.3514,
+  "hit_coverpoints": [
+    "REQ_RESET:reset_asserted",
+    "REQ_RESET:reset_released",
+    "REQ_RECEIVE_TIMING:sampling_enabled",
+    "REQ_RECEIVE_TIMING:terminal_count",
+    "REQ_RECEIVE_TIMING:fsm_enabled",
+    "REQ_START_DETECTION:waiting_high",
+    "REQ_START_DETECTION:idle_low",
+    "REQ_START_DETECTION:start_low",
+    "REQ_DATA_RECEPTION:length_one",
+    "REQ_DATA_RECEPTION:receive_zero",
+    "REQ_PARITY:parity_disabled",
+    "REQ_ERROR_RECOVERY:waiting_state",
+    "REQ_RECEIVE_OUTPUT:output_disabled"
+  ],
+  "missed_coverpoints": [
+    "REQ_RECEIVE_TIMING:sampling_disabled",
+    "REQ_START_DETECTION:start_high",
+    "REQ_DATA_RECEPTION:length_zero",
+    "REQ_DATA_RECEPTION:receive_one",
+    "REQ_DATA_RECEPTION:last_bit_seven",
+    "REQ_DATA_RECEPTION:last_bit_eight",
+    "REQ_PARITY:odd_mode",
+    "REQ_PARITY:even_mode",
+    "REQ_PARITY:stick_mode_zero",
+    "REQ_PARITY:stick_mode_one",
+    "REQ_PARITY:parity_error",
+    "REQ_PARITY:parity_no_error",
+    "REQ_STOP_BITS:one_stop_mode",
+    "REQ_STOP_BITS:two_stop_mode",
+    "REQ_STOP_BITS:first_stop_state",
+    "REQ_STOP_BITS:second_stop_state",
+    "REQ_STOP_BITS:valid_stop",
+    "REQ_STOP_BITS:invalid_stop",
+    "REQ_ERROR_RECOVERY:error_state",
+    "REQ_ERROR_RECOVERY:error_output",
+    "REQ_RECEIVE_OUTPUT:output_enabled",
+    "REQ_RECEIVE_OUTPUT:valid_output_zero",
+    "REQ_RECEIVE_OUTPUT:valid_output_nonzero",
+    "REQ_RECEIVE_OUTPUT:error_output_enabled"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "Reset initializes the receiver state, bit counter, receive register, output data and write enable.",
+      "hit_coverpoints": [
+        "reset_asserted",
+        "reset_released"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_RECEIVE_TIMING": {
+      "description": "The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.",
+      "hit_coverpoints": [
+        "sampling_enabled",
+        "terminal_count",
+        "fsm_enabled"
+      ],
+      "missed_coverpoints": [
+        "sampling_disabled"
+      ],
+      "functional_coverage_score": 0.75
+    },
+    "REQ_START_DETECTION": {
+      "description": "The receiver waits for a start bit and validates the start condition before receiving data.",
+      "hit_coverpoints": [
+        "waiting_high",
+        "idle_low",
+        "start_low"
+      ],
+      "missed_coverpoints": [
+        "start_high"
+      ],
+      "functional_coverage_score": 0.75
+    },
+    "REQ_DATA_RECEPTION": {
+      "description": "Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.",
+      "hit_coverpoints": [
+        "length_one",
+        "receive_zero"
+      ],
+      "missed_coverpoints": [
+        "length_zero",
+        "receive_one",
+        "last_bit_seven",
+        "last_bit_eight"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_PARITY": {
+      "description": "Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.",
+      "hit_coverpoints": [
+        "parity_disabled"
+      ],
+      "missed_coverpoints": [
+        "odd_mode",
+        "even_mode",
+        "stick_mode_zero",
+        "stick_mode_one",
+        "parity_error",
+        "parity_no_error"
+      ],
+      "functional_coverage_score": 0.1429
+    },
+    "REQ_STOP_BITS": {
+      "description": "Validate the configured number of stop bits and detect invalid stop-bit values.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "one_stop_mode",
+        "two_stop_mode",
+        "first_stop_state",
+        "second_stop_state",
+        "valid_stop",
+        "invalid_stop"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_ERROR_RECOVERY": {
+      "description": "Report parity or framing errors and recover to the waiting state for subsequent reception.",
+      "hit_coverpoints": [
+        "waiting_state"
+      ],
+      "missed_coverpoints": [
+        "error_state",
+        "error_output"
+      ],
+      "functional_coverage_score": 0.3333
+    },
+    "REQ_RECEIVE_OUTPUT": {
+      "description": "Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.",
+      "hit_coverpoints": [
+        "output_disabled"
+      ],
+      "missed_coverpoints": [
+        "output_enabled",
+        "valid_output_zero",
+        "valid_output_nonzero",
+        "error_output_enabled"
+      ],
+      "functional_coverage_score": 0.2
+    }
+  }
+}

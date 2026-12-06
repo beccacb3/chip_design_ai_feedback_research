@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_DONE.sv:18: FAIL: [REQ_RASTER_DONE] alid_o asserted after completion
+       Time: 150000 Scope: tb_REQ_RASTER_DONE.fail

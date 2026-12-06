@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/alu_select__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_ENABLES.sv:80: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/alu_select__seed0/iterations/iter_0/REQ_OUTPUT_ENABLES/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/alu_select__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_ENABLES.sv:80: syntax error"
+    }
+  }
+]

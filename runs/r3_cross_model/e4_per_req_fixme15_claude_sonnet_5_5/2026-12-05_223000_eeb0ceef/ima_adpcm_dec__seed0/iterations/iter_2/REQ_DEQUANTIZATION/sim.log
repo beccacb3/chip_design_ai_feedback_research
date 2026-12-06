@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_DEQUANTIZATION.sv:86: FAIL: [REQ_DEQUANTIZATION] idx=0 code=0 pred=0 got=1 exp=0
+       Time: 136000 Scope: tb_REQ_DEQUANTIZATION.run

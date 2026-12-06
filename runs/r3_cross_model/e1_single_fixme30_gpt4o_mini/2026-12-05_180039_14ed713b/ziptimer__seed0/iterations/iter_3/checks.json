@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:128: warning: task definition for \"read_wishbone\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:141: warning: task definition for \"check_ack\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:150: warning: task definition for \"start_timer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:159: warning: task definition for \"stop_timer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:167: warning: task definition for \"reset_timer\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:145: FAIL: Acknowledgment not received\n       Time: 50000 Scope: tb_ziptimer.check_ack",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_3/testbench.sv:145: FAIL: Acknowledgment not received\n       Time: 50000 Scope: tb_ziptimer.check_ack",
+      "stderr": ""
+    }
+  }
+]

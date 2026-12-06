@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_VALIDITY.sv:20: FAIL: [REQ_RASTER_VALIDITY] pixels not produced after read
+       Time: 490000 Scope: tb_REQ_RASTER_VALIDITY.fail

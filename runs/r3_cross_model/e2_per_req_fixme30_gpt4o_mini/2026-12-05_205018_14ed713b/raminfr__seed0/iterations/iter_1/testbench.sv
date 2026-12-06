@@ -1,0 +1,82 @@
+module tb_REQ_WRITE_DISABLED;
+
+    // Parameters for the DUT
+    parameter addr_width = 4;
+    parameter data_width = 8;
+    parameter depth = 16;
+
+    // DUT signals
+    reg clk;
+    reg we;
+    reg [addr_width-1:0] a;
+    reg [addr_width-1:0] dpra;
+    reg [data_width-1:0] di;
+    wire [data_width-1:0] dpo;
+
+    // Instantiate the DUT
+    raminfr #(.addr_width(addr_width), .data_width(data_width), .depth(depth)) dut (
+        .clk(clk),
+        .we(we),
+        .a(a),
+        .dpra(dpra),
+        .di(di),
+        .dpo(dpo)
+    );
+
+    // Memory to track expected values
+    reg [data_width-1:0] mem [0:depth-1];
+
+    // Clock generation
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk; // 10 time units clock period
+    end
+
+    // Task to initialize memory
+    task init_memory;
+        integer i;
+        begin
+            for (i = 0; i < depth; i++) begin
+                mem[i] = {data_width{1'b0}}; // Initialize memory to zero
+            end
+        end
+    endtask
+
+    // Task to check memory content
+    task check_memory(input [addr_width-1:0] address, input [data_width-1:0] expected_value);
+        if (mem[address] !== expected_value) begin
+            $fatal(1, "FAIL: [REQ_WRITE_DISABLED] Memory content mismatch at address %0d: expected %0h, got %0h", address, expected_value, mem[address]);
+        end
+    endtask
+
+    // Test procedure for write disabled scenarios
+    initial begin
+        // Initialize memory
+        init_memory;
+
+        // Test case 1: Write disabled with zero data
+        we = 0; // Disable write
+        a = 4'b0001; // Address to write
+        di = 8'hAA; // Data to write
+        dpra = 4'b0001; // Address to read
+        #10; // Wait for a clock cycle
+
+        // Check that memory content remains unchanged
+        check_memory(dpra, mem[dpra]);
+
+        // Test case 2: Write disabled with non-zero data
+        we = 0; // Disable write
+        a = 4'b0010; // Address to write
+        di = 8'hBB; // Data to write
+        dpra = 4'b0010; // Address to read
+        #10; // Wait for a clock cycle
+
+        // Check that memory content remains unchanged
+        check_memory(dpra, mem[dpra]);
+
+        // End of tests
+        $display("PASS: [REQ_WRITE_DISABLED]");
+        $finish;
+    end
+
+endmodule

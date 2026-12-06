@@ -1,0 +1,280 @@
+module tb_IDEX_Stage;
+
+    // Parameters
+    localparam CLK_PERIOD = 10;
+
+    // DUT Signals
+    reg clock;
+    reg reset;
+    reg ID_Flush;
+    reg ID_Stall;
+    reg EX_Stall;
+    reg ID_Link;
+    reg ID_RegDst;
+    reg ID_ALUSrcImm;
+    reg [4:0] ID_ALUOp;
+    reg ID_Movn;
+    reg ID_Movz;
+    reg ID_LLSC;
+    reg ID_MemRead;
+    reg ID_MemWrite;
+    reg ID_MemByte;
+    reg ID_MemHalf;
+    reg ID_MemSignExtend;
+    reg ID_Left;
+    reg ID_Right;
+    reg ID_RegWrite;
+    reg ID_MemtoReg;
+    reg ID_ReverseEndian;
+    reg [4:0] ID_Rs;
+    reg [4:0] ID_Rt;
+    reg ID_WantRsByEX;
+    reg ID_NeedRsByEX;
+    reg ID_WantRtByEX;
+    reg ID_NeedRtByEX;
+    reg ID_KernelMode;
+    reg [31:0] ID_RestartPC;
+    reg ID_IsBDS;
+    reg ID_Trap;
+    reg ID_TrapCond;
+    reg ID_EX_CanErr;
+    reg ID_M_CanErr;
+    reg [31:0] ID_ReadData1;
+    reg [31:0] ID_ReadData2;
+    reg [16:0] ID_SignExtImm;
+
+    // DUT Outputs
+    wire EX_Link;
+    wire [1:0] EX_LinkRegDst;
+    wire EX_ALUSrcImm;
+    wire [4:0] EX_ALUOp;
+    wire EX_Movn;
+    wire EX_Movz;
+    wire EX_LLSC;
+    wire EX_MemRead;
+    wire EX_MemWrite;
+    wire EX_MemByte;
+    wire EX_MemHalf;
+    wire EX_MemSignExtend;
+    wire EX_Left;
+    wire EX_Right;
+    wire EX_RegWrite;
+    wire EX_MemtoReg;
+    wire EX_ReverseEndian;
+    wire [4:0] EX_Rs;
+    wire [4:0] EX_Rt;
+    wire EX_WantRsByEX;
+    wire EX_NeedRsByEX;
+    wire EX_WantRtByEX;
+    wire EX_NeedRtByEX;
+    wire EX_KernelMode;
+    wire [31:0] EX_RestartPC;
+    wire EX_IsBDS;
+    wire EX_Trap;
+    wire EX_TrapCond;
+    wire EX_EX_CanErr;
+    wire EX_M_CanErr;
+    wire [31:0] EX_ReadData1;
+    wire [31:0] EX_ReadData2;
+    wire [31:0] EX_SignExtImm;
+    wire [4:0] EX_Rd;
+    wire [4:0] EX_Shamt;
+
+    // Instantiate the DUT
+    IDEX_Stage dut (
+        .clock(clock),
+        .reset(reset),
+        .ID_Flush(ID_Flush),
+        .ID_Stall(ID_Stall),
+        .EX_Stall(EX_Stall),
+        .ID_Link(ID_Link),
+        .ID_RegDst(ID_RegDst),
+        .ID_ALUSrcImm(ID_ALUSrcImm),
+        .ID_ALUOp(ID_ALUOp),
+        .ID_Movn(ID_Movn),
+        .ID_Movz(ID_Movz),
+        .ID_LLSC(ID_LLSC),
+        .ID_MemRead(ID_MemRead),
+        .ID_MemWrite(ID_MemWrite),
+        .ID_MemByte(ID_MemByte),
+        .ID_MemHalf(ID_MemHalf),
+        .ID_MemSignExtend(ID_MemSignExtend),
+        .ID_Left(ID_Left),
+        .ID_Right(ID_Right),
+        .ID_RegWrite(ID_RegWrite),
+        .ID_MemtoReg(ID_MemtoReg),
+        .ID_ReverseEndian(ID_ReverseEndian),
+        .ID_Rs(ID_Rs),
+        .ID_Rt(ID_Rt),
+        .ID_WantRsByEX(ID_WantRsByEX),
+        .ID_NeedRsByEX(ID_NeedRsByEX),
+        .ID_WantRtByEX(ID_WantRtByEX),
+        .ID_NeedRtByEX(ID_NeedRtByEX),
+        .ID_KernelMode(ID_KernelMode),
+        .ID_RestartPC(ID_RestartPC),
+        .ID_IsBDS(ID_IsBDS),
+        .ID_Trap(ID_Trap),
+        .ID_TrapCond(ID_TrapCond),
+        .ID_EX_CanErr(ID_EX_CanErr),
+        .ID_M_CanErr(ID_M_CanErr),
+        .ID_ReadData1(ID_ReadData1),
+        .ID_ReadData2(ID_ReadData2),
+        .ID_SignExtImm(ID_SignExtImm)
+    );
+
+    // Clock generation
+    initial begin
+        clock = 0;
+        forever #(CLK_PERIOD / 2) clock = ~clock;
+    end
+
+    // Test procedure
+    initial begin
+        // Initialize signals
+        reset = 1;
+        ID_Flush = 0;
+        ID_Stall = 0;
+        EX_Stall = 0;
+        ID_Link = 0;
+        ID_RegDst = 0;
+        ID_ALUSrcImm = 0;
+        ID_ALUOp = 5'b00000;
+        ID_Movn = 0;
+        ID_Movz = 0;
+        ID_LLSC = 0;
+        ID_MemRead = 0;
+        ID_MemWrite = 0;
+        ID_MemByte = 0;
+        ID_MemHalf = 0;
+        ID_MemSignExtend = 0;
+        ID_Left = 0;
+        ID_Right = 0;
+        ID_RegWrite = 0;
+        ID_MemtoReg = 0;
+        ID_ReverseEndian = 0;
+        ID_Rs = 5'b00000;
+        ID_Rt = 5'b00001;
+        ID_WantRsByEX = 0;
+        ID_NeedRsByEX = 0;
+        ID_WantRtByEX = 0;
+        ID_NeedRtByEX = 0;
+        ID_KernelMode = 0;
+        ID_RestartPC = 32'h00000000;
+        ID_IsBDS = 0;
+        ID_Trap = 0;
+        ID_TrapCond = 0;
+        ID_EX_CanErr = 0;
+        ID_M_CanErr = 0;
+        ID_ReadData1 = 32'h00000000;
+        ID_ReadData2 = 32'h00000000;
+        ID_SignExtImm = 17'b00000000000000000;
+
+        // Release reset after sufficient time
+        #(CLK_PERIOD * 2) reset = 0;
+
+        // Test case 1: Normal operation
+        ID_RegWrite = 1;
+        ID_MemRead = 1;
+        ID_ReadData1 = 32'hA5A5A5A5;
+        ID_ReadData2 = 32'h5A5A5A5A;
+        ID_SignExtImm = 17'b00000000000000001; // Immediate value
+        #(CLK_PERIOD);
+        check_outputs(1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+        // Test case 2: Flush operation
+        ID_Flush = 1;
+        #(CLK_PERIOD);
+        ID_Flush = 0; // Clear flush
+        check_outputs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+        // Test case 3: Stall operation
+        ID_Stall = 1;
+        #(CLK_PERIOD);
+        ID_Stall = 0; // Clear stall
+        check_outputs(1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+        // Test case 4: Reset operation
+        reset = 1;
+        #(CLK_PERIOD);
+        reset = 0;
+        check_outputs(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+
+        // End simulation
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+
+    // Check outputs against expected values
+    task check_outputs(
+        input int expected_EX_Link,
+        input int expected_EX_ALUSrcImm,
+        input [4:0] expected_EX_ALUOp,
+        input int expected_EX_Movn,
+        input int expected_EX_Movz,
+        input int expected_EX_LLSC,
+        input int expected_EX_MemRead,
+        input int expected_EX_MemWrite,
+        input int expected_EX_MemByte,
+        input int expected_EX_MemHalf,
+        input int expected_EX_MemSignExtend,
+        input int expected_EX_Left,
+        input int expected_EX_Right,
+        input int expected_EX_RegWrite,
+        input int expected_EX_MemtoReg,
+        input int expected_EX_ReverseEndian,
+        input [4:0] expected_EX_Rs,
+        input [4:0] expected_EX_Rt,
+        input int expected_EX_WantRsByEX,
+        input int expected_EX_NeedRsByEX,
+        input int expected_EX_WantRtByEX,
+        input int expected_EX_NeedRtByEX,
+        input int expected_EX_KernelMode,
+        input [31:0] expected_EX_RestartPC,
+        input int expected_EX_IsBDS,
+        input int expected_EX_Trap,
+        input int expected_EX_TrapCond,
+        input int expected_EX_EX_CanErr,
+        input int expected_EX_M_CanErr,
+        input [31:0] expected_EX_ReadData1,
+        input [31:0] expected_EX_ReadData2,
+        input [31:0] expected_EX_SignExtImm,
+        input [4:0] expected_EX_Rd,
+        input [4:0] expected_EX_Shamt
+    );
+        if (EX_Link !== expected_EX_Link) $fatal(1, "FAIL: EX_Link mismatch");
+        if (EX_ALUSrcImm !== expected_EX_ALUSrcImm) $fatal(1, "FAIL: EX_ALUSrcImm mismatch");
+        if (EX_ALUOp !== expected_EX_ALUOp) $fatal(1, "FAIL: EX_ALUOp mismatch");
+        if (EX_Movn !== expected_EX_Movn) $fatal(1, "FAIL: EX_Movn mismatch");
+        if (EX_Movz !== expected_EX_Movz) $fatal(1, "FAIL: EX_Movz mismatch");
+        if (EX_LLSC !== expected_EX_LLSC) $fatal(1, "FAIL: EX_LLSC mismatch");
+        if (EX_MemRead !== expected_EX_MemRead) $fatal(1, "FAIL: EX_MemRead mismatch");
+        if (EX_MemWrite !== expected_EX_MemWrite) $fatal(1, "FAIL: EX_MemWrite mismatch");
+        if (EX_MemByte !== expected_EX_MemByte) $fatal(1, "FAIL: EX_MemByte mismatch");
+        if (EX_MemHalf !== expected_EX_MemHalf) $fatal(1, "FAIL: EX_MemHalf mismatch");
+        if (EX_MemSignExtend !== expected_EX_MemSignExtend) $fatal(1, "FAIL: EX_MemSignExtend mismatch");
+        if (EX_Left !== expected_EX_Left) $fatal(1, "FAIL: EX_Left mismatch");
+        if (EX_Right !== expected_EX_Right) $fatal(1, "FAIL: EX_Right mismatch");
+        if (EX_RegWrite !== expected_EX_RegWrite) $fatal(1, "FAIL: EX_RegWrite mismatch");
+        if (EX_MemtoReg !== expected_EX_MemtoReg) $fatal(1, "FAIL: EX_MemtoReg mismatch");
+        if (EX_ReverseEndian !== expected_EX_ReverseEndian) $fatal(1, "FAIL: EX_ReverseEndian mismatch");
+        if (EX_Rs !== expected_EX_Rs) $fatal(1, "FAIL: EX_Rs mismatch");
+        if (EX_Rt !== expected_EX_Rt) $fatal(1, "FAIL: EX_Rt mismatch");
+        if (EX_WantRsByEX !== expected_EX_WantRsByEX) $fatal(1, "FAIL: EX_WantRsByEX mismatch");
+        if (EX_NeedRsByEX !== expected_EX_NeedRsByEX) $fatal(1, "FAIL: EX_NeedRsByEX mismatch");
+        if (EX_WantRtByEX !== expected_EX_WantRtByEX) $fatal(1, "FAIL: EX_WantRtByEX mismatch");
+        if (EX_NeedRtByEX !== expected_EX_NeedRtByEX) $fatal(1, "FAIL: EX_NeedRtByEX mismatch");
+        if (EX_KernelMode !== expected_EX_KernelMode) $fatal(1, "FAIL: EX_KernelMode mismatch");
+        if (EX_RestartPC !== expected_EX_RestartPC) $fatal(1, "FAIL: EX_RestartPC mismatch");
+        if (EX_IsBDS !== expected_EX_IsBDS) $fatal(1, "FAIL: EX_IsBDS mismatch");
+        if (EX_Trap !== expected_EX_Trap) $fatal(1, "FAIL: EX_Trap mismatch");
+        if (EX_TrapCond !== expected_EX_TrapCond) $fatal(1, "FAIL: EX_TrapCond mismatch");
+        if (EX_EX_CanErr !== expected_EX_EX_CanErr) $fatal(1, "FAIL: EX_EX_CanErr mismatch");
+        if (EX_M_CanErr !== expected_EX_M_CanErr) $fatal(1, "FAIL: EX_M_CanErr mismatch");
+        if (EX_ReadData1 !== expected_EX_ReadData1) $fatal(1, "FAIL: EX_ReadData1 mismatch");
+        if (EX_ReadData2 !== expected_EX_ReadData2) $fatal(1, "FAIL: EX_ReadData2 mismatch");
+        if (EX_SignExtImm !== expected_EX_SignExtImm) $fatal(1, "FAIL: EX_SignExtImm mismatch");
+        if (EX_Rd !== expected_EX_Rd) $fatal(1, "FAIL: EX_Rd mismatch");
+        if (EX_Shamt !== expected_EX_Shamt) $fatal(1, "FAIL: EX_Shamt mismatch");
+    endtask
+
+endmodule

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_STATE_INIT.sv:78: FAIL: [REQ_LINE_STATE_INIT] x_major_o should be 1
+       Time: 35000 Scope: tb_REQ_LINE_STATE_INIT.test_x_major_init

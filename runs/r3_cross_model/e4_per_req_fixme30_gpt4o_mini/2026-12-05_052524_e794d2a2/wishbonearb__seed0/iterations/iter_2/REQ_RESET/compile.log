@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:65: warning: task definition for "reset_active" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:79: warning: task definition for "reset_active_with_master0_request" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:100: warning: task definition for "reset_active_with_master1_request" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:121: warning: task definition for "reset_active_with_master2_request" has an empty port declaration list!

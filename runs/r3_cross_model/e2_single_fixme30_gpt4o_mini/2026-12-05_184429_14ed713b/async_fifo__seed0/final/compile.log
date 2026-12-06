@@ -1,0 +1,8 @@
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:67: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:76: warning: task definition for "test_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:106: warning: task definition for "test_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:127: warning: task definition for "test_full_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:141: warning: task definition for "test_empty_flags" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:154: warning: task definition for "test_clock_domain_sync" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:174: warning: task definition for "test_pointer_wraparound" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/async_fifo__seed0/final/testbench.sv:192: warning: task definition for "test_independent_operation" has an empty port declaration list!

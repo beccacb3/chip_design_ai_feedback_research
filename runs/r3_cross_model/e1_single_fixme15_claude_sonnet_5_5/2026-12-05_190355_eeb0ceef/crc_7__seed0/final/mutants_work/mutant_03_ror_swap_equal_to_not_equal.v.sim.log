@@ -1,0 +1,4 @@
+cycle: got 00 exp 09
+FATAL: /work/runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/crc_7__seed0/final/testbench.sv:15: FAIL: CRC mismatch
+       Time: 36000 Scope: tb.check
+

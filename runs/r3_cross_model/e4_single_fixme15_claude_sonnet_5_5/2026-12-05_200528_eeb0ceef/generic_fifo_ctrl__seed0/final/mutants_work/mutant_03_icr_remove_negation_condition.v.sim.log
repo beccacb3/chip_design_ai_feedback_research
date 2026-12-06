@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/generic_fifo_ctrl__seed0/final/testbench.sv:66: FAIL: [REQ_WRITE_CONTROL] write pointer not zero in reset
+       Time: 23000 Scope: tb
+

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:42: FAIL: [REQ_SUBTRACTION] equal operands diff not zero
+       Time: 120000 Scope: tb_REQ_SUBTRACTION

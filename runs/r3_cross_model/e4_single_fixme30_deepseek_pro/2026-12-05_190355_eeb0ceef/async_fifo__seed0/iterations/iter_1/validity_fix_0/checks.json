@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:54: warning: task definition for \"init_signals\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:65: warning: task definition for \"reset_write_domain\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:80: warning: task definition for \"reset_read_domain\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:94: warning: task definition for \"wait_wr_to_rd_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:99: warning: task definition for \"wait_rd_to_wr_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:120: warning: task definition for \"do_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:144: warning: task definition for \"update_expected_flags\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n=== Testing REQ_RESET ===\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:227: FAIL [REQ_RESET] After reset, aempty should be 1\n       Time: 224000 Scope: tb_async_fifo",
+    "details": {
+      "stdout": "=== Testing REQ_RESET ===\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:227: FAIL [REQ_RESET] After reset, aempty should be 1\n       Time: 224000 Scope: tb_async_fifo",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n=== Testing REQ_RESET ===\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__FCOV__:REQ_RESET:both_released\n__FCOV__:REQ_WRITE:write_disabled\n__FCOV__:REQ_INDEPENDENT_OPERATION:both_disabled\n__FCOV__:REQ_READ:read_disabled\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:85\n__COV__:async_fifo.v:86\n__COV__:async_fifo.v:138\n__COV__:async_fifo.v:139\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__FCOV__:REQ_RESET:write_reset\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__FCOV__:REQ_RESET:read_reset\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:96\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:98\n__COV__:async_fifo.v:100\n__COV__:async_fifo.v:123\n__FCOV__:REQ_EMPTY_FLAGS:not_almost_empty\n__COV__:async_fifo.v:99\n__COV__:async_fifo.v:122\n__FCOV__:REQ_EMPTY_FLAGS:empty_asserted\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:227: FAIL [REQ_RESET] After reset, aempty should be 1\n       Time: 224000 Scope: tb_async_fifo",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n=== Testing REQ_RESET ===\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__FCOV__:REQ_RESET:both_released\n__FCOV__:REQ_WRITE:write_disabled\n__FCOV__:REQ_INDEPENDENT_OPERATION:both_disabled\n__FCOV__:REQ_READ:read_disabled\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:85\n__COV__:async_fifo.v:86\n__COV__:async_fifo.v:138\n__COV__:async_fifo.v:139\n__COV__:async_fifo.v:53\n__COV__:async_fifo.v:54\n__COV__:async_fifo.v:55\n__COV__:async_fifo.v:81\n__COV__:async_fifo.v:82\n__FCOV__:REQ_RESET:write_reset\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:47\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:89\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:48\n__COV__:async_fifo.v:50\n__COV__:async_fifo.v:71\n__FCOV__:REQ_FULL_FLAGS:not_almost_full\n__COV__:async_fifo.v:49\n__COV__:async_fifo.v:70\n__FCOV__:REQ_FULL_FLAGS:full_deasserted\n__COV__:async_fifo.v:134\n__COV__:async_fifo.v:135\n__COV__:async_fifo.v:103\n__COV__:async_fifo.v:104\n__COV__:async_fifo.v:105\n__FCOV__:REQ_RESET:read_reset\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\n__COV__:async_fifo.v:96\n__COV__:async_fifo.v:142\n__COV__:async_fifo.v:98\n__COV__:async_fifo.v:100\n__COV__:async_fifo.v:123\n__FCOV__:REQ_EMPTY_FLAGS:not_almost_empty\n__COV__:async_fifo.v:99\n__COV__:async_fifo.v:122\n__FCOV__:REQ_EMPTY_FLAGS:empty_asserted\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:220\n__COV__:async_fifo.v:168\n__COV__:async_fifo.v:217\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/async_fifo__seed0/iterations/iter_1/testbench.sv:227: FAIL [REQ_RESET] After reset, aempty should be 1\n       Time: 224000 Scope: tb_async_fifo",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,3 +1,0 @@
-Test 1: Sampling enabled - CE_16x active
-FATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_TIMING.sv:73: FAIL: [REQ_RECEIVE_TIMING] Timeout waiting for state 1, current state 0
-       Time: 1016000 Scope: tb_REQ_RECEIVE_TIMING.wait_for_state

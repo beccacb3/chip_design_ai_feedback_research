@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:44: warning: task definition for "init_signals" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:112: warning: task definition for "pulse_ppd" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:207: warning: task definition for "update_expected_ppd" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:224: warning: task definition for "sync_expected_from_dut" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:249: warning: task definition for "check_read_format" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/rtcdate__seed0/iterations/iter_1/testbench.sv:573: warning: Numeric constant truncated to 6 bits.

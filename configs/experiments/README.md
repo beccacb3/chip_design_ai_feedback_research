@@ -1,16 +1,17 @@
-# Experiment Configurations
+# Experiment Configurations (Aligned to Proposal §2.3)
 
-Experiment configs are organized into subfolders by testbench generation strategy and scope:
+Experiment configs are organized into subfolders mirroring the Research Ideation Report (§2.3) and [`runs/`](../../runs/README.md):
 
-| Subfolder | Contents | Purpose |
-| :--- | :--- | :--- |
-| [`single_file/`](single_file/) | `e1_monolithic*` through `e4_functional_coverage*` | Full FixMe-30 **non-per-requirement** (single-file testbench) ladder across E1–E4 (GPT-4o base + DeepSeek V4 Flash). |
-| [`per_requirement/`](per_requirement/) | `e2_per_req_fixme30_deepseek.yaml` through `e4_per_req_fixme30_deepseek.yaml` | Full FixMe-30 **per-requirement-group** modular testbench ladder across E2–E4 (`per_requirement_files: true`, `isolate_cwd: true`). |
-| [`r3_cross_model/`](r3_cross_model/) | `e1`–`e4` single-file & `e2`–`e4` per-requirement ladders | R3 cross-model evaluations: `openai/gpt-4o-mini` (30 designs), `deepseek/deepseek-v4-pro` (30 designs), and `anthropic/claude-sonnet-5.5` (stratified 15-design subset [`fixme15`](../designs/fixme15.yaml)). |
-| [`exploratory_e5/`](exploratory_e5/) | `e5_mutation_feedback*`, `pilot_e5_mutation_feedback_deepseek.yaml` | Optional E5 black-box mutation feedback configs using the disjoint `feedback_mutants/` pool. |
-| [`pilots/`](pilots/) | `pilot_e1*` through `pilot_e4*` | 3-design `fixme_pilot` configs (`raminfr`, `uart_rxsm`, `async_fifo`) for fast validation. |
-| [`smoke/`](smoke/) | `smoke_e1*`, `smoke_e4_per_req_deepseek.yaml` | 1-design quick smoke tests for CI and local sanity checks. |
-| [`profiles/`](profiles/) | `fixme30_per_req_deepseek.yaml` | Shared composable YAML profiles referenced via multi-parent `extends:` (not standalone runnable configs). |
+| Subfolder | Proposal Section | Contents |
+| :--- | :---: | :--- |
+| [`single_file/`](single_file/) | **R1 (§2.3.1)** | Base single-file E1–E4 feedback ladder (`e1_monolithic*`–`e4_functional_coverage*`; base templates + DeepSeek V4 Flash on `fixme30`). |
+| [`per_requirement/`](per_requirement/) | **R2 (§2.3.2)** | Modular per-requirement-group E2–E4 ladder (`e2_per_req*`–`e4_per_req*` on DeepSeek V4 Flash, `fixme30`). |
+| [`r3_cross_model/`](r3_cross_model/) | **R3 (§2.3.3)** | Cross-model E1–E4 single-file & E2–E4 modular ladders: `openai/gpt-4o-mini` (`fixme30`), `deepseek/deepseek-v4-pro` (`fixme30`), and `anthropic/claude-sonnet-5.5` ([`fixme15`](../designs/fixme15.yaml)). |
+| [`profiles/`](profiles/) | Shared templates | Composable per-requirement profiles (`fixme30_per_req_deepseek.yaml`, `fixme30_per_req_gpt4o_mini.yaml`, `fixme30_per_req_deepseek_pro.yaml`, `fixme15_per_req_claude_sonnet_5_5.yaml`) referenced via multi-parent `extends:`. |
+
+### Internal Test & Optional Extension Configs
+- [`pilots/`](pilots/) and [`smoke/`](smoke/): Minimal 1–3 design fixtures used by the unit test suite (`tests/`).
+- [`exploratory_e5/`](exploratory_e5/): Optional post-proposal E5 mutation-feedback extension (tested in `tests/test_mutation_feedback.py`; excluded from the R1–R3 paper tables).
 
 ## Quick Examples
 

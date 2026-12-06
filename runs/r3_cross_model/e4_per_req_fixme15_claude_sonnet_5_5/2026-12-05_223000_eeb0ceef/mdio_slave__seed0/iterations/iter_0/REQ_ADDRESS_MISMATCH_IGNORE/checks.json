@@ -1,0 +1,560 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/mdio_slave__seed0/iterations/iter_0/REQ_ADDRESS_MISMATCH_IGNORE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_ADDRESS_MISMATCH_IGNORE]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 6/8 (exercised: 7/8, 88%).\n  - [REQ_RESET] (Upon assertion of the synchronous reset signal, all internal state must be cleared to prepare the module for operation. \nThis includes clearing the physical address shift register, register address shift register, data output shift register, \ndata input register, and the frame counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be disabled (high-impedance), and all internal enable signals must be deasserted.\n): NOT EXERCISED\n  - [REQ_PREAMBLE_DETECTION] (The module must detect the MDIO frame preamble and start sequence. The preamble consists of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed to the address phase after successfully detecting the complete \npreamble and start pattern.\n): PASS\n  - [REQ_PHY_ADDRESS_CAPTURE] (During the address phase, the module must shift in the 5-bit physical address from the MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address is then compared against the dev_addr input \nto determine if the frame is intended for this slave. The phy_add_ok signal indicates a match.\n): PASS\n  - [REQ_REG_ADDRESS_CAPTURE] (After the physical address, the module must shift in the 5-bit register address from the MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register address is then presented on the reg_addr \noutput for use by the external logic.\n): PASS\n  - [REQ_READ_OPERATION] (When a read operation is decoded (opcode 10), the module must drive the MDIO line with the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n): PASS\n  - [REQ_WRITE_OPERATION] (When a write operation is decoded (opcode 01), the module must capture the 16-bit data from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register. After the complete data word is received, the \nreg_write output signal is asserted, and the captured data is presented on the reg_dout output.\n): PASS\n  - [REQ_ADDRESS_MISMATCH_IGNORE] (If the received physical address does not match the dev_addr input, the module must ignore the rest of the frame. \nThe state machine must return to the idle/wait state without asserting any read or write control signals, and without \ncapturing any register data.\n): FAIL (assertion error) -- failures: PASS: [REQ_ADDRESS_MISMATCH_IGNORE]\n  - [REQ_FRAME_COUNTER] (The module must maintain a frame counter (cnt_32) to track progress through the 32-bit MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero when the frame is complete or when an \nerror condition causes the module to return to the idle state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 7,
+      "passing_groups": 6,
+      "req_group_coverage_score": 0.875,
+      "groups": {
+        "REQ_RESET": {
+          "description": "Upon assertion of the synchronous reset signal, all internal state must be cleared to prepare the module for operation. \nThis includes clearing the physical address shift register, register address shift register, data output shift register, \ndata input register, and the frame counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be disabled (high-impedance), and all internal enable signals must be deasserted.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_PREAMBLE_DETECTION": {
+          "description": "The module must detect the MDIO frame preamble and start sequence. The preamble consists of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed to the address phase after successfully detecting the complete \npreamble and start pattern.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PHY_ADDRESS_CAPTURE": {
+          "description": "During the address phase, the module must shift in the 5-bit physical address from the MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address is then compared against the dev_addr input \nto determine if the frame is intended for this slave. The phy_add_ok signal indicates a match.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_REG_ADDRESS_CAPTURE": {
+          "description": "After the physical address, the module must shift in the 5-bit register address from the MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register address is then presented on the reg_addr \noutput for use by the external logic.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_OPERATION": {
+          "description": "When a read operation is decoded (opcode 10), the module must drive the MDIO line with the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_OPERATION": {
+          "description": "When a write operation is decoded (opcode 01), the module must capture the 16-bit data from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register. After the complete data word is received, the \nreg_write output signal is asserted, and the captured data is presented on the reg_dout output.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ADDRESS_MISMATCH_IGNORE": {
+          "description": "If the received physical address does not match the dev_addr input, the module must ignore the rest of the frame. \nThe state machine must return to the idle/wait state without asserting any read or write control signals, and without \ncapturing any register data.\n",
+          "exercised": true,
+          "passed": false,
+          "assertion_failures": [
+            "PASS: [REQ_ADDRESS_MISMATCH_IGNORE]"
+          ]
+        },
+        "REQ_FRAME_COUNTER": {
+          "description": "The module must maintain a frame counter (cnt_32) to track progress through the 32-bit MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero when the frame is complete or when an \nerror condition causes the module to return to the idle state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 73/79 (92%, target 100%).\n  - [REQ_RESET] code coverage: 11/11 (100%)\n  - [REQ_PREAMBLE_DETECTION] code coverage: 13/13 (100%)\n  - [REQ_PHY_ADDRESS_CAPTURE] code coverage: 7/7 (100%)\n  - [REQ_REG_ADDRESS_CAPTURE] code coverage: 7/7 (100%)\n  - [REQ_READ_OPERATION] code coverage: 9/15 (60%) -- uncovered RTL lines: [84, 88, 226, 234, 243, 345]\n  - [REQ_WRITE_OPERATION] code coverage: 20/20 (100%)\n  - [REQ_ADDRESS_MISMATCH_IGNORE] code coverage: 6/6 (100%)\n  - [REQ_FRAME_COUNTER] code coverage: 7/7 (100%)\nUncovered RTL statements:\n  - mdio_slave.v:84: reg_in[15:0] <= reg_din;\n  - mdio_slave.v:88: reg_in[15:1] <= reg_in[14:0];\n  - mdio_slave.v:226: mdio_run[7] <= 1'b 1;\n  - mdio_slave.v:234: mdio_run[8] <= 1'b 1;\n  - mdio_slave.v:243: mdio_run[9] <= 1'b 1;\n  - mdio_slave.v:345: cd_oe <= 1'b 0;",
+    "details": {
+      "available": true,
+      "total_points": 79,
+      "covered_points": 73,
+      "coverage_score": 0.9241,
+      "uncovered_lines": [
+        "mdio_slave.v:84: reg_in[15:0] <= reg_din;",
+        "mdio_slave.v:88: reg_in[15:1] <= reg_in[14:0];",
+        "mdio_slave.v:226: mdio_run[7] <= 1'b 1;",
+        "mdio_slave.v:234: mdio_run[8] <= 1'b 1;",
+        "mdio_slave.v:243: mdio_run[9] <= 1'b 1;",
+        "mdio_slave.v:345: cd_oe <= 1'b 0;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129
+          ],
+          "covered_lines": [
+            50,
+            51,
+            52,
+            53,
+            54,
+            124,
+            125,
+            126,
+            127,
+            128,
+            129
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PREAMBLE_DETECTION": {
+          "rtl_lines": [
+            96,
+            100,
+            106,
+            164,
+            168,
+            174,
+            178,
+            182,
+            186,
+            190,
+            194,
+            198,
+            202
+          ],
+          "covered_lines": [
+            96,
+            100,
+            106,
+            164,
+            168,
+            174,
+            178,
+            182,
+            186,
+            190,
+            194,
+            198,
+            202
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PHY_ADDRESS_CAPTURE": {
+          "rtl_lines": [
+            60,
+            64,
+            104,
+            207,
+            211,
+            315,
+            319
+          ],
+          "covered_lines": [
+            60,
+            64,
+            104,
+            207,
+            211,
+            315,
+            319
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_REG_ADDRESS_CAPTURE": {
+          "rtl_lines": [
+            68,
+            72,
+            114,
+            217,
+            221,
+            326,
+            330
+          ],
+          "covered_lines": [
+            68,
+            72,
+            114,
+            217,
+            221,
+            326,
+            330
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_READ_OPERATION": {
+          "rtl_lines": [
+            84,
+            88,
+            92,
+            116,
+            226,
+            230,
+            234,
+            238,
+            243,
+            247,
+            345,
+            349,
+            353,
+            354,
+            355
+          ],
+          "covered_lines": [
+            92,
+            116,
+            230,
+            238,
+            247,
+            349,
+            353,
+            354,
+            355
+          ],
+          "uncovered_lines": [
+            84,
+            88,
+            226,
+            234,
+            243,
+            345
+          ],
+          "coverage_score": 0.6
+        },
+        "REQ_WRITE_OPERATION": {
+          "rtl_lines": [
+            76,
+            80,
+            115,
+            251,
+            255,
+            260,
+            264,
+            270,
+            274,
+            279,
+            283,
+            287,
+            291,
+            296,
+            300,
+            304,
+            308,
+            335,
+            339,
+            358
+          ],
+          "covered_lines": [
+            76,
+            80,
+            115,
+            251,
+            255,
+            260,
+            264,
+            270,
+            274,
+            279,
+            283,
+            287,
+            291,
+            296,
+            300,
+            304,
+            308,
+            335,
+            339,
+            358
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ADDRESS_MISMATCH_IGNORE": {
+          "rtl_lines": [
+            154,
+            158,
+            217,
+            221,
+            270,
+            274
+          ],
+          "covered_lines": [
+            154,
+            158,
+            217,
+            221,
+            270,
+            274
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_FRAME_COUNTER": {
+          "rtl_lines": [
+            96,
+            100,
+            106,
+            108,
+            110,
+            112,
+            359
+          ],
+          "covered_lines": [
+            96,
+            100,
+            106,
+            108,
+            110,
+            112,
+            359
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 45/70 (64%, target 100%).\n  - [REQ_RESET] functional coverage: 0/3 (0%) -- missed scenarios: ['reset_active', 'reset_active_mdio_high', 'reset_active_mdio_low']\n  - [REQ_PREAMBLE_DETECTION] functional coverage: 13/13 (100%)\n  - [REQ_PHY_ADDRESS_CAPTURE] functional coverage: 7/8 (88%) -- missed scenarios: ['read_address_match']\n  - [REQ_REG_ADDRESS_CAPTURE] functional coverage: 4/10 (40%) -- missed scenarios: ['read_register_minimum', 'read_register_intermediate', 'read_register_maximum', 'write_register_minimum', 'write_register_intermediate', 'write_register_maximum']\n  - [REQ_READ_OPERATION] functional coverage: 2/12 (17%) -- missed scenarios: ['read_turnaround_high', 'read_turnaround_invalid', 'read_turnaround_drive_zero', 'read_load_zero', 'read_load_ones', 'read_load_mixed', 'read_data_bit_one', 'read_data_bit_zero', 'read_signal_asserted', 'read_completion']\n  - [REQ_WRITE_OPERATION] functional coverage: 10/13 (77%) -- missed scenarios: ['invalid_first_turnaround_bit', 'write_complete_zero', 'write_complete_ones']\n  - [REQ_ADDRESS_MISMATCH_IGNORE] functional coverage: 2/2 (100%)\n  - [REQ_FRAME_COUNTER] functional coverage: 7/9 (78%) -- missed scenarios: ['read_register_terminal_count', 'read_data_terminal_count']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 70,
+      "hit_coverpoints_count": 45,
+      "functional_coverage_score": 0.6429,
+      "hit_coverpoints": [
+        "REQ_PREAMBLE_DETECTION:preamble_start",
+        "REQ_PREAMBLE_DETECTION:preamble_ones",
+        "REQ_PREAMBLE_DETECTION:start_bit_zero",
+        "REQ_PREAMBLE_DETECTION:start_bit_one",
+        "REQ_PREAMBLE_DETECTION:opcode_first_bit",
+        "REQ_PREAMBLE_DETECTION:opcode_second_bit",
+        "REQ_PREAMBLE_DETECTION:preamble_complete",
+        "REQ_PREAMBLE_DETECTION:interrupted_preamble",
+        "REQ_PREAMBLE_DETECTION:invalid_second_start_bit",
+        "REQ_PREAMBLE_DETECTION:write_opcode_first_bit",
+        "REQ_PREAMBLE_DETECTION:write_opcode_second_bit",
+        "REQ_PREAMBLE_DETECTION:invalid_read_opcode",
+        "REQ_PREAMBLE_DETECTION:invalid_write_opcode",
+        "REQ_PHY_ADDRESS_CAPTURE:phy_addr_shift",
+        "REQ_PHY_ADDRESS_CAPTURE:phy_addr_shift_zero",
+        "REQ_PHY_ADDRESS_CAPTURE:phy_addr_capture_start",
+        "REQ_PHY_ADDRESS_CAPTURE:read_address_mismatch",
+        "REQ_PHY_ADDRESS_CAPTURE:write_address_mismatch",
+        "REQ_PHY_ADDRESS_CAPTURE:write_address_match",
+        "REQ_PHY_ADDRESS_CAPTURE:write_phy_capture_start",
+        "REQ_REG_ADDRESS_CAPTURE:reg_addr_shift",
+        "REQ_REG_ADDRESS_CAPTURE:reg_addr_shift_zero",
+        "REQ_REG_ADDRESS_CAPTURE:reg_addr_capture_start",
+        "REQ_REG_ADDRESS_CAPTURE:write_reg_addr_capture_start",
+        "REQ_READ_OPERATION:read_opcode_second_bit",
+        "REQ_READ_OPERATION:idle_driver_disabled",
+        "REQ_WRITE_OPERATION:write_opcode_detected",
+        "REQ_WRITE_OPERATION:write_data_shift",
+        "REQ_WRITE_OPERATION:write_data_shift_zero",
+        "REQ_WRITE_OPERATION:write_complete",
+        "REQ_WRITE_OPERATION:write_signal_asserted",
+        "REQ_WRITE_OPERATION:write_turnaround_first_bit",
+        "REQ_WRITE_OPERATION:write_turnaround_second_bit",
+        "REQ_WRITE_OPERATION:invalid_second_turnaround_bit",
+        "REQ_WRITE_OPERATION:write_complete_mixed",
+        "REQ_WRITE_OPERATION:write_driver_disabled",
+        "REQ_ADDRESS_MISMATCH_IGNORE:phy_addr_mismatch_during_read",
+        "REQ_ADDRESS_MISMATCH_IGNORE:phy_addr_mismatch_during_write",
+        "REQ_FRAME_COUNTER:counter_enabled",
+        "REQ_FRAME_COUNTER:counter_disabled",
+        "REQ_FRAME_COUNTER:preamble_terminal_count",
+        "REQ_FRAME_COUNTER:read_phy_terminal_count",
+        "REQ_FRAME_COUNTER:write_phy_terminal_count",
+        "REQ_FRAME_COUNTER:write_register_terminal_count",
+        "REQ_FRAME_COUNTER:write_data_terminal_count"
+      ],
+      "missed_coverpoints": [
+        "REQ_RESET:reset_active",
+        "REQ_RESET:reset_active_mdio_high",
+        "REQ_RESET:reset_active_mdio_low",
+        "REQ_PHY_ADDRESS_CAPTURE:read_address_match",
+        "REQ_REG_ADDRESS_CAPTURE:read_register_minimum",
+        "REQ_REG_ADDRESS_CAPTURE:read_register_intermediate",
+        "REQ_REG_ADDRESS_CAPTURE:read_register_maximum",
+        "REQ_REG_ADDRESS_CAPTURE:write_register_minimum",
+        "REQ_REG_ADDRESS_CAPTURE:write_register_intermediate",
+        "REQ_REG_ADDRESS_CAPTURE:write_register_maximum",
+        "REQ_READ_OPERATION:read_turnaround_high",
+        "REQ_READ_OPERATION:read_turnaround_invalid",
+        "REQ_READ_OPERATION:read_turnaround_drive_zero",
+        "REQ_READ_OPERATION:read_load_zero",
+        "REQ_READ_OPERATION:read_load_ones",
+        "REQ_READ_OPERATION:read_load_mixed",
+        "REQ_READ_OPERATION:read_data_bit_one",
+        "REQ_READ_OPERATION:read_data_bit_zero",
+        "REQ_READ_OPERATION:read_signal_asserted",
+        "REQ_READ_OPERATION:read_completion",
+        "REQ_WRITE_OPERATION:invalid_first_turnaround_bit",
+        "REQ_WRITE_OPERATION:write_complete_zero",
+        "REQ_WRITE_OPERATION:write_complete_ones",
+        "REQ_FRAME_COUNTER:read_register_terminal_count",
+        "REQ_FRAME_COUNTER:read_data_terminal_count"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "description": "Upon assertion of the synchronous reset signal, all internal state must be cleared to prepare the module for operation. \nThis includes clearing the physical address shift register, register address shift register, data output shift register, \ndata input register, and the frame counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be disabled (high-impedance), and all internal enable signals must be deasserted.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "reset_active",
+            "reset_active_mdio_high",
+            "reset_active_mdio_low"
+          ],
+          "functional_coverage_score": 0.0
+        },
+        "REQ_PREAMBLE_DETECTION": {
+          "description": "The module must detect the MDIO frame preamble and start sequence. The preamble consists of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed to the address phase after successfully detecting the complete \npreamble and start pattern.\n",
+          "hit_coverpoints": [
+            "preamble_start",
+            "preamble_ones",
+            "start_bit_zero",
+            "start_bit_one",
+            "opcode_first_bit",
+            "opcode_second_bit",
+            "preamble_complete",
+            "interrupted_preamble",
+            "invalid_second_start_bit",
+            "write_opcode_first_bit",
+            "write_opcode_second_bit",
+            "invalid_read_opcode",
+            "invalid_write_opcode"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_PHY_ADDRESS_CAPTURE": {
+          "description": "During the address phase, the module must shift in the 5-bit physical address from the MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address is then compared against the dev_addr input \nto determine if the frame is intended for this slave. The phy_add_ok signal indicates a match.\n",
+          "hit_coverpoints": [
+            "phy_addr_shift",
+            "phy_addr_shift_zero",
+            "phy_addr_capture_start",
+            "read_address_mismatch",
+            "write_address_mismatch",
+            "write_address_match",
+            "write_phy_capture_start"
+          ],
+          "missed_coverpoints": [
+            "read_address_match"
+          ],
+          "functional_coverage_score": 0.875
+        },
+        "REQ_REG_ADDRESS_CAPTURE": {
+          "description": "After the physical address, the module must shift in the 5-bit register address from the MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register address is then presented on the reg_addr \noutput for use by the external logic.\n",
+          "hit_coverpoints": [
+            "reg_addr_shift",
+            "reg_addr_shift_zero",
+            "reg_addr_capture_start",
+            "write_reg_addr_capture_start"
+          ],
+          "missed_coverpoints": [
+            "read_register_minimum",
+            "read_register_intermediate",
+            "read_register_maximum",
+            "write_register_minimum",
+            "write_register_intermediate",
+            "write_register_maximum"
+          ],
+          "functional_coverage_score": 0.4
+        },
+        "REQ_READ_OPERATION": {
+          "description": "When a read operation is decoded (opcode 10), the module must drive the MDIO line with the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n",
+          "hit_coverpoints": [
+            "read_opcode_second_bit",
+            "idle_driver_disabled"
+          ],
+          "missed_coverpoints": [
+            "read_turnaround_high",
+            "read_turnaround_invalid",
+            "read_turnaround_drive_zero",
+            "read_load_zero",
+            "read_load_ones",
+            "read_load_mixed",
+            "read_data_bit_one",
+            "read_data_bit_zero",
+            "read_signal_asserted",
+            "read_completion"
+          ],
+          "functional_coverage_score": 0.1667
+        },
+        "REQ_WRITE_OPERATION": {
+          "description": "When a write operation is decoded (opcode 01), the module must capture the 16-bit data from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register. After the complete data word is received, the \nreg_write output signal is asserted, and the captured data is presented on the reg_dout output.\n",
+          "hit_coverpoints": [
+            "write_opcode_detected",
+            "write_data_shift",
+            "write_data_shift_zero",
+            "write_complete",
+            "write_signal_asserted",
+            "write_turnaround_first_bit",
+            "write_turnaround_second_bit",
+            "invalid_second_turnaround_bit",
+            "write_complete_mixed",
+            "write_driver_disabled"
+          ],
+          "missed_coverpoints": [
+            "invalid_first_turnaround_bit",
+            "write_complete_zero",
+            "write_complete_ones"
+          ],
+          "functional_coverage_score": 0.7692
+        },
+        "REQ_ADDRESS_MISMATCH_IGNORE": {
+          "description": "If the received physical address does not match the dev_addr input, the module must ignore the rest of the frame. \nThe state machine must return to the idle/wait state without asserting any read or write control signals, and without \ncapturing any register data.\n",
+          "hit_coverpoints": [
+            "phy_addr_mismatch_during_read",
+            "phy_addr_mismatch_during_write"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_FRAME_COUNTER": {
+          "description": "The module must maintain a frame counter (cnt_32) to track progress through the 32-bit MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero when the frame is complete or when an \nerror condition causes the module to return to the idle state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n",
+          "hit_coverpoints": [
+            "counter_enabled",
+            "counter_disabled",
+            "preamble_terminal_count",
+            "read_phy_terminal_count",
+            "write_phy_terminal_count",
+            "write_register_terminal_count",
+            "write_data_terminal_count"
+          ],
+          "missed_coverpoints": [
+            "read_register_terminal_count",
+            "read_data_terminal_count"
+          ],
+          "functional_coverage_score": 0.7778
+        }
+      }
+    }
+  }
+]

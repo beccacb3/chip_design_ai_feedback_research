@@ -1,0 +1,16 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:73: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:83: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:83: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:97: warning: task definition for "test_command_decoding" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:126: warning: task definition for "test_mode_register_configuration" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:153: warning: task definition for "test_bank_activation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:170: warning: task definition for "test_precharge" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:183: warning: task definition for "test_read_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:192: warning: task definition for "test_write_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:201: warning: task definition for "test_auto_precharge_read" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:210: warning: task definition for "test_auto_precharge_write" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:219: warning: task definition for "test_burst_operation" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:232: warning: task definition for "test_burst_terminate" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:241: warning: task definition for "test_data_bus_control" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:254: warning: task definition for "test_clock_enable" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/mt48lc8m16a2__seed0/final/testbench.sv:266: warning: task definition for "test_auto_refresh" has an empty port declaration list!

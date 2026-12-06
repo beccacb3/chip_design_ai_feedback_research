@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:74: FAIL: [REQ_EXPONENT_ALIGNMENT] exponent mismatch eq2 a=3fffffffffffffff b=3ff0000000000001 diff2=7ffffffffffff0 exp2=1022
+       Time: 210000 Scope: tb_REQ_EXPONENT_ALIGNMENT.check

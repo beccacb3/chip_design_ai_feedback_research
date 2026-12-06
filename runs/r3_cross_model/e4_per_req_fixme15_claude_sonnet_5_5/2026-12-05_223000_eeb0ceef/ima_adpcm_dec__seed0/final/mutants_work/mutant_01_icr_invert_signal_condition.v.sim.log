@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:369: FAIL: [REQ_INPUT_READY] inReady never deasserted after input
+       Time: 186000 Scope: ima_adpcm_dec_combined_tb.u_REQ_INPUT_READY.send
+

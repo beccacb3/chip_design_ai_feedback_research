@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/REQ_READ_DOMAIN_CDC/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:87: warning: task definition for \"test_read_domain_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:99: warning: task definition for \"test_write_pointer_crossing\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:113: warning: task definition for \"test_write_pointer_settled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:117: FAIL: [REQ_READ_DOMAIN_CDC] write pointer did not settle correctly\n       Time: 130000 Scope: tb_REQ_READ_DOMAIN_CDC.test_write_pointer_settled",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:117: FAIL: [REQ_READ_DOMAIN_CDC] write pointer did not settle correctly\n       Time: 130000 Scope: tb_REQ_READ_DOMAIN_CDC.test_write_pointer_settled",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

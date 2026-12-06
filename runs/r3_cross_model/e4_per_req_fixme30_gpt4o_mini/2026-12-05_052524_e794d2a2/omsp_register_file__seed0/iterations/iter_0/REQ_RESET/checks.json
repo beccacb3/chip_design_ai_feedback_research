@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/REQ_RESET/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:156: warning: task definition for \"check_registers_zero\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:111: FAIL: [REQ_RESET] r0 should be 0 after puc, but got 0000\n       Time: 200000 Scope: tb_REQ_RESET",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:111: FAIL: [REQ_RESET] r0 should be 0 after puc, but got 0000\n       Time: 200000 Scope: tb_REQ_RESET",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DESTINATION_READ:read_dest_r2\n__FCOV__:REQ_DESTINATION_READ:read_dest_r3\n__FCOV__:REQ_DESTINATION_READ:read_dest_r4\n__FCOV__:REQ_DESTINATION_READ:read_dest_r5\n__FCOV__:REQ_DESTINATION_READ:read_dest_r6\n__FCOV__:REQ_DESTINATION_READ:read_dest_r7\n__FCOV__:REQ_DESTINATION_READ:read_dest_r8\n__FCOV__:REQ_DESTINATION_READ:read_dest_r9\n__FCOV__:REQ_DESTINATION_READ:read_dest_r10\n__FCOV__:REQ_DESTINATION_READ:read_dest_r11\n__FCOV__:REQ_DESTINATION_READ:read_dest_r12\n__FCOV__:REQ_DESTINATION_READ:read_dest_r13\n__FCOV__:REQ_DESTINATION_READ:read_dest_r14\n__FCOV__:REQ_DESTINATION_READ:read_dest_r15\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__FCOV__:REQ_PC_SWITCH:pc_write_active\n__FCOV__:REQ_PC_SWITCH:pc_write_word_mode\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:111: FAIL: [REQ_RESET] r0 should be 0 after puc, but got 0000\n       Time: 200000 Scope: tb_REQ_RESET",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_RESET:puc_asserted\n__COV__:omsp_register_file.v:58\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:57\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__COV__:omsp_register_file.v:86\n__FCOV__:REQ_STATUS_REGISTER_UPDATE:sr_retain_flags\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DESTINATION_READ:read_dest_r2\n__FCOV__:REQ_DESTINATION_READ:read_dest_r3\n__FCOV__:REQ_DESTINATION_READ:read_dest_r4\n__FCOV__:REQ_DESTINATION_READ:read_dest_r5\n__FCOV__:REQ_DESTINATION_READ:read_dest_r6\n__FCOV__:REQ_DESTINATION_READ:read_dest_r7\n__FCOV__:REQ_DESTINATION_READ:read_dest_r8\n__FCOV__:REQ_DESTINATION_READ:read_dest_r9\n__FCOV__:REQ_DESTINATION_READ:read_dest_r10\n__FCOV__:REQ_DESTINATION_READ:read_dest_r11\n__FCOV__:REQ_DESTINATION_READ:read_dest_r12\n__FCOV__:REQ_DESTINATION_READ:read_dest_r13\n__FCOV__:REQ_DESTINATION_READ:read_dest_r14\n__FCOV__:REQ_DESTINATION_READ:read_dest_r15\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__FCOV__:REQ_PC_SWITCH:pc_write_active\n__FCOV__:REQ_PC_SWITCH:pc_write_word_mode\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET.sv:111: FAIL: [REQ_RESET] r0 should be 0 after puc, but got 0000\n       Time: 200000 Scope: tb_REQ_RESET",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

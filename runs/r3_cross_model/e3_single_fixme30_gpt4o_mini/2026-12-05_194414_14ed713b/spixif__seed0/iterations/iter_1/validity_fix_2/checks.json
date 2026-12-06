@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/spixif__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:49: FAIL: SS mismatch [REQ_RESET_INIT]\n       Time: 65000 Scope: tb_SPIxIF.check_outputs",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:49: FAIL: SS mismatch [REQ_RESET_INIT]\n       Time: 65000 Scope: tb_SPIxIF.check_outputs",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_RESET_INIT:reset_active\n__COV__:SPIxIF.v:90\n__COV__:SPIxIF.v:121\n__COV__:SPIxIF.v:154\n__COV__:SPIxIF.v:147\n__COV__:SPIxIF.v:140\n__COV__:SPIxIF.v:133\n__COV__:SPIxIF.v:125\n__COV__:SPIxIF.v:114\n__COV__:SPIxIF.v:103\n__COV__:SPIxIF.v:73\n__COV__:SPIxIF.v:64\n__COV__:SPIxIF.v:57\n__COV__:SPIxIF.v:50\n__COV__:SPIxIF.v:40\n__COV__:SPIxIF.v:41\n__COV__:SPIxIF.v:33\n__FCOV__:REQ_CONFIG_CAPTURE:config_capture_active\n__COV__:SPIxIF.v:129\n__COV__:SPIxIF.v:158\n__FCOV__:REQ_SCK_GENERATION:sck_idle_level\n__COV__:SPIxIF.v:89\n__COV__:SPIxIF.v:109\n__COV__:SPIxIF.v:120\n__COV__:SPIxIF.v:88\n__COV__:SPIxIF.v:99\n__COV__:SPIxIF.v:98\n__COV__:SPIxIF.v:35\n__COV__:SPIxIF.v:43\n__COV__:SPIxIF.v:44\n__COV__:SPIxIF.v:52\n__COV__:SPIxIF.v:59\n__COV__:SPIxIF.v:66\n__COV__:SPIxIF.v:149\n__COV__:SPIxIF.v:156\nFATAL: /work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:49: FAIL: SS mismatch [REQ_RESET_INIT]\n       Time: 65000 Scope: tb_SPIxIF.check_outputs",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

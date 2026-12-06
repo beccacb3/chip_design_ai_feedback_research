@@ -1,0 +1,6 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mix_columns__seed0/iterations/iter_0/testbench.sv:110: FAIL: [REQ_ENC_SUM_PARTIAL] sum_p[3] mismatch: expected 0, got 05
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.check_sum_p
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mix_columns__seed0/iterations/iter_0/testbench.sv:162: FAIL: [REQ_DEC_Y0_Y1] Expected mix_out_enc = xxxxxxxx, got 0304090a
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y0_Y1.check_outputs
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mix_columns__seed0/iterations/iter_0/testbench.sv:215: FAIL: [REQ_DEC_Y2] Expected y[2] = 03, got 06
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y2.check_y2

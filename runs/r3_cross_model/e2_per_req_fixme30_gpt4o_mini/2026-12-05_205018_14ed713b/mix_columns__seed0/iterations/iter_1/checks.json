@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:29: FAIL: [REQ_BYTE_EXTRACTION] Expected col[0] = 1, got 67\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_BYTE_EXTRACTION.check_byte_extraction\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:97: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_GF_MULT_02.check_aes_mult_02\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:228: FAIL: [REQ_ENC_SUM_PARTIAL] Encryption output mismatch. Expected: 03010203, Got: 0304090a\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.check_sum_p\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:280: FAIL: [REQ_DEC_Y0_Y1] Expected mix_out_enc = 00000000, got 01010302\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y0_Y1.check_output\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:333: FAIL: [REQ_DEC_Y2] Expected y[2] = 06, got 0c\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y2.check_y2",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:29: FAIL: [REQ_BYTE_EXTRACTION] Expected col[0] = 1, got 67\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_BYTE_EXTRACTION.check_byte_extraction\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:97: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_GF_MULT_02.check_aes_mult_02\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:228: FAIL: [REQ_ENC_SUM_PARTIAL] Encryption output mismatch. Expected: 03010203, Got: 0304090a\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.check_sum_p\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:280: FAIL: [REQ_DEC_Y0_Y1] Expected mix_out_enc = 00000000, got 01010302\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y0_Y1.check_output\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_1/testbench.sv:333: FAIL: [REQ_DEC_Y2] Expected y[2] = 06, got 0c\n       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y2.check_y2",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

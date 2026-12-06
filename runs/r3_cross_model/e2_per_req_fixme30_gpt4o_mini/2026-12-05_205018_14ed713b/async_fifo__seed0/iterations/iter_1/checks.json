@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:181: warning: task definition for \"test_write_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:205: warning: task definition for \"test_write_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:229: warning: task definition for \"test_write_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:253: warning: task definition for \"test_write_last_address\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:465: warning: task definition for \"test_full_flags\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:776: warning: task definition for \"test_write_pointer_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:794: warning: task definition for \"test_read_pointer_sync\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:1010: warning: task definition for \"write_only\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:1028: warning: task definition for \"read_only\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:1047: warning: task definition for \"both_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:1075: warning: task definition for \"both_disabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:69: FAIL: [REQ_RESET] FIFO should be empty after reset.\n       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_RESET\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:678: FAIL: [REQ_EMPTY_FLAGS] FIFO should be almost empty after reset.\n       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_EMPTY_FLAGS.check_empty_conditions",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:69: FAIL: [REQ_RESET] FIFO should be empty after reset.\n       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_RESET\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/testbench.sv:678: FAIL: [REQ_EMPTY_FLAGS] FIFO should be almost empty after reset.\n       Time: 30000 Scope: async_fifo_combined_tb.u_REQ_EMPTY_FLAGS.check_empty_conditions",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

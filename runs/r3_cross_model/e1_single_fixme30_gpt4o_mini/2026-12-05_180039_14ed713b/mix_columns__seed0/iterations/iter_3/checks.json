@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/mix_columns__seed0/iterations/iter_3/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/mix_columns__seed0/iterations/iter_3/testbench.sv:18: FAIL: mix_out_enc mismatch. Expected: 02030104, Got: 0304090a\n       Time: 1000 Scope: tb_mix_columns.check_output",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/mix_columns__seed0/iterations/iter_3/testbench.sv:18: FAIL: mix_out_enc mismatch. Expected: 02030104, Got: 0304090a\n       Time: 1000 Scope: tb_mix_columns.check_output",
+      "stderr": ""
+    }
+  }
+]

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_SOURCE_READ.sv:82: FAIL: [REQ_SOURCE_READ] sr_clr src sel 4 did not read r2: 0000
+       Time: 356000 Scope: tb_REQ_SOURCE_READ

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/mdio_slave__seed0/iterations/iter_0/REQ_PHY_ADDRESS_CAPTURE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PHY_ADDRESS_CAPTURE.sv:77: FAIL: [REQ_PHY_ADDRESS_CAPTURE] read match no reg_read phy=0\n       Time: 142600000 Scope: tb_REQ_PHY_ADDRESS_CAPTURE.do_rd",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PHY_ADDRESS_CAPTURE.sv:77: FAIL: [REQ_PHY_ADDRESS_CAPTURE] read match no reg_read phy=0\n       Time: 142600000 Scope: tb_REQ_PHY_ADDRESS_CAPTURE.do_rd",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:mdio_slave.v:50\n__COV__:mdio_slave.v:51\n__COV__:mdio_slave.v:52\n__COV__:mdio_slave.v:53\n__COV__:mdio_slave.v:54\n__COV__:mdio_slave.v:124\n__COV__:mdio_slave.v:125\n__COV__:mdio_slave.v:126\n__COV__:mdio_slave.v:127\n__COV__:mdio_slave.v:128\n__COV__:mdio_slave.v:129\n__FCOV__:REQ_RESET:reset_active\n__COV__:mdio_slave.v:114\n__COV__:mdio_slave.v:115\n__COV__:mdio_slave.v:104\n__COV__:mdio_slave.v:112\n__COV__:mdio_slave.v:110\n__COV__:mdio_slave.v:108\n__COV__:mdio_slave.v:106\n__COV__:mdio_slave.v:358\n__COV__:mdio_slave.v:354\n__COV__:mdio_slave.v:353\n__COV__:mdio_slave.v:116\n__COV__:mdio_slave.v:355\n__FCOV__:REQ_READ_OPERATION:idle_driver_disabled\n__COV__:mdio_slave.v:64\n__COV__:mdio_slave.v:72\n__COV__:mdio_slave.v:80\n__COV__:mdio_slave.v:92\n__COV__:mdio_slave.v:100\n__COV__:mdio_slave.v:154\n__COV__:mdio_slave.v:168\n__COV__:mdio_slave.v:178\n__COV__:mdio_slave.v:186\n__COV__:mdio_slave.v:194\n__COV__:mdio_slave.v:202\n__COV__:mdio_slave.v:211\n__COV__:mdio_slave.v:221\n__COV__:mdio_slave.v:230\n__COV__:mdio_slave.v:238\n__COV__:mdio_slave.v:247\n__COV__:mdio_slave.v:255\n__COV__:mdio_slave.v:264\n__COV__:mdio_slave.v:274\n__COV__:mdio_slave.v:283\n__COV__:mdio_slave.v:291\n__COV__:mdio_slave.v:300\n__COV__:mdio_slave.v:308\n__COV__:mdio_slave.v:319\n__COV__:mdio_slave.v:330\n__COV__:mdio_slave.v:339\n__COV__:mdio_slave.v:349\n__FCOV__:REQ_PREAMBLE_DETECTION:preamble_start\n__COV__:mdio_slave.v:359\n__FCOV__:REQ_FRAME_COUNTER:counter_enabled\n__COV__:mdio_slave.v:96\n__COV__:mdio_slave.v:164\n__FCOV__:REQ_PREAMBLE_DETECTION:preamble_ones\n__COV__:mdio_slave.v:158\n__FCOV__:REQ_PREAMBLE_DETECTION:preamble_complete\n__FCOV__:REQ_FRAME_COUNTER:preamble_terminal_count\n__FCOV__:REQ_FRAME_COUNTER:counter_disabled\n__COV__:mdio_slave.v:174\n__FCOV__:REQ_PREAMBLE_DETECTION:start_bit_zero\n__COV__:mdio_slave.v:182\n__FCOV__:REQ_PREAMBLE_DETECTION:invalid_second_start_bit\n__FCOV__:REQ_PREAMBLE_DETECTION:start_bit_one\n__COV__:mdio_slave.v:190\n__FCOV__:REQ_PREAMBLE_DETECTION:opcode_first_bit\n__FCOV__:REQ_PREAMBLE_DETECTION:write_opcode_first_bit\n__COV__:mdio_slave.v:251\n__FCOV__:REQ_PREAMBLE_DETECTION:invalid_write_opcode\n__FCOV__:REQ_PREAMBLE_DETECTION:write_opcode_second_bit\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:write_phy_capture_start\n__FCOV__:REQ_WRITE_OPERATION:write_opcode_detected\n__COV__:mdio_slave.v:260\n__COV__:mdio_slave.v:315\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:phy_addr_shift\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:phy_addr_shift_zero\n__COV__:mdio_slave.v:60\n__FCOV__:REQ_REG_ADDRESS_CAPTURE:write_reg_addr_capture_start\n__FCOV__:REQ_FRAME_COUNTER:write_phy_terminal_count\n__COV__:mdio_slave.v:270\n__COV__:mdio_slave.v:326\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:write_address_match\n__FCOV__:REQ_REG_ADDRESS_CAPTURE:reg_addr_shift_zero\n__COV__:mdio_slave.v:68\n__FCOV__:REQ_REG_ADDRESS_CAPTURE:reg_addr_shift\n__FCOV__:REQ_FRAME_COUNTER:write_register_terminal_count\n__COV__:mdio_slave.v:279\n__FCOV__:REQ_WRITE_OPERATION:write_turnaround_first_bit\n__COV__:mdio_slave.v:287\n__FCOV__:REQ_WRITE_OPERATION:invalid_second_turnaround_bit\n__FCOV__:REQ_WRITE_OPERATION:write_turnaround_second_bit\n__COV__:mdio_slave.v:296\n__COV__:mdio_slave.v:335\n__FCOV__:REQ_WRITE_OPERATION:write_data_shift_zero\n__FCOV__:REQ_WRITE_OPERATION:write_driver_disabled\n__FCOV__:REQ_WRITE_OPERATION:write_data_shift\n__COV__:mdio_slave.v:76\n__FCOV__:REQ_FRAME_COUNTER:write_data_terminal_count\n__COV__:mdio_slave.v:304\n__FCOV__:REQ_WRITE_OPERATION:write_complete\n__FCOV__:REQ_WRITE_OPERATION:write_signal_asserted\n__FCOV__:REQ_WRITE_OPERATION:write_complete_mixed\n__COV__:mdio_slave.v:198\n__FCOV__:REQ_PREAMBLE_DETECTION:invalid_read_opcode\n__FCOV__:REQ_PREAMBLE_DETECTION:opcode_second_bit\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:phy_addr_capture_start\n__FCOV__:REQ_READ_OPERATION:read_opcode_second_bit\n__COV__:mdio_slave.v:207\n__FCOV__:REQ_REG_ADDRESS_CAPTURE:reg_addr_capture_start\n__FCOV__:REQ_FRAME_COUNTER:read_phy_terminal_count\n__COV__:mdio_slave.v:217\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:read_address_match\n__FCOV__:REQ_FRAME_COUNTER:read_register_terminal_count\n__COV__:mdio_slave.v:226\n__FCOV__:REQ_READ_OPERATION:read_turnaround_high\n__FCOV__:REQ_READ_OPERATION:read_signal_asserted\n__FCOV__:REQ_WRITE_OPERATION:invalid_first_turnaround_bit\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:write_address_mismatch\n__FCOV__:REQ_ADDRESS_MISMATCH_IGNORE:phy_addr_mismatch_during_write\n__FCOV__:REQ_PREAMBLE_DETECTION:interrupted_preamble\n__FCOV__:REQ_PHY_ADDRESS_CAPTURE:read_address_mismatch\n__FCOV__:REQ_ADDRESS_MISMATCH_IGNORE:phy_addr_mismatch_during_read\n__FCOV__:REQ_READ_OPERATION:read_turnaround_invalid\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_PHY_ADDRESS_CAPTURE.sv:77: FAIL: [REQ_PHY_ADDRESS_CAPTURE] read match no reg_read phy=0\n       Time: 142600000 Scope: tb_REQ_PHY_ADDRESS_CAPTURE.do_rd",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

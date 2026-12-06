@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:424: warning: task definition for \"precharge_all_banks\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:436: warning: task definition for \"test_read_output_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:460: warning: task definition for \"test_output_disabled_driver_released\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:473: warning: task definition for \"test_read_unmasked\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:496: warning: task definition for \"test_read_low_byte_masked\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:519: warning: task definition for \"test_read_high_byte_masked\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:542: warning: task definition for \"test_read_both_bytes_masked\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:632: warning: task definition for \"test_external_clock_high_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:641: warning: task definition for \"test_external_clock_high_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:650: warning: task definition for \"test_internal_clock_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:663: warning: task definition for \"test_disabled_during_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:679: warning: task definition for \"test_disabled_during_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nat time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nat time        25 ns ERROR: tRC violation during Auto Refresh\nat time        25 ns ERROR: All banks must be Precharge before Auto Refresh\nat time        35 ns ERROR: Bank 0 is not Precharged.\nat time        35 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:658: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: mt48lc8m16a2_combined_tb.u_REQ_CLOCK_ENABLE.test_internal_clock_high",
+    "details": {
+      "stdout": "at time        15 ns ERROR: Bank 0 is not Precharged.\nat time        15 ns ERROR: tMRD violation during Activate bank = 0\nat time        15 ns ERROR: tRC violation during Activate bank = 0\nat time        25 ns ERROR: tRC violation during Auto Refresh\nat time        25 ns ERROR: All banks must be Precharge before Auto Refresh\nat time        35 ns ERROR: Bank 0 is not Precharged.\nat time        35 ns ERROR: tRC violation during Activate bank = 0\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:658: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: mt48lc8m16a2_combined_tb.u_REQ_CLOCK_ENABLE.test_internal_clock_high",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

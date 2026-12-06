@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:564: FAIL: [REQ_DEQUANTIZATION] idx=1 step=8 code=0 exp=10001 got=-32768
+       Time: 90000 Scope: ima_adpcm_dec_combined_tb.u_REQ_DEQUANTIZATION.run
+

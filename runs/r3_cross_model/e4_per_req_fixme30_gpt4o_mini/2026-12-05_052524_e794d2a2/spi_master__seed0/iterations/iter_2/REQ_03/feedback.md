@@ -1,0 +1,8 @@
+### Requirement Group `[REQ_03]`
+Requirement: A send error is asserted when a write is attempted while the input buffer is not empty, and is cleared on reset or when res_senderr is asserted.
+
+### compile feedback
+Compilation failed:
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_03.sv:64: error: data is not a valid l-value in tb_REQ_03.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_1/req_tbs/tb_REQ_03.sv:10:      : data is declared here as wire.
+1 error(s) during elaboration.

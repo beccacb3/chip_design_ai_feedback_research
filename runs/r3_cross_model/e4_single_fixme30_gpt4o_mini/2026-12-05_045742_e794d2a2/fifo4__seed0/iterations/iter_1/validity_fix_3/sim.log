@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/fifo4__seed0/iterations/iter_1/testbench.sv:129: [REQ_EMPTY_FLAG] FAIL: Expected empty flag to be 0, got 1.
+       Time: 15000 Scope: tb_fifo4.check_fifo_state

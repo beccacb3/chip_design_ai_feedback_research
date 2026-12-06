@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_WAIT_STATE.sv:88: FAIL: [REQ_WAIT_STATE] Expected valid_o = 0, got 1
+       Time: 50000 Scope: tb_REQ_WAIT_STATE.check_state

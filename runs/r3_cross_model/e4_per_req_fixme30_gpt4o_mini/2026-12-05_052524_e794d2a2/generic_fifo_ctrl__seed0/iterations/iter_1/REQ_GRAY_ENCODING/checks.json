@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/REQ_GRAY_ENCODING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:71: warning: task definition for \"test_gray_encoding\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:111: FAIL: [REQ_GRAY_ENCODING] Write Pointer Gray Code mismatch: expected 0, got 1\n       Time: 27000 Scope: tb_REQ_GRAY_ENCODING.check_gray_encoding",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:111: FAIL: [REQ_GRAY_ENCODING] Write Pointer Gray Code mismatch: expected 0, got 1\n       Time: 27000 Scope: tb_REQ_GRAY_ENCODING.check_gray_encoding",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:generic_fifo_ctrl.v:67\n__COV__:generic_fifo_ctrl.v:123\n__COV__:generic_fifo_ctrl.v:124\n__COV__:generic_fifo_ctrl.v:125\n__FCOV__:REQ_WRITE_CONTROL:write_reset\n__FCOV__:REQ_WRITE_DOMAIN_CDC:write_domain_reset\n__COV__:generic_fifo_ctrl.v:83\n__COV__:generic_fifo_ctrl.v:110\n__COV__:generic_fifo_ctrl.v:111\n__COV__:generic_fifo_ctrl.v:112\n__FCOV__:REQ_READ_CONTROL:read_reset\n__FCOV__:REQ_READ_DOMAIN_CDC:read_domain_reset\n__COV__:generic_fifo_ctrl.v:153\n__COV__:generic_fifo_ctrl.v:75\n__COV__:generic_fifo_ctrl.v:145\n__COV__:generic_fifo_ctrl.v:144\n__FCOV__:REQ_GRAY_ENCODING:write_pointer_zero\n__COV__:generic_fifo_ctrl.v:100\n__COV__:generic_fifo_ctrl.v:102\n__FCOV__:REQ_GRAY_DECODING:read_gray_zero\n__COV__:generic_fifo_ctrl.v:152\n__FCOV__:REQ_GRAY_ENCODING:read_pointer_zero\n__COV__:generic_fifo_ctrl.v:93\n__COV__:generic_fifo_ctrl.v:95\n__FCOV__:REQ_GRAY_DECODING:write_gray_zero\n__COV__:generic_fifo_ctrl.v:89\n__COV__:generic_fifo_ctrl.v:142\n__FCOV__:REQ_FIFO_LEVELS:write_level_zero\n__FCOV__:REQ_WRITE_STATUS:fifo_not_full\n__FCOV__:REQ_WRITE_STATUS:below_almost_full\n__COV__:generic_fifo_ctrl.v:60\n__COV__:generic_fifo_ctrl.v:61\n__COV__:generic_fifo_ctrl.v:90\n__COV__:generic_fifo_ctrl.v:143\n__FCOV__:REQ_FIFO_LEVELS:read_level_zero\n__FCOV__:REQ_READ_STATUS:fifo_empty\n__COV__:generic_fifo_ctrl.v:62\n__COV__:generic_fifo_ctrl.v:63\n__COV__:generic_fifo_ctrl.v:123\n__COV__:generic_fifo_ctrl.v:124\n__COV__:generic_fifo_ctrl.v:125\n__COV__:generic_fifo_ctrl.v:110\n__COV__:generic_fifo_ctrl.v:111\n__COV__:generic_fifo_ctrl.v:112\n__FCOV__:REQ_WRITE_CONTROL:write_disabled\n__FCOV__:REQ_READ_CONTROL:read_disabled\n__COV__:generic_fifo_ctrl.v:70\n__COV__:generic_fifo_ctrl.v:128\n__COV__:generic_fifo_ctrl.v:129\n__COV__:generic_fifo_ctrl.v:130\n__FCOV__:REQ_WRITE_CONTROL:accepted_write\n__FCOV__:REQ_FIFO_LEVELS:write_level_nonzero\n__FCOV__:REQ_GRAY_ENCODING:write_pointer_nonzero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:111: FAIL: [REQ_GRAY_ENCODING] Write Pointer Gray Code mismatch: expected 0, got 1\n       Time: 27000 Scope: tb_REQ_GRAY_ENCODING.check_gray_encoding",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:generic_fifo_ctrl.v:67\n__COV__:generic_fifo_ctrl.v:123\n__COV__:generic_fifo_ctrl.v:124\n__COV__:generic_fifo_ctrl.v:125\n__FCOV__:REQ_WRITE_CONTROL:write_reset\n__FCOV__:REQ_WRITE_DOMAIN_CDC:write_domain_reset\n__COV__:generic_fifo_ctrl.v:83\n__COV__:generic_fifo_ctrl.v:110\n__COV__:generic_fifo_ctrl.v:111\n__COV__:generic_fifo_ctrl.v:112\n__FCOV__:REQ_READ_CONTROL:read_reset\n__FCOV__:REQ_READ_DOMAIN_CDC:read_domain_reset\n__COV__:generic_fifo_ctrl.v:153\n__COV__:generic_fifo_ctrl.v:75\n__COV__:generic_fifo_ctrl.v:145\n__COV__:generic_fifo_ctrl.v:144\n__FCOV__:REQ_GRAY_ENCODING:write_pointer_zero\n__COV__:generic_fifo_ctrl.v:100\n__COV__:generic_fifo_ctrl.v:102\n__FCOV__:REQ_GRAY_DECODING:read_gray_zero\n__COV__:generic_fifo_ctrl.v:152\n__FCOV__:REQ_GRAY_ENCODING:read_pointer_zero\n__COV__:generic_fifo_ctrl.v:93\n__COV__:generic_fifo_ctrl.v:95\n__FCOV__:REQ_GRAY_DECODING:write_gray_zero\n__COV__:generic_fifo_ctrl.v:89\n__COV__:generic_fifo_ctrl.v:142\n__FCOV__:REQ_FIFO_LEVELS:write_level_zero\n__FCOV__:REQ_WRITE_STATUS:fifo_not_full\n__FCOV__:REQ_WRITE_STATUS:below_almost_full\n__COV__:generic_fifo_ctrl.v:60\n__COV__:generic_fifo_ctrl.v:61\n__COV__:generic_fifo_ctrl.v:90\n__COV__:generic_fifo_ctrl.v:143\n__FCOV__:REQ_FIFO_LEVELS:read_level_zero\n__FCOV__:REQ_READ_STATUS:fifo_empty\n__COV__:generic_fifo_ctrl.v:62\n__COV__:generic_fifo_ctrl.v:63\n__COV__:generic_fifo_ctrl.v:123\n__COV__:generic_fifo_ctrl.v:124\n__COV__:generic_fifo_ctrl.v:125\n__COV__:generic_fifo_ctrl.v:110\n__COV__:generic_fifo_ctrl.v:111\n__COV__:generic_fifo_ctrl.v:112\n__FCOV__:REQ_WRITE_CONTROL:write_disabled\n__FCOV__:REQ_READ_CONTROL:read_disabled\n__COV__:generic_fifo_ctrl.v:70\n__COV__:generic_fifo_ctrl.v:128\n__COV__:generic_fifo_ctrl.v:129\n__COV__:generic_fifo_ctrl.v:130\n__FCOV__:REQ_WRITE_CONTROL:accepted_write\n__FCOV__:REQ_FIFO_LEVELS:write_level_nonzero\n__FCOV__:REQ_GRAY_ENCODING:write_pointer_nonzero\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_ENCODING.sv:111: FAIL: [REQ_GRAY_ENCODING] Write Pointer Gray Code mismatch: expected 0, got 1\n       Time: 27000 Scope: tb_REQ_GRAY_ENCODING.check_gray_encoding",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/rtcdate__seed0/final/testbench.sv:295: warning: task definition for "test_last_day_of_month" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/rtcdate__seed0/final/testbench.sv:1084: warning: task definition for "read_date" has an empty port declaration list!

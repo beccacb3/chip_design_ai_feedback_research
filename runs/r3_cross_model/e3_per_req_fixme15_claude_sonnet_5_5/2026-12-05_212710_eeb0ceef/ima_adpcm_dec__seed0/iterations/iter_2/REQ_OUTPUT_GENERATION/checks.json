@@ -1,0 +1,292 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/REQ_OUTPUT_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_OUTPUT_GENERATION]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 11/12 (exercised: 11/12, 92%).\n  - [REQ_RESET_INIT] (When reset is asserted, the decoder must initialize its internal state.\nThe predictor sample is cleared to zero, the predictor valid flag is\ndeasserted, the output sample is cleared to zero, the output valid flag\nis deasserted, and the step index is cleared to zero.\n): NOT EXERCISED\n  - [REQ_STATE_LOAD] (When inStateLoad is asserted (and reset is not asserted), the decoder\nloads the initial predictor sample and step index from the input ports.\nThe predictor sample is loaded with inPredictSamp shifted left by 3 bits,\nthe predictor valid flag is cleared, and the step index is loaded with\ninStepIndex.\n): PASS\n  - [REQ_PREDICTOR_UPDATE] (When inValid is asserted (and reset and inStateLoad are not asserted),\nthe decoder updates the predictor sample based on the dequantized\ndifference and the current predictor. The predictor sample is saturated\nto the maximum positive or negative value if the corrected prediction\noverflows, otherwise it is set to the corrected prediction. The predictor\nvalid flag is set to indicate a new predictor is available.\n): PASS\n  - [REQ_PREDICTOR_INVALID] (When no valid input is present and neither reset nor inStateLoad is\nasserted, the predictor valid flag is cleared, indicating that no new\npredictor sample is available for output generation.\n): PASS\n  - [REQ_DEQUANTIZATION] (The dequantized difference signal is computed combinationally from the\ninput ADPCM code and the current step size. The step size is added with\nweights based on the lower three bits of the input code.\n): PASS\n  - [REQ_PREDICTION_CORRECTION] (The corrected prediction is computed combinationally by adding or\nsubtracting the dequantized difference from the current predictor,\ndepending on the sign bit of the input ADPCM code.\n): PASS\n  - [REQ_INPUT_READY] (The inReady output is asserted when the decoder is not holding a valid\npredictor, indicating it is ready to accept new input data.\n): PASS\n  - [REQ_OUTPUT_GENERATION] (When the predictor valid flag is set (and reset is not asserted), the\ndecoder generates the output sample from the predictor. The output is\nsaturated to the maximum positive or negative 16-bit value if the\npre-output overflows, otherwise it is set to the lower 16 bits of the\npre-output. The output valid flag is set to indicate a new sample is\navailable.\n): PASS\n  - [REQ_OUTPUT_INVALID] (When the predictor valid flag is not set (and reset is not asserted),\nthe output valid flag is cleared, indicating that no new output sample\nis available.\n): PASS\n  - [REQ_STEP_DELTA_LOOKUP] (The step delta is determined by the lower three bits of the ADPCM input. Codes 0 through 3 produce a signed delta of -1, encoded as 5'd31. Codes 4 through 7 produce positive deltas of 2, 4, 6 and 8 respectively.): PASS\n  - [REQ_STEP_INDEX_UPDATE] (When inValid is asserted (and reset and inStateLoad are not asserted),\nthe step index is updated based on the pre-step index. The new index is\nclamped to the range 0 to 88.\n): PASS\n  - [REQ_STEP_SIZE_LOOKUP] (The step size is updated on every clock edge based on the current step\nindex. The step size is looked up from the IMA ADPCM step size table,\nwith indices 0 through 88 mapping to the standard table values and any\nout-of-range index defaulting to the maximum step size.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 12,
+      "exercised_groups": 11,
+      "passing_groups": 11,
+      "req_group_coverage_score": 0.9167,
+      "groups": {
+        "REQ_RESET_INIT": {
+          "description": "When reset is asserted, the decoder must initialize its internal state.\nThe predictor sample is cleared to zero, the predictor valid flag is\ndeasserted, the output sample is cleared to zero, the output valid flag\nis deasserted, and the step index is cleared to zero.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_STATE_LOAD": {
+          "description": "When inStateLoad is asserted (and reset is not asserted), the decoder\nloads the initial predictor sample and step index from the input ports.\nThe predictor sample is loaded with inPredictSamp shifted left by 3 bits,\nthe predictor valid flag is cleared, and the step index is loaded with\ninStepIndex.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PREDICTOR_UPDATE": {
+          "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe decoder updates the predictor sample based on the dequantized\ndifference and the current predictor. The predictor sample is saturated\nto the maximum positive or negative value if the corrected prediction\noverflows, otherwise it is set to the corrected prediction. The predictor\nvalid flag is set to indicate a new predictor is available.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PREDICTOR_INVALID": {
+          "description": "When no valid input is present and neither reset nor inStateLoad is\nasserted, the predictor valid flag is cleared, indicating that no new\npredictor sample is available for output generation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DEQUANTIZATION": {
+          "description": "The dequantized difference signal is computed combinationally from the\ninput ADPCM code and the current step size. The step size is added with\nweights based on the lower three bits of the input code.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PREDICTION_CORRECTION": {
+          "description": "The corrected prediction is computed combinationally by adding or\nsubtracting the dequantized difference from the current predictor,\ndepending on the sign bit of the input ADPCM code.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_INPUT_READY": {
+          "description": "The inReady output is asserted when the decoder is not holding a valid\npredictor, indicating it is ready to accept new input data.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OUTPUT_GENERATION": {
+          "description": "When the predictor valid flag is set (and reset is not asserted), the\ndecoder generates the output sample from the predictor. The output is\nsaturated to the maximum positive or negative 16-bit value if the\npre-output overflows, otherwise it is set to the lower 16 bits of the\npre-output. The output valid flag is set to indicate a new sample is\navailable.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OUTPUT_INVALID": {
+          "description": "When the predictor valid flag is not set (and reset is not asserted),\nthe output valid flag is cleared, indicating that no new output sample\nis available.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STEP_DELTA_LOOKUP": {
+          "description": "The step delta is determined by the lower three bits of the ADPCM input. Codes 0 through 3 produce a signed delta of -1, encoded as 5'd31. Codes 4 through 7 produce positive deltas of 2, 4, 6 and 8 respectively.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STEP_INDEX_UPDATE": {
+          "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe step index is updated based on the pre-step index. The new index is\nclamped to the range 0 to 88.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STEP_SIZE_LOOKUP": {
+          "description": "The step size is updated on every clock edge based on the current step\nindex. The step size is looked up from the IMA ADPCM step size table,\nwith indices 0 through 88 mapping to the standard table values and any\nout-of-range index defaulting to the maximum step size.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 32/35 (91%, target 100%).\n  - [REQ_RESET_INIT] code coverage: 5/5 (100%)\n  - [REQ_STATE_LOAD] code coverage: 3/3 (100%)\n  - [REQ_PREDICTOR_UPDATE] code coverage: 4/4 (100%)\n  - [REQ_PREDICTOR_INVALID] code coverage: 1/1 (100%)\n  - [REQ_DEQUANTIZATION] code coverage: 1/1 (100%)\n  - [REQ_PREDICTION_CORRECTION] code coverage: 1/1 (100%)\n  - [REQ_INPUT_READY] code coverage: 1/1 (100%)\n  - [REQ_OUTPUT_GENERATION] code coverage: 3/4 (75%) -- uncovered RTL lines: [76]\n  - [REQ_OUTPUT_INVALID] code coverage: 1/1 (100%)\n  - [REQ_STEP_DELTA_LOOKUP] code coverage: 8/8 (100%)\n  - [REQ_STEP_INDEX_UPDATE] code coverage: 1/3 (33%) -- uncovered RTL lines: [107, 109]\n  - [REQ_STEP_SIZE_LOOKUP] code coverage: 3/3 (100%)\nUncovered RTL statements:\n  - ima_adpcm_dec.v:76: outSamp <= {1'b1, 15'b0};\n  - ima_adpcm_dec.v:107: stepIndex <= 7'd0;\n  - ima_adpcm_dec.v:109: stepIndex <= 7'd88;",
+    "details": {
+      "available": true,
+      "total_points": 35,
+      "covered_points": 32,
+      "coverage_score": 0.9143,
+      "uncovered_lines": [
+        "ima_adpcm_dec.v:76: outSamp <= {1'b1, 15'b0};",
+        "ima_adpcm_dec.v:107: stepIndex <= 7'd0;",
+        "ima_adpcm_dec.v:109: stepIndex <= 7'd88;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET_INIT": {
+          "rtl_lines": [
+            35,
+            36,
+            68,
+            69,
+            101
+          ],
+          "covered_lines": [
+            35,
+            36,
+            68,
+            69,
+            101
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_STATE_LOAD": {
+          "rtl_lines": [
+            40,
+            41,
+            103
+          ],
+          "covered_lines": [
+            40,
+            41,
+            103
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PREDICTOR_UPDATE": {
+          "rtl_lines": [
+            46,
+            48,
+            50,
+            51
+          ],
+          "covered_lines": [
+            46,
+            48,
+            50,
+            51
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PREDICTOR_INVALID": {
+          "rtl_lines": [
+            54
+          ],
+          "covered_lines": [
+            54
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DEQUANTIZATION": {
+          "rtl_lines": [
+            56
+          ],
+          "covered_lines": [
+            56
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_PREDICTION_CORRECTION": {
+          "rtl_lines": [
+            60
+          ],
+          "covered_lines": [
+            60
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_INPUT_READY": {
+          "rtl_lines": [
+            62
+          ],
+          "covered_lines": [
+            62
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_OUTPUT_GENERATION": {
+          "rtl_lines": [
+            74,
+            76,
+            78,
+            79
+          ],
+          "covered_lines": [
+            74,
+            78,
+            79
+          ],
+          "uncovered_lines": [
+            76
+          ],
+          "coverage_score": 0.75
+        },
+        "REQ_OUTPUT_INVALID": {
+          "rtl_lines": [
+            82
+          ],
+          "covered_lines": [
+            82
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_STEP_DELTA_LOOKUP": {
+          "rtl_lines": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94
+          ],
+          "covered_lines": [
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_STEP_INDEX_UPDATE": {
+          "rtl_lines": [
+            107,
+            109,
+            111
+          ],
+          "covered_lines": [
+            111
+          ],
+          "uncovered_lines": [
+            107,
+            109
+          ],
+          "coverage_score": 0.3333
+        },
+        "REQ_STEP_SIZE_LOOKUP": {
+          "rtl_lines": [
+            117,
+            205,
+            206
+          ],
+          "covered_lines": [
+            117,
+            205,
+            206
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

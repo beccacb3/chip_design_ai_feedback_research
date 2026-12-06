@@ -1,0 +1,136 @@
+{
+  "available": true,
+  "total_coverpoints": 32,
+  "hit_coverpoints_count": 26,
+  "functional_coverage_score": 0.8125,
+  "hit_coverpoints": [
+    "REQ_RESET:reset_active",
+    "REQ_RESET:reset_release",
+    "REQ_WAIT_STATE:draw_started",
+    "REQ_WAIT_STATE:x_reversed",
+    "REQ_WAIT_STATE:x_normal",
+    "REQ_WAIT_STATE:y_reversed",
+    "REQ_WAIT_STATE:y_normal",
+    "REQ_WAIT_STATE:horizontal_line",
+    "REQ_WAIT_STATE:vertical_line",
+    "REQ_LINE_PREP:x_major_selected",
+    "REQ_LINE_PREP:y_major_selected",
+    "REQ_LINE_PREP:equal_axis_deltas",
+    "REQ_LINE_STATE_INIT:x_major_init",
+    "REQ_LINE_STATE_INIT:y_major_init",
+    "REQ_LINE_STATE_INIT:left_inside",
+    "REQ_RASTER_VALIDITY:read_inside",
+    "REQ_RASTER_VALIDITY:prev_inside",
+    "REQ_RASTER_STEP_POS_SLOPE:pos_slope_x_major",
+    "REQ_RASTER_STEP_POS_SLOPE:pos_slope_y_major",
+    "REQ_RASTER_STEP_POS_SLOPE:pos_slope_inc_minor",
+    "REQ_RASTER_STEP_POS_SLOPE:pos_slope_no_inc_minor",
+    "REQ_RASTER_STEP_NEG_SLOPE:neg_slope_y_major",
+    "REQ_RASTER_STEP_NEG_SLOPE:neg_slope_x_major",
+    "REQ_RASTER_STEP_NEG_SLOPE:neg_slope_inc_minor",
+    "REQ_RASTER_STEP_NEG_SLOPE:neg_slope_no_inc_minor",
+    "REQ_RASTER_DONE:line_complete"
+  ],
+  "missed_coverpoints": [
+    "REQ_WAIT_STATE:single_point",
+    "REQ_LINE_STATE_INIT:left_outside",
+    "REQ_RASTER_VALIDITY:read_outside",
+    "REQ_RASTER_VALIDITY:prev_outside",
+    "REQ_RASTER_VALIDITY:read_not_requested",
+    "REQ_RASTER_DONE:line_complete_no_read"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "When rst_i is asserted, the module must reset all internal state and outputs to their\ndefault values. This includes clearing the FSM state to wait_state, clearing all\nline-drawing registers, and deasserting busy_o, valid_o, and x_major_o.\n",
+      "hit_coverpoints": [
+        "reset_active",
+        "reset_release"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_WAIT_STATE": {
+      "description": "In wait_state, the module must remain idle until draw_line_i is asserted. When\ndraw_line_i is asserted, the module must transition to line_prep_state, set busy_o\nhigh, clear valid_o, and clear previously_outside_screen. It must also capture the\nendpoint coordinates, reordering them so that the leftmost (or bottommost) point is\nstored as the left pixel and the other as the right pixel, and compute the absolute\nx and y differences and the minor slope direction.\n",
+      "hit_coverpoints": [
+        "draw_started",
+        "x_reversed",
+        "x_normal",
+        "y_reversed",
+        "y_normal",
+        "horizontal_line",
+        "vertical_line"
+      ],
+      "missed_coverpoints": [
+        "single_point"
+      ],
+      "functional_coverage_score": 0.875
+    },
+    "REQ_LINE_PREP": {
+      "description": "In line_prep_state, the module must determine the major axis of the line. If the\nabsolute x difference is greater than the absolute y difference, the major axis is\nX (x_major_o = 1) and delta_major/delta_minor are set to xdiff/ydiff. Otherwise,\nthe major axis is Y (x_major_o = 0) and delta_major/delta_minor are set to\nydiff/xdiff. The module then transitions to line_state.\n",
+      "hit_coverpoints": [
+        "x_major_selected",
+        "y_major_selected",
+        "equal_axis_deltas"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_LINE_STATE_INIT": {
+      "description": "In line_state, the module must initialize the output coordinates and the major\ngoal. If x_major_o is set, major_o is initialized to the integer part of\nleft_pixel_x, minor_o to the integer part of left_pixel_y, and major_goal to the\ninteger part of right_pixel_x. Otherwise, major_o is initialized to the integer\npart of left_pixel_y, minor_o to the integer part of left_pixel_x, and major_goal\nto the integer part of right_pixel_y. The error term eps is cleared, busy_o is set\nhigh, and valid_o is set based on whether the left pixel is inside the screen.\nThe module then transitions to raster_state.\n",
+      "hit_coverpoints": [
+        "x_major_init",
+        "y_major_init",
+        "left_inside"
+      ],
+      "missed_coverpoints": [
+        "left_outside"
+      ],
+      "functional_coverage_score": 0.75
+    },
+    "REQ_RASTER_VALIDITY": {
+      "description": "In raster_state, the module must update valid_o based on whether the current point\nis inside the screen and whether a read was requested or the previous point was\noutside. The previously_outside_screen flag must be updated to reflect the current\npoint's screen status.\n",
+      "hit_coverpoints": [
+        "read_inside",
+        "prev_inside"
+      ],
+      "missed_coverpoints": [
+        "read_outside",
+        "prev_outside",
+        "read_not_requested"
+      ],
+      "functional_coverage_score": 0.4
+    },
+    "REQ_RASTER_STEP_POS_SLOPE": {
+      "description": "In raster_state, when the minor slope is positive and the major coordinate has not\nreached its goal, the module must increment the major coordinate. If the doubled\nerror term plus delta_minor is at least delta_major, the minor coordinate must be\nincremented and the error term adjusted; otherwise, only the error term is updated.\nThis applies for both x-major and y-major lines.\n",
+      "hit_coverpoints": [
+        "pos_slope_x_major",
+        "pos_slope_y_major",
+        "pos_slope_inc_minor",
+        "pos_slope_no_inc_minor"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_RASTER_STEP_NEG_SLOPE": {
+      "description": "In raster_state, when the minor slope is negative, the module must handle the\nmajor coordinate direction based on the major axis. For y-major lines, the major\ncoordinate is decremented; for x-major lines, it is incremented. The minor\ncoordinate is decremented when the error condition is met, and the error term is\nupdated accordingly.\n",
+      "hit_coverpoints": [
+        "neg_slope_y_major",
+        "neg_slope_x_major",
+        "neg_slope_inc_minor",
+        "neg_slope_no_inc_minor"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_RASTER_DONE": {
+      "description": "In raster_state, when the major coordinate has reached its goal and the module is\nbusy, the module must deassert busy_o and clear valid_o, indicating the line\ndrawing is complete. The FSM then transitions back to wait_state.\n",
+      "hit_coverpoints": [
+        "line_complete"
+      ],
+      "missed_coverpoints": [
+        "line_complete_no_read"
+      ],
+      "functional_coverage_score": 0.5
+    }
+  }
+}

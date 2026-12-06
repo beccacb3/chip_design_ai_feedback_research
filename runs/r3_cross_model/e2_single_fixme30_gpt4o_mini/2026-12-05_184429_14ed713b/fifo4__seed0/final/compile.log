@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/final/testbench.sv:44: warning: task definition for "reset_fifo" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/final/testbench.sv:51: warning: task definition for "clear_fifo" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/final/testbench.sv:66: warning: task definition for "read_fifo" has an empty port declaration list!

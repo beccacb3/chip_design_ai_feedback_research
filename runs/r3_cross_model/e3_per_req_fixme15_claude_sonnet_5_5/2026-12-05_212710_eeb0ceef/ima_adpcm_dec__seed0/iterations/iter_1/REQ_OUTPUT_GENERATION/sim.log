@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:83: FAIL: [REQ_OUTPUT_GENERATION] positive overflow not saturated: got -32768
+       Time: 2700000 Scope: tb_REQ_OUTPUT_GENERATION.send

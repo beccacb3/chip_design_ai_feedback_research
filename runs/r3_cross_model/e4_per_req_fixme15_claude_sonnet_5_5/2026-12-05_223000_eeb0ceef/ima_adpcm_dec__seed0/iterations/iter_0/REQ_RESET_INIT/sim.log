@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:79: FAIL: [REQ_RESET_INIT] first decode after reset wrong (pred/step index not cleared)
+       Time: 120000 Scope: tb_REQ_RESET_INIT

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_PREDICTION_CORRECTION.sv:84: FAIL: [REQ_PREDICTION_CORRECTION] add/sub magnitude mismatch code 0: +110 vs -109 (p=-1024 idx=50)
+       Time: 12360000 Scope: tb_REQ_PREDICTION_CORRECTION.check_state

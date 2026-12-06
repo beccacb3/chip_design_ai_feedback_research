@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/dp_mux2es__seed0/final/testbench.sv:21: FAIL: Output mismatch. Expected: 1010, Got: xxxx
+       Time: 1000 Scope: tb_dp_mux2es.check_output
+

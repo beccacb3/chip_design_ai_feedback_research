@@ -1,0 +1,210 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:09:48.742808+00:00'
+requirements:
+- id: REQ_DAY_INCREMENT
+  description: 'On each i_ppd pulse, the day register increments by one. If the current day is the last
+    day of the month, the day resets to 1. The day is represented as two BCD digits (r_day[3:0] is the
+    ones digit, r_day[5:4] is the tens digit). When the ones digit is 9, incrementing wraps it to 0 and
+    increments the tens digit.
+
+    '
+  rtl_lines:
+  - 52
+  - 54
+  - 57
+  - 58
+  coverpoints:
+    normal_day_increment: i_ppd == 1'b1 && last_day_of_month == 1'b0 && r_day[3:0] != 4'h9
+    day_tens_increment: i_ppd == 1'b1 && last_day_of_month == 1'b0 && r_day[3:0] == 4'h9
+    last_day_reset: i_ppd == 1'b1 && last_day_of_month == 1'b1
+- id: REQ_MONTH_INCREMENT
+  description: 'On each i_ppd pulse, if the current day is the last day of the month, the month register
+    increments by one. If the current day is the last day of the year (December 31), the month resets
+    to 1 (January). The month is represented as two BCD digits (r_mon[3:0] is the ones digit, r_mon[4]
+    is the tens digit). When the ones digit is 9, incrementing wraps it to 0 and increments the tens digit.
+
+    '
+  rtl_lines:
+  - 69
+  - 71
+  - 74
+  - 75
+  coverpoints:
+    month_increment: i_ppd == 1'b1 && last_day_of_month == 1'b1 && last_day_of_year == 1'b0 && r_mon[3:0]
+      != 4'h9
+    month_tens_increment: i_ppd == 1'b1 && last_day_of_month == 1'b1 && last_day_of_year == 1'b0 && r_mon[3:0]
+      == 4'h9
+    year_end_reset: i_ppd == 1'b1 && last_day_of_year == 1'b1
+- id: REQ_YEAR_INCREMENT
+  description: 'On each i_ppd pulse, if the current day is the last day of the year (December 31), the
+    year register increments by one. The year is represented as four BCD digits (r_year[3:0] is the ones
+    digit, r_year[7:4] is the tens digit, r_year[11:8] is the hundreds digit, r_year[13:12] is the thousands
+    digit). When a digit is 9, incrementing wraps it to 0 and carries to the next higher digit.
+
+    '
+  rtl_lines:
+  - 92
+  - 94
+  - 96
+  - 98
+  - 100
+  - 102
+  - 103
+  coverpoints:
+    year_ones_increment: i_ppd == 1'b1 && last_day_of_year == 1'b1 && r_year[3:0] != 4'h9
+    year_tens_increment: i_ppd == 1'b1 && last_day_of_year == 1'b1 && r_year[3:0] == 4'h9 && r_year[7:4]
+      != 4'h9
+    year_hundreds_increment: i_ppd == 1'b1 && last_day_of_year == 1'b1 && r_year[3:0] == 4'h9 && r_year[7:4]
+      == 4'h9 && r_year[11:8] != 4'h9
+    year_thousands_increment: i_ppd == 1'b1 && last_day_of_year == 1'b1 && r_year[3:0] == 4'h9 && r_year[7:4]
+      == 4'h9 && r_year[11:8] == 4'h9
+- id: REQ_LAST_DAY_OF_MONTH
+  description: 'The last_day_of_month flag is computed based on the current month and day. For months
+    with 31 days (January, March, May, July, August, October, December), the last day is when r_day >=
+    31. For months with 30 days (April, June, September, November), the last day is when r_day >= 30.
+    For February, the last day is when r_day >= 29, or when it is not a leap year and r_day == 28. For
+    invalid month values, the flag is 0.
+
+    '
+  rtl_lines:
+  - 20
+  - 23
+  - 24
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  coverpoints:
+    january_last_day: r_mon == 5'h01 && r_day == 6'h31
+    february_leap_last_day: r_mon == 5'h02 && is_leap_year == 1'b1 && r_day == 6'h29
+    february_nonleap_last_day: r_mon == 5'h02 && is_leap_year == 1'b0 && r_day == 6'h28
+    april_last_day: r_mon == 5'h04 && r_day == 6'h30
+    december_last_day: r_mon == 5'h12 && r_day == 6'h31
+    invalid_month: r_mon == 5'h00
+    february_leap_not_last_day: r_mon == 5'h02 && is_leap_year == 1'b1 && r_day == 6'h28
+    ordinary_non_last_day: r_mon == 5'h01 && r_day == 6'h15
+- id: REQ_LAST_DAY_OF_YEAR
+  description: 'The last_day_of_year flag is asserted when the current day is the last day of the month
+    and the current month is December (12).
+
+    '
+  rtl_lines:
+  - 16
+  coverpoints:
+    december_last_day: last_day_of_month == 1'b1 && r_mon == 5'h12
+    not_december: last_day_of_month == 1'b1 && r_mon != 5'h12
+- id: REQ_LEAP_YEAR_CALCULATION
+  description: 'The is_leap_year flag is computed from the year register. A year is a leap year if it
+    is divisible by 4, and either not a century year (not divisible by 100) or a four-century year (divisible
+    by 400). The intermediate flags year_divisible_by_four, century_year, and four_century_year are used
+    in this calculation.
+
+    '
+  rtl_lines:
+  - 38
+  - 40
+  - 42
+  coverpoints:
+    leap_year: year_divisible_by_four == 1'b1 && century_year == 1'b0
+    century_leap_year: year_divisible_by_four == 1'b1 && century_year == 1'b1 && four_century_year ==
+      1'b1
+    century_nonleap_year: year_divisible_by_four == 1'b1 && century_year == 1'b1 && four_century_year
+      == 1'b0
+    nonleap_year: year_divisible_by_four == 1'b0
+- id: REQ_DAY_VALIDATION
+  description: 'The day register is validated on every clock cycle. If the day value is 0, greater than
+    31, or has a BCD ones digit greater than 9, the day is reset to 1.
+
+    '
+  rtl_lines:
+  - 50
+  coverpoints:
+    day_zero: r_day == 6'h00
+    day_overflow: r_day == 6'h32
+    day_bcd_invalid: r_day[3:0] == 4'hA
+- id: REQ_MONTH_VALIDATION
+  description: 'The month register is validated on every clock cycle. If the month value is 0, greater
+    than 12, or has a BCD ones digit greater than 9, the month is reset to 1.
+
+    '
+  rtl_lines:
+  - 67
+  coverpoints:
+    month_zero: r_mon == 5'h00
+    month_overflow: r_mon == 5'h13
+    month_bcd_invalid: r_mon[3:0] == 4'hA
+- id: REQ_YEAR_BCD_VALIDATION
+  description: 'The year register is validated on every clock cycle. If any BCD digit (ones, tens, or
+    hundreds) is greater than 9, that digit is reset to 0.
+
+    '
+  rtl_lines:
+  - 84
+  - 86
+  - 88
+  coverpoints:
+    year_ones_invalid: r_year[3:0] == 4'hA
+    year_tens_invalid: r_year[7:4] == 4'hA
+    year_hundreds_invalid: r_year[11:8] == 4'hA
+- id: REQ_WISHBONE_WRITE
+  description: 'When a valid Wishbone write operation occurs (i_wb_cyc, i_wb_stb, and i_wb_we are all
+    asserted), the day, month, and year registers are updated from the write data. The day is taken from
+    bits [5:0], the month from bits [12:8], and the year from bits [29:16]. If the corresponding byte
+    of write data is 0xFF, that register is not updated.
+
+    '
+  rtl_lines:
+  - 61
+  - 78
+  - 109
+  coverpoints:
+    write_day: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[7:0] != 8'hff
+    write_month: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[15:8] != 8'hff
+    write_year: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[31:16] != 16'hffff
+    write_day_disabled: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[7:0] == 8'hff
+    write_month_disabled: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[15:8] ==
+      8'hff
+    write_year_disabled: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data[31:16] ==
+      16'hffff
+    write_all_disabled: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1 && i_wb_data == 32'hffffffff
+- id: REQ_WISHBONE_READ
+  description: 'The Wishbone interface provides read access to the current date. The output data bus presents
+    the year, month, and day in a packed format: {2''h0, r_year, 3''h0, r_mon, 2''h0, r_day}. The acknowledge
+    signal is asserted when a valid bus cycle and strobe are present. The stall signal is always deasserted.
+
+    '
+  rtl_lines:
+  - 112
+  - 113
+  - 114
+  coverpoints:
+    read_operation: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b0
+    ack_asserted: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1
+    no_stall: i_wb_cyc == 1'b1 && i_wb_stb == 1'b1 && i_wb_we == 1'b1
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:21:48.333949+00:00'
+  review_notes:
+  - Added selective write-disable scenarios.
+  - Added leap-year February non-boundary scenario.
+  - Calendar flags require clock cycles to settle.
+  - Leap-year mapping measures intermediate flag calculations rather than the complete final expression.
+  spec_rtl_discrepancies:
+  - Specification describes calendar flags as combinational, but RTL updates them on rising clock edges.
+  - Wishbone acknowledgment is registered in RTL.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

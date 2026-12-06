@@ -1,0 +1,156 @@
+{
+  "available": true,
+  "total_coverpoints": 41,
+  "hit_coverpoints_count": 41,
+  "functional_coverage_score": 1.0,
+  "hit_coverpoints": [
+    "REQ_RESET:reset_asserted",
+    "REQ_RESET:reset_release",
+    "REQ_AXI_AW_CHANNEL:aw_handshake",
+    "REQ_AXI_AW_CHANNEL:aw_burst_len_zero",
+    "REQ_AXI_AW_CHANNEL:aw_burst_len_nonzero",
+    "REQ_AXI_AW_CHANNEL:aw_fifo_not_full",
+    "REQ_AXI_AW_CHANNEL:aw_backpressure",
+    "REQ_AXI_W_CHANNEL:w_handshake",
+    "REQ_AXI_W_CHANNEL:w_data_nonzero",
+    "REQ_AXI_W_CHANNEL:w_data_zero",
+    "REQ_AXI_W_CHANNEL:w_fifo_not_full",
+    "REQ_AXI_W_CHANNEL:w_backpressure",
+    "REQ_FIFO_FILLING:filling_active",
+    "REQ_FIFO_FILLING:filling_last_beat",
+    "REQ_FIFO_FILLING:filling_not_full",
+    "REQ_FIFO_FILLING:filling_increment",
+    "REQ_WB_TRANSACTION_START:wb_start_condition",
+    "REQ_WB_TRANSACTION_START:wb_cyc_asserted",
+    "REQ_WB_TRANSACTION_START:wb_stb_asserted",
+    "REQ_WB_TRANSACTION_START:wb_addr_nonzero",
+    "REQ_WB_TRANSACTION_START:wb_data_nonzero",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_ack_received",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_stall_active",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_no_stall",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_neck_advance",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_cycle_end",
+    "REQ_WB_TRANSACTION_PROGRESS:wb_ack_after_strobe",
+    "REQ_WB_ERROR_HANDLING:wb_err_during_stb",
+    "REQ_WB_ERROR_HANDLING:wb_err_during_cycle",
+    "REQ_WB_ERROR_HANDLING:err_state_active",
+    "REQ_WB_ERROR_HANDLING:err_state_clear",
+    "REQ_AXI_B_CHANNEL:b_handshake",
+    "REQ_AXI_B_CHANNEL:b_valid_pending",
+    "REQ_AXI_B_CHANNEL:b_success",
+    "REQ_AXI_B_CHANNEL:b_error",
+    "REQ_AXI_B_CHANNEL:b_id_nonzero",
+    "REQ_AXI_B_CHANNEL:b_backpressure",
+    "REQ_FIFO_FULL_BACKPRESSURE:aw_fifo_full",
+    "REQ_FIFO_FULL_BACKPRESSURE:w_fifo_full",
+    "REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space",
+    "REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space"
+  ],
+  "missed_coverpoints": [],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "When the active-low reset is asserted, all internal state and output\ncontrol signals must be cleared to their reset values. This includes\nFIFO pointers, length counters, filling flag, Wishbone cycle/strobe,\nerror state, and error FIFO. The reset behavior takes precedence over\nany other concurrent operation.\n",
+      "hit_coverpoints": [
+        "reset_asserted",
+        "reset_release"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_AXI_AW_CHANNEL": {
+      "description": "The module must accept AXI write address and control information when\nawready and awvalid are both asserted. The address, ID, and burst\nincrement flag are captured into the address FIFO. The burst length is\nloaded into the length counter, and the filling flag is set if the\nburst length is non-zero. The address FIFO write pointer advances on\neach accepted address. The address FIFO must not overflow.\n",
+      "hit_coverpoints": [
+        "aw_handshake",
+        "aw_burst_len_zero",
+        "aw_burst_len_nonzero",
+        "aw_fifo_not_full",
+        "aw_backpressure"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_AXI_W_CHANNEL": {
+      "description": "The module must accept AXI write data when wready and wvalid are both\nasserted. The write data and strobes are captured into the data FIFO,\nand the data FIFO write pointer advances on each accepted beat. The\ndata FIFO must not overflow.\n",
+      "hit_coverpoints": [
+        "w_handshake",
+        "w_data_nonzero",
+        "w_data_zero",
+        "w_fifo_not_full",
+        "w_backpressure"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_FIFO_FILLING": {
+      "description": "When the filling flag is set, the module continues to capture address\nand data beats for the current burst. The length counter decrements on\neach accepted beat, and the address FIFO pointer advances. The filling\nflag is cleared when the last beat of the burst is accepted. The\naddress is incremented by the burst increment flag on each beat.\n",
+      "hit_coverpoints": [
+        "filling_active",
+        "filling_last_beat",
+        "filling_not_full",
+        "filling_increment"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_WB_TRANSACTION_START": {
+      "description": "When both the address and data FIFOs have entries available (ahead and\ndhead differ from neck), the module must initiate a Wishbone write\ntransaction by asserting cyc and stb. The address, data, and byte\nselects presented on the Wishbone bus are taken from the FIFO entries\nat the neck pointer.\n",
+      "hit_coverpoints": [
+        "wb_start_condition",
+        "wb_cyc_asserted",
+        "wb_stb_asserted",
+        "wb_addr_nonzero",
+        "wb_data_nonzero"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_WB_TRANSACTION_PROGRESS": {
+      "description": "While a Wishbone transaction is in progress (stb asserted), the module\nmust monitor the Wishbone slave response. On ack, the torso pointer\nadvances. On stall, the strobe is held. When the neck pointer catches\nup to the torso, the cycle is deasserted. The neck pointer advances\nwhen the slave accepts the transfer (no stall) and there is data\navailable.\n",
+      "hit_coverpoints": [
+        "wb_ack_received",
+        "wb_stall_active",
+        "wb_no_stall",
+        "wb_neck_advance",
+        "wb_cycle_end",
+        "wb_ack_after_strobe"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_WB_ERROR_HANDLING": {
+      "description": "If the Wishbone slave asserts err during a transaction, the module must\nterminate the Wishbone cycle and strobe, set the error state, and\nrecord the error in the error FIFO. The error state is cleared once\nthe error response has been propagated through the FIFO. The module\nmust not start a new Wishbone transaction while in the error state.\n",
+      "hit_coverpoints": [
+        "wb_err_during_stb",
+        "wb_err_during_cycle",
+        "err_state_active",
+        "err_state_clear"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_AXI_B_CHANNEL": {
+      "description": "The module must generate AXI write responses for completed transactions.\nThe response ID matches the stored transaction ID, the response code\nindicates success or error based on the error FIFO, and bvalid is\nasserted when there is a completed transaction available. The tail\npointer advances when the master accepts the response (bvalid and\nbready).\n",
+      "hit_coverpoints": [
+        "b_handshake",
+        "b_valid_pending",
+        "b_success",
+        "b_error",
+        "b_id_nonzero",
+        "b_backpressure"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_FIFO_FULL_BACKPRESSURE": {
+      "description": "The module must assert awready and wready only when the corresponding\nFIFO has space available. If either the address or data FIFO is full,\nthe module must not accept new address or data beats, preventing\noverflow.\n",
+      "hit_coverpoints": [
+        "aw_fifo_full",
+        "w_fifo_full",
+        "aw_ready_when_space",
+        "w_ready_when_space"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    }
+  }
+}

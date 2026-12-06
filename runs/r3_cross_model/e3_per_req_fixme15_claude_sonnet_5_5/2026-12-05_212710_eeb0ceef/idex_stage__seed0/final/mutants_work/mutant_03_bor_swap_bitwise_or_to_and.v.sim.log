@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/idex_stage__seed0/final/testbench.sv:369: FAIL: [REQ_ID_STALL_OR_FLUSH] id_stall_active: MemWrite not cleared
+       Time: 50000 Scope: idex_stage_combined_tb.u_REQ_ID_STALL_OR_FLUSH.fail
+

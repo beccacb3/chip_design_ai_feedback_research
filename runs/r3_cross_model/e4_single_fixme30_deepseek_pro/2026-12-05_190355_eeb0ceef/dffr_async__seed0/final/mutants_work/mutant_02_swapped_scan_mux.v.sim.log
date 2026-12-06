@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/dffr_async__seed0/final/testbench.sv:77: FAIL [REQ_NORMAL_CAPTURE] normal_zero: q = d, expected 0 after posedge clk
+       Time: 67000 Scope: tb_dffr_async.check_normal_capture
+

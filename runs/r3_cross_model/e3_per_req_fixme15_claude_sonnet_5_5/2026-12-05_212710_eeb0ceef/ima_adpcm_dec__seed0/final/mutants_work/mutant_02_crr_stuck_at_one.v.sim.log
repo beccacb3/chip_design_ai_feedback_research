@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:108: FAIL: [REQ_RESET_INIT] outValid asserted without input after reset
+       Time: 40000 Scope: ima_adpcm_dec_combined_tb.u_REQ_RESET_INIT
+

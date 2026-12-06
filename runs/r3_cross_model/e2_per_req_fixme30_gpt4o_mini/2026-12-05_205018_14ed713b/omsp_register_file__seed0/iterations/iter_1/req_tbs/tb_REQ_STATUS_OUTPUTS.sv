@@ -1,0 +1,215 @@
+module tb_REQ_STATUS_OUTPUTS;
+
+    // Parameters
+    localparam NUM_REGS = 16;
+
+    // DUT signals
+    logic cpuoff;
+    logic gie;
+    logic oscoff;
+    logic [15:0] pc_sw;
+    logic pc_sw_wr;
+    logic [15:0] reg_dest;
+    logic [15:0] reg_src;
+    logic scg1;
+    logic [3:0] status;
+
+    logic [3:0] alu_stat;
+    logic [3:0] alu_stat_wr;
+    logic inst_bw;
+    logic [15:0] inst_dest;
+    logic [15:0] inst_src;
+    logic mclk;
+    logic [15:0] pc;
+    logic puc;
+    logic [15:0] reg_dest_val;
+    logic reg_dest_wr;
+    logic reg_pc_call;
+    logic [15:0] reg_sp_val;
+    logic reg_sp_wr;
+    logic reg_sr_wr;
+    logic reg_sr_clr;
+    logic reg_incr;
+
+    // Instantiate the DUT
+    omsp_register_file dut (
+        .cpuoff(cpuoff),
+        .gie(gie),
+        .oscoff(oscoff),
+        .pc_sw(pc_sw),
+        .pc_sw_wr(pc_sw_wr),
+        .reg_dest(reg_dest),
+        .reg_src(reg_src),
+        .scg1(scg1),
+        .status(status),
+        .alu_stat(alu_stat),
+        .alu_stat_wr(alu_stat_wr),
+        .inst_bw(inst_bw),
+        .inst_dest(inst_dest),
+        .inst_src(inst_src),
+        .mclk(mclk),
+        .pc(pc),
+        .puc(puc),
+        .reg_dest_val(reg_dest_val),
+        .reg_dest_wr(reg_dest_wr),
+        .reg_pc_call(reg_pc_call),
+        .reg_sp_val(reg_sp_val),
+        .reg_sp_wr(reg_sp_wr),
+        .reg_sr_wr(reg_sr_wr),
+        .reg_sr_clr(reg_sr_clr),
+        .reg_incr(reg_incr)
+    );
+
+    // Clock generation
+    initial begin
+        mclk = 0;
+        forever #5 mclk = ~mclk; // 100MHz clock
+    end
+
+    // Test procedure
+    initial begin
+        // Reset DUT
+        puc = 1;
+        #10;
+        puc = 0;
+
+        // Test scenarios
+        test_status_flags_output();
+        test_gie_output_set();
+        test_cpuoff_output_set();
+        test_oscoff_output_set();
+        test_scg1_output_set();
+        test_gie_output_clear();
+        test_cpuoff_output_clear();
+        test_oscoff_output_clear();
+        test_scg1_output_clear();
+        test_cpuoff_immediate_write();
+
+        $display("PASS: [REQ_STATUS_OUTPUTS]");
+        $finish;
+    end
+
+    // Task to test status flags output
+    task test_status_flags_output();
+        // Initialize status register
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; // Clear flags
+        alu_stat_wr = 4'b1111; // Write all flags
+        #10; // Wait for clock edge
+
+        // Check status after initialization
+        if (status !== 4'b0000) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch");
+
+        // Set carry
+        alu_stat = 4'b0001; 
+        alu_stat_wr = 4'b0001; 
+        #10; 
+        if (status !== 4'b0001) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch");
+
+        // Set zero
+        alu_stat = 4'b0010; 
+        alu_stat_wr = 4'b0010; 
+        #10; 
+        if (status !== 4'b0010) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch");
+
+        // Set negative
+        alu_stat = 4'b0100; 
+        alu_stat_wr = 4'b0100; 
+        #10; 
+        if (status !== 4'b0100) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch");
+
+        // Set overflow
+        alu_stat = 4'b1000; 
+        alu_stat_wr = 4'b1000; 
+        #10; 
+        if (status !== 4'b1000) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch");
+    endtask
+
+    // Task to test GIE output set
+    task test_gie_output_set();
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; 
+        alu_stat_wr = 4'b1000; 
+        #10; 
+        if (gie !== 1) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] GIE output not set");
+    endtask
+
+    // Task to test CPUOFF output set
+    task test_cpuoff_output_set();
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; 
+        alu_stat_wr = 4'b0100; 
+        #10; 
+        if (cpuoff !== 1) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] CPUOFF output not set");
+    endtask
+
+    // Task to test OSCOFF output set
+    task test_oscoff_output_set();
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; 
+        alu_stat_wr = 4'b0010; 
+        #10; 
+        if (oscoff !== 1) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] OSCOFF output not set");
+    endtask
+
+    // Task to test SCG1 output set
+    task test_scg1_output_set();
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; 
+        alu_stat_wr = 4'b0001; 
+        #10; 
+        if (scg1 !== 1) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] SCG1 output not set");
+    endtask
+
+    // Task to test GIE output clear
+    task test_gie_output_clear();
+        reg_sr_clr = 1; 
+        #10; 
+        if (gie !== 0) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] GIE output not cleared");
+    endtask
+
+    // Task to test CPUOFF output clear
+    task test_cpuoff_output_clear();
+        reg_sr_clr = 1; 
+        #10; 
+        if (cpuoff !== 0) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] CPUOFF output not cleared");
+    endtask
+
+    // Task to test OSCOFF output clear
+    task test_oscoff_output_clear();
+        reg_sr_clr = 1; 
+        #10; 
+        if (oscoff !== 0) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] OSCOFF output not cleared");
+    endtask
+
+    // Task to test SCG1 output clear
+    task test_scg1_output_clear();
+        reg_sr_clr = 1; 
+        #10; 
+        if (scg1 !== 0) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] SCG1 output not cleared");
+    endtask
+
+    // Task to test CPUOFF immediate write
+    task test_cpuoff_immediate_write();
+        reg_sr_wr = 1;
+        alu_stat = 4'b0000; 
+        alu_stat_wr = 4'b0100; 
+        #10; 
+        if (cpuoff !== 1) 
+            $fatal(1, "FAIL: [REQ_STATUS_OUTPUTS] CPUOFF output not set on immediate write");
+    endtask
+
+endmodule

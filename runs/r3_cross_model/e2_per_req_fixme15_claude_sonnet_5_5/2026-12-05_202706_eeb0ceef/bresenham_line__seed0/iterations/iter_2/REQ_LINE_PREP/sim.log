@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:86: FAIL: [REQ_LINE_PREP] too few pixels 5 < 11 for (-6,-2)-(5,1)
+       Time: 750000 Scope: tb_REQ_LINE_PREP.run

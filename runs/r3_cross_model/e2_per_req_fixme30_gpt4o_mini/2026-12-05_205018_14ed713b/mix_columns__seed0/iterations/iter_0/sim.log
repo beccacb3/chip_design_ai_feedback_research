@@ -1,0 +1,10 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:34: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_GF_MULT_02.check_aes_mult_02
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:169: FAIL: [REQ_ENC_SUM_PARTIAL] Encryption output mismatch. Expected: 03010203, Got: 0304090a
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_SUM_PARTIAL.check_sum_p
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:221: FAIL: [REQ_DEC_Y0_Y1] Expected mix_out_enc = 00000000, got 01010302
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y0_Y1.check_output
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:274: FAIL: [REQ_DEC_Y2] Expected y[2] = 06, got 0c
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_Y2.check_y2
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/testbench.sv:326: FAIL: [REQ_DEC_MIXCOLUMNS] Encryption output mismatch. Expected: 016b9fc3, Got: 45ef01ab
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_DEC_MIXCOLUMNS.check_output

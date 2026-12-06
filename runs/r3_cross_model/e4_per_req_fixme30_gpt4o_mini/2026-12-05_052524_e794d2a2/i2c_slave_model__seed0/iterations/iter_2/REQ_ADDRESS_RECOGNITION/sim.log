@@ -1,0 +1,6 @@
+DEBUG i2c_slave; start condition detected at                    0
+DEBUG i2c_slave; stop condition detected at                10000
+DEBUG i2c_slave; start condition detected at                40000
+DEBUG i2c_slave; stop condition detected at                50000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:67: FAIL: [REQ_ADDRESS_RECOGNITION] No acknowledgment received for address 0010000 and R/W 0
+       Time: 120000 Scope: tb_REQ_ADDRESS_RECOGNITION.test_address_match

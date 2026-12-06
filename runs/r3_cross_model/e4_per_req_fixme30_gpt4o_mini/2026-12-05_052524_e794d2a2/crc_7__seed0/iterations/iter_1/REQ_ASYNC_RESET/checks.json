@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/crc_7__seed0/iterations/iter_1/REQ_ASYNC_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:31: FAIL: [REQ_ASYNC_RESET] Expected CRC: 0000001, Got: 0001001\n       Time: 20000 Scope: tb_REQ_ASYNC_RESET.check_crc_value",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:31: FAIL: [REQ_ASYNC_RESET] Expected CRC: 0000001, Got: 0001001\n       Time: 20000 Scope: tb_REQ_ASYNC_RESET.check_crc_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:CRC_7.v:13\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero\n__COV__:CRC_7.v:10\n__FCOV__:REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one\n__FCOV__:REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one\n__COV__:CRC_7.v:17\n__COV__:CRC_7.v:18\n__COV__:CRC_7.v:19\n__COV__:CRC_7.v:20\n__COV__:CRC_7.v:21\n__COV__:CRC_7.v:22\n__COV__:CRC_7.v:23\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:31: FAIL: [REQ_ASYNC_RESET] Expected CRC: 0000001, Got: 0001001\n       Time: 20000 Scope: tb_REQ_ASYNC_RESET.check_crc_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:CRC_7.v:13\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero\n__COV__:CRC_7.v:10\n__FCOV__:REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one\n__FCOV__:REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one\n__FCOV__:REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one\n__COV__:CRC_7.v:17\n__COV__:CRC_7.v:18\n__COV__:CRC_7.v:19\n__COV__:CRC_7.v:20\n__COV__:CRC_7.v:21\n__COV__:CRC_7.v:22\n__COV__:CRC_7.v:23\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/crc_7__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:31: FAIL: [REQ_ASYNC_RESET] Expected CRC: 0000001, Got: 0001001\n       Time: 20000 Scope: tb_REQ_ASYNC_RESET.check_crc_value",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_1/REQ_GRAY_BIT_MANAGEMENT/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:93: FAIL: [REQ_GRAY_BIT_MANAGEMENT] gray_bit_cleared_on_read: FIFO should not be empty or full after read.\n       Time: 90000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:93: FAIL: [REQ_GRAY_BIT_MANAGEMENT] gray_bit_cleared_on_read: FIFO should not be empty or full after read.\n       Time: 90000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_we\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:93: FAIL: [REQ_GRAY_BIT_MANAGEMENT] gray_bit_cleared_on_read: FIFO should not be empty or full after read.\n       Time: 90000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:fifo4.v:28\n__COV__:fifo4.v:20\n__FCOV__:REQ_ASYNC_RESET:reset_asserted\n__COV__:fifo4.v:33\n__COV__:fifo4.v:25\n__COV__:fifo4.v:40\n__COV__:fifo4.v:38\n__COV__:fifo4.v:37\n__FCOV__:REQ_EMPTY_FLAG:fifo_is_empty\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_we\n__COV__:fifo4.v:36\n__COV__:fifo4.v:34\n__FCOV__:REQ_ASYNC_RESET:reset_asserted_with_re\n__FCOV__:REQ_EMPTY_FLAG:fifo_empty_with_read_attempt\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_1/req_tbs/tb_REQ_GRAY_BIT_MANAGEMENT.sv:93: FAIL: [REQ_GRAY_BIT_MANAGEMENT] gray_bit_cleared_on_read: FIFO should not be empty or full after read.\n       Time: 90000 Scope: tb_REQ_GRAY_BIT_MANAGEMENT",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

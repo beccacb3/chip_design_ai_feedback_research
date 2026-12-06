@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_STATUS.sv:103: FAIL: [REQ_READ_STATUS] FIFO should not be empty after writing.
+       Time: 51000 Scope: tb_REQ_READ_STATUS.test_fifo_not_empty

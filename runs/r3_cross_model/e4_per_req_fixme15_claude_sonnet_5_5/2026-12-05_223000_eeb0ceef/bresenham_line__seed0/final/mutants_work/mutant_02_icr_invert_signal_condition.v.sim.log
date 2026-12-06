@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/bresenham_line__seed0/final/testbench.sv:154: FAIL: [REQ_LINE_STATE_INIT] init values never seen: busy=1 xmaj=0 major=0 minor=0 exp xmaj=1 major=10 minor=20
+       Time: 160000 Scope: bresenham_line_combined_tb.u_REQ_LINE_STATE_INIT.run
+

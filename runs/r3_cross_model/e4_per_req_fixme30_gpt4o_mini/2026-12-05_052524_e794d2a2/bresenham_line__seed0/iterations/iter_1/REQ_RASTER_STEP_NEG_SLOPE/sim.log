@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:79: FAIL: [REQ_RASTER_STEP_NEG_SLOPE] Expected y-major line.
+       Time: 45000 Scope: tb_REQ_RASTER_STEP_NEG_SLOPE.test_neg_slope_y_major

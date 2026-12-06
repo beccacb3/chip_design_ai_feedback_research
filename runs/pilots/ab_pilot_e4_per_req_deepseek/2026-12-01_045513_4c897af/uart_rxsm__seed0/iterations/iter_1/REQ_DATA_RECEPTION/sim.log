@@ -1,3 +1,0 @@
-Testing 7-bit mode (length_zero)
-FATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_DATA_RECEPTION.sv:82: FAIL: [REQ_DATA_RECEPTION] Timeout waiting for RxIdle
-       Time: 10025000 Scope: tb_REQ_DATA_RECEPTION.send_frame

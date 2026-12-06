@@ -1,0 +1,272 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T04:15:50.946650+00:00'
+requirements:
+- id: REQ_RESET
+  description: 'When the reset signal is asserted, the module must initialize all internal pipeline registers,
+
+    control signals, and the output to their default zero states. This ensures a clean starting
+
+    state for subsequent operations.
+
+    '
+  rtl_lines:
+  - 94
+  - 101
+  - 294
+  - 295
+  - 296
+  - 307
+  - 314
+  coverpoints:
+    reset_asserted: rst == 1'b1
+    reset_with_enable: rst == 1'b1 && enable == 1'b1
+    reset_without_enable: rst == 1'b1 && enable == 1'b0
+- id: REQ_OPERAND_DECOMPOSITION
+  description: 'When the enable signal is asserted, the module must decompose the input operands into
+    their
+
+    sign, exponent, and mantissa components, and propagate the operation mode and rounding mode
+
+    through the pipeline stages for subsequent processing.
+
+    '
+  rtl_lines:
+  - 137
+  - 138
+  - 146
+  - 147
+  - 148
+  - 149
+  - 157
+  - 158
+  - 162
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 171
+  - 172
+  - 173
+  - 174
+  coverpoints:
+    addition_mode: rst == 1'b0 && (enable == 1'b1 && fpu_op == 1'b0)
+    subtraction_mode: rst == 1'b0 && (enable == 1'b1 && fpu_op == 1'b1)
+    equal_exponents: rst == 1'b0 && (enable == 1'b1 && opa[62:52] == opb[62:52])
+    different_exponents: rst == 1'b0 && (enable == 1'b1 && opa[62:52] != opb[62:52])
+    zero_exponent_a: rst == 1'b0 && (enable == 1'b1 && opa[62:52] == 11'b0)
+    zero_exponent_b: rst == 1'b0 && (enable == 1'b1 && opb[62:52] == 11'b0)
+    max_exponent_a: rst == 1'b0 && (enable == 1'b1 && opa[62:52] == 11'h7FF)
+    max_exponent_b: rst == 1'b0 && (enable == 1'b1 && opb[62:52] == 11'h7FF)
+    opa_zero: enable == 1'b1 && rst == 1'b0 && opa[62:52] == 0 && opa[51:0] == 0
+    opa_subnormal: enable == 1'b1 && rst == 1'b0 && opa[62:52] == 0 && opa[51:0] != 0
+    opa_normal: enable == 1'b1 && rst == 1'b0 && opa[62:52] != 0 && opa[62:52] != 11'h7ff
+    opb_zero: enable == 1'b1 && rst == 1'b0 && opb[62:52] == 0 && opb[51:0] == 0
+    opb_subnormal: enable == 1'b1 && rst == 1'b0 && opb[62:52] == 0 && opb[51:0] != 0
+    opb_normal: enable == 1'b1 && rst == 1'b0 && opb[62:52] != 0 && opb[62:52] != 11'h7ff
+- id: REQ_SPECIAL_CASE_INFINITY
+  description: 'When either input operand has an exponent of all ones (2047), indicating infinity, the
+    module
+
+    must detect this condition and propagate it through the pipeline. The final output must be
+
+    set to an infinity representation with the appropriate sign.
+
+    '
+  rtl_lines:
+  - 137
+  - 138
+  - 316
+  coverpoints:
+    opa_infinity: enable == 1'b1 && rst == 1'b0 && opa[62:52] == 11'h7ff && opa[51:0] == 0
+    opb_infinity: enable == 1'b1 && rst == 1'b0 && opb[62:52] == 11'h7ff && opb[51:0] == 0
+    both_infinity: enable == 1'b1 && rst == 1'b0 && opa[62:52] == 11'h7ff && opa[51:0] == 0 && opb[62:52]
+      == 11'h7ff && opb[51:0] == 0
+    infinity_result_ready: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b1 && in_inf21 == 1'b1)
+    opa_nan_encoding: enable == 1'b1 && rst == 1'b0 && opa[62:52] == 11'h7ff && opa[51:0] != 0
+    opb_nan_encoding: enable == 1'b1 && rst == 1'b0 && opb[62:52] == 11'h7ff && opb[51:0] != 0
+- id: REQ_OPERAND_ALIGNMENT
+  description: 'When the enable signal is asserted, the module must align the mantissas of the two operands
+
+    by shifting the smaller operand''s mantissa right by the exponent difference. The hidden bit
+
+    must be included for normalized numbers, and bits shifted out must be tracked for rounding.
+
+    '
+  rtl_lines:
+  - 175
+  - 176
+  - 177
+  - 178
+  - 181
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 187
+  - 188
+  coverpoints:
+    alignment_shift: rst == 1'b0 && (enable == 1'b1 && exponent_diff_3 > 0)
+    no_alignment_shift: rst == 1'b0 && (enable == 1'b1 && exponent_diff_3 == 0)
+    bits_shifted_out: rst == 1'b0 && (enable == 1'b1 && bits_shifted == 1'b1)
+    no_bits_shifted_out: rst == 1'b0 && (enable == 1'b1 && bits_shifted == 1'b0)
+    small_operand_zero_exponent: enable == 1'b1 && rst == 1'b0 && exp_small_et0_2 == 1'b1
+    small_operand_nonzero_exponent: enable == 1'b1 && rst == 1'b0 && exp_small_et0_2 == 1'b0
+- id: REQ_ADDITION_SUBTRACTION
+  description: 'When the enable signal is asserted, the module must perform either addition or subtraction
+
+    of the aligned mantissas based on the propagated operation mode. The result must be stored
+
+    in the sum or diff registers, and the sign of the result must be determined based on the
+
+    comparison of the operands.
+
+    '
+  rtl_lines:
+  - 150
+  - 190
+  - 191
+  - 194
+  - 196
+  - 197
+  - 198
+  - 200
+  - 201
+  - 202
+  - 204
+  - 205
+  coverpoints:
+    addition_operation: rst == 1'b0 && (enable == 1'b1 && fpu_op_3 == 1'b0)
+    subtraction_operation: rst == 1'b0 && (enable == 1'b1 && fpu_op_3 == 1'b1)
+    sum_overflow: rst == 1'b0 && (enable == 1'b1 && sum_overflow == 1'b1)
+    no_sum_overflow: rst == 1'b0 && (enable == 1'b1 && sum_overflow == 1'b0)
+    diff_shift_gt_exponent: rst == 1'b0 && (enable == 1'b1 && diffshift_gt_exponent == 1'b1)
+    diff_shift_et_55: rst == 1'b0 && (enable == 1'b1 && diffshift_et_55 == 1'b1)
+    a_magnitude_ge_b: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b1
+    b_magnitude_gt_a: enable == 1'b1 && rst == 1'b0 && a_gtet_b == 1'b0
+- id: REQ_ROUNDING_MODES
+  description: 'When the enable signal is asserted, the module must apply the rounding mode specified
+    by the
+
+    rmode input. The supported modes are round-to-nearest-even (00), round-toward-zero (01),
+
+    round-toward-positive-infinity (10), and round-toward-negative-infinity (11). The rounding
+
+    logic must be applied to the sum or diff result based on the operation.
+
+    '
+  rtl_lines:
+  - 206
+  - 207
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 216
+  - 217
+  - 219
+  - 220
+  - 222
+  coverpoints:
+    round_nearest_mode: rst == 1'b0 && (enable == 1'b1 && rm_16 == 2'b00)
+    round_toward_zero_mode: rst == 1'b0 && (enable == 1'b1 && rm_16 == 2'b01)
+    round_posinf_mode: rst == 1'b0 && (enable == 1'b1 && rm_16 == 2'b10)
+    round_neginf_mode: rst == 1'b0 && (enable == 1'b1 && rm_16 == 2'b11)
+    round_nearest_trigger: rst == 1'b0 && (enable == 1'b1 && round_nearest_trigger == 1'b1)
+    round_posinf_trigger: rst == 1'b0 && (enable == 1'b1 && round_posinf_trigger == 1'b1)
+    round_neginf_trigger: rst == 1'b0 && (enable == 1'b1 && round_neginf_trigger == 1'b1)
+    rounding_enabled: rst == 1'b0 && (enable == 1'b1 && round_enable == 1'b1)
+    rounding_disabled: rst == 1'b0 && (enable == 1'b1 && round_enable == 1'b0)
+- id: REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT
+  description: 'When the enable signal is asserted, the module must normalize the result of the addition
+    or
+
+    subtraction operation. This includes adjusting the exponent for sum overflow or diff rounding
+
+    overflow, and shifting the mantissa accordingly to produce the final normalized result.
+
+    '
+  rtl_lines:
+  - 225
+  - 228
+  - 229
+  coverpoints:
+    sum_round_overflow: rst == 1'b0 && (enable == 1'b1 && sumround_overflow == 1'b1)
+    no_sum_round_overflow: rst == 1'b0 && (enable == 1'b1 && sumround_overflow == 1'b0)
+    diff_round_overflow: rst == 1'b0 && (enable == 1'b1 && diffround_overflow == 1'b1)
+    no_diff_round_overflow: rst == 1'b0 && (enable == 1'b1 && diffround_overflow == 1'b0)
+    addition_result: rst == 1'b0 && (enable == 1'b1 && fpuf_21 == 1'b0)
+    subtraction_result: rst == 1'b0 && (enable == 1'b1 && fpuf_21 == 1'b1)
+- id: REQ_OUTPUT_GENERATION
+  description: 'When the enable signal is asserted and the pipeline has completed processing (count_ready
+    is
+
+    asserted), the module must generate the final output. If an infinity input was detected, the
+
+    output must be set to an infinity representation; otherwise, the output must be the packed
+
+    result from the pipeline.
+
+    '
+  rtl_lines:
+  - 299
+  - 300
+  - 301
+  - 316
+  coverpoints:
+    output_ready: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b1)
+    output_not_ready: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b0)
+    infinity_output: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b1 && in_inf21 == 1'b1)
+    normal_output: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b1 && in_inf21 == 1'b0)
+- id: REQ_PIPELINE_CONTROL
+  description: 'When the enable signal is asserted, the module must advance the pipeline stages by
+
+    incrementing the count register. The ready signal must be asserted when the pipeline has
+
+    completed processing, which occurs after the count reaches the appropriate value.
+
+    '
+  rtl_lines:
+  - 299
+  - 300
+  - 301
+  - 309
+  coverpoints:
+    pipeline_advance: rst == 1'b0 && (enable == 1'b1 && count_ready_0 == 1'b0 && count_ready == 1'b0)
+    pipeline_complete: rst == 1'b0 && (enable == 1'b1 && count_ready == 1'b1)
+    pipeline_near_complete: rst == 1'b0 && (enable == 1'b1 && count_ready_0 == 1'b1)
+    ready_asserted: rst == 1'b0 && (enable == 1'b1 && ready == 1'b1)
+    ready_deasserted: rst == 1'b0 && (enable == 1'b1 && ready == 1'b0)
+    pipeline_disabled: rst == 1'b0 && enable == 1'b0
+metadata:
+  manually_refined: true
+  semantic_review_complete: false
+  manual_review_timestamp: '2026-11-30T04:25:28.576281+00:00'
+  review_notes:
+  - Distinguished zero, subnormal and normal input encodings.
+  - Distinguished infinity from NaN encodings.
+  - NaN stimulus coverage does not imply IEEE-754 NaN compliance.
+  - Corrected exponent-zero labels that implied zero operands.
+  - Corrected greater-than-or-equal magnitude comparison labels.
+  - Added disabled-pipeline scenario.
+  - Excluded reset-active operational scenarios.
+  - Pipeline signals may correspond to different input cycles.
+  - Coverage occurrence does not establish numerical correctness.
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

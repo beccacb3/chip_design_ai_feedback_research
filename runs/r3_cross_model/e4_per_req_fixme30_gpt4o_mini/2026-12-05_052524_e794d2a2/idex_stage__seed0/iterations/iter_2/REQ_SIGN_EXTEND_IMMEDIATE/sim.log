@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:63: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] Expected 00000001, got 0000000X
+       Time: 30000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE.check_sign_extension

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/REQ_YEAR_INCREMENT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:82: warning: task definition for \"test_year_increment\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:125: FAIL: [REQ_YEAR_INCREMENT] Expected year 2024, got 101\n       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:125: FAIL: [REQ_YEAR_INCREMENT] Expected year 2024, got 101\n       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:125: FAIL: [REQ_YEAR_INCREMENT] Expected year 2024, got 101\n       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:rtcdate.v:113\n__COV__:rtcdate.v:114\n__FCOV__:REQ_WISHBONE_WRITE:write_day\n__FCOV__:REQ_WISHBONE_WRITE:write_month\n__FCOV__:REQ_WISHBONE_WRITE:write_year\n__FCOV__:REQ_WISHBONE_READ:ack_asserted\n__FCOV__:REQ_WISHBONE_READ:no_stall\n__COV__:rtcdate.v:112\n__COV__:rtcdate.v:42\n__COV__:rtcdate.v:40\n__COV__:rtcdate.v:38\n__COV__:rtcdate.v:20\n__COV__:rtcdate.v:16\n__FCOV__:REQ_LEAP_YEAR_CALCULATION:century_leap_year\n__FCOV__:REQ_DAY_INCREMENT:normal_day_increment\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_1/req_tbs/tb_REQ_YEAR_INCREMENT.sv:125: FAIL: [REQ_YEAR_INCREMENT] Expected year 2024, got 101\n       Time: 95000 Scope: tb_REQ_YEAR_INCREMENT.check_year",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

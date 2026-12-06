@@ -1,0 +1,63 @@
+{
+  "available": true,
+  "total_groups": 9,
+  "exercised_groups": 8,
+  "passing_groups": 8,
+  "req_group_coverage_score": 0.8889,
+  "groups": {
+    "REQ_RESET": {
+      "description": "When the reset signal is asserted, the module must initialize all internal pipeline registers,\ncontrol signals, and the output to their default zero states. This ensures a clean starting\nstate for subsequent operations.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OPERAND_DECOMPOSITION": {
+      "description": "When the enable signal is asserted, the module must decompose the input operands into their\nsign, exponent, and mantissa components, and propagate the operation mode and rounding mode\nthrough the pipeline stages for subsequent processing.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_SPECIAL_CASE_INFINITY": {
+      "description": "When either input operand has an exponent of all ones (2047), indicating infinity, the module\nmust detect this condition and propagate it through the pipeline. The final output must be\nset to an infinity representation with the appropriate sign.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_OPERAND_ALIGNMENT": {
+      "description": "When the enable signal is asserted, the module must align the mantissas of the two operands\nby shifting the smaller operand's mantissa right by the exponent difference. The hidden bit\nmust be included for normalized numbers, and bits shifted out must be tracked for rounding.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ADDITION_SUBTRACTION": {
+      "description": "When the enable signal is asserted, the module must perform either addition or subtraction\nof the aligned mantissas based on the propagated operation mode. The result must be stored\nin the sum or diff registers, and the sign of the result must be determined based on the\ncomparison of the operands.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_ROUNDING_MODES": {
+      "description": "When the enable signal is asserted, the module must apply the rounding mode specified by the\nrmode input. The supported modes are round-to-nearest-even (00), round-toward-zero (01),\nround-toward-positive-infinity (10), and round-toward-negative-infinity (11). The rounding\nlogic must be applied to the sum or diff result based on the operation.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+      "description": "When the enable signal is asserted, the module must normalize the result of the addition or\nsubtraction operation. This includes adjusting the exponent for sum overflow or diff rounding\noverflow, and shifting the mantissa accordingly to produce the final normalized result.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_GENERATION": {
+      "description": "When the enable signal is asserted and the pipeline has completed processing (count_ready is\nasserted), the module must generate the final output. If an infinity input was detected, the\noutput must be set to an infinity representation; otherwise, the output must be the packed\nresult from the pipeline.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_PIPELINE_CONTROL": {
+      "description": "When the enable signal is asserted, the module must advance the pipeline stages by\nincrementing the count register. The ready signal must be asserted when the pipeline has\ncompleted processing, which occurs after the count reaches the appropriate value.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

@@ -1,0 +1,208 @@
+module tb_mdio_slave;
+
+  // Parameters
+  localparam DEV_ADDR = 5'b00001; // Example device address
+
+  // DUT Signals
+  reg reset;
+  reg mdc;
+  reg [4:0] dev_addr;
+  reg [15:0] reg_din;
+  wire [4:0] reg_addr;
+  wire reg_read;
+  wire reg_write;
+  wire [15:0] reg_dout;
+  tri mdio; // Bidirectional
+
+  // Instantiate the DUT
+  mdio_slave dut (
+    .reset(reset),
+    .mdc(mdc),
+    .mdio(mdio),
+    .dev_addr(dev_addr),
+    .reg_addr(reg_addr),
+    .reg_read(reg_read),
+    .reg_write(reg_write),
+    .reg_dout(reg_dout),
+    .reg_din(reg_din)
+  );
+
+  // Clock generation
+  initial begin
+    mdc = 0;
+    forever #5 mdc = ~mdc; // 10 time units clock period
+  end
+
+  // Testbench variables
+  reg [31:0] test_data;
+  integer i;
+
+  // Drive MDIO line
+  task drive_mdio(input bit value);
+    begin
+      mdio = value;
+      #5; // Wait for half clock period
+    end
+  endtask
+
+  // Reset task
+  task reset_dut();
+    begin
+      reset = 1;
+      #10;
+      reset = 0;
+      #10;
+    end
+  endtask
+
+  // Test Preamble Detection
+  task test_preamble_detection();
+    begin
+      // Send preamble (32 ones)
+      for (i = 0; i < 32; i++) begin
+        drive_mdio(1);
+      end
+      // Send start of frame (01)
+      drive_mdio(0);
+      drive_mdio(1);
+      // Check if DUT is in address phase
+      #10;
+      if (dut.reg_read || dut.reg_write) begin
+        $fatal(1, "[REQ_PREAMBLE_DETECTION] FAIL: Preamble detection failed.");
+      end
+    end
+  endtask
+
+  // Test PHY Address Capture
+  task test_phy_address_capture();
+    begin
+      // Send preamble and start frame
+      test_preamble_detection();
+      // Send PHY address (match)
+      for (i = 4; i >= 0; i--) begin
+        drive_mdio(DEV_ADDR[i]);
+      end
+      // Check if PHY address is captured correctly
+      #10;
+      if (!dut.phy_add_ok) begin
+        $fatal(1, "[REQ_PHY_ADDRESS_CAPTURE] FAIL: PHY address capture failed.");
+      end
+    end
+  endtask
+
+  // Test Register Address Capture
+  task test_reg_address_capture();
+    begin
+      // Send register address (example: 5'b00001)
+      for (i = 4; i >= 0; i--) begin
+        drive_mdio(5'b00001[i]);
+      end
+      // Check if register address is captured correctly
+      #10;
+      if (dut.reg_addr !== 5'b00001) begin
+        $fatal(1, "[REQ_REG_ADDRESS_CAPTURE] FAIL: Register address capture failed.");
+      end
+    end
+  endtask
+
+  // Test Read Operation
+  task test_read_operation();
+    begin
+      // Assume reg_din is set to some value
+      reg_din = 16'hABCD;
+      // Send read opcode (10)
+      drive_mdio(1);
+      drive_mdio(0);
+      // Check if reg_read is asserted
+      #10;
+      if (!dut.reg_read) begin
+        $fatal(1, "[REQ_READ_OPERATION] FAIL: Read operation failed.");
+      end
+      // Check if reg_dout matches reg_din
+      #10;
+      if (dut.reg_dout !== reg_din) begin
+        $fatal(1, "[REQ_READ_OPERATION] FAIL: Read data mismatch.");
+      end
+    end
+  endtask
+
+  // Test Write Operation
+  task test_write_operation();
+    begin
+      // Send write opcode (01)
+      drive_mdio(0);
+      drive_mdio(1);
+      // Send data (example: 16'h1234)
+      for (i = 15; i >= 0; i--) begin
+        drive_mdio(1'b1); // Example data
+      end
+      // Check if reg_write is asserted
+      #10;
+      if (!dut.reg_write) begin
+        $fatal(1, "[REQ_WRITE_OPERATION] FAIL: Write operation failed.");
+      end
+      // Check if reg_dout matches written data
+      #10;
+      if (dut.reg_dout !== 16'h1234) begin
+        $fatal(1, "[REQ_WRITE_OPERATION] FAIL: Write data mismatch.");
+      end
+    end
+  endtask
+
+  // Test Address Mismatch Ignore
+  task test_address_mismatch_ignore();
+    begin
+      // Send preamble and start frame
+      test_preamble_detection();
+      // Send PHY address (mismatch)
+      for (i = 4; i >= 0; i--) begin
+        drive_mdio(~DEV_ADDR[i]); // Inverted address
+      end
+      // Check if DUT ignores the frame
+      #10;
+      if (dut.reg_read || dut.reg_write) begin
+        $fatal(1, "[REQ_ADDRESS_MISMATCH_IGNORE] FAIL: Address mismatch not ignored.");
+      end
+    end
+  endtask
+
+  // Test Frame Counter
+  task test_frame_counter();
+    begin
+      // Send preamble and start frame
+      test_preamble_detection();
+      // Send PHY address
+      for (i = 4; i >= 0; i--) begin
+        drive_mdio(DEV_ADDR[i]);
+      end
+      // Send register address
+      for (i = 4; i >= 0; i--) begin
+        drive_mdio(5'b00001);
+      end
+      // Check frame counter
+      #10;
+      if (dut.cnt_32 !== 32) begin
+        $fatal(1, "[REQ_FRAME_COUNTER] FAIL: Frame counter mismatch.");
+      end
+    end
+  endtask
+
+  // Main test sequence
+  initial begin
+    reset_dut();
+    dev_addr = DEV_ADDR;
+
+    // Run tests
+    test_preamble_detection();
+    test_phy_address_capture();
+    test_reg_address_capture();
+    test_read_operation();
+    test_write_operation();
+    test_address_mismatch_ignore();
+    test_frame_counter();
+
+    $display("ALL TESTS PASSED");
+    $finish;
+  end
+
+endmodule

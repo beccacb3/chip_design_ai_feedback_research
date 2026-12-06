@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_EXTRACT_FIELDS.sv:68: FAIL: [REQ_EXTRACT_FIELDS] EX_Rd mismatch. Expected: 00001, Got: 00000
+       Time: 30000 Scope: tb_REQ_EXTRACT_FIELDS.check_fields

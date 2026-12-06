@@ -1,0 +1,8 @@
+at time        25 ns ERROR: tRAS violation during Precharge bank 0
+PASS: [REQ_AUTO_REFRESH]
+at time        35 ns ERROR: tRAS violation during Precharge bank 0
+at time        35 ns ERROR: Bank 0 is not Precharged.
+at time        35 ns ERROR: tRC violation during Activate bank = 0
+at time        75 ns ERROR: Cannot Read or Write - Bank 0 is not Activated
+PASS: [REQ_AUTO_PRECHARGE_READ]
+ALL TESTS PASSED

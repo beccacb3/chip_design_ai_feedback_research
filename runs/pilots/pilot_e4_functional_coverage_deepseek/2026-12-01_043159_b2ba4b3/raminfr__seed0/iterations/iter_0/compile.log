@@ -1,3 +1,0 @@
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:35: warning: task definition for "init_mem_model" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:211: warning: Static variable initialization requires explicit lifetime in this context.
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/raminfr__seed0/iterations/iter_0/testbench.sv:212: warning: Static variable initialization requires explicit lifetime in this context.

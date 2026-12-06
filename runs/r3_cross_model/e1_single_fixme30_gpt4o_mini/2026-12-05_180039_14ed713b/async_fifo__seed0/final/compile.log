@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:80: warning: task definition for "test_write_fifo" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:95: warning: task definition for "test_full_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:120: warning: task definition for "test_read_fifo" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:137: warning: task definition for "test_empty_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:148: warning: task definition for "test_almost_full_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/final/testbench.sv:164: warning: task definition for "test_almost_empty_condition" has an empty port declaration list!

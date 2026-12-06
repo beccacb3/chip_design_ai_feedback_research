@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_single_fixme15_claude_sonnet_5_5/2026-12-05_194340_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:45: FAIL: [REQ_SOURCE_READ] reg_src fffe exp a5c2
+       Time: 191000 Scope: tb.check_comb
+

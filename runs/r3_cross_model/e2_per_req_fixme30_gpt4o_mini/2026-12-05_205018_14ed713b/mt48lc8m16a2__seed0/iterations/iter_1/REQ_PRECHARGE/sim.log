@@ -1,0 +1,10 @@
+at time        25 ns ERROR: tRC violation during Auto Refresh
+at time        25 ns ERROR: All banks must be Precharge before Auto Refresh
+at time        45 ns ERROR: tRC violation during Auto Refresh
+at time        45 ns ERROR: All banks must be Precharge before Auto Refresh
+at time        65 ns ERROR: tRC violation during Auto Refresh
+at time        65 ns ERROR: All banks must be Precharge before Auto Refresh
+at time        85 ns ERROR: Bank 3 is not Precharged.
+at time        85 ns ERROR: tRC violation during Activate bank = 3
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_PRECHARGE.sv:86: FAIL: [REQ_PRECHARGE] Precharge all banks failed
+       Time: 100000 Scope: tb_REQ_PRECHARGE.precharge_all_banks

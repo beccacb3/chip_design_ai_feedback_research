@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fifo4__seed0/iterations/iter_0/req_tbs/tb_REQ_CLEAR_OPERATION.sv:100: FAIL: [REQ_CLEAR_OPERATION] FIFO should be full after 4 writes.
+       Time: 100000 Scope: tb_REQ_CLEAR_OPERATION

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:68: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:76: warning: task definition for \"test_wait_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:107: warning: task definition for \"test_line_prep\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:127: warning: task definition for \"test_line_state_init\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:146: warning: task definition for \"test_raster_validity\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:162: warning: task definition for \"test_raster_step_pos_slope\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:174: warning: task definition for \"test_raster_step_neg_slope\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:186: warning: task definition for \"test_raster_done\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:115: [REQ_LINE_PREP] FAIL: Major axis should be X.\n       Time: 190000 Scope: tb_bresenham_line.test_line_prep",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/bresenham_line__seed0/iterations/iter_1/testbench.sv:115: [REQ_LINE_PREP] FAIL: Major axis should be X.\n       Time: 190000 Scope: tb_bresenham_line.test_line_prep",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

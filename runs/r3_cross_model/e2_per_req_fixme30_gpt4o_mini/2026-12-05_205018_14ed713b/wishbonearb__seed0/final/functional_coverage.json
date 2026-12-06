@@ -1,0 +1,148 @@
+{
+  "available": true,
+  "total_coverpoints": 39,
+  "hit_coverpoints_count": 7,
+  "functional_coverage_score": 0.1795,
+  "hit_coverpoints": [
+    "REQ_RESET:reset_active",
+    "REQ_RESET:reset_active_with_master0_request",
+    "REQ_RESET:reset_active_with_master1_request",
+    "REQ_RESET:reset_active_with_master2_request",
+    "REQ_REQUEST_STATE_TRANSITIONS:req0_active_in_req0",
+    "REQ_REQUEST_STATE_TRANSITIONS:req0_inactive_in_req0",
+    "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0"
+  ],
+  "missed_coverpoints": [
+    "REQ_REQUEST_STATE_TRANSITIONS:req1_active_in_req1",
+    "REQ_REQUEST_STATE_TRANSITIONS:req1_inactive_in_req1",
+    "REQ_REQUEST_STATE_TRANSITIONS:req2_active_in_req2",
+    "REQ_REQUEST_STATE_TRANSITIONS:req2_inactive_in_req2",
+    "REQ_REQUEST_STATE_TRANSITIONS:all_masters_requesting",
+    "REQ_REQUEST_STATE_TRANSITIONS:no_master_requesting",
+    "REQ_GRANT_MASTER0:master0_granted_with_request",
+    "REQ_GRANT_MASTER0:master0_granted_request_released",
+    "REQ_GRANT_MASTER0:grant_acquisition",
+    "REQ_GRANT_MASTER0:grant_retention_under_contention",
+    "REQ_GRANT_MASTER0:grant_release",
+    "REQ_GRANT_MASTER1:master1_granted_with_request",
+    "REQ_GRANT_MASTER1:master1_granted_request_released",
+    "REQ_GRANT_MASTER1:grant_acquisition",
+    "REQ_GRANT_MASTER1:grant_retention_under_contention",
+    "REQ_GRANT_MASTER1:grant_release",
+    "REQ_GRANT_MASTER2:master2_granted_with_request",
+    "REQ_GRANT_MASTER2:master2_granted_request_released",
+    "REQ_GRANT_MASTER2:grant_acquisition",
+    "REQ_GRANT_MASTER2:grant_retention_under_contention",
+    "REQ_GRANT_MASTER2:grant_release",
+    "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0_with_strobe",
+    "REQ_OUTPUT_MUX_MASTER0:mux_selects_master0_write",
+    "REQ_OUTPUT_MUX_MASTER0:distinct_master_data",
+    "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1",
+    "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1_with_strobe",
+    "REQ_OUTPUT_MUX_MASTER1:mux_selects_master1_write",
+    "REQ_OUTPUT_MUX_MASTER1:distinct_master_data",
+    "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2",
+    "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2_with_strobe",
+    "REQ_OUTPUT_MUX_MASTER2:mux_selects_master2_write",
+    "REQ_OUTPUT_MUX_MASTER2:distinct_master_data"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "description": "When rst is asserted, the arbiter must deassert all grant signals, reset the mux selector to master 0, and enter the REQ_0 state.\n",
+      "hit_coverpoints": [
+        "reset_active",
+        "reset_active_with_master0_request",
+        "reset_active_with_master1_request",
+        "reset_active_with_master2_request"
+      ],
+      "missed_coverpoints": [],
+      "functional_coverage_score": 1.0
+    },
+    "REQ_REQUEST_STATE_TRANSITIONS": {
+      "description": "In each request state, if the corresponding master's request is asserted, the arbiter transitions to that master's grant state; otherwise, it moves to the next request state in round-robin order (REQ_0 -> REQ_1 -> REQ_2 -> REQ_0).\n",
+      "hit_coverpoints": [
+        "req0_active_in_req0",
+        "req0_inactive_in_req0"
+      ],
+      "missed_coverpoints": [
+        "req1_active_in_req1",
+        "req1_inactive_in_req1",
+        "req2_active_in_req2",
+        "req2_inactive_in_req2",
+        "all_masters_requesting",
+        "no_master_requesting"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_GRANT_MASTER0": {
+      "description": "When in GNT_0 state, the arbiter asserts gnt0, selects master 0's inputs via muxSel, and holds the grant while req0 remains asserted. When req0 deasserts, the arbiter deasserts gnt0 and transitions to REQ_1.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "master0_granted_with_request",
+        "master0_granted_request_released",
+        "grant_acquisition",
+        "grant_retention_under_contention",
+        "grant_release"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_GRANT_MASTER1": {
+      "description": "When in GNT_1 state, the arbiter asserts gnt1, selects master 1's inputs via muxSel, and holds the grant while req1 remains asserted. When req1 deasserts, the arbiter deasserts gnt1 and transitions to REQ_2.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "master1_granted_with_request",
+        "master1_granted_request_released",
+        "grant_acquisition",
+        "grant_retention_under_contention",
+        "grant_release"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_GRANT_MASTER2": {
+      "description": "When in GNT_2 state, the arbiter asserts gnt2, selects master 2's inputs via muxSel, and holds the grant while req2 remains asserted. When req2 deasserts, the arbiter deasserts gnt2 and transitions to REQ_0.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "master2_granted_with_request",
+        "master2_granted_request_released",
+        "grant_acquisition",
+        "grant_retention_under_contention",
+        "grant_release"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_OUTPUT_MUX_MASTER0": {
+      "description": "When muxSel selects master 0 (value 2'b00), the arbiter forwards master 0's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "hit_coverpoints": [
+        "mux_selects_master0"
+      ],
+      "missed_coverpoints": [
+        "mux_selects_master0_with_strobe",
+        "mux_selects_master0_write",
+        "distinct_master_data"
+      ],
+      "functional_coverage_score": 0.25
+    },
+    "REQ_OUTPUT_MUX_MASTER1": {
+      "description": "When muxSel selects master 1 (value 2'b01), the arbiter forwards master 1's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "mux_selects_master1",
+        "mux_selects_master1_with_strobe",
+        "mux_selects_master1_write",
+        "distinct_master_data"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_OUTPUT_MUX_MASTER2": {
+      "description": "When muxSel selects master 2 (value 2'b10), the arbiter forwards master 2's address, data, strobe, and write-enable signals to the bus outputs.\n",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "mux_selects_master2",
+        "mux_selects_master2_with_strobe",
+        "mux_selects_master2_write",
+        "distinct_master_data"
+      ],
+      "functional_coverage_score": 0.0
+    }
+  }
+}

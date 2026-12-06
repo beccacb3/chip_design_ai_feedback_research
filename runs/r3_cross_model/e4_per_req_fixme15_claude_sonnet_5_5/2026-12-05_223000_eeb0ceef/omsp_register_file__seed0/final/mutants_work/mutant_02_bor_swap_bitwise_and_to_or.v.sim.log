@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:152: FAIL: [REQ_DEST_REGISTER_WRITE] r1 bw=0 en=1 val=a4d2 got fffe exp a4d2
+       Time: 61000 Scope: omsp_register_file_combined_tb.u_REQ_DEST_REGISTER_WRITE.wr
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/omsp_register_file__seed0/final/testbench.sv:721: FAIL: [REQ_DESTINATION_READ] r1 read ffff exp 1314
+       Time: 61000 Scope: omsp_register_file_combined_tb.u_REQ_DESTINATION_READ.chk
+

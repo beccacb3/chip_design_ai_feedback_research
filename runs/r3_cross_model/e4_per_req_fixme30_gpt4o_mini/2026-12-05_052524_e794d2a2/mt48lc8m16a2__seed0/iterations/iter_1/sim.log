@@ -1,0 +1,8 @@
+at time        15 ns ERROR: Bank 0 is not Precharged.
+at time        15 ns ERROR: tMRD violation during Activate bank = 0
+at time        15 ns ERROR: tRC violation during Activate bank = 0
+at time        15 ns ERROR: Bank 0 is not Precharged.
+at time        15 ns ERROR: tMRD violation during Activate bank = 0
+at time        15 ns ERROR: tRC violation during Activate bank = 0
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/testbench.sv:788: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed
+       Time: 40000 Scope: mt48lc8m16a2_combined_tb.u_REQ_CLOCK_ENABLE.test_internal_clock_high

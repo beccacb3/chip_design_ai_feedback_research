@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/REQ_FULL_FLAG/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:38: warning: task definition for \"reset_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:48: warning: task definition for \"clear_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:69: warning: task definition for \"read_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:79: warning: task definition for \"check_full_flag\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:86: warning: task definition for \"check_empty_flag\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:81: FAIL: [REQ_FULL_FLAG] FIFO should be full but it is not.\n       Time: 110000 Scope: tb_REQ_FULL_FLAG.check_full_flag",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_FULL_FLAG.sv:81: FAIL: [REQ_FULL_FLAG] FIFO should be full but it is not.\n       Time: 110000 Scope: tb_REQ_FULL_FLAG.check_full_flag",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

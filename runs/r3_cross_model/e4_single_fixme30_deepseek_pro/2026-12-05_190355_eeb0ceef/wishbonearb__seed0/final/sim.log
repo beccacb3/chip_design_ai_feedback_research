@@ -1,0 +1,3 @@
+[REQ_RESET] Testing reset behavior...
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/wishbonearb__seed0/final/testbench.sv:114: FAIL: gnt0 expected 0, got 1
+       Time: 95000 Scope: tb_wishboneArb.check_grants

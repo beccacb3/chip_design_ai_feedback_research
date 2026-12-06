@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:89: FAIL: [REQ_EXPONENT_ALIGNMENT] Expected diff_2 for 1.0 - 0.0001
+       Time: 40000 Scope: tb_REQ_EXPONENT_ALIGNMENT.test_large_norm_small_denorm_difference

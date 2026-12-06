@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_MONTH_VALIDATION.sv:63: warning: task definition for "reset_dut" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_MONTH_VALIDATION.sv:66: error: Concatenation operand "'sd1" has indefinite width.
+1 error(s) during elaboration.

@@ -1,0 +1,7 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:25: warning: task definition for "start_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:34: warning: task definition for "stop_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:43: syntax error
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:92: error: Error in task/function port item after port name dut.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:92: error: Syntax error in task/function port declaration.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_SLAVE_ACK_STATE.sv:92: syntax error
+I give up.

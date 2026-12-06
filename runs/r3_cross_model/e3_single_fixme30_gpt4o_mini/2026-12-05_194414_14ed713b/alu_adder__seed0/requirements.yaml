@@ -1,0 +1,107 @@
+generated_by: llm
+model: deepseek/deepseek-v4-flash-0731
+timestamp: '2026-11-30T03:58:41.446808+00:00'
+requirements:
+- id: REQ_BITWISE_AND
+  description: 'Computes the bitwise AND of input operands x and y and drives it to the
+
+    and_result output. The operation is combinational and updates whenever
+
+    x or y changes.
+
+    '
+  rtl_lines:
+  - 35
+  - 33
+  coverpoints:
+    and_operands_nonzero: x != 0 && y != 0
+    and_operand_zero: x == 0 || y == 0
+    and_all_ones: x == {ADDER_WIDTH{1'b1}} && y == {ADDER_WIDTH{1'b1}}
+- id: REQ_BITWISE_OR
+  description: 'Computes the bitwise OR of input operands x and y and drives it to the
+
+    or_result output. The operation is combinational and updates whenever
+
+    x or y changes.
+
+    '
+  rtl_lines:
+  - 36
+  - 32
+  coverpoints:
+    or_operands_nonzero: x != 0 && y != 0
+    or_operand_zero: x == 0 || y == 0
+    or_all_ones: x == {ADDER_WIDTH{1'b1}} || y == {ADDER_WIDTH{1'b1}}
+- id: REQ_BITWISE_XOR
+  description: 'Computes the bitwise XOR of input operands x and y and drives it to the
+
+    xor_result output. The operation is combinational and updates whenever
+
+    x or y changes.
+
+    '
+  rtl_lines:
+  - 34
+  - 31
+  coverpoints:
+    xor_operands_equal: x == y
+    xor_operands_different: x != y
+    xor_operand_zero: x == 0 || y == 0
+- id: REQ_CARRY_IN_INIT
+  description: 'Initializes the carry chain by assigning the carry_in input to the
+
+    least significant bit of the carry_out register. This establishes the
+
+    starting carry value for the addition operation.
+
+    '
+  rtl_lines:
+  - 39
+  coverpoints:
+    carry_in_zero: carry_in == 1'b0
+    carry_in_one: carry_in == 1'b1
+- id: REQ_ADDITION_WITH_XORSEL
+  description: 'Computes each bit of the sum output z as the XOR of the bitwise XOR of
+
+    the operands and the carry bit, conditionally gated by XORsel. When
+
+    XORsel is 1, the carry propagates into the sum; when XORsel is 0, the
+
+    sum is simply the bitwise XOR of the operands.
+
+    '
+  rtl_lines:
+  - 42
+  coverpoints:
+    xorsel_enabled: XORsel == 1'b1
+    xorsel_disabled: XORsel == 1'b0
+    xorsel_enabled_with_carry: XORsel == 1'b1 && carry_out[0] == 1'b1
+    xorsel_disabled_with_carry: XORsel == 1'b0 && carry_out[0] == 1'b1
+- id: REQ_CARRY_PROPAGATION_WITH_ORSEL
+  description: Each carry bit is computed from the operand AND, operand OR, incoming carry, and ORsel.
+    When ORsel is zero, the standard carry recurrence is used. When ORsel is one, the next carry equals
+    the bitwise OR of the corresponding operand bits.
+  rtl_lines:
+  - 43
+  coverpoints:
+    normal_carry_generate: ORsel == 1'b0 && x[0] && y[0]
+    normal_carry_propagate: ORsel == 1'b0 && (x[0] ^ y[0]) && carry_in
+    normal_carry_kill: ORsel == 1'b0 && !x[0] && !y[0]
+    or_mode_nonzero: ORsel == 1'b1 && (x[0] || y[0])
+    or_mode_zero: ORsel == 1'b1 && !x[0] && !y[0]
+    or_mode_without_incoming_carry: ORsel == 1'b1 && (x[0] ^ y[0]) && !carry_in
+manual_review_notes:
+- Clarified ORsel-dependent carry behavior and distinguished carry generation, propagation and kill.
+- Coverpoint hits measure scenario occurrence, not functional correctness.
+manually_refined: true
+manual_review_timestamp: '2026-11-30T04:07:36.962819+00:00'
+metadata:
+  static_review_complete: true
+  structural_validation_passed: true
+  instrumentation_compile_validation_passed: true
+  exhaustive_runtime_reachability_verified: false
+  dataset_frozen: true
+  dataset_freeze_timestamp: '2026-11-30T04:37:54.841268+00:00'
+  validation_scope: Manual static review, structural validation, supported RTL mapping validation, and
+    instrumentation compilation. Exhaustive runtime reachability and functional correctness are not established
+    by these checks.

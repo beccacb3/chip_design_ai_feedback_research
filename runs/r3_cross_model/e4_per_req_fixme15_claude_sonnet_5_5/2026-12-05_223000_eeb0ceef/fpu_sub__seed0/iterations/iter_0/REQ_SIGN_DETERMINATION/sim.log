@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SIGN_DETERMINATION.sv:34: FAIL: [REQ_SIGN_DETERMINATION] a=4000000000000000 b=3ff0000000000000 op=1 exp=0 got=1
+       Time: 46000 Scope: tb_REQ_SIGN_DETERMINATION.check

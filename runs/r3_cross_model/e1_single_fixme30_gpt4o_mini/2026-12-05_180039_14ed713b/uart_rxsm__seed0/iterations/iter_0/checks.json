@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/uart_rxsm__seed0/iterations/iter_0/testbench.sv:136: error: WE_RHR is not a valid l-value in tb_UART_RXSM.test_receive_data.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/uart_rxsm__seed0/iterations/iter_0/testbench.sv:18:      : WE_RHR is declared here as wire.\n1 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/uart_rxsm__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/uart_rxsm__seed0/iterations/iter_0/testbench.sv:136: error: WE_RHR is not a valid l-value in tb_UART_RXSM.test_receive_data.\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/uart_rxsm__seed0/iterations/iter_0/testbench.sv:18:      : WE_RHR is declared here as wire.\n1 error(s) during elaboration."
+    }
+  }
+]

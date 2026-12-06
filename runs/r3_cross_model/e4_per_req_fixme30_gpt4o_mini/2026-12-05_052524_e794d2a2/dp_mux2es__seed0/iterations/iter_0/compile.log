@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dp_mux2es__seed0/iterations/iter_0/testbench.sv:30: warning: task definition for "test_sel_high" has an empty port declaration list!
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dp_mux2es__seed0/iterations/iter_0/testbench.sv:92: warning: task definition for "test_sel_low" has an empty port declaration list!

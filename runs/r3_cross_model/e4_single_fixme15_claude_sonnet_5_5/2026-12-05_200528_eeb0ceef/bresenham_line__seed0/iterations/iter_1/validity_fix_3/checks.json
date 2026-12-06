@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:28: syntax error\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:29: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:29: error: ';' is an invalid port declaration separator.\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:30: syntax error",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:28: syntax error\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:29: error: Syntax error in task/function port declaration.\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:29: error: ';' is an invalid port declaration separator.\n/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/bresenham_line__seed0/iterations/iter_1/testbench.sv:30: syntax error"
+    }
+  }
+]

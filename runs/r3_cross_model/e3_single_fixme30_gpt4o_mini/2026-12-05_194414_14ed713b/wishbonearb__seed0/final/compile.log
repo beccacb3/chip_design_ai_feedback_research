@@ -1,0 +1,11 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:83: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:84: Syntax in assignment statement l-value.
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:93: syntax error
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:97: error: malformed statement
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:75: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:148: warning: task definition for "test_grant_master0" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:167: warning: task definition for "test_grant_master1" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:186: warning: task definition for "test_grant_master2" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:205: warning: task definition for "test_output_mux_master0" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:213: warning: task definition for "test_output_mux_master1" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/wishbonearb__seed0/final/testbench.sv:221: warning: task definition for "test_output_mux_master2" has an empty port declaration list!

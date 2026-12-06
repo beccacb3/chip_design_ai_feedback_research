@@ -1,0 +1,81 @@
+{
+  "available": true,
+  "total_groups": 12,
+  "exercised_groups": 11,
+  "passing_groups": 11,
+  "req_group_coverage_score": 0.9167,
+  "groups": {
+    "REQ_RESET_INIT": {
+      "description": "When reset is asserted, the decoder must initialize its internal state.\nThe predictor sample is cleared to zero, the predictor valid flag is\ndeasserted, the output sample is cleared to zero, the output valid flag\nis deasserted, and the step index is cleared to zero.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_STATE_LOAD": {
+      "description": "When inStateLoad is asserted (and reset is not asserted), the decoder\nloads the initial predictor sample and step index from the input ports.\nThe predictor sample is loaded with inPredictSamp shifted left by 3 bits,\nthe predictor valid flag is cleared, and the step index is loaded with\ninStepIndex.\n",
+      "exercised": false,
+      "passed": false,
+      "assertion_failures": []
+    },
+    "REQ_PREDICTOR_UPDATE": {
+      "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe decoder updates the predictor sample based on the dequantized\ndifference and the current predictor. The predictor sample is saturated\nto the maximum positive or negative value if the corrected prediction\noverflows, otherwise it is set to the corrected prediction. The predictor\nvalid flag is set to indicate a new predictor is available.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_PREDICTOR_INVALID": {
+      "description": "When no valid input is present and neither reset nor inStateLoad is\nasserted, the predictor valid flag is cleared, indicating that no new\npredictor sample is available for output generation.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_DEQUANTIZATION": {
+      "description": "The dequantized difference signal is computed combinationally from the\ninput ADPCM code and the current step size. The step size is added with\nweights based on the lower three bits of the input code.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_PREDICTION_CORRECTION": {
+      "description": "The corrected prediction is computed combinationally by adding or\nsubtracting the dequantized difference from the current predictor,\ndepending on the sign bit of the input ADPCM code.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_INPUT_READY": {
+      "description": "The inReady output is asserted when the decoder is not holding a valid\npredictor, indicating it is ready to accept new input data.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_GENERATION": {
+      "description": "When the predictor valid flag is set (and reset is not asserted), the\ndecoder generates the output sample from the predictor. The output is\nsaturated to the maximum positive or negative 16-bit value if the\npre-output overflows, otherwise it is set to the lower 16 bits of the\npre-output. The output valid flag is set to indicate a new sample is\navailable.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_OUTPUT_INVALID": {
+      "description": "When the predictor valid flag is not set (and reset is not asserted),\nthe output valid flag is cleared, indicating that no new output sample\nis available.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_STEP_DELTA_LOOKUP": {
+      "description": "The step delta is determined by the lower three bits of the ADPCM input. Codes 0 through 3 produce a signed delta of -1, encoded as 5'd31. Codes 4 through 7 produce positive deltas of 2, 4, 6 and 8 respectively.",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_STEP_INDEX_UPDATE": {
+      "description": "When inValid is asserted (and reset and inStateLoad are not asserted),\nthe step index is updated based on the pre-step index. The new index is\nclamped to the range 0 to 88.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    },
+    "REQ_STEP_SIZE_LOOKUP": {
+      "description": "The step size is updated on every clock edge based on the current step\nindex. The step size is looked up from the IMA ADPCM step size table,\nwith indices 0 through 88 mapping to the standard table values and any\nout-of-range index defaulting to the maximum step size.\n",
+      "exercised": true,
+      "passed": true,
+      "assertion_failures": []
+    }
+  }
+}

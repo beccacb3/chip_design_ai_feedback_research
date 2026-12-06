@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_MANTISSA_ALIGNMENT.sv:47: FAIL: [REQ_MANTISSA_ALIGNMENT] both_norm diff_2 70000000000000 exp e0000000000000
+       Time: 190000 Scope: tb_REQ_MANTISSA_ALIGNMENT.run

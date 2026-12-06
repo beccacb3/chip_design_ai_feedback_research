@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:80: warning: task definition for \"test_write_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:95: warning: task definition for \"test_full_condition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:116: warning: task definition for \"test_read_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:133: warning: task definition for \"test_empty_condition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:144: warning: task definition for \"test_almost_full_condition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/async_fifo__seed0/iterations/iter_2/testbench.sv:160: warning: task definition for \"test_almost_empty_condition\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n185tb_async_fifo.dut Error! afifo overflow!",
+    "details": {
+      "stdout": "185tb_async_fifo.dut Error! afifo overflow!",
+      "stderr": ""
+    }
+  }
+]

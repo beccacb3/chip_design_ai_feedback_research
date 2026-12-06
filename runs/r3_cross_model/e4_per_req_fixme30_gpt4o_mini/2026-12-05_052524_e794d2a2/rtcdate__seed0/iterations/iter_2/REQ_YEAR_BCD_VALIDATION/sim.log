@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_YEAR_BCD_VALIDATION.sv:91: FAIL: [REQ_YEAR_BCD_VALIDATION] Year ones invalid check failed
+       Time: 40000 Scope: tb_REQ_YEAR_BCD_VALIDATION.check_year

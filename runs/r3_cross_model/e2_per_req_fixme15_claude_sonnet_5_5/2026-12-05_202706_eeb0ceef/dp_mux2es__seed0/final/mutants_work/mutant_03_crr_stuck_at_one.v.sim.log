@@ -1,0 +1,5 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:74: FAIL: [REQ_SEL_LOW] sel=0 in0=00 in1=ff dout=xx expected=00
+       Time: 5000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW.apply_check
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:209: FAIL: [REQ_DEFAULT_UNEQUAL_INPUTS] sel=0 baseline mismatch
+       Time: 5000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_UNEQUAL_INPUTS.chk
+

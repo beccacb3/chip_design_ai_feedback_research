@@ -1,0 +1,230 @@
+{
+  "available": true,
+  "total_points": 57,
+  "covered_points": 27,
+  "coverage_score": 0.4737,
+  "uncovered_lines": [
+    "omsp_register_file.v:58: wire [15:0] r0       = pc;",
+    "omsp_register_file.v:66: else if (r1_wr)     r1 <= reg_dest_val_in & 16'hfffe;",
+    "omsp_register_file.v:67: else if (reg_sp_wr) r1 <= reg_sp_val      & 16'hfffe;",
+    "omsp_register_file.v:68: else if (r1_inc)    r1 <= reg_incr_val    & 16'hfffe;",
+    "omsp_register_file.v:94: else if (r3_wr)  r3 <= reg_dest_val_in;",
+    "omsp_register_file.v:95: else if (r3_inc) r3 <= reg_incr_val;",
+    "omsp_register_file.v:101: else if (r4_wr)   r4  <= reg_dest_val_in;",
+    "omsp_register_file.v:102: else if (r4_inc)  r4  <= reg_incr_val;",
+    "omsp_register_file.v:108: else if (r5_wr)   r5  <= reg_dest_val_in;",
+    "omsp_register_file.v:109: else if (r5_inc)  r5  <= reg_incr_val;",
+    "omsp_register_file.v:115: else if (r6_wr)   r6  <= reg_dest_val_in;",
+    "omsp_register_file.v:116: else if (r6_inc)  r6  <= reg_incr_val;",
+    "omsp_register_file.v:122: else if (r7_wr)   r7  <= reg_dest_val_in;",
+    "omsp_register_file.v:123: else if (r7_inc)  r7  <= reg_incr_val;",
+    "omsp_register_file.v:129: else if (r8_wr)   r8  <= reg_dest_val_in;",
+    "omsp_register_file.v:130: else if (r8_inc)  r8  <= reg_incr_val;",
+    "omsp_register_file.v:136: else if (r9_wr)   r9  <= reg_dest_val_in;",
+    "omsp_register_file.v:137: else if (r9_inc)  r9  <= reg_incr_val;",
+    "omsp_register_file.v:143: else if (r10_wr)  r10 <= reg_dest_val_in;",
+    "omsp_register_file.v:144: else if (r10_inc) r10 <= reg_incr_val;",
+    "omsp_register_file.v:150: else if (r11_wr)  r11 <= reg_dest_val_in;",
+    "omsp_register_file.v:151: else if (r11_inc) r11 <= reg_incr_val;",
+    "omsp_register_file.v:157: else if (r12_wr)  r12 <= reg_dest_val_in;",
+    "omsp_register_file.v:158: else if (r12_inc) r12 <= reg_incr_val;",
+    "omsp_register_file.v:164: else if (r13_wr)  r13 <= reg_dest_val_in;",
+    "omsp_register_file.v:165: else if (r13_inc) r13 <= reg_incr_val;",
+    "omsp_register_file.v:171: else if (r14_wr)  r14 <= reg_dest_val_in;",
+    "omsp_register_file.v:172: else if (r14_inc) r14 <= reg_incr_val;",
+    "omsp_register_file.v:178: else if (r15_wr)  r15 <= reg_dest_val_in;",
+    "omsp_register_file.v:179: else if (r15_inc) r15 <= reg_incr_val;"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        65,
+        81,
+        93,
+        100,
+        107,
+        114,
+        121,
+        128,
+        135,
+        142,
+        149,
+        156,
+        163,
+        170,
+        177
+      ],
+      "covered_lines": [
+        65,
+        81,
+        93,
+        100,
+        107,
+        114,
+        121,
+        128,
+        135,
+        142,
+        149,
+        156,
+        163,
+        170,
+        177
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DEST_REGISTER_WRITE": {
+      "rtl_lines": [
+        66,
+        94,
+        101,
+        108,
+        115,
+        122,
+        129,
+        136,
+        143,
+        150,
+        157,
+        164,
+        171,
+        178
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        66,
+        94,
+        101,
+        108,
+        115,
+        122,
+        129,
+        136,
+        143,
+        150,
+        157,
+        164,
+        171,
+        178
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_STACK_POINTER_WRITE": {
+      "rtl_lines": [
+        67
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        67
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_REGISTER_INCREMENT": {
+      "rtl_lines": [
+        68,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130,
+        137,
+        144,
+        151,
+        158,
+        165,
+        172,
+        179
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        68,
+        95,
+        102,
+        109,
+        116,
+        123,
+        130,
+        137,
+        144,
+        151,
+        158,
+        165,
+        172,
+        179
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_STATUS_REGISTER_UPDATE": {
+      "rtl_lines": [
+        82,
+        83
+      ],
+      "covered_lines": [
+        82,
+        83
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_STATUS_OUTPUTS": {
+      "rtl_lines": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "covered_lines": [
+        84,
+        85,
+        86,
+        87,
+        88
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SOURCE_READ": {
+      "rtl_lines": [
+        57,
+        58,
+        180
+      ],
+      "covered_lines": [
+        57,
+        180
+      ],
+      "uncovered_lines": [
+        58
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_DESTINATION_READ": {
+      "rtl_lines": [
+        58,
+        196
+      ],
+      "covered_lines": [
+        196
+      ],
+      "uncovered_lines": [
+        58
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_PC_SWITCH": {
+      "rtl_lines": [
+        59,
+        60
+      ],
+      "covered_lines": [
+        59,
+        60
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_MUX_MASTER2.sv:89: FAIL: [REQ_OUTPUT_MUX_MASTER2] gnt2 should be asserted when req2 is high.
+       Time: 30000 Scope: tb_REQ_OUTPUT_MUX_MASTER2.test_mux_selects_master2

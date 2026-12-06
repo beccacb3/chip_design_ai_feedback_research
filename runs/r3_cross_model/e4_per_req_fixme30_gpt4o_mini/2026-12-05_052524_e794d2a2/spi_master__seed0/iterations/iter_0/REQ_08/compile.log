@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_08.sv:72: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_08.sv:85: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_08.sv:98: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_08.sv:111: error: data Unable to assign to unresolved wires.
+4 error(s) during elaboration.

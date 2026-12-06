@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/crc_7__seed0/final/testbench.sv:24: FAIL: [REQ_SHIFT_OPERATION] bit1 first CRC=00 expected=09
+       Time: 36000 Scope: tb.chk
+

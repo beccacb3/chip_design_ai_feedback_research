@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_SUBTRACTION.sv:43: FAIL: [REQ_SUBTRACTION] diff_2 mismatch got 00000000000000 exp 80000000000000
+       Time: 100000 Scope: tb_REQ_SUBTRACTION.chk

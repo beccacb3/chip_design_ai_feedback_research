@@ -1,0 +1,378 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ziptimer__seed0/iterations/iter_0/REQ_TIMER_COUNTDOWN/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_TIMER_COUNTDOWN]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 9/10 (exercised: 9/10, 90%).\n  - [REQ_WB_WRITE_DETECTION] (Detects a Wishbone write operation when cycle, strobe, and write-enable are all asserted.\nThis write indication gates all configuration updates and timer value loads.\n): PASS\n  - [REQ_RUNNING_CONTROL] (Controls the running state of the timer. The timer starts running when a write operation\nwrites a non-zero value to the timer data field. It stops running on reset, or when the\ntimer reaches zero and auto-reload is disabled.\n): PASS\n  - [REQ_AUTO_RELOAD_CONFIG] (Configures the auto-reload feature. When RELOADABLE is enabled, the auto-reload flag is\nupdated from the most significant bit of the written data on every write operation.\nThe reload value is captured when a write operation sets the auto-reload flag and writes\na non-zero timer value. When RELOADABLE is disabled, auto-reload is permanently disabled\nand the reload value is zero.\n): PASS\n  - [REQ_TIMER_VALUE_LOAD] (Loads the timer value from the Wishbone write data. On any write operation, the timer\nvalue is set to the lower bits of the written data, regardless of the auto-reload flag.\n): PASS\n  - [REQ_TIMER_COUNTDOWN] (Decrements the timer value by one each clock cycle when the timer is running, clock\nenable is asserted, and no interrupt is pending. The decrement is implemented by adding\nan all-ones vector, which is equivalent to subtracting one.\n): PASS\n  - [REQ_TIMER_RELOAD] (Reloads the timer value from the stored reload value when the timer is running,\nauto-reload is enabled, and an interrupt is pending. This allows periodic interrupt\ngeneration without manual reconfiguration.\n): PASS\n  - [REQ_INTERRUPT_GENERATION] (Generates an interrupt when the running timer reaches its terminal count with clock enable asserted. Reset and disabled clock enable clear the interrupt. The RTL does not directly clear the interrupt on every Wishbone write.): PASS\n  - [REQ_WB_ACKNOWLEDGE] (Generates the Wishbone acknowledge signal. The acknowledge is asserted on the clock\ncycle following a valid bus cycle with strobe asserted, indicating completion of the\nread or write operation.\n): PASS\n  - [REQ_WB_STALL] (The Wishbone stall output is always deasserted, indicating that the module never\nstalls bus operations and is always ready to complete transactions.\n): PASS\n  - [REQ_WB_READ_DATA] (Provides the current timer value and auto-reload status on the Wishbone read data bus.\nThe most significant bit of the read data reflects the auto-reload configuration, and\nthe lower bits reflect the current timer value. When the bit width is less than the\nfull bus width, zero padding is inserted between the auto-reload bit and the timer value.\n): NOT EXERCISED",
+    "details": {
+      "available": true,
+      "total_groups": 10,
+      "exercised_groups": 9,
+      "passing_groups": 9,
+      "req_group_coverage_score": 0.9,
+      "groups": {
+        "REQ_WB_WRITE_DETECTION": {
+          "description": "Detects a Wishbone write operation when cycle, strobe, and write-enable are all asserted.\nThis write indication gates all configuration updates and timer value loads.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RUNNING_CONTROL": {
+          "description": "Controls the running state of the timer. The timer starts running when a write operation\nwrites a non-zero value to the timer data field. It stops running on reset, or when the\ntimer reaches zero and auto-reload is disabled.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_AUTO_RELOAD_CONFIG": {
+          "description": "Configures the auto-reload feature. When RELOADABLE is enabled, the auto-reload flag is\nupdated from the most significant bit of the written data on every write operation.\nThe reload value is captured when a write operation sets the auto-reload flag and writes\na non-zero timer value. When RELOADABLE is disabled, auto-reload is permanently disabled\nand the reload value is zero.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_VALUE_LOAD": {
+          "description": "Loads the timer value from the Wishbone write data. On any write operation, the timer\nvalue is set to the lower bits of the written data, regardless of the auto-reload flag.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_COUNTDOWN": {
+          "description": "Decrements the timer value by one each clock cycle when the timer is running, clock\nenable is asserted, and no interrupt is pending. The decrement is implemented by adding\nan all-ones vector, which is equivalent to subtracting one.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_TIMER_RELOAD": {
+          "description": "Reloads the timer value from the stored reload value when the timer is running,\nauto-reload is enabled, and an interrupt is pending. This allows periodic interrupt\ngeneration without manual reconfiguration.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_INTERRUPT_GENERATION": {
+          "description": "Generates an interrupt when the running timer reaches its terminal count with clock enable asserted. Reset and disabled clock enable clear the interrupt. The RTL does not directly clear the interrupt on every Wishbone write.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_ACKNOWLEDGE": {
+          "description": "Generates the Wishbone acknowledge signal. The acknowledge is asserted on the clock\ncycle following a valid bus cycle with strobe asserted, indicating completion of the\nread or write operation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_STALL": {
+          "description": "The Wishbone stall output is always deasserted, indicating that the module never\nstalls bus operations and is always ready to complete transactions.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WB_READ_DATA": {
+          "description": "Provides the current timer value and auto-reload status on the Wishbone read data bus.\nThe most significant bit of the read data reflects the auto-reload configuration, and\nthe lower bits reflect the current timer value. When the bit width is less than the\nfull bus width, zero padding is inserted between the auto-reload bit and the timer value.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 16/20 (80%, target 100%).\n  - [REQ_WB_WRITE_DETECTION] code coverage: 1/1 (100%)\n  - [REQ_RUNNING_CONTROL] code coverage: 3/3 (100%)\n  - [REQ_AUTO_RELOAD_CONFIG] code coverage: 3/6 (50%) -- uncovered RTL lines: [39, 40, 43]\n  - [REQ_TIMER_VALUE_LOAD] code coverage: 1/1 (100%)\n  - [REQ_TIMER_COUNTDOWN] code coverage: 1/1 (100%)\n  - [REQ_TIMER_RELOAD] code coverage: 0/1 (0%) -- uncovered RTL lines: [53]\n  - [REQ_INTERRUPT_GENERATION] code coverage: 3/3 (100%)\n  - [REQ_WB_ACKNOWLEDGE] code coverage: 1/1 (100%)\n  - [REQ_WB_STALL] code coverage: 1/1 (100%)\n  - [REQ_WB_READ_DATA] code coverage: 2/2 (100%)\nUncovered RTL statements:\n  - ziptimer.v:39: r_reload_value <= i_wb_data[(VW-1):0];\n  - ziptimer.v:40: assign\treload_value = r_reload_value;\n  - ziptimer.v:43: assign\treload_value = 0;\n  - ziptimer.v:53: r_value <= reload_value;",
+    "details": {
+      "available": true,
+      "total_points": 20,
+      "covered_points": 16,
+      "coverage_score": 0.8,
+      "uncovered_lines": [
+        "ziptimer.v:39: r_reload_value <= i_wb_data[(VW-1):0];",
+        "ziptimer.v:40: assign\treload_value = r_reload_value;",
+        "ziptimer.v:43: assign\treload_value = 0;",
+        "ziptimer.v:53: r_value <= reload_value;"
+      ],
+      "per_requirement_group": {
+        "REQ_WB_WRITE_DETECTION": {
+          "rtl_lines": [
+            16
+          ],
+          "covered_lines": [
+            16
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RUNNING_CONTROL": {
+          "rtl_lines": [
+            22,
+            24,
+            26
+          ],
+          "covered_lines": [
+            22,
+            24,
+            26
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_AUTO_RELOAD_CONFIG": {
+          "rtl_lines": [
+            35,
+            36,
+            39,
+            40,
+            42,
+            43
+          ],
+          "covered_lines": [
+            35,
+            36,
+            42
+          ],
+          "uncovered_lines": [
+            39,
+            40,
+            43
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_TIMER_VALUE_LOAD": {
+          "rtl_lines": [
+            49
+          ],
+          "covered_lines": [
+            49
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_TIMER_COUNTDOWN": {
+          "rtl_lines": [
+            51
+          ],
+          "covered_lines": [
+            51
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_TIMER_RELOAD": {
+          "rtl_lines": [
+            53
+          ],
+          "covered_lines": [],
+          "uncovered_lines": [
+            53
+          ],
+          "coverage_score": 0.0
+        },
+        "REQ_INTERRUPT_GENERATION": {
+          "rtl_lines": [
+            57,
+            59,
+            61
+          ],
+          "covered_lines": [
+            57,
+            59,
+            61
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_WB_ACKNOWLEDGE": {
+          "rtl_lines": [
+            64
+          ],
+          "covered_lines": [
+            64
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_WB_STALL": {
+          "rtl_lines": [
+            65
+          ],
+          "covered_lines": [
+            65
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_WB_READ_DATA": {
+          "rtl_lines": [
+            68,
+            70
+          ],
+          "covered_lines": [
+            68,
+            70
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 13/25 (52%, target 100%).\n  - [REQ_WB_WRITE_DETECTION] functional coverage: 1/2 (50%) -- missed scenarios: ['wb_write_deasserted']\n  - [REQ_RUNNING_CONTROL] functional coverage: 2/4 (50%) -- missed scenarios: ['start_with_zero', 'reset_asserted']\n  - [REQ_AUTO_RELOAD_CONFIG] functional coverage: 1/2 (50%) -- missed scenarios: ['reload_enabled_write']\n  - [REQ_TIMER_VALUE_LOAD] functional coverage: 1/2 (50%) -- missed scenarios: ['load_zero_value']\n  - [REQ_TIMER_COUNTDOWN] functional coverage: 3/3 (100%)\n  - [REQ_TIMER_RELOAD] functional coverage: 1/2 (50%) -- missed scenarios: ['reload_on_zero']\n  - [REQ_INTERRUPT_GENERATION] functional coverage: 2/3 (67%) -- missed scenarios: ['interrupt_cleared_reset']\n  - [REQ_WB_ACKNOWLEDGE] functional coverage: 1/2 (50%) -- missed scenarios: ['no_ack_no_strobe']\n  - [REQ_WB_STALL] functional coverage: 1/1 (100%)\n  - [REQ_WB_READ_DATA] functional coverage: 0/4 (0%) -- missed scenarios: ['read_zero_timer', 'read_nonzero_timer', 'read_auto_reload_enabled', 'read_auto_reload_disabled']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 25,
+      "hit_coverpoints_count": 13,
+      "functional_coverage_score": 0.52,
+      "hit_coverpoints": [
+        "REQ_WB_WRITE_DETECTION:wb_write_asserted",
+        "REQ_RUNNING_CONTROL:start_with_nonzero",
+        "REQ_RUNNING_CONTROL:stop_on_zero_no_reload",
+        "REQ_AUTO_RELOAD_CONFIG:reload_disabled_write",
+        "REQ_TIMER_VALUE_LOAD:load_timer_value",
+        "REQ_TIMER_COUNTDOWN:countdown_active",
+        "REQ_TIMER_COUNTDOWN:countdown_paused",
+        "REQ_TIMER_COUNTDOWN:countdown_suspended_on_int",
+        "REQ_TIMER_RELOAD:no_reload_without_auto",
+        "REQ_INTERRUPT_GENERATION:interrupt_asserted",
+        "REQ_INTERRUPT_GENERATION:interrupt_cleared_no_ce",
+        "REQ_WB_ACKNOWLEDGE:ack_cycle_strobe",
+        "REQ_WB_STALL:stall_deasserted"
+      ],
+      "missed_coverpoints": [
+        "REQ_WB_WRITE_DETECTION:wb_write_deasserted",
+        "REQ_RUNNING_CONTROL:start_with_zero",
+        "REQ_RUNNING_CONTROL:reset_asserted",
+        "REQ_AUTO_RELOAD_CONFIG:reload_enabled_write",
+        "REQ_TIMER_VALUE_LOAD:load_zero_value",
+        "REQ_TIMER_RELOAD:reload_on_zero",
+        "REQ_INTERRUPT_GENERATION:interrupt_cleared_reset",
+        "REQ_WB_ACKNOWLEDGE:no_ack_no_strobe",
+        "REQ_WB_READ_DATA:read_zero_timer",
+        "REQ_WB_READ_DATA:read_nonzero_timer",
+        "REQ_WB_READ_DATA:read_auto_reload_enabled",
+        "REQ_WB_READ_DATA:read_auto_reload_disabled"
+      ],
+      "per_requirement_group": {
+        "REQ_WB_WRITE_DETECTION": {
+          "description": "Detects a Wishbone write operation when cycle, strobe, and write-enable are all asserted.\nThis write indication gates all configuration updates and timer value loads.\n",
+          "hit_coverpoints": [
+            "wb_write_asserted"
+          ],
+          "missed_coverpoints": [
+            "wb_write_deasserted"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_RUNNING_CONTROL": {
+          "description": "Controls the running state of the timer. The timer starts running when a write operation\nwrites a non-zero value to the timer data field. It stops running on reset, or when the\ntimer reaches zero and auto-reload is disabled.\n",
+          "hit_coverpoints": [
+            "start_with_nonzero",
+            "stop_on_zero_no_reload"
+          ],
+          "missed_coverpoints": [
+            "start_with_zero",
+            "reset_asserted"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_AUTO_RELOAD_CONFIG": {
+          "description": "Configures the auto-reload feature. When RELOADABLE is enabled, the auto-reload flag is\nupdated from the most significant bit of the written data on every write operation.\nThe reload value is captured when a write operation sets the auto-reload flag and writes\na non-zero timer value. When RELOADABLE is disabled, auto-reload is permanently disabled\nand the reload value is zero.\n",
+          "hit_coverpoints": [
+            "reload_disabled_write"
+          ],
+          "missed_coverpoints": [
+            "reload_enabled_write"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_TIMER_VALUE_LOAD": {
+          "description": "Loads the timer value from the Wishbone write data. On any write operation, the timer\nvalue is set to the lower bits of the written data, regardless of the auto-reload flag.\n",
+          "hit_coverpoints": [
+            "load_timer_value"
+          ],
+          "missed_coverpoints": [
+            "load_zero_value"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_TIMER_COUNTDOWN": {
+          "description": "Decrements the timer value by one each clock cycle when the timer is running, clock\nenable is asserted, and no interrupt is pending. The decrement is implemented by adding\nan all-ones vector, which is equivalent to subtracting one.\n",
+          "hit_coverpoints": [
+            "countdown_active",
+            "countdown_paused",
+            "countdown_suspended_on_int"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_TIMER_RELOAD": {
+          "description": "Reloads the timer value from the stored reload value when the timer is running,\nauto-reload is enabled, and an interrupt is pending. This allows periodic interrupt\ngeneration without manual reconfiguration.\n",
+          "hit_coverpoints": [
+            "no_reload_without_auto"
+          ],
+          "missed_coverpoints": [
+            "reload_on_zero"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_INTERRUPT_GENERATION": {
+          "description": "Generates an interrupt when the running timer reaches its terminal count with clock enable asserted. Reset and disabled clock enable clear the interrupt. The RTL does not directly clear the interrupt on every Wishbone write.",
+          "hit_coverpoints": [
+            "interrupt_asserted",
+            "interrupt_cleared_no_ce"
+          ],
+          "missed_coverpoints": [
+            "interrupt_cleared_reset"
+          ],
+          "functional_coverage_score": 0.6667
+        },
+        "REQ_WB_ACKNOWLEDGE": {
+          "description": "Generates the Wishbone acknowledge signal. The acknowledge is asserted on the clock\ncycle following a valid bus cycle with strobe asserted, indicating completion of the\nread or write operation.\n",
+          "hit_coverpoints": [
+            "ack_cycle_strobe"
+          ],
+          "missed_coverpoints": [
+            "no_ack_no_strobe"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_WB_STALL": {
+          "description": "The Wishbone stall output is always deasserted, indicating that the module never\nstalls bus operations and is always ready to complete transactions.\n",
+          "hit_coverpoints": [
+            "stall_deasserted"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_WB_READ_DATA": {
+          "description": "Provides the current timer value and auto-reload status on the Wishbone read data bus.\nThe most significant bit of the read data reflects the auto-reload configuration, and\nthe lower bits reflect the current timer value. When the bit width is less than the\nfull bus width, zero padding is inserted between the auto-reload bit and the timer value.\n",
+          "hit_coverpoints": [],
+          "missed_coverpoints": [
+            "read_zero_timer",
+            "read_nonzero_timer",
+            "read_auto_reload_enabled",
+            "read_auto_reload_disabled"
+          ],
+          "functional_coverage_score": 0.0
+        }
+      }
+    }
+  }
+]

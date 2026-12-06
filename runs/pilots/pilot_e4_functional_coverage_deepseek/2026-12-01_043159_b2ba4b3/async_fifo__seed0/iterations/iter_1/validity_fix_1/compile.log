@@ -1,8 +1,0 @@
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:56: warning: task definition for "reset_all" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:92: warning: task definition for "read_data" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:112: warning: task definition for "check_full" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:124: warning: task definition for "check_empty" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:136: warning: task definition for "check_afull" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:148: warning: task definition for "check_aempty" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:159: warning: task definition for "check_rd_data" has an empty port declaration list!
-/work/runs/pilot_e4_functional_coverage_deepseek/2026-12-01_043159_b2ba4b3/async_fifo__seed0/iterations/iter_1/testbench.sv:168: warning: task definition for "wait_sync" has an empty port declaration list!

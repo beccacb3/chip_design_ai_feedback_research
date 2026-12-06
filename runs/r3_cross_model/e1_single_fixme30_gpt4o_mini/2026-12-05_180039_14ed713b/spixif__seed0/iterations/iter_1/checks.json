@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:82: warning: task definition for \"test_basic_transmission\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:100: warning: task definition for \"test_lsb_first_transmission\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:117: warning: task definition for \"test_spi_modes\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:137: warning: task definition for \"test_data_rates\" has an empty port declaration list!\n/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:156: warning: task definition for \"test_fifo_signals\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  }
+]

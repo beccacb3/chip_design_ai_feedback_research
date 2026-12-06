@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dffr_async__seed0/iterations/iter_1/req_tbs/tb_REQ_ASYNC_RESET.sv:35: FAIL: [REQ_ASYNC_RESET] Expected q = 1, got q = 0
+       Time: 45000 Scope: tb_REQ_ASYNC_RESET.check_output

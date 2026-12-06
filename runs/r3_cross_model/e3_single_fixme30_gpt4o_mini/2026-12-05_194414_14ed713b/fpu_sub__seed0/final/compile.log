@@ -1,0 +1,11 @@
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:65: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:76: warning: task definition for "test_operand_decomposition" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:93: warning: task definition for "test_operand_comparison" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:109: warning: task definition for "test_sign_determination" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:122: warning: task definition for "test_operand_selection" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:136: warning: task definition for "test_denormal_detection" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:150: warning: task definition for "test_exponent_alignment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:164: warning: task definition for "test_mantissa_alignment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:179: warning: task definition for "test_subtraction" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:192: warning: task definition for "test_normalization_and_exponent_adjustment" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/fpu_sub__seed0/final/testbench.sv:206: warning: task definition for "test_final_result_composition" has an empty port declaration list!

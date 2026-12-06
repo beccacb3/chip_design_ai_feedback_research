@@ -1,0 +1,14 @@
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:87: warning: task definition for "test_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:95: warning: task definition for "test_write_when_empty" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:104: warning: task definition for "test_write_when_full" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:118: warning: task definition for "test_prescaler" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:128: warning: task definition for "test_idle_with_data" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:135: warning: task definition for "test_busy_state" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:148: syntax error
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:150: error: malformed statement
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:143: warning: task definition for "test_character_received" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:163: syntax error
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:165: error: malformed statement
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:158: warning: task definition for "test_spi_clock" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/spi_master__seed0/iterations/iter_1/testbench.sv:180: syntax error
+I give up.

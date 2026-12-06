@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_TIMING.sv:73: FAIL: [REQ_RECEIVE_TIMING] RxStop never seen
+       Time: 14116000 Scope: tb_REQ_RECEIVE_TIMING.check_8bit

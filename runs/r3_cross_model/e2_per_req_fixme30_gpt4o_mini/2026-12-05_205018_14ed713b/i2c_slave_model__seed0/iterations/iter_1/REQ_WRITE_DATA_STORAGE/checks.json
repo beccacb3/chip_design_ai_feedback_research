@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/iterations/iter_1/REQ_WRITE_DATA_STORAGE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; start condition detected at                15000\nDEBUG i2c_slave; start condition detected at                25000\nDEBUG i2c_slave; start condition detected at                35000\nDEBUG i2c_slave; start condition detected at                45000\nDEBUG i2c_slave; start condition detected at                55000\nDEBUG i2c_slave; start condition detected at                65000\nDEBUG i2c_slave; stop condition detected at                75000\nDEBUG i2c_slave; stop condition detected at                85000\nDEBUG i2c_slave; start condition detected at                95000\nDEBUG i2c_slave; start condition detected at               105000\nDEBUG i2c_slave; stop condition detected at               115000\nDEBUG i2c_slave; start condition detected at               125000\nDEBUG i2c_slave; stop condition detected at               135000\nDEBUG i2c_slave; start condition detected at               145000\nDEBUG i2c_slave; stop condition detected at               155000\nDEBUG i2c_slave; stop condition detected at               165000\nDEBUG i2c_slave; start condition detected at               175000\nDEBUG i2c_slave; start condition detected at               185000\nDEBUG i2c_slave; start condition detected at               195000\nDEBUG i2c_slave; start condition detected at               205000\nDEBUG i2c_slave; start condition detected at               215000\nDEBUG i2c_slave; start condition detected at               225000\nDEBUG i2c_slave; stop condition detected at               235000\nDEBUG i2c_slave; stop condition detected at               245000\nDEBUG i2c_slave; start condition detected at               255000\nDEBUG i2c_slave; start condition detected at               265000\nDEBUG i2c_slave; stop condition detected at               275000\nDEBUG i2c_slave; start condition detected at               285000\nDEBUG i2c_slave; stop condition detected at               295000\nDEBUG i2c_slave; start condition detected at               305000\nDEBUG i2c_slave; stop condition detected at               315000\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:95: FAIL: [REQ_WRITE_DATA_STORAGE] Memory mismatch at address 0: expected aa, got xx\n       Time: 320000 Scope: tb_REQ_WRITE_DATA_STORAGE.$ivl_for_loop0",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; start condition detected at                15000\nDEBUG i2c_slave; start condition detected at                25000\nDEBUG i2c_slave; start condition detected at                35000\nDEBUG i2c_slave; start condition detected at                45000\nDEBUG i2c_slave; start condition detected at                55000\nDEBUG i2c_slave; start condition detected at                65000\nDEBUG i2c_slave; stop condition detected at                75000\nDEBUG i2c_slave; stop condition detected at                85000\nDEBUG i2c_slave; start condition detected at                95000\nDEBUG i2c_slave; start condition detected at               105000\nDEBUG i2c_slave; stop condition detected at               115000\nDEBUG i2c_slave; start condition detected at               125000\nDEBUG i2c_slave; stop condition detected at               135000\nDEBUG i2c_slave; start condition detected at               145000\nDEBUG i2c_slave; stop condition detected at               155000\nDEBUG i2c_slave; stop condition detected at               165000\nDEBUG i2c_slave; start condition detected at               175000\nDEBUG i2c_slave; start condition detected at               185000\nDEBUG i2c_slave; start condition detected at               195000\nDEBUG i2c_slave; start condition detected at               205000\nDEBUG i2c_slave; start condition detected at               215000\nDEBUG i2c_slave; start condition detected at               225000\nDEBUG i2c_slave; stop condition detected at               235000\nDEBUG i2c_slave; stop condition detected at               245000\nDEBUG i2c_slave; start condition detected at               255000\nDEBUG i2c_slave; start condition detected at               265000\nDEBUG i2c_slave; stop condition detected at               275000\nDEBUG i2c_slave; start condition detected at               285000\nDEBUG i2c_slave; stop condition detected at               295000\nDEBUG i2c_slave; start condition detected at               305000\nDEBUG i2c_slave; stop condition detected at               315000\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:95: FAIL: [REQ_WRITE_DATA_STORAGE] Memory mismatch at address 0: expected aa, got xx\n       Time: 320000 Scope: tb_REQ_WRITE_DATA_STORAGE.$ivl_for_loop0",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

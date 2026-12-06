@@ -1,0 +1,4 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_1/testbench.sv:473: FAIL: [REQ_GRANT_MASTER1] gnt1 should be asserted when req1 is asserted.
+       Time: 20000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER1.master1_granted_with_request
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/wishbonearb__seed0/iterations/iter_1/testbench.sv:603: FAIL: [REQ_GRANT_MASTER2] Master 2 should be granted access.
+       Time: 20000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER2.master2_granted_with_request

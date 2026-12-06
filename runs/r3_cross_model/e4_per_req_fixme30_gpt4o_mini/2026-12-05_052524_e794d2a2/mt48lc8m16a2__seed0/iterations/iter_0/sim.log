@@ -1,0 +1,4 @@
+at time        25 ns ERROR: Bank 0 is not Precharged.
+at time        25 ns ERROR: tRC violation during Activate bank = 0
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_0/testbench.sv:118: FAIL: [REQ_DATA_BUS_CONTROL] Expected abcd, got zzzz for read_output_enabled
+       Time: 55000 Scope: tb_REQ_DATA_BUS_CONTROL.check_data

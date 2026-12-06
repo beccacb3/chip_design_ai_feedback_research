@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_RUNNING_CONTROL.sv:141: FAIL: [REQ_RUNNING_CONTROL] Timer did not stop after reaching zero with no reload.
+       Time: 225000 Scope: tb_REQ_RUNNING_CONTROL.stop_on_zero_no_reload

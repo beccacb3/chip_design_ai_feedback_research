@@ -5,11 +5,9 @@ Run directories mirror [`configs/experiments/`](../configs/experiments/). New ru
 ### Folder Map
 | Subfolder | Maps to Proposal Section | Contents |
 | :--- | :--- | :--- |
-| [`single_file/`](single_file/) | **R1 (§2.3.1)** | Monolithic single-file E1–E4 runs (`deepseek-v4-flash`, 30 designs) + early GPT-4o 4-design validation |
+| [`single_file/`](single_file/) | **R1 (§2.3.1)** | Monolithic single-file E1–E4 runs (`deepseek-v4-flash`, 30 designs) |
 | [`per_requirement/`](per_requirement/) | **R2 (§2.3.2)** | Modular per-requirement-group E2–E4 runs (`deepseek-v4-flash`, 30 designs) |
-| [`r3_cross_model/`](r3_cross_model/) | **R3 (§2.3.3)** | Cross-model E1–E4 R1+R2 runs (`gpt-4o-mini` & `deepseek-v4-pro` on 30 designs; `claude-sonnet-5.5` on 15-design subset `fixme15`) |
-| [`pilots/`](pilots/) | Preliminary validation | 3-design `fixme_pilot` and head-to-head A/B modularity runs |
-| [`smoke/`](smoke/) | Infrastructure CI | 1-design smoke runs (`counter4`) |
+| [`r3_cross_model/`](r3_cross_model/) | **R3 (§2.3.3)** | Cross-model E1–E4 single-file + E2–E4 modular runs (`gpt-4o-mini` & `deepseek-v4-pro` on `fixme30`; `claude-sonnet-5.5` on `fixme15`) |
 | [`reference_validation/`](reference_validation/) | **§4.1.1 Reference TBs** | Validation of all 30 `golden/tb/` reference testbenches (30/30 pass; 96.4% code / 98.8% req / 95.3% func cov) |
 
 ---
@@ -33,53 +31,53 @@ Proposal §2.3.2: Extends R1 by generating isolated `tb_<REQ_ID>.sv` files per r
 
 | Proposal ID | Feedback Level | Config | Job Run Directory | Status | Compile | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | Cost (Cost/Accept) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R2E2** | Per-req + Requirement groups | [`e2_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml) | [`per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708`](per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/) | Done (PR #11) | 30/30 (100%) | **23/30 (76.7%)** (9/10, 6/10, 8/10) | 39/86 (65.8%) | 87.5% / 93.5% / 77.4% | $1.08 ($0.0471) |
-| **R2E3** | Per-req + Req. code coverage | [`e3_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml) | [`per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708`](per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/) | Done (PR #11) | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (59.4%) | 84.2% / 90.7% / 74.1% | $1.09 ($0.0435) |
+| **R2E2** | Per-req + Requirement groups | [`e2_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml) | [`per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708`](per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/) | Done (`main`) | 30/30 (100%) | **23/30 (76.7%)** (9/10, 6/10, 8/10) | 39/86 (65.8%) | 87.5% / 93.5% / 77.4% | $1.08 ($0.0471) |
+| **R2E3** | Per-req + Req. code coverage | [`e3_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml) | [`per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708`](per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/) | Done (`main`) | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (59.4%) | 84.2% / 90.7% / 74.1% | $1.09 ($0.0435) |
 | **R2E4** | Per-req + Functional coverage | [`e4_per_req_fixme30_deepseek.yaml`](../configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml) | [`per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14`](per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/) | Done (`main`) | 30/30 (100%) | **25/30 (83.3%)** (10/10, 7/10, 8/10) | 39/86 (60.6%) | 84.7% / 92.1% / 74.8% | $0.96 ($0.0384) |
 
 ---
 
 ## R3 — Cross-Model Comparisons (`runs/r3_cross_model/`)
 
-Proposal §2.3.3: Repeats the R1 (single-file E1–E4) and R2 (modular E2–E4) experiments across additional model capability tiers: **`openai/gpt-4o-mini`** (all 30 designs), **`deepseek/deepseek-v4-pro`** (all 30 designs), and **`anthropic/claude-sonnet-5.5`** (stratified 15-design subset [`fixme15`](../configs/designs/fixme15.yaml): 5 L1, 5 L2, 5 L3).
+Proposal §2.3.3: Repeats the R1 (single-file E1–E4) and R2 (modular E2–E4) experiments across additional model capability tiers: **`openai/gpt-4o-mini`** (all 30 designs), **`deepseek/deepseek-v4-pro`** (all 30 designs, `reasoning.enabled=false`), and **`anthropic/claude-sonnet-5.5`** (stratified 15-design subset [`fixme15`](../configs/designs/fixme15.yaml): 5 L1, 5 L2, 5 L3, `reasoning.effort="low"`).
 
 ### R3A — `openai/gpt-4o-mini` (All 30 Designs, `fixme30`)
 
 | Proposal ID | Mode & Feedback | Config | Job Run Directory | Status | Compile | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | Cost (Cost/Accept) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R3-R1E1** | Single-file E1 | [`e1_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme30_gpt4o_mini.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E2** | Single-file E2 | [`e2_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme30_gpt4o_mini.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E3** | Single-file E3 | [`e3_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme30_gpt4o_mini.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
+| **R3-R1E1** | Single-file E1 | [`e1_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b`](r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/) | Done | 25/30 (83%) | **4/30 (13.3%)** (4/10, 0/10, 0/10) | 6/86 (66.7%) | 87.5% / 87.5% / 67.8% | $0.25 ($0.0632) |
+| **R3-R1E2** | Single-file E2 | [`e2_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b`](r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/) | Done | 23/30 (77%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 93.5% | $0.35 ($0.1761) |
+| **R3-R1E3** | Single-file E3 | [`e3_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b`](r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/) | Done | 21/30 (70%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 96.7% | $0.37 ($0.1825) |
 | **R3-R1E4** | Single-file E4 | [`e4_single_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e4_single_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2`](r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/) | Done | 21/30 (70%) | **3/30 (10.0%)** (3/10, 0/10, 0/10) | 7/86 (88.9%) | 100.0% / 100.0% / 100.0% | $0.35 ($0.1180) |
-| **R3-R2E2** | Modular per-req E2 | [`e2_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme30_gpt4o_mini.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E3** | Modular per-req E3 | [`e3_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme30_gpt4o_mini.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E4** | Modular per-req E4 | [`e4_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2`](r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/) | In Progress (27/30) | 27/27 (100%) | **21/27 (77.8%)** (9/10, 7/10, 5/7) | 12/86 (22.5%) | 72.4% / 74.6% / 52.7% | $0.97 ($0.0461) |
+| **R3-R2E2** | Modular per-req E2 | [`e2_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b`](r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/) | Done | 30/30 (100%) | **21/30 (70.0%)** (9/10, 5/10, 7/10) | 15/86 (25.8%) | 69.8% / 70.8% / 43.7% | $1.18 ($0.0563) |
+| **R3-R2E3** | Modular per-req E3 | [`e3_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme30_gpt4o_mini.yaml) | *(running)* | In Progress | — | — | — | — | — |
+| **R3-R2E4** | Modular per-req E4 | [`e4_per_req_fixme30_gpt4o_mini.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme30_gpt4o_mini.yaml) | [`r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2`](r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/) | Done | 30/30 (100%) | **24/30 (80.0%)** (9/10, 7/10, 8/10) | 12/86 (19.6%) | 67.9% / 71.3% / 46.8% | $1.23 ($0.0511) |
 
 ### R3B — `deepseek/deepseek-v4-pro` (All 30 Designs, `fixme30`)
 
 | Proposal ID | Mode & Feedback | Config | Job Run Directory | Status | Compile | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | Cost (Cost/Accept) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R3-R1E1** | Single-file E1 | [`e1_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E2** | Single-file E2 | [`e2_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme30_deepseek_pro.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E3** | Single-file E3 | [`e3_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme30_deepseek_pro.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E4** | Single-file E4 | [`e4_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml) | [`r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_060604_e794d2a2`](r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_060604_e794d2a2/) | In Progress (3/30) | 3/3 (100%) | **3/3 (100.0%)** (3/3, 0/0, 0/0) | 6/86 (100.0%) | 100.0% / 100.0% / 100.0% | $0.08 ($0.0272) |
-| **R3-R2E2** | Modular per-req E2 | [`e2_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme30_deepseek_pro.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E3** | Modular per-req E3 | [`e3_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E4** | Modular per-req E4 | [`e4_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml) | [`r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_062341_e794d2a2`](r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_062341_e794d2a2/) | In Progress (10/30) | 10/10 (100%) | **10/10 (100.0%)** (10/10, 0/0, 0/0) | 21/86 (85.2%) | 98.6% / 99.0% / 96.6% | $1.55 ($0.1552) |
+| **R3-R1E1** | Single-file E1 | [`e1_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme30_deepseek_pro.yaml) | *(queued)* | Queued | — | — | — | — | — |
+| **R3-R1E2** | Single-file E2 | [`e2_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme30_deepseek_pro.yaml) | *(running)* | In Progress | — | — | — | — | — |
+| **R3-R1E3** | Single-file E3 | [`e3_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme30_deepseek_pro.yaml) | *(queued)* | Queued | — | — | — | — | — |
+| **R3-R1E4** | Single-file E4 | [`e4_single_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e4_single_fixme30_deepseek_pro.yaml) | [`r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef`](r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/) | Done | 29/30 (97%) | **4/30 (13.3%)** (3/10, 1/10, 0/10) | 8/86 (83.3%) | 100.0% / 100.0% / 100.0% | $1.82 ($0.4557) |
+| **R3-R2E2** | Modular per-req E2 | [`e2_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme30_deepseek_pro.yaml) | *(queued)* | Queued | — | — | — | — | — |
+| **R3-R2E3** | Modular per-req E3 | [`e3_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme30_deepseek_pro.yaml) | *(running)* | In Progress | — | — | — | — | — |
+| **R3-R2E4** | Modular per-req E4 | [`e4_per_req_fixme30_deepseek_pro.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme30_deepseek_pro.yaml) | *(running)* | In Progress | — | — | — | — | — |
 
 ### R3C — `anthropic/claude-sonnet-5.5` (Stratified 15-Design Subset, [`fixme15`](../configs/designs/fixme15.yaml))
 
-To stay within budget while evaluating the full E1–E4 single-file and E2–E4 modular ladder on a frontier model, Claude Sonnet 5.5 runs on a balanced **15-design subset (`fixme15`: 5 L1, 5 L2, 5 L3)** rather than all 30 designs (apples-to-apples comparisons against DeepSeek and GPT-4o-mini slice their 30-design runs to these exact 15 designs).
+To stay within budget while evaluating the full E1–E4 single-file and E2–E4 modular ladder on a frontier model, Claude Sonnet 5.5 runs on a balanced **15-design subset (`fixme15`: 5 L1, 5 L2, 5 L3; 43 held-out mutants)** rather than all 30 designs (apples-to-apples comparisons against DeepSeek and GPT-4o-mini slice their 30-design runs to these exact 15 designs).
 
 | Proposal ID | Mode & Feedback | Config | Job Run Directory | Status | Compile | Golden RTL Accept (L1, L2, L3) | Mutants Killed (Valid Avg) | Code / Req / Func Cov. | Cost (Cost/Accept) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **R3-R1E1** | Single-file E1 (15 designs) | [`e1_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E2** | Single-file E2 (15 designs) | [`e2_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E3** | Single-file E3 (15 designs) | [`e3_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R1E4** | Single-file E4 (15 designs) | [`e4_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E2** | Modular per-req E2 (15 designs) | [`e2_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E3** | Modular per-req E3 (15 designs) | [`e3_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
-| **R3-R2E4** | Modular per-req E4 (15 designs) | [`e4_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5.yaml) | *(pending)* | Configured (pending) | — | — | — | — | — |
+| **R3-R1E1** | Single-file E1 (15 designs) | [`e1_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef`](r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef/) | Done | 15/15 (100%) | **11/15 (73.3%)** (5/5, 3/5, 3/5) | 26/43 (92.6%) | 99.7% / 100.0% / 94.1% | $2.42 ($0.2196) |
+| **R3-R1E2** | Single-file E2 (15 designs) | [`e2_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef`](r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/) | Done | 15/15 (100%) | **10/15 (66.7%)** (5/5, 3/5, 2/5) | 27/43 (96.7%) | 100.0% / 100.0% / 98.6% | $3.75 ($0.3747) |
+| **R3-R1E3** | Single-file E3 (15 designs) | [`e3_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e3_single_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e3_single_fixme15_claude_sonnet_5_5/2026-12-05_194340_eeb0ceef`](r3_cross_model/e3_single_fixme15_claude_sonnet_5_5/2026-12-05_194340_eeb0ceef/) | Done | 15/15 (100%) | **11/15 (73.3%)** (5/5, 4/5, 2/5) | 28/43 (90.9%) | 99.9% / 100.0% / 99.4% | $3.36 ($0.3058) |
+| **R3-R1E4** | Single-file E4 (15 designs) | [`e4_single_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef`](r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/) | Done | 14/15 (93%) | **10/15 (66.7%)** (5/5, 3/5, 2/5) | 27/43 (96.7%) | 100.0% / 100.0% / 100.0% | $3.38 ($0.3384) |
+| **R3-R2E2** | Modular per-req E2 (15 designs) | [`e2_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef`](r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/) | Done | 15/15 (100%) | **14/15 (93.3%)** (4/5, 5/5, 5/5) | 35/43 (85.7%) | 98.7% / 99.1% / 96.8% | $9.03 ($0.6452) |
+| **R3-R2E3** | Modular per-req E3 (15 designs) | [`e3_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef`](r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/) | Done | 15/15 (100%) | **15/15 (100.0%)** (5/5, 5/5, 5/5) | 37/43 (90.5%) | 96.8% / 99.2% / 97.6% | $9.63 ($0.6417) |
+| **R3-R2E4** | Modular per-req E4 (15 designs) | [`e4_per_req_fixme15_claude_sonnet_5_5.yaml`](../configs/experiments/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5.yaml) | [`r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef`](r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/) | Done | 15/15 (100%) | **15/15 (100.0%)** (5/5, 5/5, 5/5) | 37/43 (86.7%) | 96.6% / 99.2% / 96.9% | $9.91 ($0.6609) |
 
 #### Designs Included in `fixme15` (5 L1, 5 L2, 5 L3 — 7 Clean, 8 Audited Spec–RTL Issue Designs)
 
@@ -91,12 +89,8 @@ To stay within budget while evaluating the full E1–E4 single-file and E2–E4 
 
 ---
 
-## Supporting Validation, Pilot & Early Runs
+## §4.1.1 Reference Validation
 
 | Run | Folder | Scope / Purpose | Summary |
 | :--- | :--- | :--- | :--- |
-| **Reference Validation** | [`reference_validation/20261201_041002_689861`](reference_validation/20261201_041002_689861/) | All 30 `golden/tb/` reference testbenches | 30/30 compile & golden pass; 96.4% code / 98.8% req / 95.3% func cov |
-| **A/B Clean-3 Baseline vs. Modular** | [`pilots/ab_clean3_e4_baseline_deepseek/`](pilots/ab_clean3_e4_baseline_deepseek/), [`pilots/ab_clean3_e4_per_req_deepseek/`](pilots/ab_clean3_e4_per_req_deepseek/) | 3-design head-to-head E4 modularity check | Single-file 1/3 (33.3%) → Modular 2/3 (66.7%) |
-| **3-Design Pilot (E4)** | [`pilots/pilot_e4_functional_coverage_deepseek/`](pilots/pilot_e4_functional_coverage_deepseek/), [`pilots/ab_pilot_e4_per_req_deepseek/`](pilots/ab_pilot_e4_per_req_deepseek/) | `fixme_pilot` (`raminfr`, `uart_rxsm`, `async_fifo`) | 1/3 golden accept (`raminfr` 100% mutation/cov) |
-| **Smoke Test (Modular E4)** | [`smoke/smoke_e4_per_req_deepseek/`](smoke/smoke_e4_per_req_deepseek/) | 1-design `counter4` sanity check | 1/1 compile & golden pass, 100% mutation/cov ($0.003) |
-| **Early GPT-4o Validation** | [`single_file/e1_monolithic/`](single_file/e1_monolithic/), [`single_file/e4_functional_coverage/`](single_file/e4_functional_coverage/) | Nov 22 initial 4-design pipeline check (`gpt-4o`) | E1: 3/4 (75%) accept; E4: 4/4 (100%) accept |
+| **Reference Validation** | [`reference_validation/20261201_041002_689861`](reference_validation/20261201_041002_689861/) | All 30 `golden/tb/` reference testbenches | 30/30 compile & golden pass; 75/86 mutants killed; 96.4% code / 98.8% req / 95.3% func cov |

@@ -1,0 +1,15 @@
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:72: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:74: error: ss is not a valid l-value in tb_REQ_08.$unm_blk_26.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:21:      : ss is declared here as wire.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:89: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:91: error: ss is not a valid l-value in tb_REQ_08.$unm_blk_26.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:21:      : ss is declared here as wire.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:106: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:108: error: ss is not a valid l-value in tb_REQ_08.$unm_blk_26.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:21:      : ss is declared here as wire.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:123: error: data Unable to assign to unresolved wires.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:125: error: ss is not a valid l-value in tb_REQ_08.$unm_blk_26.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:21:      : ss is declared here as wire.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:138: error: ss is not a valid l-value in tb_REQ_08.$unm_blk_26.
+/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spi_master__seed0/iterations/iter_2/req_tbs/tb_REQ_08.sv:21:      : ss is declared here as wire.
+9 error(s) during elaboration.

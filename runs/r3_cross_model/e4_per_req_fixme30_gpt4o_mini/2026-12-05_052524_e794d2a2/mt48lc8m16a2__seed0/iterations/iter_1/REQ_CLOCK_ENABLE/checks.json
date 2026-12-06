@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/REQ_CLOCK_ENABLE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:65: warning: task definition for \"test_external_clock_high_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:74: warning: task definition for \"test_external_clock_high_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:83: warning: task definition for \"test_internal_clock_high\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:96: warning: task definition for \"test_disabled_during_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:113: warning: task definition for \"test_disabled_during_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:91: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: tb_REQ_CLOCK_ENABLE.test_internal_clock_high",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:91: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: tb_REQ_CLOCK_ENABLE.test_internal_clock_high",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_disabled\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:91: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: tb_REQ_CLOCK_ENABLE.test_internal_clock_high",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:MT48LC8M16A2.v:61\n__FCOV__:REQ_DATA_BUS_CONTROL:output_disabled_driver_released\n__FCOV__:REQ_CMD_DECODE:chip_deselected\n__COV__:MT48LC8M16A2.v:51\n__COV__:MT48LC8M16A2.v:49\n__COV__:MT48LC8M16A2.v:48\n__COV__:MT48LC8M16A2.v:47\n__COV__:MT48LC8M16A2.v:50\n__COV__:MT48LC8M16A2.v:46\n__COV__:MT48LC8M16A2.v:45\n__COV__:MT48LC8M16A2.v:108\n__COV__:MT48LC8M16A2.v:109\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_enabled\n__COV__:MT48LC8M16A2.v:112\n__FCOV__:REQ_CLOCK_ENABLE:external_clock_high_disabled\n__COV__:MT48LC8M16A2.v:499\n__FCOV__:REQ_CLOCK_ENABLE:internal_clock_high\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_ENABLE.sv:91: FAIL: [REQ_CLOCK_ENABLE] internal_clock_high failed\n       Time: 40000 Scope: tb_REQ_CLOCK_ENABLE.test_internal_clock_high",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

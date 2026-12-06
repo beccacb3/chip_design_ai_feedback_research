@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:70: warning: task definition for \"test_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:79: warning: task definition for \"test_preamble_detection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:92: warning: task definition for \"test_phy_address_capture\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:100: warning: task definition for \"test_reg_address_capture\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:108: warning: task definition for \"test_read_operation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:118: warning: task definition for \"test_write_operation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:128: warning: task definition for \"test_address_mismatch_ignore\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:136: warning: task definition for \"test_frame_counter\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:83: [REQ_PREAMBLE_DETECTION] FAIL: Preamble not detected\n       Time: 110000 Scope: tb_mdio_slave.test_preamble_detection",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/mdio_slave__seed0/iterations/iter_1/testbench.sv:83: [REQ_PREAMBLE_DETECTION] FAIL: Preamble not detected\n       Time: 110000 Scope: tb_mdio_slave.test_preamble_detection",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

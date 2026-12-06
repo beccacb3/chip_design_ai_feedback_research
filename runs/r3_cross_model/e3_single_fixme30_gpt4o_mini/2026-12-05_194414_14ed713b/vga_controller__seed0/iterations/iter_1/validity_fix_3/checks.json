@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/validity_fix_3/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:83: warning: task definition for \"test_clk_div_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:96: warning: task definition for \"test_horizontal_counter_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:108: warning: task definition for \"test_horizontal_sync_timing\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:126: warning: task definition for \"test_vertical_counter_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:136: warning: task definition for \"test_vertical_sync_timing\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:154: warning: task definition for \"test_pixel_output_blank\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:168: warning: task definition for \"test_pixel_output_visible\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:182: warning: task definition for \"test_read_addr_generation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:199: warning: task definition for \"test_visible_region_detection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b/vga_controller__seed0/iterations/iter_1/testbench.sv:213: warning: task definition for \"test_led_status_output\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nSimulation timed out.",
+    "details": {
+      "stdout": "",
+      "stderr": "Simulation timed out."
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nSimulation timed out.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

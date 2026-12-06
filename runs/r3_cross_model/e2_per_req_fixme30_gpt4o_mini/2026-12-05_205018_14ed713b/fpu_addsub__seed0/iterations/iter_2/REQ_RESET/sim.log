@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:79: FAIL: [REQ_RESET] Outputs should not be zero after reset is released.
+       Time: 70000 Scope: tb_REQ_RESET

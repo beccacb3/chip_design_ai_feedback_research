@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:54: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] grant 000 expected 001 (model state 3, req 001)
+       Time: 1466000 Scope: tb_REQ_REQUEST_STATE_TRANSITIONS.tick

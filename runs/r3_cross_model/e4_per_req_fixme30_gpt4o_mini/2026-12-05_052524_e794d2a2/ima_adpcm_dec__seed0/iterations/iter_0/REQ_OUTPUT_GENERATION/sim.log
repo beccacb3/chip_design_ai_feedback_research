@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_0/req_tbs/tb_REQ_OUTPUT_GENERATION.sv:67: FAIL: [REQ_OUTPUT_GENERATION] Expected outSamp = 0x1234, got outSamp = 0x1237
+       Time: 40000 Scope: tb_REQ_OUTPUT_GENERATION

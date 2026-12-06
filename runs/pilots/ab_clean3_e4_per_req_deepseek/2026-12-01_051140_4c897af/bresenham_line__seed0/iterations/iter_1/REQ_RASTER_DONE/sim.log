@@ -1,5 +1,0 @@
-Running test: line_complete
-PASS: line_complete test
-Running test: line_complete_no_read
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_DONE.sv:107: FAIL: [REQ_RASTER_DONE] DUT never became idle
-       Time: 2211000 Scope: tb_REQ_RASTER_DONE.wait_for_idle

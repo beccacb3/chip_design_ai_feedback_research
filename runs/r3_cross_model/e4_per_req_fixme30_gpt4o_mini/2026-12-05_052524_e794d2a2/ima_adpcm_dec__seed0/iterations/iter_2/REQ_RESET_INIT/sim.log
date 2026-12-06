@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ima_adpcm_dec__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET_INIT.sv:47: FAIL: [REQ_RESET_INIT] Input ready not deasserted after reset
+       Time: 30000 Scope: tb_REQ_RESET_INIT.check_reset_state

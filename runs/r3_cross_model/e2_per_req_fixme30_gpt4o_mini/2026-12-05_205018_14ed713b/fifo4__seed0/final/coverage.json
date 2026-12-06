@@ -1,0 +1,104 @@
+{
+  "available": true,
+  "total_points": 15,
+  "covered_points": 9,
+  "coverage_score": 0.6,
+  "uncovered_lines": [
+    "fifo4.v:22: if(clr)\t\twp <= #1 2'h0;",
+    "fifo4.v:24: if(we)\t\twp <= #1 wp_p1;",
+    "fifo4.v:30: if(clr)\t\trp <= #1 2'h0;",
+    "fifo4.v:32: if(re)\t\trp <= #1 rp_p1;",
+    "fifo4.v:42: if(clr)\t\t\t\tgb <= #1 1'b0;",
+    "fifo4.v:46: if(re)\t\t\t\tgb <= #1 1'b0;"
+  ],
+  "per_requirement_group": {
+    "REQ_ASYNC_RESET": {
+      "rtl_lines": [
+        20,
+        28,
+        40
+      ],
+      "covered_lines": [
+        20,
+        28,
+        40
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_CLEAR_OPERATION": {
+      "rtl_lines": [
+        22,
+        30,
+        42
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        22,
+        30,
+        42
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WRITE_OPERATION": {
+      "rtl_lines": [
+        24,
+        25,
+        36
+      ],
+      "covered_lines": [
+        25,
+        36
+      ],
+      "uncovered_lines": [
+        24
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_READ_OPERATION": {
+      "rtl_lines": [
+        32,
+        33,
+        34
+      ],
+      "covered_lines": [
+        33,
+        34
+      ],
+      "uncovered_lines": [
+        32
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_FULL_FLAG": {
+      "rtl_lines": [
+        38
+      ],
+      "covered_lines": [
+        38
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_EMPTY_FLAG": {
+      "rtl_lines": [
+        37
+      ],
+      "covered_lines": [
+        37
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_GRAY_BIT_MANAGEMENT": {
+      "rtl_lines": [
+        46
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        46
+      ],
+      "coverage_score": 0.0
+    }
+  }
+}

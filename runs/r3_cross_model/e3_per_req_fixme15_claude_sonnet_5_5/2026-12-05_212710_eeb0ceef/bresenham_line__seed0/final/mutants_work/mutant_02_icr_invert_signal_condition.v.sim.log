@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/bresenham_line__seed0/final/testbench.sv:146: FAIL: [REQ_LINE_PREP] x_major_o=0 expected 1 for (0,0)-(10,3)
+       Time: 96000 Scope: bresenham_line_combined_tb.u_REQ_LINE_PREP.run
+

@@ -1,8 +1,0 @@
-Starting REQ_WAIT_STATE tests...
-Starting REQ_LINE_STATE_INIT tests...
-Starting REQ_RASTER_STEP_NEG_SLOPE tests
-Running test: line_complete
-Running test 1: pos_slope_x_major
-Test 1: neg_slope_y_major
-FATAL: /work/runs/ab_clean3_e4_per_req_deepseek/2026-12-01_051140_4c897af/bresenham_line__seed0/final/testbench.sv:403: FAIL: [REQ_WAIT_STATE] x_major_o mismatch: expected 1, got 0
-       Time: 26000 Scope: bresenham_line_combined_tb.u_REQ_WAIT_STATE.check_wait_state

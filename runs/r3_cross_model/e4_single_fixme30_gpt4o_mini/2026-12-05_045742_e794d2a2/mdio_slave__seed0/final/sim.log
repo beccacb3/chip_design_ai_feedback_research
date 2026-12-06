@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/mdio_slave__seed0/final/testbench.sv:128: [REQ_WRITE_OPERATION] FAIL: Write operation not completed.
+       Time: 595000 Scope: tb_mdio_slave.check_write_completion

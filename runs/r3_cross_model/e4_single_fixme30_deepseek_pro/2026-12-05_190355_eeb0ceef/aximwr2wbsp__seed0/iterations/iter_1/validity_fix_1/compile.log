@@ -1,0 +1,6 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:408: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:428: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:928: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:945: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:965: warning: Numeric constant truncated to 6 bits.
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_1/testbench.sv:986: warning: Numeric constant truncated to 6 bits.

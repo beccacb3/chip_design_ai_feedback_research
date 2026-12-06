@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_RASTER_STEP_NEG_SLOPE.sv:81: FAIL: [REQ_RASTER_STEP_NEG_SLOPE] Initial pixel coordinates incorrect.
+       Time: 35000 Scope: tb_REQ_RASTER_STEP_NEG_SLOPE.test_neg_slope_y_major

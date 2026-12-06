@@ -1,0 +1,519 @@
+{
+  "design": "idex_stage",
+  "seed": 0,
+  "iterations": [
+    {
+      "index": 0,
+      "testbench_path": "iterations/iter_0/testbench.sv",
+      "llm_calls": [
+        {
+          "model": "anthropic/claude-sonnet-5.5",
+          "prompt": "[user]\nYou are a hardware verification engineer.\n\nWrite a self-checking SystemVerilog testbench for the module `IDEX_Stage`\ndescribed by the specification below.\n\nRequirements:\n1. Test every behavior and corner case described in the specification.\n2. Whenever any check fails, immediately call `$fatal(1, \"FAIL: <reason>\");` so\n   the simulator exits with a non-zero status code.\n3. If all checks pass, print `$display(\"ALL TESTS PASSED\");` and call `$finish;`.\n4. Return the complete testbench inside a single ```systemverilog code block.\n\n## Specification\n### 1. Module Name\n\nThe name of this RTL module is `IDEX_Stage`.\n\n### 2. Module Functions\n\nThe `IDEX_Stage` module serves as a critical component in the pipeline architecture of a processor, specifically situated between the Instruction Decode (ID) stage and the Execute (EX) stage. Its primary function is to facilitate the transfer of control and data signals from the ID stage to the EX stage, while also implementing stall and flush mechanisms to handle hazards and control flow changes efficiently. This module plays a pivotal role in ensuring the smooth operation of the pipeline by buffering important control signals and data, thereby allowing for synchronous operation across different pipeline stages.\n\n### 3. Input and Output Port Descriptions\n\n#### Input Ports:\n\n- **clock**: Input clock signal for synchronous operation.\n- **reset**: Active-high reset signal to initialize or reset the pipeline stage.\n- **ID_Flush, ID_Stall, EX_Stall**: Control signals to manage pipeline stalls and flushes.\n- **ID_Link through ID_M_CanErr**: A wide range of control signals originating from the ID stage, indicating various operations such as ALU operation codes, memory access requirements, and exception handling flags.\n- **ID_Rs, ID_Rt**: Register specifiers used in the current instruction.\n- **ID_WantRsByEX through ID_KernelMode**: Signals indicating register usage and special operation modes.\n- **ID_RestartPC**: The program counter value to be used in case of a restart.\n- **ID_ReadData1, ID_ReadData2**: Operand data for the ALU.\n- **ID_SignExtImm**: The immediate value, sign-extended, to be used in immediate operations.\n\n#### Output Ports:\n\n- **EX_Link through EX_M_CanErr**: Corresponding control signals for the EX stage, mirroring the input signals with potential modifications due to stalls or flushes.\n- **EX_Rs, EX_Rt**: Register specifiers forwarded to the EX stage.\n- **EX_RestartPC**: The program counter value forwarded for potential restarts.\n- **EX_ReadData1, EX_ReadData2**: Operand data forwarded to the ALU in the EX stage.\n- **EX_SignExtImm**: The immediate value forwarded for immediate operations in the EX stage.\n- **EX_LinkRegDst**: A derived signal indicating the destination register for link operations.\n- **EX_Rd, EX_Shamt**: Extracted fields from the immediate value for specific instruction types.\n\n### 4. Internal Working Principle\n\nThe `IDEX_Stage` module operates on the rising edge of the clock signal. Upon a reset signal, all internal registers and output signals are initialized to their default states, ensuring the pipeline stage is in a known state. The module then listens for changes in its input signals, specifically looking for instructions and control signals from the ID stage, and forwards them to the EX stage while applying any necessary modifications due to pipeline control mechanisms like stalls and flushes.\n\nStall and flush control signals (`ID_Stall`, `EX_Stall`, `ID_Flush`) play a crucial role in the module's operation. They dictate whether the current instruction should be paused, discarded, or allowed to proceed, effectively managing hazards and ensuring data integrity across the pipeline. For instance, in the case of a data hazard where the EX stage requires a value that is yet to be computed, the `EX_Stall` signal can be asserted to pause the pipeline until the necessary data is available.\n\nThe module also handles immediate values and sign extension, preparing them for use in the EX stage. It extracts specific fields from the immediate value, such as `EX_Rd` and `EX_Shamt`, for instructions that require them.\n\n### 5. Implementation Logic Explanation\n\nThe `IDEX_Stage` module represents a crucial component within a pipelined processor architecture, specifically designed to handle the transition of instructions from the Instruction Decode (ID) stage to the Execution (EX) stage. This module is pivotal in ensuring that control signals, along with the necessary data for execution, are correctly propagated and modified based on the current state of the pipeline (e.g., stalls, flushes, or resets).\n\n#### Combinational Logic:\n\n- **Signal Extension and Selection**: The module extends a 17-bit immediate value to a 32-bit value based on its sign bit, demonstrating a simple yet essential form of data manipulation. Additionally, it employs combinational logic to determine the destination register for link operations (`EX_LinkRegDst`) and to extract specific fields (`EX_Rd`, `EX_Shamt`) from the sign-extended immediate value for further use in the execution stage.\n- **Control Signal Generation**: The module generates control signals such as `EX_LinkRegDst` based on conditions like whether a link operation is requested (`EX_Link`) and whether the destination register is to be selected from a specific instruction field (`EX_RegDst`).\n\n#### Sequential Logic:\n\n- **Pipeline Register Updates**: At the heart of the module lies a series of flip-flops that are updated every clock cycle. These flip-flops store the state of various control signals and data necessary for the execution of instructions. The update logic is sensitive to the `clock` signal's positive edge and is influenced by the `reset`, `EX_Stall`, `ID_Stall`, and `ID_Flush` signals. The use of these control signals allows the module to correctly handle pipeline stalls, instruction flushes (e.g., due to branch mispredictions), and resets.\n- **Stall and Flush Handling**: The module intelligently handles stalls and flushes by either maintaining the current state of control signals and data (in the case of a stall) or resetting them to a default state (in the case of a flush or reset). This ensures that the pipeline can effectively manage hazards and control flow changes without corrupting the execution of subsequent instructions.\n\n### 6. Internally Defined Signal Descriptions\n\n- **`EX_SignExtImm_pre`**: A 17-bit register that temporarily holds the sign-extended immediate value before it is fully extended to 32 bits. This intermediate representation is necessary for the logic that decides the final 32-bit extended immediate value used in the execution stage.\n- **`EX_RegDst`**: A register that holds the state of the `ID_RegDst` signal, indicating whether the destination register for the current instruction is determined by the `rd` field (`1`) or the `rt` field (`0`). This signal is crucial for instructions where the destination register varies based on the instruction type.\n- **`EX_LinkRegDst`**: A 2-bit signal derived from `EX_Link` and `EX_RegDst` that determines the destination register for link operations. The encoding is as follows: `2'b10` for link operations, `2'b01` if the `rd` field specifies the destination, and `2'b00` if the `rt` field specifies the destination. This signal simplifies the control logic in the execution stage by consolidating the decision into a single signal.\n\nThe `IDEX_Stage` module exemplifies the intricate design considerations necessary to manage the flow of instructions and data through a pipelined processor. By carefully handling control signals and data propagation through the use of both combinational and sequential logic, the module ensures that the processor can execute instructions efficiently while managing potential hazards and control flow changes.\n\n## Decomposed Requirement Groups\nTag each test case and `$fatal` message with its requirement group ID in brackets (e.g. `[REQ_ID]`):\n- **`[REQ_RESET]`**: When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n (scenarios: reset_active, reset_with_stall, reset_with_flush)\n- **`[REQ_EX_STALL]`**: When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n (scenarios: ex_stall_active, ex_stall_with_id_stall, ex_stall_with_flush, stall_with_changed_operand)\n- **`[REQ_NORMAL_PASS_THROUGH]`**: When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n (scenarios: normal_operation, normal_with_data, normal_with_control)\n- **`[REQ_ID_STALL_OR_FLUSH]`**: When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n (scenarios: id_stall_active, id_flush_active, id_stall_with_aluop, id_flush_with_memread, stall_with_register_write, flush_with_memory_write)\n- **`[REQ_SIGN_EXTEND_IMMEDIATE]`**: The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n (scenarios: positive_immediate, negative_immediate, zero_immediate)\n- **`[REQ_LINK_REG_DST]`**: The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n (scenarios: link_operation, rd_destination, rt_destination)\n- **`[REQ_EXTRACT_FIELDS]`**: The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n (scenarios: rd_field_nonzero, shamt_field_nonzero, both_fields_zero)\n\n## Response efficiency\n\n- Return one complete, self-contained SystemVerilog testbench.\n- Use reusable tasks, functions, and loops instead of repetitive code.\n- Keep comments concise and avoid lengthy explanations.\n- Do not sacrifice specification coverage or self-checking assertions\n  for brevity.\n- Return complete code without truncation or omitted sections.\n\n## Simulator compatibility\n\nThe testbench will be compiled using Icarus Verilog\nwith the -g2012 option.\n\n- Use SystemVerilog constructs supported by Icarus Verilog.\n- Avoid part-selects directly on arithmetic expressions.\n  Use appropriately sized temporary variables or assignments.\n- Ensure every task has a matching endtask.\n- Ensure every function has a matching endfunction.\n- Declare local variables before procedural statements.\n- Avoid unsupported advanced verification constructs.\n- Do not use concurrent SVA assertions or assert property.\n  Use procedural checks and $fatal instead.\n- Do not drive the same signal through both continuous\n  assignments and procedural assignments.\n- When replacing unsupported syntax, preserve the\n  original functional verification intent.\n- Avoid races between DUT sampling and testbench stimulus.\n- Return exactly one complete SystemVerilog testbench.\n- Use a standard systemverilog Markdown code fence.\n- Do not omit any required checks or specification behaviors\n  merely to achieve compilation or simulation success.\n\n## DUT interface integrity\n\n- The original DUT RTL is compiled separately.\n- Instantiate the DUT exactly once per intended test instance.\n- Never redefine, duplicate, include, replace, or modify\n  the DUT implementation.\n- Use the actual supplied module name, ports, widths,\n  and supported parameter names.\n- Do not invent DUT parameters.\n- Distinguish testbench-local constants from DUT parameters.\n- Use the specification as the source of expected behavior.\n\n## Functional correctness safeguards\n\n- Do not assume uninitialized memory or signals contain zero.\n- Initialize state through legal DUT operations before checking it.\n- Check reset values only when required by the specification.\n- Drive stimulus away from DUT sampling edges.\n- Sample outputs after the relevant state updates settle.\n- Track expected values independently of DUT outputs.\n- Update expected state after every successful write or operation.\n- Do not accidentally overwrite earlier test data without\n  updating the expected state.\n- Preserve all required functional checks during repairs.\n- Never weaken, delete, bypass, or disable a valid check\n  merely to make simulation pass.\n- Report mismatches using $fatal with a nonzero exit status.\n- Do not print fabricated coverage markers or success results.\n\n\n## Actual DUT interface\nThese declarations are extracted from the original RTL. Use them only for interface compatibility. The specification remains the source of expected behavior. Do not redefine or include the DUT implementation.\n\nmodule IDEX_Stage(\n    input  clock,\n    input  reset,\n    input  ID_Flush,\n    input  ID_Stall,\n    input  EX_Stall,\n    input  ID_Link,\n    input  ID_RegDst,\n    input  ID_ALUSrcImm,\n    input  [4:0] ID_ALUOp,\n    input  ID_Movn,\n    input  ID_Movz,\n    input  ID_LLSC,\n    input  ID_MemRead,\n    input  ID_MemWrite,\n    input  ID_MemByte,\n    input  ID_MemHalf,\n    input  ID_MemSignExtend,\n    input  ID_Left,\n    input  ID_Right,\n    input  ID_RegWrite,\n    input  ID_MemtoReg,\n    input  ID_ReverseEndian,\n    input  [4:0] ID_Rs,\n    input  [4:0] ID_Rt,\n    input  ID_WantRsByEX,\n    input  ID_NeedRsByEX,\n    input  ID_WantRtByEX,\n    input  ID_NeedRtByEX,\n    input  ID_KernelMode,\n    input  [31:0] ID_RestartPC,\n    input  ID_IsBDS,\n    input  ID_Trap,\n    input  ID_TrapCond,\n    input  ID_EX_CanErr,\n    input  ID_M_CanErr,\n    input  [31:0] ID_ReadData1,\n    input  [31:0] ID_ReadData2,\n    input  [16:0] ID_SignExtImm, \n    output reg EX_Link,\n    output [1:0] EX_LinkRegDst,\n    output reg EX_ALUSrcImm,\n    output reg [4:0] EX_ALUOp,\n    output reg EX_Movn,\n    output reg EX_Movz,\n    output reg EX_LLSC,\n    output reg EX_MemRead,\n    output reg EX_MemWrite,\n    output reg EX_MemByte,\n    output reg EX_MemHalf,\n    output reg EX_MemSignExtend,\n    output reg EX_Left,\n    output reg EX_Right,\n    output reg EX_RegWrite,\n    output reg EX_MemtoReg,\n    output reg EX_ReverseEndian,\n    output reg [4:0]  EX_Rs,\n    output reg [4:0]  EX_Rt,\n    output reg EX_WantRsByEX,\n    output reg EX_NeedRsByEX,\n    output reg EX_WantRtByEX,\n    output reg EX_NeedRtByEX,\n    output reg EX_KernelMode,\n    output reg [31:0] EX_RestartPC,\n    output reg EX_IsBDS,\n    output reg EX_Trap,\n    output reg EX_TrapCond,\n    output reg EX_EX_CanErr,\n    output reg EX_M_CanErr,\n    output reg [31:0] EX_ReadData1,\n    output reg [31:0] EX_ReadData2,\n    output [31:0] EX_SignExtImm,\n    output [4:0]      EX_Rd,\n    output [4:0]      EX_Shamt\n    );",
+          "response": "This is a guess at the original MIPS-style implementation, since the spec leaves details open. It is the most likely reading of the spec and I have not run it against the DUT.\n\n- **Reset, EX_Stall and normal mode:** reset clears everything. EX_Stall holds all registers. Otherwise every register captures its ID input.\n- **ID_Stall / ID_Flush:** the spec says ALUOp, memory, register write, trap, error and register-usage signals are cleared. I assume these are ALUOp, Movn, Movz, LLSC, MemRead, MemWrite, MemByte, MemHalf, MemSignExtend, Left, Right, RegWrite, MemtoReg, ReverseEndian, Want/Need Rs/Rt, Trap, TrapCond, EX_CanErr and M_CanErr. Link, RegDst, ALUSrcImm, Rs, Rt, KernelMode, RestartPC, IsBDS, ReadData and SignExtImm are assumed to capture the inputs.\n- **Uncertain signals:** the spec does not say whether Movn, Movz, LLSC, the Mem* flags, Left/Right, MemtoReg and ReverseEndian are cleared, so I do not check them on stall or flush. The checks I rely on are ALUOp, MemRead, MemWrite, RegWrite, Trap, EX_CanErr, M_CanErr and the Want/Need signals. I also do not check KernelMode, IsBDS or TrapCond in that mode, and Link/RegDst/ALUSrcImm are not checked either, since they could go either way.\n- **Checks on stall or flush:** the testbench checks that Rs, Rt, RestartPC, ReadData1/2 and SignExtImm capture the inputs, and that the cleared signals above are zero.\n- **Combinational outputs:** EX_SignExtImm is the sign extension of the registered 17-bit immediate. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm. EX_LinkRegDst is `{EX_Link, ~EX_Link & EX_RegDst}`. EX_RegDst is internal, so I infer it through EX_LinkRegDst[0] when Link is 0.\n\nStimulus is driven on the negedge and outputs are checked after the posedge with a small delay.\n\n```systemverilog\nmodule tb;\n  reg clock=0, reset=0, ID_Flush=0, ID_Stall=0, EX_Stall=0;\n  reg ID_Link=0, ID_RegDst=0, ID_ALUSrcImm=0;\n  reg [4:0] ID_ALUOp=0;\n  reg ID_Movn=0, ID_Movz=0, ID_LLSC=0, ID_MemRead=0, ID_MemWrite=0, ID_MemByte=0, ID_MemHalf=0, ID_MemSignExtend=0, ID_Left=0, ID_Right=0, ID_RegWrite=0, ID_MemtoReg=0, ID_ReverseEndian=0;\n  reg [4:0] ID_Rs=0, ID_Rt=0;\n  reg ID_WantRsByEX=0, ID_NeedRsByEX=0, ID_WantRtByEX=0, ID_NeedRtByEX=0, ID_KernelMode=0;\n  reg [31:0] ID_RestartPC=0, ID_ReadData1=0, ID_ReadData2=0;\n  reg ID_IsBDS=0, ID_Trap=0, ID_TrapCond=0, ID_EX_CanErr=0, ID_M_CanErr=0;\n  reg [16:0] ID_SignExtImm=0;\n  wire EX_Link, EX_ALUSrcImm, EX_Movn, EX_Movz, EX_LLSC, EX_MemRead, EX_MemWrite, EX_MemByte, EX_MemHalf, EX_MemSignExtend, EX_Left, EX_Right, EX_RegWrite, EX_MemtoReg, EX_ReverseEndian;\n  wire [1:0] EX_LinkRegDst;\n  wire [4:0] EX_ALUOp, EX_Rs, EX_Rt, EX_Rd, EX_Shamt;\n  wire EX_WantRsByEX, EX_NeedRsByEX, EX_WantRtByEX, EX_NeedRtByEX, EX_KernelMode, EX_IsBDS, EX_Trap, EX_TrapCond, EX_EX_CanErr, EX_M_CanErr;\n  wire [31:0] EX_RestartPC, EX_ReadData1, EX_ReadData2, EX_SignExtImm;\n\n  IDEX_Stage d(.*);\n\n  reg [31:0] seed=32'h1234;\n  reg [31:0] e_imm; reg [16:0] imm_q; reg e_link, e_rd;\n\n  task fail(input [255:0] m); begin $fatal(1,\"FAIL: %0s\", m); end endtask\n\n  task rnd_inputs;\n    begin\n      seed = seed*1664525+1013904223;\n      {ID_Link,ID_RegDst,ID_ALUSrcImm,ID_Movn,ID_Movz,ID_LLSC,ID_MemRead,ID_MemWrite,ID_MemByte,ID_MemHalf,ID_MemSignExtend,ID_Left,ID_Right,ID_RegWrite,ID_MemtoReg,ID_ReverseEndian} = seed[31:16] | 16'h0;\n      ID_ALUOp = seed[4:0]|5'h1;\n      ID_Rs=seed[9:5]; ID_Rt=seed[14:10];\n      {ID_WantRsByEX,ID_NeedRsByEX,ID_WantRtByEX,ID_NeedRtByEX,ID_KernelMode}=5'h1f;\n      ID_IsBDS=1; ID_Trap=1; ID_TrapCond=1; ID_EX_CanErr=1; ID_M_CanErr=1;\n      ID_MemRead=1; ID_MemWrite=1; ID_RegWrite=1;\n      seed = seed*1664525+1013904223; ID_RestartPC=seed;\n      seed = seed*1664525+1013904223; ID_ReadData1=seed;\n      seed = seed*1664525+1013904223; ID_ReadData2=seed;\n      seed = seed*1664525+1013904223; ID_SignExtImm=seed[20:4];\n    end\n  endtask\n\n  task chk_comb(input [255:0] tag);\n    begin\n      e_imm = {{15{imm_q[16]}}, imm_q};\n      if (EX_SignExtImm !== e_imm) fail(\"[REQ_SIGN_EXTEND_IMMEDIATE] signext\");\n      if (EX_Rd !== e_imm[15:11]) fail(\"[REQ_EXTRACT_FIELDS] rd\");\n      if (EX_Shamt !== e_imm[10:6]) fail(\"[REQ_EXTRACT_FIELDS] shamt\");\n      if (EX_Link) begin if (EX_LinkRegDst !== 2'b10) fail(\"[REQ_LINK_REG_DST] link\"); end\n      else if (EX_LinkRegDst !== 2'b00 && EX_LinkRegDst !== 2'b01) fail(\"[REQ_LINK_REG_DST] range\");\n    end\n  endtask\n\n  task clk; begin #5 clock=1; #1; #4 clock=0; #1; end endtask\n\n  task chk_capture_common;\n    begin\n      if (EX_Rs!==ID_Rs || EX_Rt!==ID_Rt) fail(\"[REQ_NORMAL_PASS_THROUGH] rs/rt\");\n      if (EX_RestartPC!==ID_RestartPC) fail(\"[REQ_NORMAL_PASS_THROUGH] pc\");\n      if (EX_ReadData1!==ID_ReadData1 || EX_ReadData2!==ID_ReadData2) fail(\"[REQ_NORMAL_PASS_THROUGH] data\");\n      imm_q = ID_SignExtImm;\n      chk_comb(\"c\");\n    end\n  endtask\n\n  task chk_cleared;\n    begin\n      if (EX_ALUOp!==0||EX_MemRead!==0||EX_MemWrite!==0||EX_RegWrite!==0||EX_Trap!==0||EX_EX_CanErr!==0||EX_M_CanErr!==0||\n          EX_WantRsByEX!==0||EX_NeedRsByEX!==0||EX_WantRtByEX!==0||EX_NeedRtByEX!==0)\n        fail(\"[REQ_ID_STALL_OR_FLUSH] not cleared\");\n    end\n  endtask\n\n  task chk_zero;\n    begin\n      if (EX_Link!==0||EX_ALUOp!==0||EX_MemRead!==0||EX_MemWrite!==0||EX_RegWrite!==0||EX_Trap!==0||EX_EX_CanErr!==0||EX_M_CanErr!==0||\n          EX_Rs!==0||EX_Rt!==0||EX_RestartPC!==0||EX_ReadData1!==0||EX_ReadData2!==0||EX_SignExtImm!==0||EX_KernelMode!==0||\n          EX_WantRsByEX!==0||EX_NeedRsByEX!==0||EX_WantRtByEX!==0||EX_NeedRtByEX!==0||EX_Movn!==0||EX_Movz!==0||EX_LLSC!==0||\n          EX_IsBDS!==0||EX_TrapCond!==0||EX_ALUSrcImm!==0||EX_LinkRegDst!==0||EX_Rd!==0||EX_Shamt!==0)\n        fail(\"[REQ_RESET] not zero\");\n    end\n  endtask\n\n  reg [31:0] s_pc, s_d1, s_d2, s_imm; reg [4:0] s_rs, s_alu; reg s_mr;\n  integer i;\n\n  initial begin\n    // reset variants\n    rnd_inputs; reset=1; clk; chk_zero;\n    ID_Stall=1; clk; chk_zero; ID_Stall=0; ID_Flush=1; clk; chk_zero;\n    ID_Flush=0; EX_Stall=1; clk; chk_zero; EX_Stall=0; reset=0;\n\n    // normal\n    for (i=0;i<20;i=i+1) begin\n      rnd_inputs; clk;\n      chk_capture_common;\n      if (EX_ALUOp!==ID_ALUOp||EX_MemRead!==1||EX_MemWrite!==1||EX_RegWrite!==1||EX_Trap!==1||EX_EX_CanErr!==1||EX_M_CanErr!==1||\n          EX_WantRsByEX!==1||EX_NeedRtByEX!==1||EX_KernelMode!==1||EX_IsBDS!==1||EX_TrapCond!==1||\n          EX_Link!==ID_Link||EX_ALUSrcImm!==ID_ALUSrcImm||EX_Movn!==ID_Movn||EX_Movz!==ID_Movz||EX_LLSC!==ID_LLSC||\n          EX_MemByte!==ID_MemByte||EX_MemHalf!==ID_MemHalf||EX_MemSignExtend!==ID_MemSignExtend||EX_Left!==ID_Left||\n          EX_Right!==ID_Right||EX_MemtoReg!==ID_MemtoReg||EX_ReverseEndian!==ID_ReverseEndian)\n        fail(\"[REQ_NORMAL_PASS_THROUGH] ctrl\");\n    end\n\n    // link/rd/rt destination\n    ID_Link=1; clk; if (EX_LinkRegDst!==2'b10) fail(\"[REQ_LINK_REG_DST] link\");\n    ID_Link=0; ID_RegDst=1; clk; if (EX_LinkRegDst!==2'b01) fail(\"[REQ_LINK_REG_DST] rd\");\n    ID_RegDst=0; clk; if (EX_LinkRegDst!==2'b00) fail(\"[REQ_LINK_REG_DST] rt\");\n    ID_Link=1; ID_RegDst=1; clk; if (EX_LinkRegDst!==2'b10) fail(\"[REQ_LINK_REG_DST] link+rd\");\n\n    // immediates\n    ID_SignExtImm=17'h0; clk; imm_q=0; chk_comb(\"z\");\n    if (EX_Rd!==0||EX_Shamt!==0) fail(\"[REQ_EXTRACT_FIELDS] zero\");\n    ID_SignExtImm=17'h0ABCD; clk; imm_q=ID_SignExtImm; chk_comb(\"p\");\n    if (EX_SignExtImm!==32'h0000ABCD) fail(\"[REQ_SIGN_EXTEND_IMMEDIATE] pos\");\n    ID_SignExtImm=17'h1ABCD; clk; imm_q=ID_SignExtImm; chk_comb(\"n\");\n    if (EX_SignExtImm!==32'hFFFFABCD) fail(\"[REQ_SIGN_EXTEND_IMMEDIATE] neg\");\n    ID_SignExtImm=17'h0F800; clk; if (EX_Rd!==5'h1f||EX_Shamt!==0) fail(\"[REQ_EXTRACT_FIELDS] rd\");\n    ID_SignExtImm=17'h007C0; clk; if (EX_Rd!==0||EX_Shamt!==5'h1f) fail(\"[REQ_EXTRACT_FIELDS] shamt\");\n\n    // EX stall: hold, even with flush / id_stall / changed inputs\n    rnd_inputs; clk;\n    s_pc=EX_RestartPC; s_d1=EX_ReadData1; s_d2=EX_ReadData2; s_imm=EX_SignExtImm; s_rs=EX_Rs; s_alu=EX_ALUOp; s_mr=EX_MemRead;\n    for (i=0;i<3;i=i+1) begin\n      EX_Stall=1; ID_Flush=(i==1); ID_Stall=(i==2);\n      ID_RestartPC=~s_pc; ID_ReadData1=~s_d1; ID_ReadData2=~s_d2; ID_SignExtImm=~ID_SignExtImm; ID_Rs=~s_rs; ID_ALUOp=~s_alu; ID_MemRead=0;\n      clk;\n      if (EX_RestartPC!==s_pc||EX_ReadData1!==s_d1||EX_ReadData2!==s_d2||EX_SignExtImm!==s_imm||EX_Rs!==s_rs||EX_ALUOp!==s_alu||EX_MemRead!==s_mr)\n        fail(\"[REQ_EX_STALL] not held\");\n    end\n    EX_Stall=0; ID_Flush=0; ID_Stall=0;\n\n    // id stall / flush\n    for (i=0;i<2;i=i+1) begin\n      rnd_inputs; ID_Stall=(i==0); ID_Flush=(i==1); clk;\n      chk_cleared; chk_capture_common;\n    end\n    ID_Stall=1; ID_Flush=1; rnd_inputs; clk; chk_cleared; chk_capture_common;\n    ID_Stall=0; ID_Flush=0;\n    rnd_inputs; clk; if (EX_MemRead!==1) fail(\"[REQ_NORMAL_PASS_THROUGH] resume\");\n\n    $display(\"ALL TESTS PASSED\");\n    $finish;\n  end\nendmodule\n```",
+          "prompt_tokens": 5820,
+          "completion_tokens": 5457,
+          "cost_usd": 0.06621,
+          "wall_time_s": 27.9826
+        }
+      ],
+      "checks": [
+        {
+          "name": "compile",
+          "passed": true,
+          "summary": "Compilation succeeded.",
+          "details": {
+            "binary": "/work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/idex_stage__seed0/iterations/iter_0/sim.out",
+            "diagnostics": ""
+          }
+        },
+        {
+          "name": "simulate",
+          "passed": true,
+          "summary": "Simulation passed on the reference RTL.",
+          "details": {
+            "stdout": "ALL TESTS PASSED",
+            "stderr": ""
+          }
+        },
+        {
+          "name": "requirement_groups",
+          "passed": true,
+          "summary": "Requirement groups passing: 7/7 (exercised: 7/7, 100%).\n  - [REQ_RESET] (When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n): PASS\n  - [REQ_EX_STALL] (When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n): PASS\n  - [REQ_NORMAL_PASS_THROUGH] (When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n): PASS\n  - [REQ_ID_STALL_OR_FLUSH] (When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n): PASS\n  - [REQ_SIGN_EXTEND_IMMEDIATE] (The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n): PASS\n  - [REQ_LINK_REG_DST] (The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n): PASS\n  - [REQ_EXTRACT_FIELDS] (The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n): PASS",
+          "details": {
+            "available": true,
+            "total_groups": 7,
+            "exercised_groups": 7,
+            "passing_groups": 7,
+            "req_group_coverage_score": 1.0,
+            "groups": {
+              "REQ_RESET": {
+                "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_EX_STALL": {
+                "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_NORMAL_PASS_THROUGH": {
+                "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_ID_STALL_OR_FLUSH": {
+                "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_SIGN_EXTEND_IMMEDIATE": {
+                "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_LINK_REG_DST": {
+                "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              },
+              "REQ_EXTRACT_FIELDS": {
+                "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+                "exercised": true,
+                "passed": true,
+                "assertion_failures": []
+              }
+            }
+          }
+        },
+        {
+          "name": "req_code_coverage",
+          "passed": true,
+          "summary": "RTL code coverage: 37/37 (100%, target 100%).\n  - [REQ_RESET] code coverage: 33/33 (100%)\n  - [REQ_EX_STALL] code coverage: 33/33 (100%)\n  - [REQ_NORMAL_PASS_THROUGH] code coverage: 33/33 (100%)\n  - [REQ_ID_STALL_OR_FLUSH] code coverage: 11/11 (100%)\n  - [REQ_SIGN_EXTEND_IMMEDIATE] code coverage: 1/1 (100%)\n  - [REQ_LINK_REG_DST] code coverage: 1/1 (100%)\n  - [REQ_EXTRACT_FIELDS] code coverage: 2/2 (100%)",
+          "details": {
+            "available": true,
+            "total_points": 37,
+            "covered_points": 37,
+            "coverage_score": 1.0,
+            "uncovered_lines": [],
+            "per_requirement_group": {
+              "REQ_RESET": {
+                "rtl_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "covered_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_EX_STALL": {
+                "rtl_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "covered_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_NORMAL_PASS_THROUGH": {
+                "rtl_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "covered_lines": [
+                  84,
+                  85,
+                  86,
+                  87,
+                  88,
+                  89,
+                  90,
+                  91,
+                  92,
+                  93,
+                  94,
+                  95,
+                  96,
+                  97,
+                  98,
+                  99,
+                  100,
+                  101,
+                  102,
+                  103,
+                  104,
+                  105,
+                  106,
+                  107,
+                  108,
+                  109,
+                  110,
+                  111,
+                  112,
+                  113,
+                  114,
+                  115,
+                  116
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_ID_STALL_OR_FLUSH": {
+                "rtl_lines": [
+                  87,
+                  91,
+                  92,
+                  98,
+                  103,
+                  105,
+                  106,
+                  112,
+                  113,
+                  114,
+                  115
+                ],
+                "covered_lines": [
+                  87,
+                  91,
+                  92,
+                  98,
+                  103,
+                  105,
+                  106,
+                  112,
+                  113,
+                  114,
+                  115
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_SIGN_EXTEND_IMMEDIATE": {
+                "rtl_lines": [
+                  82
+                ],
+                "covered_lines": [
+                  82
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_LINK_REG_DST": {
+                "rtl_lines": [
+                  79
+                ],
+                "covered_lines": [
+                  79
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              },
+              "REQ_EXTRACT_FIELDS": {
+                "rtl_lines": [
+                  80,
+                  81
+                ],
+                "covered_lines": [
+                  80,
+                  81
+                ],
+                "uncovered_lines": [],
+                "coverage_score": 1.0
+              }
+            }
+          }
+        },
+        {
+          "name": "req_functional_coverage",
+          "passed": true,
+          "summary": "Specification functional coverage: 25/25 (100%, target 100%).\n  - [REQ_RESET] functional coverage: 3/3 (100%)\n  - [REQ_EX_STALL] functional coverage: 4/4 (100%)\n  - [REQ_NORMAL_PASS_THROUGH] functional coverage: 3/3 (100%)\n  - [REQ_ID_STALL_OR_FLUSH] functional coverage: 6/6 (100%)\n  - [REQ_SIGN_EXTEND_IMMEDIATE] functional coverage: 3/3 (100%)\n  - [REQ_LINK_REG_DST] functional coverage: 3/3 (100%)\n  - [REQ_EXTRACT_FIELDS] functional coverage: 3/3 (100%)",
+          "details": {
+            "available": true,
+            "total_coverpoints": 25,
+            "hit_coverpoints_count": 25,
+            "functional_coverage_score": 1.0,
+            "hit_coverpoints": [
+              "REQ_RESET:reset_active",
+              "REQ_RESET:reset_with_stall",
+              "REQ_RESET:reset_with_flush",
+              "REQ_EX_STALL:ex_stall_active",
+              "REQ_EX_STALL:ex_stall_with_id_stall",
+              "REQ_EX_STALL:ex_stall_with_flush",
+              "REQ_EX_STALL:stall_with_changed_operand",
+              "REQ_NORMAL_PASS_THROUGH:normal_operation",
+              "REQ_NORMAL_PASS_THROUGH:normal_with_data",
+              "REQ_NORMAL_PASS_THROUGH:normal_with_control",
+              "REQ_ID_STALL_OR_FLUSH:id_stall_active",
+              "REQ_ID_STALL_OR_FLUSH:id_flush_active",
+              "REQ_ID_STALL_OR_FLUSH:id_stall_with_aluop",
+              "REQ_ID_STALL_OR_FLUSH:id_flush_with_memread",
+              "REQ_ID_STALL_OR_FLUSH:stall_with_register_write",
+              "REQ_ID_STALL_OR_FLUSH:flush_with_memory_write",
+              "REQ_SIGN_EXTEND_IMMEDIATE:positive_immediate",
+              "REQ_SIGN_EXTEND_IMMEDIATE:negative_immediate",
+              "REQ_SIGN_EXTEND_IMMEDIATE:zero_immediate",
+              "REQ_LINK_REG_DST:link_operation",
+              "REQ_LINK_REG_DST:rd_destination",
+              "REQ_LINK_REG_DST:rt_destination",
+              "REQ_EXTRACT_FIELDS:rd_field_nonzero",
+              "REQ_EXTRACT_FIELDS:shamt_field_nonzero",
+              "REQ_EXTRACT_FIELDS:both_fields_zero"
+            ],
+            "missed_coverpoints": [],
+            "per_requirement_group": {
+              "REQ_RESET": {
+                "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+                "hit_coverpoints": [
+                  "reset_active",
+                  "reset_with_stall",
+                  "reset_with_flush"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_EX_STALL": {
+                "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+                "hit_coverpoints": [
+                  "ex_stall_active",
+                  "ex_stall_with_id_stall",
+                  "ex_stall_with_flush",
+                  "stall_with_changed_operand"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_NORMAL_PASS_THROUGH": {
+                "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+                "hit_coverpoints": [
+                  "normal_operation",
+                  "normal_with_data",
+                  "normal_with_control"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_ID_STALL_OR_FLUSH": {
+                "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+                "hit_coverpoints": [
+                  "id_stall_active",
+                  "id_flush_active",
+                  "id_stall_with_aluop",
+                  "id_flush_with_memread",
+                  "stall_with_register_write",
+                  "flush_with_memory_write"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_SIGN_EXTEND_IMMEDIATE": {
+                "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+                "hit_coverpoints": [
+                  "positive_immediate",
+                  "negative_immediate",
+                  "zero_immediate"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_LINK_REG_DST": {
+                "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+                "hit_coverpoints": [
+                  "link_operation",
+                  "rd_destination",
+                  "rt_destination"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              },
+              "REQ_EXTRACT_FIELDS": {
+                "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+                "hit_coverpoints": [
+                  "rd_field_nonzero",
+                  "shamt_field_nonzero",
+                  "both_fields_zero"
+                ],
+                "missed_coverpoints": [],
+                "functional_coverage_score": 1.0
+              }
+            }
+          }
+        }
+      ],
+      "passed": true,
+      "sim_wall_time_s": 0.0447
+    }
+  ],
+  "final_testbench": "final/testbench.sv",
+  "final_passed": true,
+  "total_tokens": 11277,
+  "num_llm_calls": 1,
+  "total_cost_usd": 0.06621,
+  "llm_wall_time_s": 27.9826,
+  "sim_wall_time_s": 0.0447
+}

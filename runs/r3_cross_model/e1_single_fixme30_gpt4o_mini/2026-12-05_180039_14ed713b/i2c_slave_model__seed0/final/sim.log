@@ -1,0 +1,7 @@
+DEBUG i2c_slave; stop condition detected at                15000
+DEBUG i2c_slave; stop condition detected at               105000
+DEBUG i2c_slave; stop condition detected at               165000
+DEBUG i2c_slave; start condition detected at               195000
+DEBUG i2c_slave; stop condition detected at               315000
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/i2c_slave_model__seed0/final/testbench.sv:72: FAIL: No ACK after memory address
+       Time: 340000 Scope: tb_i2c_slave_model.test_write

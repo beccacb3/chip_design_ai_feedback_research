@@ -1,0 +1,4 @@
+DEBUG i2c_slave; stop condition detected at                 5000
+DEBUG i2c_slave; stop condition detected at                15000
+PASS: [REQ_WRITE_DATA_STORAGE]
+

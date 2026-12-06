@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:170: FAIL: [REQ_RESET] r          0 should be abcd after write, but got 0000
+       Time: 210000 Scope: tb_REQ_RESET.assert_register_value

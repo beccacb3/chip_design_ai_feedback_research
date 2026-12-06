@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_SOURCE_READ.sv:91: warning: task definition for "initialize_registers" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_SOURCE_READ.sv:102: warning: task definition for "test_read_registers" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_SOURCE_READ.sv:134: warning: task definition for "test_read_with_sr_clr" has an empty port declaration list!

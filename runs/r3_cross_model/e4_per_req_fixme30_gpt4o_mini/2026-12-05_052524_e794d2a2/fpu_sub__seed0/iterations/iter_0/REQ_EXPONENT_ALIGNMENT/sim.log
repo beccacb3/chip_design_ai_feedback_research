@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_EXPONENT_ALIGNMENT.sv:73: FAIL: [REQ_EXPONENT_ALIGNMENT] Expected exponent_2 1023 for 1.5 - 0.5
+       Time: 30000 Scope: tb_REQ_EXPONENT_ALIGNMENT.test_normal_exponent_difference

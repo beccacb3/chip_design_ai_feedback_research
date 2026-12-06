@@ -1,0 +1,3 @@
+pix 0 maj 11 exp 2
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_RASTER_STEP_POS_SLOPE.sv:16: FAIL: [REQ_RASTER_STEP_POS_SLOPE] major coordinate mismatch
+       Time: 226000 Scope: tb_REQ_RASTER_STEP_POS_SLOPE.fail

@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_select__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_select__seed0/iterations/iter_1/testbench.sv:99: [REQ_OUTPUT_ENABLES] FAIL: alu_oe mismatch\n       Time: 10000 Scope: tb_alu_select.check_output",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_select__seed0/iterations/iter_1/testbench.sv:99: [REQ_OUTPUT_ENABLES] FAIL: alu_oe mismatch\n       Time: 10000 Scope: tb_alu_select.check_output",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_OUTPUT_ENABLES:alu_oe_0\n__FCOV__:REQ_OUTPUT_ENABLES:all_low\n__COV__:alu_select.v:72\n__FCOV__:REQ_OUTPUT_ENABLES:alu_shift_oe_0\n__COV__:alu_select.v:73\n__FCOV__:REQ_OUTPUT_ENABLES:alu_op2_oe_0\n__COV__:alu_select.v:74\n__FCOV__:REQ_OUTPUT_ENABLES:alu_res_oe_0\n__COV__:alu_select.v:75\n__FCOV__:REQ_OUTPUT_ENABLES:alu_op1_oe_0\n__COV__:alu_select.v:76\n__FCOV__:REQ_OUTPUT_ENABLES:alu_bs_oe_0\n__COV__:alu_select.v:77\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_bus_0\n__FCOV__:REQ_OPERAND_SELECTS:all_low\n__COV__:alu_select.v:78\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_low_0\n__COV__:alu_select.v:79\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_zero_0\n__COV__:alu_select.v:80\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_zero_0\n__COV__:alu_select.v:81\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_bus_0\n__COV__:alu_select.v:82\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_lq_0\n__COV__:alu_select.v:83\n__FCOV__:REQ_OPERAND_SELECTS:alu_sel_op2_neg_0\n__COV__:alu_select.v:84\n__FCOV__:REQ_OPERAND_SELECTS:alu_sel_op2_high_0\n__COV__:alu_select.v:85\n__FCOV__:REQ_CORE_FLAGS:alu_core_r_0\n__FCOV__:REQ_CORE_FLAGS:all_low\n__COV__:alu_select.v:86\n__FCOV__:REQ_CORE_FLAGS:alu_core_v_0\n__COV__:alu_select.v:87\n__FCOV__:REQ_CORE_FLAGS:alu_core_s_0\n__COV__:alu_select.v:88\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_select__seed0/iterations/iter_1/testbench.sv:99: [REQ_OUTPUT_ENABLES] FAIL: alu_oe mismatch\n       Time: 10000 Scope: tb_alu_select.check_output",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_OUTPUT_ENABLES:alu_oe_0\n__FCOV__:REQ_OUTPUT_ENABLES:all_low\n__COV__:alu_select.v:72\n__FCOV__:REQ_OUTPUT_ENABLES:alu_shift_oe_0\n__COV__:alu_select.v:73\n__FCOV__:REQ_OUTPUT_ENABLES:alu_op2_oe_0\n__COV__:alu_select.v:74\n__FCOV__:REQ_OUTPUT_ENABLES:alu_res_oe_0\n__COV__:alu_select.v:75\n__FCOV__:REQ_OUTPUT_ENABLES:alu_op1_oe_0\n__COV__:alu_select.v:76\n__FCOV__:REQ_OUTPUT_ENABLES:alu_bs_oe_0\n__COV__:alu_select.v:77\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_bus_0\n__FCOV__:REQ_OPERAND_SELECTS:all_low\n__COV__:alu_select.v:78\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_low_0\n__COV__:alu_select.v:79\n__FCOV__:REQ_OPERAND_SELECTS:alu_op1_sel_zero_0\n__COV__:alu_select.v:80\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_zero_0\n__COV__:alu_select.v:81\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_bus_0\n__COV__:alu_select.v:82\n__FCOV__:REQ_OPERAND_SELECTS:alu_op2_sel_lq_0\n__COV__:alu_select.v:83\n__FCOV__:REQ_OPERAND_SELECTS:alu_sel_op2_neg_0\n__COV__:alu_select.v:84\n__FCOV__:REQ_OPERAND_SELECTS:alu_sel_op2_high_0\n__COV__:alu_select.v:85\n__FCOV__:REQ_CORE_FLAGS:alu_core_r_0\n__FCOV__:REQ_CORE_FLAGS:all_low\n__COV__:alu_select.v:86\n__FCOV__:REQ_CORE_FLAGS:alu_core_v_0\n__COV__:alu_select.v:87\n__FCOV__:REQ_CORE_FLAGS:alu_core_s_0\n__COV__:alu_select.v:88\nFATAL: /work/runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2/alu_select__seed0/iterations/iter_1/testbench.sv:99: [REQ_OUTPUT_ENABLES] FAIL: alu_oe mismatch\n       Time: 10000 Scope: tb_alu_select.check_output",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:85: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:85: error: Malformed conditional expression.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:116: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:116: error: Malformed conditional expression.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/REQ_BANK_ACTIVATE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:85: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:85: error: Malformed conditional expression.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:116: syntax error\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BANK_ACTIVATE.sv:116: error: Malformed conditional expression."
+    }
+  }
+]

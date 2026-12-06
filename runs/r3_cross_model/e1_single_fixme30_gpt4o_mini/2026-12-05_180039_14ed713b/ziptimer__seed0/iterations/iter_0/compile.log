@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_0/testbench.sv:128: warning: task definition for "read_wishbone" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_0/testbench.sv:141: warning: task definition for "check_ack" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_0/testbench.sv:149: warning: task definition for "start_timer" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_0/testbench.sv:158: warning: task definition for "stop_timer" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ziptimer__seed0/iterations/iter_0/testbench.sv:166: warning: task definition for "reset_timer" has an empty port declaration list!

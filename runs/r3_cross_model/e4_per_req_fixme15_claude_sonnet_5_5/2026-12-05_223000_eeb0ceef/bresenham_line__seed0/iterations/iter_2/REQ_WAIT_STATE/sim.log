@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_WAIT_STATE.sv:20: FAIL: [REQ_WAIT_STATE] major decreased (endpoint ordering wrong)
+       Time: 1310000 Scope: tb_REQ_WAIT_STATE.fail

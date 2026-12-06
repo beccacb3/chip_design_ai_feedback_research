@@ -1,0 +1,406 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_RESET]\nPASS: [REQ_START_DETECTION]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 8/8 (exercised: 8/8, 100%).\n  - [REQ_RESET] (Reset initializes the receiver state, bit counter, receive register, output data and write enable.): PASS\n  - [REQ_RECEIVE_TIMING] (The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.): PASS\n  - [REQ_START_DETECTION] (The receiver waits for a start bit and validates the start condition before receiving data.): PASS\n  - [REQ_DATA_RECEPTION] (Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.): PASS\n  - [REQ_PARITY] (Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.): PASS\n  - [REQ_STOP_BITS] (Validate the configured number of stop bits and detect invalid stop-bit values.): PASS\n  - [REQ_ERROR_RECOVERY] (Report parity or framing errors and recover to the waiting state for subsequent reception.): PASS\n  - [REQ_RECEIVE_OUTPUT] (Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 8,
+      "passing_groups": 8,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_RESET": {
+          "description": "Reset initializes the receiver state, bit counter, receive register, output data and write enable.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_TIMING": {
+          "description": "The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_START_DETECTION": {
+          "description": "The receiver waits for a start bit and validates the start condition before receiving data.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DATA_RECEPTION": {
+          "description": "Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PARITY": {
+          "description": "Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STOP_BITS": {
+          "description": "Validate the configured number of stop bits and detect invalid stop-bit values.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ERROR_RECOVERY": {
+          "description": "Report parity or framing errors and recover to the waiting state for subsequent reception.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "description": "Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 33/37 (89%, target 100%).\n  - [REQ_RESET] code coverage: 5/5 (100%)\n  - [REQ_RECEIVE_TIMING] code coverage: 5/5 (100%)\n  - [REQ_START_DETECTION] code coverage: 5/5 (100%)\n  - [REQ_DATA_RECEPTION] code coverage: 8/9 (89%) -- uncovered RTL lines: [85]\n  - [REQ_PARITY] code coverage: 5/8 (62%) -- uncovered RTL lines: [95, 96, 97]\n  - [REQ_STOP_BITS] code coverage: 3/3 (100%)\n  - [REQ_ERROR_RECOVERY] code coverage: 4/4 (100%)\n  - [REQ_RECEIVE_OUTPUT] code coverage: 5/5 (100%)\nUncovered RTL statements:\n  - UART_RXSM.v:85: pShift7   :  RSR[7] <= #1 RxD;\n  - UART_RXSM.v:95: 2'b01 : Err <= ~EvnPar;\n  - UART_RXSM.v:96: 2'b10 : Err <=  RxD;\n  - UART_RXSM.v:97: 2'b11 : Err <= ~RxD;",
+    "details": {
+      "available": true,
+      "total_points": 37,
+      "covered_points": 33,
+      "coverage_score": 0.8919,
+      "uncovered_lines": [
+        "UART_RXSM.v:85: pShift7   :  RSR[7] <= #1 RxD;",
+        "UART_RXSM.v:95: 2'b01 : Err <= ~EvnPar;",
+        "UART_RXSM.v:96: 2'b10 : Err <=  RxD;",
+        "UART_RXSM.v:97: 2'b11 : Err <= ~RxD;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            65,
+            74,
+            105,
+            112,
+            119
+          ],
+          "covered_lines": [
+            65,
+            74,
+            105,
+            112,
+            119
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RECEIVE_TIMING": {
+          "rtl_lines": [
+            61,
+            65,
+            67,
+            69,
+            70
+          ],
+          "covered_lines": [
+            61,
+            65,
+            67,
+            69,
+            70
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_START_DETECTION": {
+          "rtl_lines": [
+            43,
+            47,
+            48,
+            49,
+            77
+          ],
+          "covered_lines": [
+            43,
+            47,
+            48,
+            49,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DATA_RECEPTION": {
+          "rtl_lines": [
+            50,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "covered_lines": [
+            50,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84
+          ],
+          "uncovered_lines": [
+            85
+          ],
+          "coverage_score": 0.8889
+        },
+        "REQ_PARITY": {
+          "rtl_lines": [
+            58,
+            89,
+            90,
+            94,
+            95,
+            96,
+            97,
+            100
+          ],
+          "covered_lines": [
+            58,
+            89,
+            90,
+            94,
+            100
+          ],
+          "uncovered_lines": [
+            95,
+            96,
+            97
+          ],
+          "coverage_score": 0.625
+        },
+        "REQ_STOP_BITS": {
+          "rtl_lines": [
+            59,
+            60,
+            101
+          ],
+          "covered_lines": [
+            59,
+            60,
+            101
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ERROR_RECOVERY": {
+          "rtl_lines": [
+            60,
+            100,
+            107,
+            148
+          ],
+          "covered_lines": [
+            60,
+            100,
+            107,
+            148
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "rtl_lines": [
+            101,
+            105,
+            107,
+            112,
+            114
+          ],
+          "covered_lines": [
+            101,
+            105,
+            107,
+            112,
+            114
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Specification functional coverage: 28/37 (76%, target 100%).\n  - [REQ_RESET] functional coverage: 2/2 (100%)\n  - [REQ_RECEIVE_TIMING] functional coverage: 4/4 (100%)\n  - [REQ_START_DETECTION] functional coverage: 4/4 (100%)\n  - [REQ_DATA_RECEPTION] functional coverage: 4/6 (67%) -- missed scenarios: ['length_zero', 'last_bit_eight']\n  - [REQ_PARITY] functional coverage: 4/7 (57%) -- missed scenarios: ['even_mode', 'stick_mode_zero', 'stick_mode_one']\n  - [REQ_STOP_BITS] functional coverage: 3/6 (50%) -- missed scenarios: ['two_stop_mode', 'second_stop_state', 'invalid_stop']\n  - [REQ_ERROR_RECOVERY] functional coverage: 3/3 (100%)\n  - [REQ_RECEIVE_OUTPUT] functional coverage: 4/5 (80%) -- missed scenarios: ['valid_output_zero']",
+    "details": {
+      "available": true,
+      "total_coverpoints": 37,
+      "hit_coverpoints_count": 28,
+      "functional_coverage_score": 0.7568,
+      "hit_coverpoints": [
+        "REQ_RESET:reset_asserted",
+        "REQ_RESET:reset_released",
+        "REQ_RECEIVE_TIMING:sampling_enabled",
+        "REQ_RECEIVE_TIMING:sampling_disabled",
+        "REQ_RECEIVE_TIMING:terminal_count",
+        "REQ_RECEIVE_TIMING:fsm_enabled",
+        "REQ_START_DETECTION:waiting_high",
+        "REQ_START_DETECTION:idle_low",
+        "REQ_START_DETECTION:start_low",
+        "REQ_START_DETECTION:start_high",
+        "REQ_DATA_RECEPTION:length_one",
+        "REQ_DATA_RECEPTION:receive_zero",
+        "REQ_DATA_RECEPTION:receive_one",
+        "REQ_DATA_RECEPTION:last_bit_seven",
+        "REQ_PARITY:parity_disabled",
+        "REQ_PARITY:odd_mode",
+        "REQ_PARITY:parity_error",
+        "REQ_PARITY:parity_no_error",
+        "REQ_STOP_BITS:one_stop_mode",
+        "REQ_STOP_BITS:first_stop_state",
+        "REQ_STOP_BITS:valid_stop",
+        "REQ_ERROR_RECOVERY:error_state",
+        "REQ_ERROR_RECOVERY:error_output",
+        "REQ_ERROR_RECOVERY:waiting_state",
+        "REQ_RECEIVE_OUTPUT:output_enabled",
+        "REQ_RECEIVE_OUTPUT:output_disabled",
+        "REQ_RECEIVE_OUTPUT:valid_output_nonzero",
+        "REQ_RECEIVE_OUTPUT:error_output_enabled"
+      ],
+      "missed_coverpoints": [
+        "REQ_DATA_RECEPTION:length_zero",
+        "REQ_DATA_RECEPTION:last_bit_eight",
+        "REQ_PARITY:even_mode",
+        "REQ_PARITY:stick_mode_zero",
+        "REQ_PARITY:stick_mode_one",
+        "REQ_STOP_BITS:two_stop_mode",
+        "REQ_STOP_BITS:second_stop_state",
+        "REQ_STOP_BITS:invalid_stop",
+        "REQ_RECEIVE_OUTPUT:valid_output_zero"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "description": "Reset initializes the receiver state, bit counter, receive register, output data and write enable.",
+          "hit_coverpoints": [
+            "reset_asserted",
+            "reset_released"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_RECEIVE_TIMING": {
+          "description": "The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.",
+          "hit_coverpoints": [
+            "sampling_enabled",
+            "sampling_disabled",
+            "terminal_count",
+            "fsm_enabled"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_START_DETECTION": {
+          "description": "The receiver waits for a start bit and validates the start condition before receiving data.",
+          "hit_coverpoints": [
+            "waiting_high",
+            "idle_low",
+            "start_low",
+            "start_high"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_DATA_RECEPTION": {
+          "description": "Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.",
+          "hit_coverpoints": [
+            "length_one",
+            "receive_zero",
+            "receive_one",
+            "last_bit_seven"
+          ],
+          "missed_coverpoints": [
+            "length_zero",
+            "last_bit_eight"
+          ],
+          "functional_coverage_score": 0.6667
+        },
+        "REQ_PARITY": {
+          "description": "Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.",
+          "hit_coverpoints": [
+            "parity_disabled",
+            "odd_mode",
+            "parity_error",
+            "parity_no_error"
+          ],
+          "missed_coverpoints": [
+            "even_mode",
+            "stick_mode_zero",
+            "stick_mode_one"
+          ],
+          "functional_coverage_score": 0.5714
+        },
+        "REQ_STOP_BITS": {
+          "description": "Validate the configured number of stop bits and detect invalid stop-bit values.",
+          "hit_coverpoints": [
+            "one_stop_mode",
+            "first_stop_state",
+            "valid_stop"
+          ],
+          "missed_coverpoints": [
+            "two_stop_mode",
+            "second_stop_state",
+            "invalid_stop"
+          ],
+          "functional_coverage_score": 0.5
+        },
+        "REQ_ERROR_RECOVERY": {
+          "description": "Report parity or framing errors and recover to the waiting state for subsequent reception.",
+          "hit_coverpoints": [
+            "error_state",
+            "error_output",
+            "waiting_state"
+          ],
+          "missed_coverpoints": [],
+          "functional_coverage_score": 1.0
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "description": "Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.",
+          "hit_coverpoints": [
+            "output_enabled",
+            "output_disabled",
+            "valid_output_nonzero",
+            "error_output_enabled"
+          ],
+          "missed_coverpoints": [
+            "valid_output_zero"
+          ],
+          "functional_coverage_score": 0.8
+        }
+      }
+    }
+  }
+]

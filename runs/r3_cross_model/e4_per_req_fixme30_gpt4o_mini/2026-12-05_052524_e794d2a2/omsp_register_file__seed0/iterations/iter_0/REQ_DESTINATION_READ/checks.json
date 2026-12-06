@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/REQ_DESTINATION_READ/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:106: FAIL: [REQ_DESTINATION_READ] Expected r          1 to be equal to written value.\n       Time: 40000 Scope: tb_REQ_DESTINATION_READ.$ivl_for_loop0",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:106: FAIL: [REQ_DESTINATION_READ] Expected r          1 to be equal to written value.\n       Time: 40000 Scope: tb_REQ_DESTINATION_READ.$ivl_for_loop0",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__FCOV__:REQ_PC_SWITCH:pc_write_active\n__FCOV__:REQ_PC_SWITCH:pc_write_word_mode\n__COV__:omsp_register_file.v:58\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:86\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:odd_stack_pointer_destination\n__COV__:omsp_register_file.v:66\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:106: FAIL: [REQ_DESTINATION_READ] Expected r          1 to be equal to written value.\n       Time: 40000 Scope: tb_REQ_DESTINATION_READ.$ivl_for_loop0",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__COV__:omsp_register_file.v:177\n__COV__:omsp_register_file.v:170\n__COV__:omsp_register_file.v:163\n__COV__:omsp_register_file.v:156\n__COV__:omsp_register_file.v:149\n__COV__:omsp_register_file.v:142\n__COV__:omsp_register_file.v:135\n__COV__:omsp_register_file.v:128\n__COV__:omsp_register_file.v:121\n__COV__:omsp_register_file.v:114\n__COV__:omsp_register_file.v:107\n__COV__:omsp_register_file.v:100\n__COV__:omsp_register_file.v:93\n__COV__:omsp_register_file.v:81\n__COV__:omsp_register_file.v:65\n__FCOV__:REQ_RESET:puc_asserted\n__FCOV__:REQ_STATUS_OUTPUTS:gie_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:cpuoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:oscoff_output_clear\n__FCOV__:REQ_STATUS_OUTPUTS:scg1_output_clear\n__COV__:omsp_register_file.v:88\n__COV__:omsp_register_file.v:87\n__COV__:omsp_register_file.v:85\n__COV__:omsp_register_file.v:84\n__FCOV__:REQ_PC_SWITCH:pc_write_active\n__FCOV__:REQ_PC_SWITCH:pc_write_word_mode\n__COV__:omsp_register_file.v:58\n__FCOV__:REQ_DESTINATION_READ:read_dest_r0\n__COV__:omsp_register_file.v:59\n__COV__:omsp_register_file.v:60\n__COV__:omsp_register_file.v:86\n__COV__:omsp_register_file.v:196\n__COV__:omsp_register_file.v:180\n__COV__:omsp_register_file.v:83\n__FCOV__:REQ_DESTINATION_READ:read_dest_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:word_write_r1\n__FCOV__:REQ_DEST_REGISTER_WRITE:odd_stack_pointer_destination\n__COV__:omsp_register_file.v:66\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:106: FAIL: [REQ_DESTINATION_READ] Expected r          1 to be equal to written value.\n       Time: 40000 Scope: tb_REQ_DESTINATION_READ.$ivl_for_loop0",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

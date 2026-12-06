@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/vga_controller__seed0/final/testbench.sv:82: FAIL: Initial outputs are not zero after reset.
+       Time: 220000 Scope: tb_vga_controller.check_initial_conditions

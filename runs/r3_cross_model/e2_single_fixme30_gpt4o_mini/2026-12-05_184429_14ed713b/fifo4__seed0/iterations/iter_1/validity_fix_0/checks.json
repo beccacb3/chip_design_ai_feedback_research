@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/validity_fix_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/testbench.sv:44: warning: task definition for \"reset_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/testbench.sv:50: warning: task definition for \"clear_fifo\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/testbench.sv:64: warning: task definition for \"read_fifo\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/testbench.sv:36: [REQ_WRITE_OPERATION] FAIL: Expected wp=0, got wp=1\n       Time: 280000 Scope: tb_fifo4.check_fifo_state",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/fifo4__seed0/iterations/iter_1/testbench.sv:36: [REQ_WRITE_OPERATION] FAIL: Expected wp=0, got wp=1\n       Time: 280000 Scope: tb_fifo4.check_fifo_state",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

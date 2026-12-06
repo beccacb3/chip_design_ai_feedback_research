@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/validity_fix_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:79: warning: task definition for \"test_operand_selection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:112: warning: task definition for \"test_addition\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:146: warning: task definition for \"test_logical_operations\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:174: warning: task definition for \"test_shift_rotate\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:201: warning: task definition for \"test_bit_manipulation\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:230: warning: task definition for \"test_bit_test\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:257: warning: task definition for \"test_output_selection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:287: warning: task definition for \"test_w_register_update\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:309: warning: task definition for \"test_zero_flag\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:329: warning: task definition for \"test_digit_carry_flag\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:349: warning: task definition for \"test_carry_flag\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:87: FAIL: A_Sel immediate selection failed [REQ_ALU_OPERAND_SELECTION]\n       Time: 50000 Scope: tb_P16C5x_ALU.test_operand_selection",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/iterations/iter_1/testbench.sv:87: FAIL: A_Sel immediate selection failed [REQ_ALU_OPERAND_SELECTION]\n       Time: 50000 Scope: tb_P16C5x_ALU.test_operand_selection",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

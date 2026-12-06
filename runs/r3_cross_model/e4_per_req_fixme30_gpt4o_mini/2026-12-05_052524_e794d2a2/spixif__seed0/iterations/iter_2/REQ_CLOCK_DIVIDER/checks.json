@@ -1,0 +1,11 @@
+[
+  {
+    "name": "compile",
+    "passed": false,
+    "summary": "Compilation failed:\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42: error: reg SS; cannot be driven by primitives or continuous assignment.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42: error: Output port expression must support continuous assignment.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42:      : Port 11 (SS) of SPIxIF is connected to SS\n2 error(s) during elaboration.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/REQ_CLOCK_DIVIDER/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42: error: reg SS; cannot be driven by primitives or continuous assignment.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42: error: Output port expression must support continuous assignment.\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:42:      : Port 11 (SS) of SPIxIF is connected to SS\n2 error(s) during elaboration."
+    }
+  }
+]

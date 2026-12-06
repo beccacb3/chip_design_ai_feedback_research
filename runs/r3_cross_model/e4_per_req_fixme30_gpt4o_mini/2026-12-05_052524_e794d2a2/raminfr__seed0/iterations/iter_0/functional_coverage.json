@@ -1,0 +1,80 @@
+{
+  "available": true,
+  "total_coverpoints": 16,
+  "hit_coverpoints_count": 1,
+  "functional_coverage_score": 0.0625,
+  "hit_coverpoints": [
+    "REQ_WRITE_DISABLED:disabled_nonzero_data"
+  ],
+  "missed_coverpoints": [
+    "REQ_WRITE_OPERATION:write_first_address",
+    "REQ_WRITE_OPERATION:write_last_address",
+    "REQ_WRITE_OPERATION:write_zero_data",
+    "REQ_WRITE_OPERATION:write_nonzero_data",
+    "REQ_READ_OPERATION:read_first_address",
+    "REQ_READ_OPERATION:read_last_address",
+    "REQ_READ_OPERATION:read_zero_data",
+    "REQ_READ_OPERATION:read_nonzero_data",
+    "REQ_READ_WRITE_INDEPENDENCE:write_first_read_last",
+    "REQ_READ_WRITE_INDEPENDENCE:write_last_read_first",
+    "REQ_WRITE_DISABLED:disabled_zero_data",
+    "REQ_READ_ADDRESS_CHANGE:read_first_clock_low",
+    "REQ_READ_ADDRESS_CHANGE:read_last_clock_low",
+    "REQ_READ_ADDRESS_CHANGE:read_first_clock_high",
+    "REQ_READ_ADDRESS_CHANGE:read_last_clock_high"
+  ],
+  "per_requirement_group": {
+    "REQ_WRITE_OPERATION": {
+      "description": "When the write enable signal 'we' is high, data from 'di' is written to the memory location specified by 'a' on the rising edge of the clock 'clk'.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "write_first_address",
+        "write_last_address",
+        "write_zero_data",
+        "write_nonzero_data"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_READ_OPERATION": {
+      "description": "Data from the memory location specified by 'dpra' is continuously available at the output 'dpo'.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "read_first_address",
+        "read_last_address",
+        "read_zero_data",
+        "read_nonzero_data"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_READ_WRITE_INDEPENDENCE": {
+      "description": "Read operations are independent of the clock signal and the write enable signal 'we', allowing simultaneous read and write operations at different addresses.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "write_first_read_last",
+        "write_last_read_first"
+      ],
+      "functional_coverage_score": 0.0
+    },
+    "REQ_WRITE_DISABLED": {
+      "description": "When the write enable signal 'we' is low, no data is written to the memory, and the memory content remains unchanged.",
+      "hit_coverpoints": [
+        "disabled_nonzero_data"
+      ],
+      "missed_coverpoints": [
+        "disabled_zero_data"
+      ],
+      "functional_coverage_score": 0.5
+    },
+    "REQ_READ_ADDRESS_CHANGE": {
+      "description": "Changing the read address 'dpra' results in the corresponding data being available at 'dpo' without waiting for a clock edge.",
+      "hit_coverpoints": [],
+      "missed_coverpoints": [
+        "read_first_clock_low",
+        "read_last_clock_low",
+        "read_first_clock_high",
+        "read_last_clock_high"
+      ],
+      "functional_coverage_score": 0.0
+    }
+  }
+}

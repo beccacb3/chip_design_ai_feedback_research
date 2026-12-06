@@ -1,4 +1,0 @@
-Testing [REQ_SEL_HIGH]...
-FATAL: /work/runs/ab_clean3_e4_baseline_deepseek/2026-12-01_050453_4c897af/dp_mux2es__seed0/final/testbench.sv:34: FAIL [sel_high [REQ_SEL_HIGH]]: Expected ff, got xx (in0=00, in1=ff, sel=1)
-       Time: 11000 Scope: tb_dp_mux2es.check_output
-

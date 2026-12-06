@@ -1,0 +1,181 @@
+{
+  "available": true,
+  "total_points": 37,
+  "covered_points": 23,
+  "coverage_score": 0.6216,
+  "uncovered_lines": [
+    "UART_RXSM.v:78: pShift0   :  RSR[0] <= #1 RxD;",
+    "UART_RXSM.v:79: pShift1   :  RSR[1] <= #1 RxD;",
+    "UART_RXSM.v:80: pShift2   :  RSR[2] <= #1 RxD;",
+    "UART_RXSM.v:81: pShift3   :  RSR[3] <= #1 RxD;",
+    "UART_RXSM.v:82: pShift4   :  RSR[4] <= #1 RxD;",
+    "UART_RXSM.v:83: pShift5   :  RSR[5] <= #1 RxD;",
+    "UART_RXSM.v:84: pShift6   :  RSR[6] <= #1 RxD;",
+    "UART_RXSM.v:85: pShift7   :  RSR[7] <= #1 RxD;",
+    "UART_RXSM.v:95: 2'b01 : Err <= ~EvnPar;",
+    "UART_RXSM.v:96: 2'b10 : Err <=  RxD;",
+    "UART_RXSM.v:97: 2'b11 : Err <= ~RxD;",
+    "UART_RXSM.v:101: assign CE_RD = CE_RxSM & (((RxSM == pChkStop1) & RxD) | (RxSM == pRcvError));",
+    "UART_RXSM.v:107: RD <= #1 {(RxSM == pRcvError), RSR};",
+    "UART_RXSM.v:148: pRcvError  :  RxSM <= #1 pWaitMark;"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        65,
+        74,
+        105,
+        112,
+        119
+      ],
+      "covered_lines": [
+        65,
+        74,
+        105,
+        112,
+        119
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RECEIVE_TIMING": {
+      "rtl_lines": [
+        61,
+        65,
+        67,
+        69,
+        70
+      ],
+      "covered_lines": [
+        61,
+        65,
+        67,
+        69,
+        70
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_START_DETECTION": {
+      "rtl_lines": [
+        43,
+        47,
+        48,
+        49,
+        77
+      ],
+      "covered_lines": [
+        43,
+        47,
+        48,
+        49,
+        77
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_DATA_RECEPTION": {
+      "rtl_lines": [
+        50,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "covered_lines": [
+        50
+      ],
+      "uncovered_lines": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "coverage_score": 0.1111
+    },
+    "REQ_PARITY": {
+      "rtl_lines": [
+        58,
+        89,
+        90,
+        94,
+        95,
+        96,
+        97,
+        100
+      ],
+      "covered_lines": [
+        58,
+        89,
+        90,
+        94,
+        100
+      ],
+      "uncovered_lines": [
+        95,
+        96,
+        97
+      ],
+      "coverage_score": 0.625
+    },
+    "REQ_STOP_BITS": {
+      "rtl_lines": [
+        59,
+        60,
+        101
+      ],
+      "covered_lines": [
+        59,
+        60
+      ],
+      "uncovered_lines": [
+        101
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_ERROR_RECOVERY": {
+      "rtl_lines": [
+        60,
+        100,
+        107,
+        148
+      ],
+      "covered_lines": [
+        60,
+        100
+      ],
+      "uncovered_lines": [
+        107,
+        148
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_RECEIVE_OUTPUT": {
+      "rtl_lines": [
+        101,
+        105,
+        107,
+        112,
+        114
+      ],
+      "covered_lines": [
+        105,
+        112,
+        114
+      ],
+      "uncovered_lines": [
+        101,
+        107
+      ],
+      "coverage_score": 0.6
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Starting dp_mux2es testbench with SIZE=8
+FATAL: /work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:27: FAIL [REQ_SEL_LOW] sel_low_distinct_data: dout=5a, expected=a5, sel=0, in0=a5, in1=5a
+       Time: 2000 Scope: tb_dp_mux2es.check_output
+

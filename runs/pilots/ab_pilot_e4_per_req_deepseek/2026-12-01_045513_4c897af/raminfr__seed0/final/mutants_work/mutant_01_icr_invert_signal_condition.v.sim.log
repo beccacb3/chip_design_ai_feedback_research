@@ -1,4 +1,0 @@
-Testing write to first address (0)
-FATAL: /work/runs/ab_pilot_e4_per_req_deepseek/2026-12-01_045513_4c897af/raminfr__seed0/final/testbench.sv:64: FAIL: [REQ_WRITE_OPERATION] Write to address 0 with data a5 failed. Expected a5, got 0
-       Time: 26000 Scope: raminfr_combined_tb.u_REQ_WRITE_OPERATION.write_operation
-

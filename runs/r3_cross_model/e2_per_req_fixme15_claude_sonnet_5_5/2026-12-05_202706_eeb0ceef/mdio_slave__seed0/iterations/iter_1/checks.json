@@ -1,0 +1,84 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/mdio_slave__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_FRAME_COUNTER]\nPASS: [REQ_WRITE_OPERATION]\nPASS: [REQ_READ_OPERATION]\nPASS: [REQ_RESET]\nPASS: [REQ_PREAMBLE_DETECTION]\nPASS: [REQ_ADDRESS_MISMATCH_IGNORE]\nPASS: [REQ_REG_ADDRESS_CAPTURE]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 7/8 (exercised: 8/8, 100%).\n  - [REQ_RESET] (Upon assertion of the synchronous reset signal, all internal state must be cleared to prepare the module for operation. \nThis includes clearing the physical address shift register, register address shift register, data output shift register, \ndata input register, and the frame counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be disabled (high-impedance), and all internal enable signals must be deasserted.\n): PASS\n  - [REQ_PREAMBLE_DETECTION] (The module must detect the MDIO frame preamble and start sequence. The preamble consists of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed to the address phase after successfully detecting the complete \npreamble and start pattern.\n): PASS\n  - [REQ_PHY_ADDRESS_CAPTURE] (During the address phase, the module must shift in the 5-bit physical address from the MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address is then compared against the dev_addr input \nto determine if the frame is intended for this slave. The phy_add_ok signal indicates a match.\n): PASS\n  - [REQ_REG_ADDRESS_CAPTURE] (After the physical address, the module must shift in the 5-bit register address from the MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register address is then presented on the reg_addr \noutput for use by the external logic.\n): PASS\n  - [REQ_READ_OPERATION] (When a read operation is decoded (opcode 10), the module must drive the MDIO line with the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n): PASS\n  - [REQ_WRITE_OPERATION] (When a write operation is decoded (opcode 01), the module must capture the 16-bit data from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register. After the complete data word is received, the \nreg_write output signal is asserted, and the captured data is presented on the reg_dout output.\n): PASS\n  - [REQ_ADDRESS_MISMATCH_IGNORE] (If the received physical address does not match the dev_addr input, the module must ignore the rest of the frame. \nThe state machine must return to the idle/wait state without asserting any read or write control signals, and without \ncapturing any register data.\n): FAIL (assertion error) -- failures: PASS: [REQ_ADDRESS_MISMATCH_IGNORE]\n  - [REQ_FRAME_COUNTER] (The module must maintain a frame counter (cnt_32) to track progress through the 32-bit MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero when the frame is complete or when an \nerror condition causes the module to return to the idle state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 8,
+      "passing_groups": 7,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_RESET": {
+          "description": "Upon assertion of the synchronous reset signal, all internal state must be cleared to prepare the module for operation. \nThis includes clearing the physical address shift register, register address shift register, data output shift register, \ndata input register, and the frame counter. The state machine must return to the idle/wait state, the MDIO output \ndriver must be disabled (high-impedance), and all internal enable signals must be deasserted.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PREAMBLE_DETECTION": {
+          "description": "The module must detect the MDIO frame preamble and start sequence. The preamble consists of 32 consecutive 1s on the \nMDIO line, followed by a start-of-frame pattern (01). The state machine tracks the preamble using the mdio_run register \nand the cnt_32 counter. The module must only proceed to the address phase after successfully detecting the complete \npreamble and start pattern.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PHY_ADDRESS_CAPTURE": {
+          "description": "During the address phase, the module must shift in the 5-bit physical address from the MDIO line. The address is \ncaptured bit-by-bit into the phy_add shift register. The captured address is then compared against the dev_addr input \nto determine if the frame is intended for this slave. The phy_add_ok signal indicates a match.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_REG_ADDRESS_CAPTURE": {
+          "description": "After the physical address, the module must shift in the 5-bit register address from the MDIO line. The address is \ncaptured bit-by-bit into the reg_add shift register. The captured register address is then presented on the reg_addr \noutput for use by the external logic.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_READ_OPERATION": {
+          "description": "When a read operation is decoded (opcode 10), the module must drive the MDIO line with the data from the reg_din \ninput. The data is shifted out serially, MSB first. The reg_read output signal must be asserted during the data \noutput phase. The MDIO line is driven by the module when cd_oe is low, and the mux_0 signal selects the data bit \nto be transmitted.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_WRITE_OPERATION": {
+          "description": "When a write operation is decoded (opcode 01), the module must capture the 16-bit data from the MDIO line. The data \nis shifted in serially, MSB first, into the reg_out shift register. After the complete data word is received, the \nreg_write output signal is asserted, and the captured data is presented on the reg_dout output.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ADDRESS_MISMATCH_IGNORE": {
+          "description": "If the received physical address does not match the dev_addr input, the module must ignore the rest of the frame. \nThe state machine must return to the idle/wait state without asserting any read or write control signals, and without \ncapturing any register data.\n",
+          "exercised": true,
+          "passed": false,
+          "assertion_failures": [
+            "PASS: [REQ_ADDRESS_MISMATCH_IGNORE]"
+          ]
+        },
+        "REQ_FRAME_COUNTER": {
+          "description": "The module must maintain a frame counter (cnt_32) to track progress through the 32-bit MDIO frame. The counter \nincrements on each active clock cycle during the frame and resets to zero when the frame is complete or when an \nerror condition causes the module to return to the idle state. The counter value is used to generate phase \ncompletion flags (ok_5, ok_10, ok_16, ok_32).\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

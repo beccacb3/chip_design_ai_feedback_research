@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef/wishbonearb__seed0/final/testbench.sv:304: FAIL: [REQ_GRANT_MASTER0] gnt0 not granted after req0
+       Time: 116000 Scope: wishbonearb_combined_tb.u_REQ_GRANT_MASTER0.fail
+

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_FINAL_RESULT_COMPOSITION.sv:23: FAIL: [REQ_FINAL_RESULT_COMPOSITION] diff_2 not normalized
+       Time: 1030000 Scope: tb_REQ_FINAL_RESULT_COMPOSITION.fail

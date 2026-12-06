@@ -1,0 +1,11 @@
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:79: warning: task definition for "test_operand_selection" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:112: warning: task definition for "test_addition" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:146: warning: task definition for "test_logical_operations" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:174: warning: task definition for "test_shift_rotate" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:201: warning: task definition for "test_bit_manipulation" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:230: warning: task definition for "test_bit_test" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:257: warning: task definition for "test_output_selection" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:287: warning: task definition for "test_w_register_update" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:309: warning: task definition for "test_zero_flag" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:329: warning: task definition for "test_digit_carry_flag" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/p16c5x_alu__seed0/final/testbench.sv:349: warning: task definition for "test_carry_flag" has an empty port declaration list!

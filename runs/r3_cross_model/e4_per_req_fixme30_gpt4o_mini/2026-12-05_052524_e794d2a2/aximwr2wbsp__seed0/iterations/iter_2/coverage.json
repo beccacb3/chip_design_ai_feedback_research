@@ -1,0 +1,233 @@
+{
+  "available": true,
+  "total_points": 57,
+  "covered_points": 29,
+  "coverage_score": 0.5088,
+  "uncovered_lines": [
+    "aximwr2wbsp.v:72: assign\taxi_wr_req = (o_axi_wready)&&(i_axi_wvalid);",
+    "aximwr2wbsp.v:84: len <= len - 1;",
+    "aximwr2wbsp.v:86: filling_fifo <= 1'b0;",
+    "aximwr2wbsp.v:87: fifo_ahead <= next_ahead;",
+    "aximwr2wbsp.v:97: fifo_ahead <= next_ahead;",
+    "aximwr2wbsp.v:98: len <= i_axi_awlen;",
+    "aximwr2wbsp.v:99: filling_fifo <= (i_axi_awlen != 0);",
+    "aximwr2wbsp.v:116: fifo_dhead <= next_dhead;",
+    "aximwr2wbsp.v:138: o_wb_cyc <= 1'b0;",
+    "aximwr2wbsp.v:139: o_wb_stb <= 1'b0;",
+    "aximwr2wbsp.v:140: err_state <= 1'b1;",
+    "aximwr2wbsp.v:145: fifo_neck <= next_neck;",
+    "aximwr2wbsp.v:147: fifo_torso <= next_torso;",
+    "aximwr2wbsp.v:149: o_wb_cyc <= 1'b0;",
+    "aximwr2wbsp.v:152: o_wb_cyc <= 1'b0;",
+    "aximwr2wbsp.v:153: o_wb_stb <= 1'b0;",
+    "aximwr2wbsp.v:154: err_state <= (err_state)||(i_wb_err);",
+    "aximwr2wbsp.v:156: fifo_torso <= next_torso;",
+    "aximwr2wbsp.v:158: err_state <= 1'b0;",
+    "aximwr2wbsp.v:162: fifo_torso <= next_torso;",
+    "aximwr2wbsp.v:164: o_wb_cyc <= 1'b0;",
+    "aximwr2wbsp.v:168: o_wb_cyc <= 1;",
+    "aximwr2wbsp.v:169: o_wb_stb <= 1;",
+    "aximwr2wbsp.v:180: assign\to_wb_addr = afifo_at_neck[(AW-1):0];",
+    "aximwr2wbsp.v:183: assign\to_wb_data = dfifo_at_neck[DW-1:0];",
+    "aximwr2wbsp.v:184: assign\to_wb_sel  = dfifo_at_neck[(DW+(DW/8))-1:DW];",
+    "aximwr2wbsp.v:190: fifo_tail <= next_tail;",
+    "aximwr2wbsp.v:195: assign\to_axi_bid   = afifo_at_tail[(C_AXI_ID_WIDTH+AW)-1:AW];"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        50,
+        104,
+        105,
+        106,
+        114,
+        129,
+        130,
+        131,
+        132,
+        133,
+        175,
+        188
+      ],
+      "covered_lines": [
+        50,
+        104,
+        105,
+        106,
+        114,
+        129,
+        130,
+        131,
+        132,
+        133,
+        175,
+        188
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_AXI_AW_CHANNEL": {
+      "rtl_lines": [
+        71,
+        92,
+        93,
+        94,
+        97,
+        98,
+        99,
+        110,
+        198
+      ],
+      "covered_lines": [
+        71,
+        92,
+        93,
+        94,
+        110,
+        198
+      ],
+      "uncovered_lines": [
+        97,
+        98,
+        99
+      ],
+      "coverage_score": 0.6667
+    },
+    "REQ_AXI_W_CHANNEL": {
+      "rtl_lines": [
+        72,
+        116,
+        118,
+        199
+      ],
+      "covered_lines": [
+        118,
+        199
+      ],
+      "uncovered_lines": [
+        72,
+        116
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_FIFO_FILLING": {
+      "rtl_lines": [
+        84,
+        86,
+        87
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        84,
+        86,
+        87
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WB_TRANSACTION_START": {
+      "rtl_lines": [
+        168,
+        169,
+        179,
+        180,
+        182,
+        183,
+        184
+      ],
+      "covered_lines": [
+        179,
+        182
+      ],
+      "uncovered_lines": [
+        168,
+        169,
+        180,
+        183,
+        184
+      ],
+      "coverage_score": 0.2857
+    },
+    "REQ_WB_TRANSACTION_PROGRESS": {
+      "rtl_lines": [
+        145,
+        147,
+        149,
+        162,
+        164
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        145,
+        147,
+        149,
+        162,
+        164
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_WB_ERROR_HANDLING": {
+      "rtl_lines": [
+        138,
+        139,
+        140,
+        152,
+        153,
+        154,
+        156,
+        158,
+        177
+      ],
+      "covered_lines": [
+        177
+      ],
+      "uncovered_lines": [
+        138,
+        139,
+        140,
+        152,
+        153,
+        154,
+        156,
+        158
+      ],
+      "coverage_score": 0.1111
+    },
+    "REQ_AXI_B_CHANNEL": {
+      "rtl_lines": [
+        73,
+        190,
+        192,
+        194,
+        195,
+        196,
+        197
+      ],
+      "covered_lines": [
+        73,
+        192,
+        194,
+        196,
+        197
+      ],
+      "uncovered_lines": [
+        190,
+        195
+      ],
+      "coverage_score": 0.7143
+    },
+    "REQ_FIFO_FULL_BACKPRESSURE": {
+      "rtl_lines": [
+        75,
+        198,
+        199
+      ],
+      "covered_lines": [
+        75,
+        198,
+        199
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

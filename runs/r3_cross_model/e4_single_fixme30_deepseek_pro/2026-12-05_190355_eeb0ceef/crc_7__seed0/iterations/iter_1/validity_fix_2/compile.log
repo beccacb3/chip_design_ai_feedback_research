@@ -1,0 +1,1 @@
+/work/runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef/crc_7__seed0/iterations/iter_1/testbench.sv:56: warning: task definition for "apply_reset" has an empty port declaration list!

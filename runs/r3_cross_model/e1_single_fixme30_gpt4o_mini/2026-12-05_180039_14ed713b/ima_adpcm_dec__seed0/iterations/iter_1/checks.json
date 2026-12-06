@@ -1,0 +1,20 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ima_adpcm_dec__seed0/iterations/iter_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:71: FAIL: Output not valid after processing input.\n       Time: 70000 Scope: tb_ima_adpcm_dec",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/ima_adpcm_dec__seed0/iterations/iter_1/testbench.sv:71: FAIL: Output not valid after processing input.\n       Time: 70000 Scope: tb_ima_adpcm_dec",
+      "stderr": ""
+    }
+  }
+]
