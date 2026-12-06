@@ -39,14 +39,14 @@ class SimulationConfig:
 
 @dataclass
 class TestingConfig:
-    """configs/testing/*.yaml -> framework/testing.py -> evaluation/testbench.py."""
+    """configs/in_loop_checks/*.yaml -> framework/testing.py -> evaluation/testbench.py."""
     name: str                      # "compile", "simulate", "requirement_groups", "req_code_coverage", "req_functional_coverage", "mutations"
     options: dict = field(default_factory=dict)
 
 
 @dataclass
 class FeedbackConfig:
-    """configs/feedback/*.yaml -> framework/feedback.py."""
+    """configs/feedback_format/*.yaml -> framework/feedback.py."""
     name: str
     generate_prompt: str           # "prompts/generate_testbench.md"
     fix_prompt: str                # "prompts/fix_testbench.md"

@@ -1,0 +1,5 @@
+# Requirement-group feedback format (shared by R1 single-file E2-E4):
+# decomposes spec into requirement groups while keeping a single testbench.sv.
+extends: configs/feedback_format/monolithic.yaml
+name: requirement_groups
+decompose_requirements: true

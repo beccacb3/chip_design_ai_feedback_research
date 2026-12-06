@@ -58,8 +58,8 @@ configs/
   models/                   base.yaml + deepseek_v4_flash, deepseek_v4_pro, claude_sonnet_5_5, gpt4o_mini (plus gpt4o, gemini_flash_lite test fixtures)
   designs/                  fixme30.yaml (30 designs), fixme15.yaml (15 stratified designs), fixme_smoke.yaml (1-design smoke check)
   simulation/               iverilog.yaml, iverilog_isolated.yaml (`isolate_cwd: true`)
-  testing/                  compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage
-  feedback/                 e1_monolithic, e2_requirement_groups, e2_per_requirement_files (`per_requirement_files: true`)
+  in_loop_checks/           In-loop feedback checks (E1->E4 ladder): compile, simulate, requirement_groups, req_code_coverage, req_functional_coverage
+  feedback_format/          Prompt & decomposition format: monolithic, requirement_groups, per_requirement_files (`per_requirement_files: true`)
   final_eval/               standard.yaml (Section 4.1.1 – 4.1.7 evaluation suite)
 
 prompts/                    generate_testbench.md, fix_testbench.md, find_root_cause.md, decompose_spec.md
