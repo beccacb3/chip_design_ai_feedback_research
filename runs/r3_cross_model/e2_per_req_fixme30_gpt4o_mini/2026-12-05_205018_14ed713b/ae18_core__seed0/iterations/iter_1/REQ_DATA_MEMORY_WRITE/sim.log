@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_DATA_MEMORY_WRITE.sv:146: FAIL: [REQ_DATA_MEMORY_WRITE] Data bus is not active.
+       Time: 115000 Scope: tb_REQ_DATA_MEMORY_WRITE.check_data_bus_active

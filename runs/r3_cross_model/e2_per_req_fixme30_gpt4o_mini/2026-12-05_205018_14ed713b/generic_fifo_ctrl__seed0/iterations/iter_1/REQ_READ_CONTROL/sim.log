@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_CONTROL.sv:148: FAIL: [REQ_READ_CONTROL] Read address mismatch during wrap.
+       Time: 210000 Scope: tb_REQ_READ_CONTROL.test_read_pointer_wrap

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/REQ_AXI_W_CHANNEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:122: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:159: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:196: warning: extra digits given for sized hex constant.\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:234: warning: extra digits given for sized hex constant."
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:149: FAIL: [REQ_AXI_W_CHANNEL] AXI B response not valid.\n       Time: 55000 Scope: tb_REQ_AXI_W_CHANNEL",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_W_CHANNEL.sv:149: FAIL: [REQ_AXI_W_CHANNEL] AXI B response not valid.\n       Time: 55000 Scope: tb_REQ_AXI_W_CHANNEL",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

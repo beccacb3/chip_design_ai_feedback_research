@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/REQ_FULL_FLAGS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_FULL_FLAGS.sv:64: warning: task definition for \"test_full_flags\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_FULL_FLAGS.sv:79: FAIL: [REQ_FULL_FLAGS] FIFO should be full after writing 4 items\n       Time: 100000 Scope: tb_REQ_FULL_FLAGS.test_full_flags",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/async_fifo__seed0/iterations/iter_1/req_tbs/tb_REQ_FULL_FLAGS.sv:79: FAIL: [REQ_FULL_FLAGS] FIFO should be full after writing 4 items\n       Time: 100000 Scope: tb_REQ_FULL_FLAGS.test_full_flags",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

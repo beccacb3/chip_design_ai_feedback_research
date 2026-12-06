@@ -1,0 +1,106 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_sub__seed0/iterations/iter_0/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_sub__seed0/iterations/iter_0/testbench.sv:48: warning: task definition for \"reset_asserted\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_sub__seed0/iterations/iter_0/testbench.sv:71: warning: task definition for \"reset_asserted_with_enable\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_RESET]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 12/12 (exercised: 12/12, 100%).\n  - [REQ_RESET] (When the reset signal is asserted, all internal registers and output registers\nof the fpu_sub module are cleared to zero, initializing the module to a known\nstate. This includes operand decomposition registers, comparison flags,\nalignment registers, subtraction registers, normalization shift registers,\nand final output registers.\n): PASS\n  - [REQ_OPERAND_DECOMPOSITION] (When the enable signal is asserted and reset is not asserted, the module\ndecomposes the 64-bit input operands opa and opb into their sign, exponent,\nand mantissa fields. The exponent fields (bits 62:52) are stored in\nexponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored\nin mantissa_a and mantissa_b.\n): PASS\n  - [REQ_OPERAND_COMPARISON] (When enabled, the module compares the exponents and mantissas of the two\noperands to determine their relative magnitudes. It sets flags indicating\nwhether exponent_a is greater than exponent_b, whether they are equal,\nwhether mantissa_a is greater than or equal to mantissa_b, and finally\nwhether operand a is greater than or equal to operand b considering both\nexponent and mantissa.\n): PASS\n  - [REQ_SIGN_DETERMINATION] (When enabled, the module determines the sign of the subtraction result.\nIf operand a is greater than or equal to operand b, the sign is taken\ndirectly from the sign bit of opa. Otherwise, the sign is computed as the\nXOR of the inverted sign bit of opb and the condition that fpu_op equals\n3'b000, which represents the subtraction operation.\n): PASS\n  - [REQ_OPERAND_SELECTION] (When enabled, the module selects the smaller and larger operands based on\nthe comparison result. The exponent and mantissa of the smaller operand\nare stored in exponent_small and mantissa_small, while those of the larger\noperand are stored in exponent_large and mantissa_large. This selection\nensures that the subtraction is always performed as larger minus smaller.\n): PASS\n  - [REQ_DENORMAL_DETECTION] (When enabled, the module detects whether the operands with smaller and\nlarger exponents are denormalized (i.e., have a zero exponent field).\nIt also sets a flag indicating the specific case where the larger exponent\noperand is normalized and the smaller exponent operand is denormalized.\nAdditionally, it determines whether the smaller operand is nonzero by\nchecking if its exponent is greater than zero or its mantissa is nonzero.\n): PASS\n  - [REQ_EXPONENT_ALIGNMENT] (When enabled, the module computes the exponent difference between the\nlarger and smaller operands, adjusting for the case where the larger\noperand is normalized and the smaller is denormalized. This difference\ndetermines the amount by which the smaller operand's mantissa must be\nshifted right to align it with the larger operand's mantissa.\n): PASS\n  - [REQ_MANTISSA_ALIGNMENT] (When enabled, the module constructs the minuend and subtrahend by\nprepending an implicit leading bit (1 for normalized, 0 for denormalized)\nto the mantissas and appending two zero bits. The subtrahend is then\nshifted right by the exponent difference to align it with the minuend.\nIf the shifted subtrahend becomes zero and the smaller operand is nonzero,\na special fraction enable condition substitutes a value of 1 to preserve\nthe fractional part.\n): PASS\n  - [REQ_SUBTRACTION] (When enabled, the module performs the core subtraction operation by\nsubtracting the aligned subtrahend from the minuend. The result is stored\nin the diff register. This subtraction is the fundamental arithmetic\noperation of the floating-point subtraction module.\n): PASS\n  - [REQ_NORMALIZATION_SHIFT_DETECTION] (The module uses a combinational casex block to determine the number of\nleading zeros in the subtraction result diff, which indicates the amount\nby which the result must be shifted left for normalization. The shift\namount is stored in diff_shift. This detection is performed continuously\nwhenever diff changes.\n): PASS\n  - [REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT] (When enabled, the module normalizes the subtraction result by shifting it\nleft by the detected shift amount. The exponent is adjusted by subtracting\nthe shift amount from the larger exponent. If the shift amount exceeds the\nlarger exponent, the result is shifted by the exponent amount and the\nexponent is set to zero. The diff_shift_2 register holds the shift amount\nfrom the previous cycle for this computation.\n): PASS\n  - [REQ_FINAL_RESULT_COMPOSITION] (When enabled, the module produces the final normalized outputs. The\nexponent_2 output is set to zero if the shift amount equals 55, otherwise\nit takes the adjusted exponent value. The diff_2 output is the normalized\nmantissa with a leading zero bit prepended. If the input was normalized\nbut the output exponent is zero, the result is shifted right by one to\nproduce a denormalized output.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 12,
+      "exercised_groups": 12,
+      "passing_groups": 12,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When the reset signal is asserted, all internal registers and output registers\nof the fpu_sub module are cleared to zero, initializing the module to a known\nstate. This includes operand decomposition registers, comparison flags,\nalignment registers, subtraction registers, normalization shift registers,\nand final output registers.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_DECOMPOSITION": {
+          "description": "When the enable signal is asserted and reset is not asserted, the module\ndecomposes the 64-bit input operands opa and opb into their sign, exponent,\nand mantissa fields. The exponent fields (bits 62:52) are stored in\nexponent_a and exponent_b, and the mantissa fields (bits 51:0) are stored\nin mantissa_a and mantissa_b.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_COMPARISON": {
+          "description": "When enabled, the module compares the exponents and mantissas of the two\noperands to determine their relative magnitudes. It sets flags indicating\nwhether exponent_a is greater than exponent_b, whether they are equal,\nwhether mantissa_a is greater than or equal to mantissa_b, and finally\nwhether operand a is greater than or equal to operand b considering both\nexponent and mantissa.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SIGN_DETERMINATION": {
+          "description": "When enabled, the module determines the sign of the subtraction result.\nIf operand a is greater than or equal to operand b, the sign is taken\ndirectly from the sign bit of opa. Otherwise, the sign is computed as the\nXOR of the inverted sign bit of opb and the condition that fpu_op equals\n3'b000, which represents the subtraction operation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_OPERAND_SELECTION": {
+          "description": "When enabled, the module selects the smaller and larger operands based on\nthe comparison result. The exponent and mantissa of the smaller operand\nare stored in exponent_small and mantissa_small, while those of the larger\noperand are stored in exponent_large and mantissa_large. This selection\nensures that the subtraction is always performed as larger minus smaller.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DENORMAL_DETECTION": {
+          "description": "When enabled, the module detects whether the operands with smaller and\nlarger exponents are denormalized (i.e., have a zero exponent field).\nIt also sets a flag indicating the specific case where the larger exponent\noperand is normalized and the smaller exponent operand is denormalized.\nAdditionally, it determines whether the smaller operand is nonzero by\nchecking if its exponent is greater than zero or its mantissa is nonzero.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EXPONENT_ALIGNMENT": {
+          "description": "When enabled, the module computes the exponent difference between the\nlarger and smaller operands, adjusting for the case where the larger\noperand is normalized and the smaller is denormalized. This difference\ndetermines the amount by which the smaller operand's mantissa must be\nshifted right to align it with the larger operand's mantissa.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_MANTISSA_ALIGNMENT": {
+          "description": "When enabled, the module constructs the minuend and subtrahend by\nprepending an implicit leading bit (1 for normalized, 0 for denormalized)\nto the mantissas and appending two zero bits. The subtrahend is then\nshifted right by the exponent difference to align it with the minuend.\nIf the shifted subtrahend becomes zero and the smaller operand is nonzero,\na special fraction enable condition substitutes a value of 1 to preserve\nthe fractional part.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SUBTRACTION": {
+          "description": "When enabled, the module performs the core subtraction operation by\nsubtracting the aligned subtrahend from the minuend. The result is stored\nin the diff register. This subtraction is the fundamental arithmetic\noperation of the floating-point subtraction module.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMALIZATION_SHIFT_DETECTION": {
+          "description": "The module uses a combinational casex block to determine the number of\nleading zeros in the subtraction result diff, which indicates the amount\nby which the result must be shifted left for normalization. The shift\namount is stored in diff_shift. This detection is performed continuously\nwhenever diff changes.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMALIZATION_AND_EXPONENT_ADJUSTMENT": {
+          "description": "When enabled, the module normalizes the subtraction result by shifting it\nleft by the detected shift amount. The exponent is adjusted by subtracting\nthe shift amount from the larger exponent. If the shift amount exceeds the\nlarger exponent, the result is shifted by the exponent amount and the\nexponent is set to zero. The diff_shift_2 register holds the shift amount\nfrom the previous cycle for this computation.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_FINAL_RESULT_COMPOSITION": {
+          "description": "When enabled, the module produces the final normalized outputs. The\nexponent_2 output is set to zero if the shift amount equals 55, otherwise\nit takes the adjusted exponent value. The diff_2 output is the normalized\nmantissa with a leading zero bit prepended. If the input was normalized\nbut the output exponent is zero, the result is shifted right by one to\nproduce a denormalized output.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

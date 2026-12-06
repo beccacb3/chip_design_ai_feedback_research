@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_COUNTDOWN.sv:70: FAIL: [REQ_TIMER_COUNTDOWN] Expected countdown value 10, got 9.
+       Time: 45000 Scope: tb_REQ_TIMER_COUNTDOWN.$ivl_for_loop0

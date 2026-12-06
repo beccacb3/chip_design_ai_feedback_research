@@ -99,7 +99,7 @@ Cell format for passing trials: **`PASS (killed/total, func%)`**. Other statuses
 
 ## 5. R3 Cross-Model Results (Completed Runs So Far)
 
-Extending R1/R2 across three additional models: **`anthropic/claude-sonnet-5.5`** (`fixme15`, 7/7 complete, `reasoning.effort="low"`), **`openai/gpt-4o-mini`** (`fixme30`, 5/7 complete), and **`deepseek/deepseek-v4-pro`** (`fixme30`, `e4_single` complete, `reasoning.enabled=false`).
+Extending R1/R2 across three additional models: **`anthropic/claude-sonnet-5.5`** (`fixme15`, 7/7 complete, `reasoning.effort="low"`), **`openai/gpt-4o-mini`** (`fixme30`, 6/7 complete), and **`deepseek/deepseek-v4-pro`** (`fixme30`, `e4_single` complete, `reasoning.enabled=false`).
 
 ### 5.1 Claude Sonnet 5.5 (`fixme15`, `n = 15` designs, 43 held-out mutants — Complete 7/7)
 
@@ -121,6 +121,7 @@ Extending R1/R2 across three additional models: **`anthropic/claude-sonnet-5.5`*
 | **GPT-4o-mini — E2 Single** | Single | 23/30 (76.7%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 93.5% | 260 | 1,963,602 | $0.35 | $0.1761 |
 | **GPT-4o-mini — E3 Single** | Single | 21/30 (70.0%) | **2/30 (6.7%)** (2/10, 0/10, 0/10) | 4/86 (75.0%) | 100.0% / 100.0% / 96.7% | 262 | 2,026,937 | $0.37 | $0.1825 |
 | **GPT-4o-mini — E4 Single** | Single | 21/30 (70.0%) | **3/30 (10.0%)** (3/10, 0/10, 0/10) | 7/86 (88.9%) | 100.0% / 100.0% / 100.0% | 254 | 1,972,606 | $0.35 | $0.1180 |
+| **GPT-4o-mini — E2 Modular** | Per-Req | 30/30 (100.0%) | **21/30 (70.0%)** (9/10, 5/10, 7/10) | 15/86 (25.8%) | 69.8% / 70.8% / 43.7% | 1,201 | 6,750,926 | $1.18 | $0.0563 |
 | **GPT-4o-mini — E4 Modular** | Per-Req | 30/30 (100.0%) | **24/30 (80.0%)** (9/10, 7/10, 8/10) | 12/86 (19.6%) | 67.9% / 71.3% / 46.8% | 1,221 | 6,948,347 | $1.23 | $0.0511 |
 | **DeepSeek-v4-pro — E4 Single** | Single | 29/30 (96.7%) | **4/30 (13.3%)** (3/10, 1/10, 0/10) | 8/86 (83.3%) | 100.0% / 100.0% / 100.0% | 250 | 4,220,339 | $1.82 | $0.4557 |
 
@@ -134,8 +135,8 @@ Slicing the 30-design runs to the exact 15 designs in [`fixme15`](../configs/des
 | **E2 Single-File** | 2/15 (13.3%) · 4/43 | 3/15 (20.0%) · 7/43 | *(running)* | **10/15 (66.7%) · 27/43** |
 | **E3 Single-File** | 2/15 (13.3%) · 4/43 | 5/15 (33.3%) · 10/43 | *(running)* | **11/15 (73.3%) · 28/43** |
 | **E4 Single-File** | 3/15 (20.0%) · 7/43 | 4/15 (26.7%) · 8/43 | 3/15 (20.0%) · 7/43 | **10/15 (66.7%) · 27/43** |
-| **E2 Modular** | *(running)* | 13/15 (86.7%) · 26/43 | *(running)* | **14/15 (93.3%) · 35/43** |
-| **E3 Modular** | *(queued)* | 13/15 (86.7%) · 27/43 | *(running)* | **15/15 (100.0%) · 37/43** |
+| **E2 Modular** | 11/15 (73.3%) · 10/43 | 13/15 (86.7%) · 26/43 | *(running)* | **14/15 (93.3%) · 35/43** |
+| **E3 Modular** | *(running)* | 13/15 (86.7%) · 27/43 | *(running)* | **15/15 (100.0%) · 37/43** |
 | **E4 Modular** | 12/15 (80.0%) · 11/43 | 14/15 (93.3%) · 26/43 | *(running)* | **15/15 (100.0%) · 37/43** |
 
 > **Headline Cross-Model Takeaway:** Modular per-requirement decomposition elevates a low-cost mid-tier model (`deepseek-v4-flash`: **14/15 = 93.3%** accept, **26/43** mutants) past a frontier model running monolithically (`claude-sonnet-5.5` single-file: **10–11/15 = 66.7–73.3%** accept, **26–28/43** mutants) — and combining frontier capability *with* modular decomposition + E3/E4 feedback achieves **15/15 (100.0%) golden acceptance** and **37/43 (86.0%) mutants killed**.
@@ -159,11 +160,25 @@ Slicing the 30-design runs to the exact 15 designs in [`fixme15`](../configs/des
 
 | Configuration | Run Folder | Git Status |
 | :--- | :--- | :--- |
-| **E1 Single-File** | `runs/e1_monolithic_deepseek/2026-12-01_052711_6028ece` | Committed (`main`) |
-| **E2 Single-File** | `runs/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece` | Committed (`main`) |
-| **E3 Single-File** | `runs/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece` | Committed (`main`) |
-| **E4 Single-File** | `runs/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece` | Committed (`main`) |
-| **E2 Modular** | `runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708` | Local run (Dec 4) |
-| **E3 Modular** | `runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708` | Local run (Dec 4) |
-| **E4 Modular** | `runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14` | Committed (`main`) |
+| **R1 — E1 Single-File (`deepseek-v4-flash`)** | `runs/single_file/e1_monolithic_deepseek/2026-12-01_052711_6028ece` | Committed (`main`) |
+| **R1 — E2 Single-File (`deepseek-v4-flash`)** | `runs/single_file/e2_requirement_groups_deepseek/2026-12-01_054709_6028ece` | Committed (`main`) |
+| **R1 — E3 Single-File (`deepseek-v4-flash`)** | `runs/single_file/e3_req_code_coverage_deepseek/2026-12-01_063749_6028ece` | Committed (`main`) |
+| **R1 — E4 Single-File (`deepseek-v4-flash`)** | `runs/single_file/e4_functional_coverage_deepseek/2026-12-01_072958_6028ece` | Committed (`main`) |
+| **R2 — E2 Modular (`deepseek-v4-flash`)** | `runs/per_requirement/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708` | Committed (`main`) |
+| **R2 — E3 Modular (`deepseek-v4-flash`)** | `runs/per_requirement/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708` | Committed (`main`) |
+| **R2 — E4 Modular (`deepseek-v4-flash`)** | `runs/per_requirement/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14` | Committed (`main`) |
+| **R3A — E1 Single (`gpt-4o-mini`)** | `runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b` | Committed (PR #14) |
+| **R3A — E2 Single (`gpt-4o-mini`)** | `runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b` | Committed (PR #14) |
+| **R3A — E3 Single (`gpt-4o-mini`)** | `runs/r3_cross_model/e3_single_fixme30_gpt4o_mini/2026-12-05_194414_14ed713b` | Committed (PR #14) |
+| **R3A — E4 Single (`gpt-4o-mini`)** | `runs/r3_cross_model/e4_single_fixme30_gpt4o_mini/2026-12-05_045742_e794d2a2` | Committed (PR #14) |
+| **R3A — E2 Modular (`gpt-4o-mini`)** | `runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b` | Committed (PR #14) |
+| **R3A — E4 Modular (`gpt-4o-mini`)** | `runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2` | Committed (PR #14) |
+| **R3B — E4 Single (`deepseek-v4-pro`)** | `runs/r3_cross_model/e4_single_fixme30_deepseek_pro/2026-12-05_190355_eeb0ceef` | Committed (PR #14) |
+| **R3C — E1 Single (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e1_single_fixme15_claude_sonnet_5_5/2026-12-05_190355_eeb0ceef` | Committed (PR #14) |
+| **R3C — E2 Single (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef` | Committed (PR #14) |
+| **R3C — E3 Single (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e3_single_fixme15_claude_sonnet_5_5/2026-12-05_194340_eeb0ceef` | Committed (PR #14) |
+| **R3C — E4 Single (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef` | Committed (PR #14) |
+| **R3C — E2 Modular (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e2_per_req_fixme15_claude_sonnet_5_5/2026-12-05_202706_eeb0ceef` | Committed (PR #14) |
+| **R3C — E3 Modular (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef` | Committed (PR #14) |
+| **R3C — E4 Modular (`claude-sonnet-5.5`)** | `runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef` | Committed (PR #14) |
 | **Reference Validation** | `runs/reference_validation/20261201_041002_689861` | Committed (`main`) |

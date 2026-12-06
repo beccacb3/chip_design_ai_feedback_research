@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_WAIT_RDATA_VALID_STATE.sv:74: FAIL: [REQ_WAIT_RDATA_VALID_STATE] Initial read request not processed correctly.
+       Time: 5000 Scope: tb_REQ_WAIT_RDATA_VALID_STATE

@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/final/testbench.sv:260: warning: task definition for "start_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/final/testbench.sv:268: warning: task definition for "stop_condition" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/i2c_slave_model__seed0/final/testbench.sv:288: warning: task definition for "read_data" has an empty port declaration list!

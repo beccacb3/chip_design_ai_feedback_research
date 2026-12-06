@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/REQ_WB_READ_DATA/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:68: warning: task definition for \"wb_read\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:81: warning: task definition for \"test_read_zero_timer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:102: warning: task definition for \"test_read_nonzero_timer\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:127: warning: task definition for \"test_read_auto_reload_enabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:152: warning: task definition for \"test_read_auto_reload_disabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:146: FAIL: [REQ_WB_READ_DATA] Expected timer value with auto-reload enabled, got 40001\n       Time: 160000 Scope: tb_REQ_WB_READ_DATA.test_read_auto_reload_enabled",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:146: FAIL: [REQ_WB_READ_DATA] Expected timer value with auto-reload enabled, got 40001\n       Time: 160000 Scope: tb_REQ_WB_READ_DATA.test_read_auto_reload_enabled",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_2/REQ_GF_MULT_02/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_02.sv:30: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff\n       Time: 1000 Scope: tb_REQ_GF_MULT_02.check_aes_mult_02",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_GF_MULT_02.sv:30: FAIL: [REQ_GF_MULT_02] Expected 1b, got e5 for operand ff\n       Time: 1000 Scope: tb_REQ_GF_MULT_02.check_aes_mult_02",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

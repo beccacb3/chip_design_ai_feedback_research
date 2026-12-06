@@ -1,0 +1,76 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/idex_stage__seed0/iterations/iter_0/REQ_LINK_REG_DST/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_LINK_REG_DST]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 5/7 (exercised: 5/7, 71%).\n  - [REQ_RESET] (When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n): PASS\n  - [REQ_EX_STALL] (When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n): NOT EXERCISED\n  - [REQ_NORMAL_PASS_THROUGH] (When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n): PASS\n  - [REQ_ID_STALL_OR_FLUSH] (When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n): NOT EXERCISED\n  - [REQ_SIGN_EXTEND_IMMEDIATE] (The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n): PASS\n  - [REQ_LINK_REG_DST] (The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n): PASS\n  - [REQ_EXTRACT_FIELDS] (The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 7,
+      "exercised_groups": 5,
+      "passing_groups": 5,
+      "req_group_coverage_score": 0.7143,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EX_STALL": {
+          "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LINK_REG_DST": {
+          "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  }
+]

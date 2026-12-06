@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:73: warning: task definition for \"test_operand_selection\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:689: warning: task definition for \"test_set_bit_present\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:705: warning: task definition for \"test_set_bit_absent\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:721: warning: task definition for \"test_clear_bit_present\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:737: warning: task definition for \"test_clear_bit_absent\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:753: warning: task definition for \"test_no_test\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:953: FAIL: [REQ_ALU_W_REGISTER_UPDATE] DO does not match expected input\n       Time: 25000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_W_REGISTER_UPDATE",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:953: FAIL: [REQ_ALU_W_REGISTER_UPDATE] DO does not match expected input\n       Time: 25000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_W_REGISTER_UPDATE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

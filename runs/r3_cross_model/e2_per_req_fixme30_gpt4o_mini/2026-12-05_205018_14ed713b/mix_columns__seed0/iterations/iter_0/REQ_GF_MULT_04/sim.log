@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/mix_columns__seed0/iterations/iter_0/req_tbs/tb_REQ_GF_MULT_04.sv:18: FAIL: [REQ_GF_MULT_04] mix_out_enc mismatch. Expected: 00000004, Got: 01010302
+       Time: 20000 Scope: tb_REQ_GF_MULT_04.check_output

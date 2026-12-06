@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_addsub__seed0/iterations/iter_1/REQ_OPERAND_ALIGNMENT/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_ALIGNMENT.sv:89: FAIL: [REQ_OPERAND_ALIGNMENT] Output mismatch for inputs 4000000000000000 and 3ff0000000000000. Expected: 7ff0000000000000, Got: 4008000000000000\n       Time: 265000 Scope: tb_REQ_OPERAND_ALIGNMENT.test_operand_alignment",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/fpu_addsub__seed0/iterations/iter_1/req_tbs/tb_REQ_OPERAND_ALIGNMENT.sv:89: FAIL: [REQ_OPERAND_ALIGNMENT] Output mismatch for inputs 4000000000000000 and 3ff0000000000000. Expected: 7ff0000000000000, Got: 4008000000000000\n       Time: 265000 Scope: tb_REQ_OPERAND_ALIGNMENT.test_operand_alignment",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "available": true,
+  "total_points": 22,
+  "covered_points": 21,
+  "coverage_score": 0.9545,
+  "uncovered_lines": [
+    "a25_wishbone_buf.v:45: ack_owed_r = 1'd0;"
+  ],
+  "per_requirement_group": {
+    "REQ_WRITE_REQUEST_BUFFERING": {
+      "rtl_lines": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        38
+      ],
+      "covered_lines": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        38
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_BUFFER_POP_FORWARDING": {
+      "rtl_lines": [
+        57,
+        40
+      ],
+      "covered_lines": [
+        57,
+        40
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_SIMULTANEOUS_PUSH_POP": {
+      "rtl_lines": [
+        36
+      ],
+      "covered_lines": [
+        36
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ACK_OWED_MANAGEMENT": {
+      "rtl_lines": [
+        43,
+        45
+      ],
+      "covered_lines": [
+        43
+      ],
+      "uncovered_lines": [
+        45
+      ],
+      "coverage_score": 0.5
+    },
+    "REQ_OUTPUT_MUX_BUFFERED_VS_DIRECT": {
+      "rtl_lines": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "covered_lines": [
+        58,
+        59,
+        60,
+        61
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_ACKNOWLEDGMENT_GENERATION": {
+      "rtl_lines": [
+        62
+      ],
+      "covered_lines": [
+        62
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_VALID_OUTPUT_CONTROL": {
+      "rtl_lines": [
+        63
+      ],
+      "covered_lines": [
+        63
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_READ_DATA_FORWARDING": {
+      "rtl_lines": [
+        64
+      ],
+      "covered_lines": [
+        64
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_BUSY_READING_STATE": {
+      "rtl_lines": [
+        67,
+        69
+      ],
+      "covered_lines": [
+        67,
+        69
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WAIT_RDATA_VALID_STATE": {
+      "rtl_lines": [
+        72,
+        74
+      ],
+      "covered_lines": [
+        72,
+        74
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

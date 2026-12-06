@@ -1,0 +1,3 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:87: warning: task definition for "test_read_domain_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:99: warning: task definition for "test_write_pointer_crossing" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_DOMAIN_CDC.sv:113: warning: task definition for "test_write_pointer_settled" has an empty port declaration list!

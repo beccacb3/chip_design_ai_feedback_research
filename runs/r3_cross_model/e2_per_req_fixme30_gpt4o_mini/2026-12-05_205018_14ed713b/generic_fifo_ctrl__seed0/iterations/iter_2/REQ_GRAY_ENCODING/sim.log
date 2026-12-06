@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_GRAY_ENCODING.sv:121: FAIL: [REQ_GRAY_ENCODING] Expected 10, got 101 for write_pointer_nonzero
+       Time: 125000 Scope: tb_REQ_GRAY_ENCODING.check_gray_encoding

@@ -1,0 +1,135 @@
+module tb_REQ_PRNG;
+
+  // Parameters
+  localparam CLK_PERIOD = 10; // Clock period in time units
+
+  // DUT signals
+  logic wb_clk_o, wb_rst_o;
+  logic [19:0] iwb_adr_o;
+  logic [15:0] iwb_dat_o;
+  logic iwb_stb_o, iwb_we_o;
+  logic [1:0] iwb_sel_o;
+  logic [15:0] iwb_dat_i;
+  logic iwb_ack_i;
+  logic [11:0] dwb_adr_o;
+  logic [7:0] dwb_dat_o;
+  logic dwb_stb_o, dwb_we_o;
+  logic [7:0] dwb_dat_i;
+  logic dwb_ack_i;
+  logic [1:0] int_i;
+  logic [7:6] inte_i;
+  logic clk_i, rst_i;
+
+  // Instantiate the DUT
+  ae18_core dut (
+    .wb_clk_o(wb_clk_o),
+    .wb_rst_o(wb_rst_o),
+    .iwb_adr_o(iwb_adr_o),
+    .iwb_dat_o(iwb_dat_o),
+    .iwb_stb_o(iwb_stb_o),
+    .iwb_we_o(iwb_we_o),
+    .iwb_sel_o(iwb_sel_o),
+    .dwb_adr_o(dwb_adr_o),
+    .dwb_dat_o(dwb_dat_o),
+    .dwb_stb_o(dwb_stb_o),
+    .dwb_we_o(dwb_we_o),
+    .iwb_dat_i(iwb_dat_i),
+    .iwb_ack_i(iwb_ack_i),
+    .dwb_dat_i(dwb_dat_i),
+    .dwb_ack_i(dwb_ack_i),
+    .int_i(int_i),
+    .inte_i(inte_i),
+    .clk_i(clk_i),
+    .rst_i(rst_i)
+  );
+
+  // Clock generation
+  initial begin
+    clk_i = 0;
+    forever #(CLK_PERIOD / 2) clk_i = ~clk_i;
+  end
+
+  // Reset generation
+  initial begin
+    rst_i = 1;
+    #(CLK_PERIOD * 2);
+    rst_i = 0;
+  end
+
+  // PRNG test scenarios
+  initial begin
+    // Wait for reset to complete
+    @(negedge rst_i);
+    #(CLK_PERIOD);
+
+    // Test PRNG reset
+    test_prng_reset();
+
+    // Test PRNG operating from zero state
+    test_prng_operating_zero_state();
+
+    // Test reading PRNG value
+    test_read_prng();
+
+    // End simulation
+    $display("PASS: [REQ_PRNG]");
+    $finish;
+  end
+
+  // Task to test PRNG reset
+  task test_prng_reset();
+    // Assert reset
+    rst_i = 1;
+    #(CLK_PERIOD);
+    rst_i = 0;
+
+    // Check PRNG value after reset
+    iwb_adr_o = 16'hFFD4; // PRNG address
+    iwb_stb_o = 1;
+    iwb_we_o = 0; // Read operation
+    #(CLK_PERIOD);
+    iwb_stb_o = 0;
+
+    // Wait for acknowledgment
+    @(posedge iwb_ack_i);
+    if (iwb_dat_i !== 16'h0000) begin
+      $fatal(1, "FAIL: [REQ_PRNG] PRNG did not reset to zero.");
+    end
+  endtask
+
+  // Task to test PRNG operating from zero state
+  task test_prng_operating_zero_state();
+    // Allow some clock cycles for PRNG to operate
+    repeat (10) @(posedge clk_i);
+
+    // Check PRNG value
+    iwb_adr_o = 16'hFFD4; // PRNG address
+    iwb_stb_o = 1;
+    iwb_we_o = 0; // Read operation
+    #(CLK_PERIOD);
+    iwb_stb_o = 0;
+
+    // Wait for acknowledgment
+    @(posedge iwb_ack_i);
+    if (iwb_dat_i === 16'h0000) begin
+      $fatal(1, "FAIL: [REQ_PRNG] PRNG is still in zero state after operation.");
+    end
+  endtask
+
+  // Task to test reading PRNG value
+  task test_read_prng();
+    // Read PRNG value
+    iwb_adr_o = 16'hFFD4; // PRNG address
+    iwb_stb_o = 1;
+    iwb_we_o = 0; // Read operation
+    #(CLK_PERIOD);
+    iwb_stb_o = 0;
+
+    // Wait for acknowledgment
+    @(posedge iwb_ack_i);
+    if (iwb_dat_i === 16'h0000) begin
+      $fatal(1, "FAIL: [REQ_PRNG] Read PRNG value is zero.");
+    end
+  endtask
+
+endmodule

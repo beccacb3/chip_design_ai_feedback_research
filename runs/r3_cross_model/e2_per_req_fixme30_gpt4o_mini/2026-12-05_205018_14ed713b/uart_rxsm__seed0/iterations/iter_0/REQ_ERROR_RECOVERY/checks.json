@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/REQ_ERROR_RECOVERY/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:141: warning: task definition for \"check_no_error\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:149: warning: task definition for \"check_parity_error\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:157: warning: task definition for \"check_framing_error\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:152: FAIL: [REQ_ERROR_RECOVERY] Expected parity error but RxError is not asserted.\n       Time: 524000 Scope: tb_REQ_ERROR_RECOVERY.check_parity_error",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_ERROR_RECOVERY.sv:152: FAIL: [REQ_ERROR_RECOVERY] Expected parity error but RxError is not asserted.\n       Time: 524000 Scope: tb_REQ_ERROR_RECOVERY.check_parity_error",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

@@ -1,0 +1,64 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:67: warning: task definition for "run_tests" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:107: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:107: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:102: warning: task definition for "test_skip_if_zero" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:117: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:117: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:112: warning: task definition for "test_skip_if_not_zero" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:127: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:127: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:122: warning: task definition for "test_skip_if_not_carry" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:137: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:137: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:132: warning: task definition for "test_skip_unconditional" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:147: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:147: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:142: warning: task definition for "test_skip_if_bcc" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:157: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:157: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:152: warning: task definition for "test_bz_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:167: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:167: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:162: warning: task definition for "test_bz_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:177: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:177: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:172: warning: task definition for "test_bnz_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:187: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:187: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:182: warning: task definition for "test_bnz_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:197: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:197: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:192: warning: task definition for "test_bc_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:207: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:207: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:202: warning: task definition for "test_bc_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:217: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:217: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:212: warning: task definition for "test_bnc_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:227: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:227: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:222: warning: task definition for "test_bnc_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:237: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:237: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:232: warning: task definition for "test_bov_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:247: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:247: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:242: warning: task definition for "test_bov_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:257: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:257: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:252: warning: task definition for "test_bnov_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:267: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:267: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:262: warning: task definition for "test_bnov_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:277: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:277: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:272: warning: task definition for "test_bn_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:287: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:287: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:282: warning: task definition for "test_bn_condition_false" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:297: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:297: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:292: warning: task definition for "test_bnn_condition_true" has an empty port declaration list!
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:307: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:307: error: Malformed conditional expression.
+/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:302: warning: task definition for "test_bnn_condition_false" has an empty port declaration list!

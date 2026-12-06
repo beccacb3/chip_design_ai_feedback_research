@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/REQ_RECEIVE_OUTPUT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:118: warning: task definition for \"test_output_disabled\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:141: warning: task definition for \"test_valid_output_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:167: warning: task definition for \"test_valid_output_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:193: warning: task definition for \"test_error_output_enabled\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:109: FAIL: [REQ_RECEIVE_OUTPUT] WE_RHR should be high for valid data.\n       Time: 260000 Scope: tb_REQ_RECEIVE_OUTPUT.test_output_enabled",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:109: FAIL: [REQ_RECEIVE_OUTPUT] WE_RHR should be high for valid data.\n       Time: 260000 Scope: tb_REQ_RECEIVE_OUTPUT.test_output_enabled",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

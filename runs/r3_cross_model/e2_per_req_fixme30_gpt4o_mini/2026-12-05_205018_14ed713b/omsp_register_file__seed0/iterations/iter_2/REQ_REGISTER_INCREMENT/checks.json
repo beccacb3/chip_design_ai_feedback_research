@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/REQ_REGISTER_INCREMENT/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:119: warning: task definition for \"initialize_registers\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:205: warning: task definition for \"test_increment_with_sr_clr\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:175: FAIL: [REQ_REGISTER_INCREMENT] Expected reg_dest[1] = 0002, got xxxx\n       Time: 365000 Scope: tb_REQ_REGISTER_INCREMENT.test_increment",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_REGISTER_INCREMENT.sv:175: FAIL: [REQ_REGISTER_INCREMENT] Expected reg_dest[1] = 0002, got xxxx\n       Time: 365000 Scope: tb_REQ_REGISTER_INCREMENT.test_increment",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

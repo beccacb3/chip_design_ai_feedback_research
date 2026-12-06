@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/REQ_WRITE_REQUEST_BUFFERING/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:77: warning: task definition for \"test_write_request_with_buffer_space\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:102: warning: task definition for \"test_write_request_buffer_one_slot\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:145: warning: task definition for \"test_write_request_buffer_full\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:194: warning: task definition for \"test_buffered_read_request\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:233: warning: task definition for \"test_buffered_write_request\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:94: FAIL: [REQ_WRITE_REQUEST_BUFFERING] Write request not acknowledged when buffer has space.\n       Time: 25000 Scope: tb_REQ_WRITE_REQUEST_BUFFERING.test_write_request_with_buffer_space",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:94: FAIL: [REQ_WRITE_REQUEST_BUFFERING] Write request not acknowledged when buffer has space.\n       Time: 25000 Scope: tb_REQ_WRITE_REQUEST_BUFFERING.test_write_request_with_buffer_space",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

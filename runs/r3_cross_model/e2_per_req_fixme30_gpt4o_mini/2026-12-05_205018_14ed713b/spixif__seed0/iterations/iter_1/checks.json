@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:199: warning: task definition for \"test_new_data_available\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:223: warning: task definition for \"test_load_with_read_bit\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:247: warning: task definition for \"test_load_with_write_bit\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:271: warning: task definition for \"test_idle_without_data\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:511: warning: task definition for \"check_sck_idle_level\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:521: warning: task definition for \"check_sck_inverted_idle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:533: warning: task definition for \"check_sck_toggle_event\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:553: warning: task definition for \"check_osr_clock_active\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:752: warning: task definition for \"reset_dut\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:764: warning: task definition for \"test_frame_complete_with_data\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:787: warning: task definition for \"test_frame_complete_no_data\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:809: warning: task definition for \"test_ss_deasserted\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:88: FAIL: [REQ_RESET_INIT] SS should be 1 after reset\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_RESET_INIT.check_initial_conditions\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:211: FAIL: [REQ_LOAD_AND_START] FRE should be asserted when data is loaded.\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_LOAD_AND_START.test_new_data_available\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:374: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: CE_Cntr should not be loaded.\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_CLOCK_DIVIDER.rate_zero_reload",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:88: FAIL: [REQ_RESET_INIT] SS should be 1 after reset\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_RESET_INIT.check_initial_conditions\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:211: FAIL: [REQ_LOAD_AND_START] FRE should be asserted when data is loaded.\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_LOAD_AND_START.test_new_data_available\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/spixif__seed0/iterations/iter_1/testbench.sv:374: FAIL: [REQ_CLOCK_DIVIDER] rate_zero_reload: CE_Cntr should not be loaded.\n       Time: 30000 Scope: spixif_combined_tb.u_REQ_CLOCK_DIVIDER.rate_zero_reload",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

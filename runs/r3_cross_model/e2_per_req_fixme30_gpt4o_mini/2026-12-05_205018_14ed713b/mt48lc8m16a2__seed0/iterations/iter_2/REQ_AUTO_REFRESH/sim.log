@@ -1,0 +1,14 @@
+at time        25 ns ERROR: Bank 1 is not Precharged.
+at time        25 ns ERROR: tRC violation during Activate bank = 1
+at time        35 ns ERROR: Bank 2 is not Precharged.
+at time        35 ns ERROR: tRRD violation during Activate bank = 2
+at time        35 ns ERROR: tRC violation during Activate bank = 2
+at time        45 ns ERROR: Bank 3 is not Precharged.
+at time        45 ns ERROR: tRRD violation during Activate bank = 3
+at time        45 ns ERROR: tRC violation during Activate bank = 3
+at time        55 ns ERROR: Bank 3 is not Precharged.
+at time        55 ns ERROR: tRC violation during Activate bank = 3
+at time        75 ns ERROR: Bank 3 is not Precharged.
+at time        95 ns ERROR: Bank 0 is not Precharged.
+at time       115 ns ERROR: Bank 0 is not Precharged.
+PASS: [REQ_AUTO_REFRESH]
