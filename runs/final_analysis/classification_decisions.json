@@ -1,0 +1,183 @@
+{
+  "golden_decisions": [
+    {
+      "experiment": "e1_single_fixme30_gpt4o_mini",
+      "design": "spixif",
+      "false_positive": null,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Timeout waiting for unspecified signals.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e3_single_fixme15_claude_sonnet_5_5",
+      "design": "bresenham_line",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Explicit raster completion failure; busy stuck.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e4_single_fixme30_gpt4o_mini",
+      "design": "spixif",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Explicit SS reset-state mismatch; documented polarity discrepancy.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e4_single_fixme30_gpt4o_mini",
+      "design": "vga_controller",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Explicit horizontal synchronization mismatch.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e4_single_fixme30_gpt4o_mini",
+      "design": "wishbonearb",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Explicit master grant expectation failure.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e1_single_fixme30_deepseek_pro",
+      "design": "a25_wishbone_buf",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected write acknowledgment not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e1_single_fixme30_deepseek_pro",
+      "design": "fpu_addsub",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected pipeline ready signal not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e1_single_fixme30_deepseek_pro",
+      "design": "vga_controller",
+      "false_positive": null,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "General simulation watchdog; tests did not complete.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e1_single_fixme30_deepseek_pro",
+      "design": "wishbonearb",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected master 0 grant not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e2_single_fixme30_deepseek_pro",
+      "design": "ae18_core",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected reset output deassertion not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e2_single_fixme30_deepseek_pro",
+      "design": "spixif",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Explicit SS idle-state mismatch; documented polarity discrepancy.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e3_single_fixme30_deepseek_pro",
+      "design": "fpu_addsub",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected pipeline completion not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    },
+    {
+      "experiment": "e3_single_fixme30_deepseek_pro",
+      "design": "uart_rxsm",
+      "false_positive": true,
+      "golden_rtl_passed": false,
+      "review_status": "resolved",
+      "reason": "Expected receiver write enable not observed.",
+      "interpretation": "Golden RTL rejection does not independently establish specification violation."
+    }
+  ],
+  "mutation_decisions": [
+    {
+      "experiment": "e1_single_fixme15_claude_sonnet_5_5",
+      "design": "bresenham_line",
+      "mutant": "mutant_02_icr_invert_signal_condition.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Bounded raster completion check; golden passes."
+    },
+    {
+      "experiment": "e1_single_fixme15_claude_sonnet_5_5",
+      "design": "wishbonearb",
+      "mutant": "mutant_03_ror_swap_equal_to_not_equal.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Explicit grant acquisition check bounded to 10 clock cycles. Golden RTL passes; mutant fails. Exact cycle bound is not independently established by the specification.",
+      "source_file": "local-audit/chip_design_cross_model_20261205_205544_504820/reevaluation/e1_single_fixme15_claude_sonnet_5_5/wishbonearb__seed0/final/testbench.sv",
+      "source_sha256": "6a1f1f585d93d741aabd0bd6f7c34e16487dc9a462451d2d5668e486b53b8303",
+      "source_lines": [
+        63,
+        68
+      ]
+    },
+    {
+      "experiment": "e2_per_req_fixme30_deepseek_pro",
+      "design": "wishbonearb",
+      "mutant": "mutant_03_ror_swap_equal_to_not_equal.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Master 0 grant absent after bounded 20-cycle wait."
+    },
+    {
+      "experiment": "e3_per_req_fixme30_deepseek_pro",
+      "design": "vga_controller",
+      "mutant": "mutant_01_icr_remove_negation_condition.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Expected VGA_HS falling edge absent within bounded wait."
+    },
+    {
+      "experiment": "e3_per_req_fixme30_deepseek_pro",
+      "design": "vga_controller",
+      "mutant": "mutant_03_ror_invert_less_to_greater.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Expected VGA_HS falling edge absent within bounded wait."
+    },
+    {
+      "experiment": "e3_per_req_fixme30_deepseek_pro",
+      "design": "wishbonearb",
+      "mutant": "mutant_03_ror_swap_equal_to_not_equal.v",
+      "primary_outcome": "killed",
+      "strict_outcome": "inconclusive",
+      "review_status": "resolved",
+      "reason": "Expected gnt0 assertion absent within bounded 100-cycle wait."
+    }
+  ]
+}
