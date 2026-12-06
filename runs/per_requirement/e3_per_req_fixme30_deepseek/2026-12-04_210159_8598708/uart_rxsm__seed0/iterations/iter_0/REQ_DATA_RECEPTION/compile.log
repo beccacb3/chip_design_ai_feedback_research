@@ -1,2 +1,0 @@
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_RECEPTION.sv:87: warning: task definition for "wait_for_we_rhr" has an empty port declaration list!
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_0/req_tbs/tb_REQ_DATA_RECEPTION.sv:103: warning: task definition for "reset_dut" has an empty port declaration list!

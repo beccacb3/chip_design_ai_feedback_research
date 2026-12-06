@@ -1,3 +1,0 @@
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/final/testbench.sv:168: warning: task definition for "test_normal_exponent_difference" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/final/testbench.sv:187: warning: task definition for "test_large_norm_small_denorm_difference" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/fpu_sub__seed0/final/testbench.sv:206: warning: task definition for "test_equal_exponents" has an empty port declaration list!

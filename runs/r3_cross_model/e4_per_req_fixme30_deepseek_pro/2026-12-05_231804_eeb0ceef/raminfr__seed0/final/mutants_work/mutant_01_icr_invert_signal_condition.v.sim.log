@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/raminfr__seed0/final/testbench.sv:330: FAIL: [REQ_WRITE_DISABLED] Read mismatch at address 0. Expected: a0, Got: 00
-       Time: 186000 Scope: raminfr_combined_tb.u_REQ_WRITE_DISABLED.check_read
-

@@ -1,0 +1,8 @@
+============================================================
+Starting testbench: tb_REQ_DEFAULT_UNEQUAL_INPUTS
+Target: REQ_DEFAULT_UNEQUAL_INPUTS
+============================================================
+Starting REQ_DEFAULT_EQUAL_INPUTS tests...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dp_mux2es__seed0/final/testbench.sv:258: FAIL: [REQ_DEFAULT_EQUAL_INPUTS] default_sel_x_equal_inputs: Expected dout=0xaa, got 0xxx
+       Time: 2000 Scope: dp_mux2es_combined_tb.u_REQ_DEFAULT_EQUAL_INPUTS.check_output
+

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:87: FAIL: [REQ_RESET] RxIdle should be 1 after reset
+       Time: 20000 Scope: tb_REQ_RESET.reset_asserted

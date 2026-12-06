@@ -1,0 +1,317 @@
+{
+  "design": "crc_7",
+  "seed": 0,
+  "compiles": true,
+  "golden_rtl_passed": true,
+  "false_positive": false,
+  "mutants_total": 3,
+  "mutants_killed": 1,
+  "mutation_score": 0.3333,
+  "code_coverage_score": 1.0,
+  "req_group_coverage_score": 1.0,
+  "functional_coverage_score": 0.8824,
+  "golden_tb_functional_coverage": 1.0,
+  "missed_scenarios_vs_golden": [
+    "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_zero",
+    "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one_from_msb"
+  ],
+  "extra_scenarios_over_golden": [],
+  "turns": 3,
+  "num_llm_calls": 21,
+  "total_tokens": 160068,
+  "total_cost_usd": 0.084429,
+  "llm_wall_time_s": 354.0572,
+  "sim_wall_time_s": 0.3866,
+  "killed_list": [
+    "mutant_02_icr_invert_signal_condition.v"
+  ],
+  "survived_list": [
+    "mutant_01_bor_swap_xor_to_and.v",
+    "mutant_03_ror_swap_equal_to_not_equal.v"
+  ],
+  "checks": [
+    {
+      "name": "mutations",
+      "passed": false,
+      "summary": "Killed 1/3 mutants (33%).",
+      "details": {
+        "available": true,
+        "reason": null,
+        "mutants_total": 3,
+        "mutants_killed": 1,
+        "mutants_survived": 2,
+        "mutants_invalid": 0,
+        "mutants_inconclusive": 0,
+        "mutation_score": 0.3333,
+        "killed_list": [
+          "mutant_02_icr_invert_signal_condition.v"
+        ],
+        "survived_list": [
+          "mutant_01_bor_swap_xor_to_and.v",
+          "mutant_03_ror_swap_equal_to_not_equal.v"
+        ],
+        "invalid_list": [],
+        "inconclusive_list": []
+      }
+    },
+    {
+      "name": "req_code_coverage",
+      "passed": true,
+      "summary": "RTL code coverage: 9/9 (100%, target 100%).\n  - [REQ_ASYNC_RESET] code coverage: 1/1 (100%)\n  - [REQ_ENABLE_GATING] code coverage: 7/7 (100%)\n  - [REQ_FEEDBACK_COMPUTATION] code coverage: 1/1 (100%)\n  - [REQ_SHIFT_OPERATION] code coverage: 5/5 (100%)\n  - [REQ_XOR_FEEDBACK_UPDATE] code coverage: 2/2 (100%)",
+      "details": {
+        "available": true,
+        "total_points": 9,
+        "covered_points": 9,
+        "coverage_score": 1.0,
+        "uncovered_lines": [],
+        "per_requirement_group": {
+          "REQ_ASYNC_RESET": {
+            "rtl_lines": [
+              13
+            ],
+            "covered_lines": [
+              13
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_ENABLE_GATING": {
+            "rtl_lines": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "covered_lines": [
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_FEEDBACK_COMPUTATION": {
+            "rtl_lines": [
+              10
+            ],
+            "covered_lines": [
+              10
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_SHIFT_OPERATION": {
+            "rtl_lines": [
+              17,
+              18,
+              19,
+              21,
+              22
+            ],
+            "covered_lines": [
+              17,
+              18,
+              19,
+              21,
+              22
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          },
+          "REQ_XOR_FEEDBACK_UPDATE": {
+            "rtl_lines": [
+              20,
+              23
+            ],
+            "covered_lines": [
+              20,
+              23
+            ],
+            "uncovered_lines": [],
+            "coverage_score": 1.0
+          }
+        }
+      }
+    },
+    {
+      "name": "requirement_groups",
+      "passed": true,
+      "summary": "Requirement groups passing: 5/5 (exercised: 5/5, 100%).\n  - [REQ_ASYNC_RESET] (When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n): PASS\n  - [REQ_ENABLE_GATING] (When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n): PASS\n  - [REQ_FEEDBACK_COMPUTATION] (The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n): PASS\n  - [REQ_SHIFT_OPERATION] (When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.): PASS\n  - [REQ_XOR_FEEDBACK_UPDATE] (When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n): PASS",
+      "details": {
+        "available": true,
+        "total_groups": 5,
+        "exercised_groups": 5,
+        "passing_groups": 5,
+        "req_group_coverage_score": 1.0,
+        "groups": {
+          "REQ_ASYNC_RESET": {
+            "description": "When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_ENABLE_GATING": {
+            "description": "When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_FEEDBACK_COMPUTATION": {
+            "description": "The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_SHIFT_OPERATION": {
+            "description": "When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          },
+          "REQ_XOR_FEEDBACK_UPDATE": {
+            "description": "When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n",
+            "exercised": true,
+            "passed": true,
+            "assertion_failures": []
+          }
+        }
+      }
+    },
+    {
+      "name": "req_functional_coverage",
+      "passed": false,
+      "summary": "Specification functional coverage: 15/17 (88%, target 100%).\n  - [REQ_ASYNC_RESET] functional coverage: 3/3 (100%)\n  - [REQ_ENABLE_GATING] functional coverage: 3/3 (100%)\n  - [REQ_FEEDBACK_COMPUTATION] functional coverage: 3/4 (75%) -- missed scenarios: ['feedback_when_msb_one_bitval_zero']\n  - [REQ_SHIFT_OPERATION] functional coverage: 3/3 (100%)\n  - [REQ_XOR_FEEDBACK_UPDATE] functional coverage: 3/4 (75%) -- missed scenarios: ['enabled_feedback_one_from_msb']",
+      "details": {
+        "available": true,
+        "total_coverpoints": 17,
+        "hit_coverpoints_count": 15,
+        "functional_coverage_score": 0.8824,
+        "hit_coverpoints": [
+          "REQ_ASYNC_RESET:reset_asserted",
+          "REQ_ASYNC_RESET:reset_asserted_with_enable",
+          "REQ_ASYNC_RESET:reset_asserted_with_bitval",
+          "REQ_ENABLE_GATING:disabled_with_bitval_zero",
+          "REQ_ENABLE_GATING:disabled_with_bitval_one",
+          "REQ_ENABLE_GATING:disabled_with_nonzero_crc",
+          "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_zero",
+          "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_zero_bitval_one",
+          "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_one",
+          "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_zero",
+          "REQ_SHIFT_OPERATION:enabled_shift_with_bitval_one",
+          "REQ_SHIFT_OPERATION:enabled_shift_with_crc_msb_set",
+          "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_zero",
+          "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one",
+          "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_zero_from_both_one"
+        ],
+        "missed_coverpoints": [
+          "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_zero",
+          "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one_from_msb"
+        ],
+        "per_requirement_group": {
+          "REQ_ASYNC_RESET": {
+            "description": "When RST is asserted high, the CRC register is asynchronously cleared to 0.\nThis reset takes priority over any enable or data processing behavior and\nestablishes the initial state for a new CRC computation.\n",
+            "hit_coverpoints": [
+              "reset_asserted",
+              "reset_asserted_with_enable",
+              "reset_asserted_with_bitval"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_ENABLE_GATING": {
+            "description": "When RST is low and Enable is low, the CRC register retains its current value.\nNo shift or XOR update occurs, preserving the intermediate CRC state for\nlater continuation when Enable is asserted.\n",
+            "hit_coverpoints": [
+              "disabled_with_bitval_zero",
+              "disabled_with_bitval_one",
+              "disabled_with_nonzero_crc"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_FEEDBACK_COMPUTATION": {
+            "description": "The feedback signal inv is computed as the XOR of the current input bit\nBITVAL and the most significant bit of the CRC register (CRC[6]).\nThis combinational value drives the feedback path for the shift-and-XOR\nupdate when the module is enabled.\n",
+            "hit_coverpoints": [
+              "feedback_when_msb_zero_bitval_zero",
+              "feedback_when_msb_zero_bitval_one",
+              "feedback_when_msb_one_bitval_one"
+            ],
+            "missed_coverpoints": [
+              "feedback_when_msb_one_bitval_zero"
+            ],
+            "functional_coverage_score": 0.75
+          },
+          "REQ_SHIFT_OPERATION": {
+            "description": "When reset is inactive and Enable is asserted, the CRC state shifts with polynomial feedback. The specification calls this a right shift; the RTL transfers bits toward higher bit indices.",
+            "hit_coverpoints": [
+              "enabled_shift_with_bitval_zero",
+              "enabled_shift_with_bitval_one",
+              "enabled_shift_with_crc_msb_set"
+            ],
+            "missed_coverpoints": [],
+            "functional_coverage_score": 1.0
+          },
+          "REQ_XOR_FEEDBACK_UPDATE": {
+            "description": "When RST is low and Enable is high, the feedback value inv is applied to\nthe CRC register: CRC[3] is updated as CRC[2] XOR inv, and CRC[0] is\nupdated as inv. This conditional XOR implements the polynomial feedback\nthat determines the new CRC state based on the input bit and the previous\nMSB.\n",
+            "hit_coverpoints": [
+              "enabled_feedback_zero",
+              "enabled_feedback_one",
+              "enabled_feedback_zero_from_both_one"
+            ],
+            "missed_coverpoints": [
+              "enabled_feedback_one_from_msb"
+            ],
+            "functional_coverage_score": 0.75
+          }
+        }
+      }
+    },
+    {
+      "name": "golden_tb_comparison",
+      "passed": false,
+      "summary": "Generated code coverage=100%, reference=100%; generated functional coverage=88%, reference=100%; missed scenarios=['REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_zero', 'REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one_from_msb']; extra scenarios=[].",
+      "details": {
+        "available": true,
+        "golden_code_coverage": 1.0,
+        "generated_code_coverage": 1.0,
+        "golden_functional_coverage": 1.0,
+        "generated_functional_coverage": 0.8824,
+        "missed_scenarios_vs_golden": [
+          "REQ_FEEDBACK_COMPUTATION:feedback_when_msb_one_bitval_zero",
+          "REQ_XOR_FEEDBACK_UPDATE:enabled_feedback_one_from_msb"
+        ],
+        "extra_scenarios_over_golden": []
+      }
+    },
+    {
+      "name": "golden_rtl_acceptance",
+      "passed": true,
+      "summary": "Accepted golden RTL.",
+      "details": {
+        "accepted": true,
+        "false_positive": false,
+        "status": "accepted"
+      }
+    },
+    {
+      "name": "computational_cost",
+      "passed": true,
+      "summary": "Iterations=3, LLM calls=21, tokens=160068, cost=$0.084429, llm_time=354.06s, sim_time=0.39s.",
+      "details": {
+        "turns": 3,
+        "num_llm_calls": 21,
+        "total_tokens": 160068,
+        "total_cost_usd": 0.084429,
+        "llm_wall_time_s": 354.0572,
+        "sim_wall_time_s": 0.3866
+      }
+    }
+  ],
+  "golden_tb_comparison_available": true
+}

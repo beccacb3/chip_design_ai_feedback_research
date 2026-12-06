@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/p16c5x_alu__seed0/iterations/iter_2/testbench.sv:953: FAIL: [REQ_ALU_W_REGISTER_UPDATE] DO does not match expected input
+       Time: 25000 Scope: p16c5x_alu_combined_tb.u_REQ_ALU_W_REGISTER_UPDATE

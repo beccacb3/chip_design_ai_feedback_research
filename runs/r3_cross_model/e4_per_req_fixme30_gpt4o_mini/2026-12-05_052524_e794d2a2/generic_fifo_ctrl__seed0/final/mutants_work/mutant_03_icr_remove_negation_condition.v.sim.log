@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/final/testbench.sv:214: FAIL: [REQ_GRAY_DECODING] Expected mem_waddr to be 0 for write_gray_zero
-       Time: 25000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_GRAY_DECODING.test_write_gray_decoding
-

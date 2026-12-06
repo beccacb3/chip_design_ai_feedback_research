@@ -39,9 +39,9 @@ class TestConfigProfiles(unittest.TestCase):
                 load_yaml(a)
 
     def test_per_req_fixme30_ladder_shares_profile_and_isolates_testing(self):
-        e2 = load_experiment("configs/experiments/per_requirement/e2_per_req_fixme30_deepseek.yaml")
-        e3 = load_experiment("configs/experiments/per_requirement/e3_per_req_fixme30_deepseek.yaml")
-        e4 = load_experiment("configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml")
+        e2 = load_experiment("configs/experiments/r2_per_requirement/e2_per_req_fixme30_deepseek.yaml")
+        e3 = load_experiment("configs/experiments/r2_per_requirement/e3_per_req_fixme30_deepseek.yaml")
+        e4 = load_experiment("configs/experiments/r2_per_requirement/e4_per_req_fixme30_deepseek.yaml")
 
         # All shared profile settings are identical across E2, E3, and E4.
         for cfg in (e2, e3, e4):
@@ -92,12 +92,18 @@ class TestConfigProfiles(unittest.TestCase):
         from framework.control_loop import _run_group_from_config_path
 
         self.assertEqual(
-            _run_group_from_config_path("configs/experiments/single_file/e1_monolithic.yaml"),
-            Path("single_file"),
+            _run_group_from_config_path("configs/experiments/r1_single_file/e1_monolithic.yaml"),
+            Path("r1_single_file"),
         )
         self.assertEqual(
-            _run_group_from_config_path("configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml"),
-            Path("per_requirement"),
+            _run_group_from_config_path("configs/experiments/r2_per_requirement/e4_per_req_fixme30_deepseek.yaml"),
+            Path("r2_per_requirement"),
+        )
+        self.assertEqual(
+            _run_group_from_config_path(
+                "configs/experiments/r3_cross_model/r3c_claude_sonnet_5_5/e4_per_req_fixme15_claude_sonnet_5_5.yaml"
+            ),
+            Path("r3_cross_model/r3c_claude_sonnet_5_5"),
         )
         self.assertIsNone(
             _run_group_from_config_path("configs/experiments/profiles/fixme30_per_req_deepseek.yaml")
@@ -109,7 +115,7 @@ class TestConfigProfiles(unittest.TestCase):
         from evaluation.report import build_report
 
         with tempfile.TemporaryDirectory() as tmp:
-            nested = Path(tmp) / "per_requirement" / "e4_demo" / "2026-12-04_000000_abc1234"
+            nested = Path(tmp) / "r2_per_requirement" / "e4_demo" / "2026-12-04_000000_abc1234"
             nested.mkdir(parents=True)
             (nested / "summary.json").write_text(
                 json.dumps(

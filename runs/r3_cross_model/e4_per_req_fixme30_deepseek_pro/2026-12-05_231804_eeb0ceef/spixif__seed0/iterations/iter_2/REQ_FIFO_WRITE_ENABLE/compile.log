@@ -1,3 +1,0 @@
-/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:55: warning: task definition for "do_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:240: warning: task definition for "test_fifo_write_ready" has an empty port declaration list!
-/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_WRITE_ENABLE.sv:346: warning: task definition for "test_fifo_write_not_ready" has an empty port declaration list!

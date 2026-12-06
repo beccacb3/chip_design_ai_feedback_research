@@ -1,0 +1,4 @@
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_BIT_TEST.sv:201: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_BIT_TEST.sv:201: error: malformed statement
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_BIT_TEST.sv:217: syntax error
+/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_BIT_TEST.sv:217: error: malformed statement

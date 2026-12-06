@@ -1,0 +1,5 @@
+Running scenario: read_reset
+PASS: read_reset scenario
+Running scenario: accepted_read
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_CONTROL.sv:231: FAIL: [REQ_READ_CONTROL] accepted_read: FIFO should be empty after reading all entries
+       Time: 326000 Scope: tb_REQ_READ_CONTROL

@@ -1,1 +1,0 @@
-/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_0/req_tbs/tb_REQ_ALU_EXECUTION.sv:83: warning: task definition for "test_alu_operations" has an empty port declaration list!

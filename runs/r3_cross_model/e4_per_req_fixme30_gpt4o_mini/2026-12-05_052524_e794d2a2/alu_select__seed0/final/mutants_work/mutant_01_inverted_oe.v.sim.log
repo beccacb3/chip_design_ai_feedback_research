@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/alu_select__seed0/final/testbench.sv:89: FAIL: [REQ_OUTPUT_ENABLES] Expected 0 for alu_oe, got 1
-       Time: 1000 Scope: alu_select_combined_tb.u_REQ_OUTPUT_ENABLES.check_output
-

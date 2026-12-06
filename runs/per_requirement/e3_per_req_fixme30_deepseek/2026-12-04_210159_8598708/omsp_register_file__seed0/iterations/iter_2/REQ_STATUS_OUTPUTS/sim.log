@@ -1,2 +1,0 @@
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:99: FAIL: [REQ_STATUS_OUTPUTS] all bits set status - status mismatch. Expected 1111, got 0000
-       Time: 361000 Scope: tb_REQ_STATUS_OUTPUTS.check_status

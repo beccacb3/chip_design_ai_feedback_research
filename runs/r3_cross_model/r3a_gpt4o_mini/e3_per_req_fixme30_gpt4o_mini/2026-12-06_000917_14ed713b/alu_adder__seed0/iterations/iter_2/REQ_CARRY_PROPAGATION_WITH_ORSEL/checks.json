@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/REQ_CARRY_PROPAGATION_WITH_ORSEL/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:41: warning: task definition for \"test_normal_carry_generate\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:57: warning: task definition for \"test_normal_carry_propagate\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:73: warning: task definition for \"test_normal_carry_kill\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:89: warning: task definition for \"test_or_mode_nonzero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:105: warning: task definition for \"test_or_mode_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:121: warning: task definition for \"test_or_mode_without_incoming_carry\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:51: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate failed\n       Time: 10000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.test_normal_carry_generate",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:51: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate failed\n       Time: 10000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.test_normal_carry_generate",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:alu_adder.v:39\n__COV__:alu_adder.v:42\n__COV__:alu_adder.v:43\n__FCOV__:REQ_BITWISE_AND:and_operands_nonzero\n__FCOV__:REQ_BITWISE_OR:or_operands_nonzero\n__FCOV__:REQ_BITWISE_XOR:xor_operands_different\n__FCOV__:REQ_CARRY_PROPAGATION_WITH_ORSEL:normal_carry_kill\n__FCOV__:REQ_CARRY_IN_INIT:carry_in_zero\n__FCOV__:REQ_ADDITION_WITH_XORSEL:xorsel_disabled\n__COV__:alu_adder.v:31\n__COV__:alu_adder.v:34\n__COV__:alu_adder.v:33\n__COV__:alu_adder.v:35\n__COV__:alu_adder.v:32\n__COV__:alu_adder.v:36\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/alu_adder__seed0/iterations/iter_2/req_tbs/tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.sv:51: FAIL: [REQ_CARRY_PROPAGATION_WITH_ORSEL] normal_carry_generate failed\n       Time: 10000 Scope: tb_REQ_CARRY_PROPAGATION_WITH_ORSEL.test_normal_carry_generate",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

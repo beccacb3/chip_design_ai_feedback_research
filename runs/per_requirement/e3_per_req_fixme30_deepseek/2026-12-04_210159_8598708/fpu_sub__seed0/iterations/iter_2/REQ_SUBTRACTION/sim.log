@@ -1,3 +1,0 @@
-INFO: [REQ_SUBTRACTION] basic_subtraction passed
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_SUBTRACTION.sv:77: FAIL: [REQ_SUBTRACTION] equal_operands: diff_2 mismatch. Expected 00000000000000, got 40000000000000
-       Time: 150000 Scope: tb_REQ_SUBTRACTION.perform_subtraction

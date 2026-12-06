@@ -1,3 +1,0 @@
-Found DO=KI opcode: 008
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/p16c5x_alu__seed0/iterations/iter_2/req_tbs/tb_REQ_ALU_DIGIT_CARRY_FLAG.sv:166: FAIL: [REQ_ALU_DIGIT_CARRY_FLAG] Cannot find ALU_Op that writes W. Cannot proceed with DC tests.
-       Time: 2670000 Scope: tb_REQ_ALU_DIGIT_CARRY_FLAG.discover_write_w_op

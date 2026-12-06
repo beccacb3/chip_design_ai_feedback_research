@@ -1,0 +1,3 @@
+Starting REQ_OPERAND_ALIGNMENT tests...
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/iterations/iter_2/req_tbs/tb_REQ_OPERAND_ALIGNMENT.sv:64: FAIL: [REQ_OPERAND_ALIGNMENT] no_alignment_shift: Timeout waiting for ready
+       Time: 1025000 Scope: tb_REQ_OPERAND_ALIGNMENT.wait_ready_and_check

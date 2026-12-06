@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/a25_wishbone_buf__seed0/iterations/iter_1/req_tbs/tb_REQ_VALID_OUTPUT_CONTROL.sv:108: FAIL: [REQ_VALID_OUTPUT_CONTROL] valid output asserted while waiting for read data
+       Time: 55000 Scope: tb_REQ_VALID_OUTPUT_CONTROL

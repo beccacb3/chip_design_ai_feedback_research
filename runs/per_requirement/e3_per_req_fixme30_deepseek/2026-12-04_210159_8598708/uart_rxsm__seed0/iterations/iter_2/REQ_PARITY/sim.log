@@ -1,2 +1,0 @@
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_PARITY.sv:159: FAIL: [REQ_PARITY] Test 1: WE_RHR not asserted
-       Time: 2136000 Scope: tb_REQ_PARITY.check_data

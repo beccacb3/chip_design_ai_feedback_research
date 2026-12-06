@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/idex_stage__seed0/iterations/iter_2/req_tbs/tb_REQ_SIGN_EXTEND_IMMEDIATE.sv:348: FAIL: [REQ_SIGN_EXTEND_IMMEDIATE] After ID_Flush, expected EX_SignExtImm = 32'h00000000, got 32'h00005555
-       Time: 375000 Scope: tb_REQ_SIGN_EXTEND_IMMEDIATE

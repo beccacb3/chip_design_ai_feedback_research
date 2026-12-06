@@ -1,8 +1,0 @@
-Test: write_when_empty
-Test: write_to_first_slot
-Test: write_to_last_slot
-Test: write_when_not_full
-Test: write_pointer_wrap_around
-Test: write_when_full
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:84: FAIL: [REQ_WRITE_OPERATION] Data mismatch at slot 0: expected f1, got ff
-       Time: 2070000 Scope: tb_REQ_WRITE_OPERATION.check_write

@@ -1,6 +1,0 @@
-at time        55 ns ERROR: all banks must be Precharge before Load Mode Register
-at time        55 ns ERROR: tRC violation during Load Mode Register
-at time        85 ns ERROR: Bank 0 is not Precharged.
-at time       145 ns ERROR: tWR violation during Precharge all bank
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mt48lc8m16a2__seed0/iterations/iter_2/req_tbs/tb_REQ_BURST_OPERATION.sv:199: FAIL: [REQ_BURST_OPERATION] sequential_burst_length_2: Data mismatch at burst position 0, expected a000, got zzzz
-       Time: 226000 Scope: tb_REQ_BURST_OPERATION.check_burst

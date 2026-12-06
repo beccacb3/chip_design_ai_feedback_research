@@ -1,6 +1,0 @@
-DEBUG i2c_slave; stop condition detected at                    0
-Test 1: Address match with write
-DEBUG i2c_slave; start condition detected at                12000
-DEBUG i2c_slave; command byte received (write) at                87000
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/i2c_slave_model__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDRESS_RECOGNITION.sv:221: FAIL: [REQ_ADDRESS_RECOGNITION] Address write ack - Expected ACK (SDA low)
-       Time: 98000 Scope: tb_REQ_ADDRESS_RECOGNITION.check_ack

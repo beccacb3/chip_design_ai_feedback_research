@@ -1,0 +1,7 @@
+Running: mux_selects_master1
+Running: mux_selects_master1_with_strobe
+Running: mux_selects_master1_write
+Running: distinct_master_data
+Running: master1_zero_values
+Running: master1_all_ones
+PASS: [REQ_OUTPUT_MUX_MASTER1]

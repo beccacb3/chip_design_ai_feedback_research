@@ -1,2 +1,0 @@
-FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/rtcdate__seed0/iterations/iter_2/req_tbs/tb_REQ_WISHBONE_READ.sv:78: FAIL: [REQ_WISHBONE_READ] Data format mismatch. Expected: 00002001, Got: 20000101
-       Time: 31000 Scope: tb_REQ_WISHBONE_READ.check_read_format

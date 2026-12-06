@@ -1,0 +1,2 @@
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/mix_columns__seed0/iterations/iter_1/req_tbs/tb_REQ_BYTE_EXTRACTION.sv:124: FAIL: [REQ_BYTE_EXTRACTION] byte0_distinct: mix_out_enc mismatch. Expected ababab4d, got ababe64d
+       Time: 1000 Scope: tb_REQ_BYTE_EXTRACTION.check_mix_columns

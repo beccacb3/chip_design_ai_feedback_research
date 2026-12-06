@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/REQ_RESET/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nTest 1: Reset asserted from idle state\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:171: FAIL: [REQ_RESET] o_axi_awready not 0 after reset (got 1)\n       Time: 25000 Scope: tb_REQ_RESET.check_reset_values",
+    "details": {
+      "stdout": "Test 1: Reset asserted from idle state\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:171: FAIL: [REQ_RESET] o_axi_awready not 0 after reset (got 1)\n       Time: 25000 Scope: tb_REQ_RESET.check_reset_values",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\nTest 1: Reset asserted from idle state\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__COV__:aximwr2wbsp.v:184\n__COV__:aximwr2wbsp.v:183\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:171: FAIL: [REQ_RESET] o_axi_awready not 0 after reset (got 1)\n       Time: 25000 Scope: tb_REQ_RESET.check_reset_values\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\nTest 1: Reset asserted from idle state\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:aw_ready_when_space\n__FCOV__:REQ_FIFO_FULL_BACKPRESSURE:w_ready_when_space\n__COV__:aximwr2wbsp.v:199\n__COV__:aximwr2wbsp.v:198\n__COV__:aximwr2wbsp.v:197\n__FCOV__:REQ_RESET:reset_asserted\n__COV__:aximwr2wbsp.v:50\n__COV__:aximwr2wbsp.v:71\n__COV__:aximwr2wbsp.v:72\n__COV__:aximwr2wbsp.v:73\n__COV__:aximwr2wbsp.v:75\n__COV__:aximwr2wbsp.v:194\n__COV__:aximwr2wbsp.v:192\n__COV__:aximwr2wbsp.v:188\n__COV__:aximwr2wbsp.v:182\n__COV__:aximwr2wbsp.v:179\n__COV__:aximwr2wbsp.v:175\n__COV__:aximwr2wbsp.v:129\n__COV__:aximwr2wbsp.v:130\n__COV__:aximwr2wbsp.v:131\n__COV__:aximwr2wbsp.v:132\n__COV__:aximwr2wbsp.v:133\n__COV__:aximwr2wbsp.v:118\n__COV__:aximwr2wbsp.v:114\n__COV__:aximwr2wbsp.v:110\n__COV__:aximwr2wbsp.v:92\n__COV__:aximwr2wbsp.v:93\n__COV__:aximwr2wbsp.v:94\n__COV__:aximwr2wbsp.v:104\n__COV__:aximwr2wbsp.v:105\n__COV__:aximwr2wbsp.v:106\n__COV__:aximwr2wbsp.v:196\n__COV__:aximwr2wbsp.v:184\n__COV__:aximwr2wbsp.v:183\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_RESET.sv:171: FAIL: [REQ_RESET] o_axi_awready not 0 after reset (got 1)\n       Time: 25000 Scope: tb_REQ_RESET.check_reset_values\n__COV__:aximwr2wbsp.v:195\n__COV__:aximwr2wbsp.v:180",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

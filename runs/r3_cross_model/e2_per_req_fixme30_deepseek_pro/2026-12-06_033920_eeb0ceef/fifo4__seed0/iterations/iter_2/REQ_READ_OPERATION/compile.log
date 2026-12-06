@@ -1,3 +1,0 @@
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:40: warning: task definition for "init_dut" has an empty port declaration list!
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:116: warning: task definition for "check_flags" has an empty port declaration list!
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_OPERATION.sv:132: warning: task definition for "fill_fifo" has an empty port declaration list!

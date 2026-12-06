@@ -1,0 +1,268 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/uart_rxsm__seed0/iterations/iter_0/REQ_START_DETECTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "PASS: [REQ_START_DETECTION]",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement groups passing: 6/8 (exercised: 6/8, 75%).\n  - [REQ_RESET] (Reset initializes the receiver state, bit counter, receive register, output data and write enable.): PASS\n  - [REQ_RECEIVE_TIMING] (The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.): PASS\n  - [REQ_START_DETECTION] (The receiver waits for a start bit and validates the start condition before receiving data.): PASS\n  - [REQ_DATA_RECEPTION] (Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.): PASS\n  - [REQ_PARITY] (Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.): PASS\n  - [REQ_STOP_BITS] (Validate the configured number of stop bits and detect invalid stop-bit values.): NOT EXERCISED\n  - [REQ_ERROR_RECOVERY] (Report parity or framing errors and recover to the waiting state for subsequent reception.): NOT EXERCISED\n  - [REQ_RECEIVE_OUTPUT] (Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 8,
+      "exercised_groups": 6,
+      "passing_groups": 6,
+      "req_group_coverage_score": 0.75,
+      "groups": {
+        "REQ_RESET": {
+          "description": "Reset initializes the receiver state, bit counter, receive register, output data and write enable.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_TIMING": {
+          "description": "The receiver uses CE_16x and the bit counter to control serial data sampling and FSM advancement.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_START_DETECTION": {
+          "description": "The receiver waits for a start bit and validates the start condition before receiving data.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_DATA_RECEPTION": {
+          "description": "Receive serial data into the parallel register using the specified seven-bit and eight-bit modes.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_PARITY": {
+          "description": "Support disabled parity and enabled odd, even and both stick parity modes, including parity errors.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_STOP_BITS": {
+          "description": "Validate the configured number of stop bits and detect invalid stop-bit values.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_ERROR_RECOVERY": {
+          "description": "Report parity or framing errors and recover to the waiting state for subsequent reception.",
+          "exercised": false,
+          "passed": false,
+          "assertion_failures": []
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "description": "Transfer received parallel data and the error bit to RD and indicate availability through WE_RHR.",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "RTL code coverage: 23/37 (62%, target 100%).\n  - [REQ_RESET] code coverage: 5/5 (100%)\n  - [REQ_RECEIVE_TIMING] code coverage: 5/5 (100%)\n  - [REQ_START_DETECTION] code coverage: 5/5 (100%)\n  - [REQ_DATA_RECEPTION] code coverage: 1/9 (11%) -- uncovered RTL lines: [78, 79, 80, 81, 82, 83, 84, 85]\n  - [REQ_PARITY] code coverage: 5/8 (62%) -- uncovered RTL lines: [95, 96, 97]\n  - [REQ_STOP_BITS] code coverage: 2/3 (67%) -- uncovered RTL lines: [101]\n  - [REQ_ERROR_RECOVERY] code coverage: 2/4 (50%) -- uncovered RTL lines: [107, 148]\n  - [REQ_RECEIVE_OUTPUT] code coverage: 3/5 (60%) -- uncovered RTL lines: [101, 107]\nUncovered RTL statements:\n  - UART_RXSM.v:78: pShift0   :  RSR[0] <= #1 RxD;\n  - UART_RXSM.v:79: pShift1   :  RSR[1] <= #1 RxD;\n  - UART_RXSM.v:80: pShift2   :  RSR[2] <= #1 RxD;\n  - UART_RXSM.v:81: pShift3   :  RSR[3] <= #1 RxD;\n  - UART_RXSM.v:82: pShift4   :  RSR[4] <= #1 RxD;\n  - UART_RXSM.v:83: pShift5   :  RSR[5] <= #1 RxD;\n  - UART_RXSM.v:84: pShift6   :  RSR[6] <= #1 RxD;\n  - UART_RXSM.v:85: pShift7   :  RSR[7] <= #1 RxD;\n  - UART_RXSM.v:95: 2'b01 : Err <= ~EvnPar;\n  - UART_RXSM.v:96: 2'b10 : Err <=  RxD;\n  - UART_RXSM.v:97: 2'b11 : Err <= ~RxD;\n  - UART_RXSM.v:101: assign CE_RD = CE_RxSM & (((RxSM == pChkStop1) & RxD) | (RxSM == pRcvError));\n  - UART_RXSM.v:107: RD <= #1 {(RxSM == pRcvError), RSR};\n  - UART_RXSM.v:148: pRcvError  :  RxSM <= #1 pWaitMark;",
+    "details": {
+      "available": true,
+      "total_points": 37,
+      "covered_points": 23,
+      "coverage_score": 0.6216,
+      "uncovered_lines": [
+        "UART_RXSM.v:78: pShift0   :  RSR[0] <= #1 RxD;",
+        "UART_RXSM.v:79: pShift1   :  RSR[1] <= #1 RxD;",
+        "UART_RXSM.v:80: pShift2   :  RSR[2] <= #1 RxD;",
+        "UART_RXSM.v:81: pShift3   :  RSR[3] <= #1 RxD;",
+        "UART_RXSM.v:82: pShift4   :  RSR[4] <= #1 RxD;",
+        "UART_RXSM.v:83: pShift5   :  RSR[5] <= #1 RxD;",
+        "UART_RXSM.v:84: pShift6   :  RSR[6] <= #1 RxD;",
+        "UART_RXSM.v:85: pShift7   :  RSR[7] <= #1 RxD;",
+        "UART_RXSM.v:95: 2'b01 : Err <= ~EvnPar;",
+        "UART_RXSM.v:96: 2'b10 : Err <=  RxD;",
+        "UART_RXSM.v:97: 2'b11 : Err <= ~RxD;",
+        "UART_RXSM.v:101: assign CE_RD = CE_RxSM & (((RxSM == pChkStop1) & RxD) | (RxSM == pRcvError));",
+        "UART_RXSM.v:107: RD <= #1 {(RxSM == pRcvError), RSR};",
+        "UART_RXSM.v:148: pRcvError  :  RxSM <= #1 pWaitMark;"
+      ],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            65,
+            74,
+            105,
+            112,
+            119
+          ],
+          "covered_lines": [
+            65,
+            74,
+            105,
+            112,
+            119
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_RECEIVE_TIMING": {
+          "rtl_lines": [
+            61,
+            65,
+            67,
+            69,
+            70
+          ],
+          "covered_lines": [
+            61,
+            65,
+            67,
+            69,
+            70
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_START_DETECTION": {
+          "rtl_lines": [
+            43,
+            47,
+            48,
+            49,
+            77
+          ],
+          "covered_lines": [
+            43,
+            47,
+            48,
+            49,
+            77
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_DATA_RECEPTION": {
+          "rtl_lines": [
+            50,
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "covered_lines": [
+            50
+          ],
+          "uncovered_lines": [
+            78,
+            79,
+            80,
+            81,
+            82,
+            83,
+            84,
+            85
+          ],
+          "coverage_score": 0.1111
+        },
+        "REQ_PARITY": {
+          "rtl_lines": [
+            58,
+            89,
+            90,
+            94,
+            95,
+            96,
+            97,
+            100
+          ],
+          "covered_lines": [
+            58,
+            89,
+            90,
+            94,
+            100
+          ],
+          "uncovered_lines": [
+            95,
+            96,
+            97
+          ],
+          "coverage_score": 0.625
+        },
+        "REQ_STOP_BITS": {
+          "rtl_lines": [
+            59,
+            60,
+            101
+          ],
+          "covered_lines": [
+            59,
+            60
+          ],
+          "uncovered_lines": [
+            101
+          ],
+          "coverage_score": 0.6667
+        },
+        "REQ_ERROR_RECOVERY": {
+          "rtl_lines": [
+            60,
+            100,
+            107,
+            148
+          ],
+          "covered_lines": [
+            60,
+            100
+          ],
+          "uncovered_lines": [
+            107,
+            148
+          ],
+          "coverage_score": 0.5
+        },
+        "REQ_RECEIVE_OUTPUT": {
+          "rtl_lines": [
+            101,
+            105,
+            107,
+            112,
+            114
+          ],
+          "covered_lines": [
+            105,
+            112,
+            114
+          ],
+          "uncovered_lines": [
+            101,
+            107
+          ],
+          "coverage_score": 0.6
+        }
+      }
+    }
+  }
+]

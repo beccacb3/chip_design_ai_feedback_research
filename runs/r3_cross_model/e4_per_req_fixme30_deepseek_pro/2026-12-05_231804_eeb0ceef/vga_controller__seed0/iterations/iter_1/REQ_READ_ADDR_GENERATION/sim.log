@@ -1,3 +1,0 @@
-Testing read_addr_active and read_addr_inactive scenarios...
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/vga_controller__seed0/iterations/iter_1/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:227: FAIL: [REQ_READ_ADDR_GENERATION] read_addr mismatch at hc=5, vc=0. Expected 0, got 1
-       Time: 430000 Scope: tb_REQ_READ_ADDR_GENERATION.check_outputs

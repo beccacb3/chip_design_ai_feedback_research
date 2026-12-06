@@ -1,5 +1,0 @@
-Starting test: valid_zero_read_data
-Completed test: valid_zero_read_data
-Starting test: valid_nonzero_read_data
-Completed test: valid_nonzero_read_data
-PASS: [REQ_READ_DATA_FORWARDING]

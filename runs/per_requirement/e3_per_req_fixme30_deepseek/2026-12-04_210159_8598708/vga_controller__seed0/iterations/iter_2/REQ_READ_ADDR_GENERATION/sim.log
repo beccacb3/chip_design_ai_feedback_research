@@ -1,3 +1,0 @@
-Testing active region positions...
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:91: FAIL: [REQ_READ_ADDR_GENERATION] VGA color mismatch at hc=0, vc=0: expected R=1 G=0 B=0, got R=10 G=0 B=0
-       Time: 291000 Scope: tb_REQ_READ_ADDR_GENERATION.check_position

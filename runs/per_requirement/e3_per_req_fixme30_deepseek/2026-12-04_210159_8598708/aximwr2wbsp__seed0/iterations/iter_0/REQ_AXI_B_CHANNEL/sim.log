@@ -1,3 +1,0 @@
-Starting test: b_handshake
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:180: FAIL: [REQ_AXI_B_CHANNEL] bvalid not asserted when expected
-       Time: 115000 Scope: tb_REQ_AXI_B_CHANNEL.check_response

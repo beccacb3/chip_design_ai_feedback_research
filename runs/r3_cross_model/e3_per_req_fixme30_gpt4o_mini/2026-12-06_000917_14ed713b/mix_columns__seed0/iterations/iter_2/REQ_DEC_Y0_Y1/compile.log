@@ -1,4 +1,0 @@
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:16: syntax error
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:32: error: Syntax error in task/function port declaration.
-/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/mix_columns__seed0/iterations/iter_2/req_tbs/tb_REQ_DEC_Y0_Y1.sv:41: syntax error
-I give up.

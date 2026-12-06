@@ -1,0 +1,9 @@
+Starting REQ_GRAY_ENCODING tests...
+Test 1: Write pointer zero
+Test 2: Write pointer nonzero
+Test 3: Read pointer zero
+Test 4: Read pointer nonzero
+Test 5: CDC integrity check
+PASS: [REQ_READ_STATUS]
+PASS: [REQ_GRAY_ENCODING]
+ALL TESTS PASSED

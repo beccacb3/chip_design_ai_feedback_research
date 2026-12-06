@@ -1,0 +1,2 @@
+FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_0/req_tbs/tb_REQ_HORIZONTAL_SYNC_TIMING.sv:188: FAIL: [REQ_HORIZONTAL_SYNC_TIMING] hc counter out of range: 800
+       Time: 31991000 Scope: tb_REQ_HORIZONTAL_SYNC_TIMING

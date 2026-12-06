@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ima_adpcm_dec__seed0/final/testbench.sv:161: FAIL: [REQ_OUTPUT_INVALID] Expected outValid to be low when predictor is not valid.
-       Time: 20000 Scope: ima_adpcm_dec_combined_tb.u_REQ_OUTPUT_INVALID
-

@@ -60,8 +60,8 @@ Date: 2026-12-01 (Full 30-design `fixme30` suite)
 - Mean requirement-mapped code coverage: 96.4%
 - Mean requirement-group coverage: 98.8%
 - Mean functional coverage: 95.3%
-- Rule-based mutants generated & compile-verified: 86 across all 30 designs (`scripts/generate_mutants.py`)
-- Framework regression tests: 67/67 passed
+- Rule-based mutants generated & compile-verified: 86 across all 30 designs (`scripts/generate_mutants.py`); **75/86 (87.2%) detected** by the reference testbenches (remaining 11 are potentially equivalent or outside default parameter configurations)
+- Framework regression tests: 98/98 passed (`make test`)
 
 All coverage means are calculated across all 30 references. See [`docs/fixme30_issues.md`](../docs/fixme30_issues.md) for the full 30-design audit of spec–RTL discrepancies and RTL quirks.
 
@@ -80,10 +80,11 @@ All coverage means are calculated across all 30 references. See [`docs/fixme30_i
   fractional rasterization, off-screen clipping, FIFO
   concurrency and SDRAM timing corner cases are not
   exhaustively tested.
-- Known specification-RTL discrepancies are documented
-  separately under known_discrepancies/.
-- Mutation effectiveness remains pending until the
-  complete validated mutation dataset is available.
+- Known specification–RTL discrepancies are documented
+  separately under [`known_discrepancies/`](known_discrepancies/) and [`docs/fixme30_issues.md`](../docs/fixme30_issues.md).
+- Of the 86 compile-verified mutants, 11 survive the reference testbenches;
+  formal equivalence checking to separate truly equivalent mutants from
+  untested corner cases has not been performed.
 - Exhaustive runtime reachability of all coverage probes
   has not been established.
 

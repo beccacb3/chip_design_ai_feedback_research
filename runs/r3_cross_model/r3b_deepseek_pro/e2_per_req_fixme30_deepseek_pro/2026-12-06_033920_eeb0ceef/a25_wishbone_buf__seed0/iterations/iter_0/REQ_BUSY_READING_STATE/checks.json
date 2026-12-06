@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/REQ_BUSY_READING_STATE/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nStarting busy_reading_set test...\nbusy_reading_set: observed valid read request accepted.\nStarting busy_reading_clear test...\nbusy_reading_clear: observed i_rdata_valid asserted.\nStarting additional busy_reading re-set test...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:171: FAIL: [REQ_BUSY_READING_STATE] busy_reading re-set: Expected o_valid && !o_write && i_accepted, got o_valid=0 o_write=0 i_accepted=1\n       Time: 115000 Scope: tb_REQ_BUSY_READING_STATE",
+    "details": {
+      "stdout": "Starting busy_reading_set test...\nbusy_reading_set: observed valid read request accepted.\nStarting busy_reading_clear test...\nbusy_reading_clear: observed i_rdata_valid asserted.\nStarting additional busy_reading re-set test...\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_0/req_tbs/tb_REQ_BUSY_READING_STATE.sv:171: FAIL: [REQ_BUSY_READING_STATE] busy_reading re-set: Expected o_valid && !o_write && i_accepted, got o_valid=0 o_write=0 i_accepted=1\n       Time: 115000 Scope: tb_REQ_BUSY_READING_STATE",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

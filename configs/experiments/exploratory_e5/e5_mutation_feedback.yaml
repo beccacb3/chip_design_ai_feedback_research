@@ -1,6 +1,6 @@
 # E5: All of E4 + composable black-box mutation feedback on disjoint feedback_mutants/.
 # Final evaluation (§4.1.2) still evaluates exclusively on held-out golden/mutants/.
-extends: configs/experiments/single_file/e4_functional_coverage.yaml
+extends: configs/experiments/r1_single_file/e4_functional_coverage.yaml
 name: e5_mutation_feedback
 testing:
   - configs/testing/compile.yaml

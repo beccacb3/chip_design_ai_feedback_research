@@ -1,4 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_0/testbench.sv:412: FAIL: [REQ_ALU_EXECUTION] Expected 3, got xx for opcode 4
-       Time: 10000 Scope: ae18_core_combined_tb.u_REQ_ALU_EXECUTION.perform_alu_operation
-FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ae18_core__seed0/iterations/iter_0/testbench.sv:531: FAIL: [REQ_STATUS_FLAGS] Status flags mismatch. Expected: 11111, Actual: xxxxx
-       Time: 10000 Scope: ae18_core_combined_tb.u_REQ_STATUS_FLAGS.check_status_flags

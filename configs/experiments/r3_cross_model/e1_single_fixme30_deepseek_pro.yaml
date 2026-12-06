@@ -1,4 +1,0 @@
-# R3 Cross-Model (Single-File E1): deepseek_pro on FixMe-30.
-extends: configs/experiments/single_file/e1_monolithic.yaml
-name: e1_single_fixme30_deepseek_pro
-model: configs/models/deepseek_v4_pro.yaml

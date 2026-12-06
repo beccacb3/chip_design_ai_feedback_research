@@ -1,0 +1,2 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_DESTINATION_READ.sv:65: warning: task definition for "init_signals" has an empty port declaration list!
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_DESTINATION_READ.sv:86: warning: task definition for "wait_clk" has an empty port declaration list!

@@ -1,0 +1,3 @@
+Testing write_to_file...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/ae18_core__seed0/iterations/iter_1/req_tbs/tb_REQ_DATA_MEMORY_WRITE.sv:87: FAIL: [REQ_DATA_MEMORY_WRITE] Timeout waiting for instruction fetch
+       Time: 10115000 Scope: tb_REQ_DATA_MEMORY_WRITE.wait_for_instruction_fetch

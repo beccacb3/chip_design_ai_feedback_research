@@ -1,3 +1,0 @@
-extends: configs/experiments/single_file/e2_requirement_groups.yaml
-name: e2_requirement_groups_deepseek
-model: configs/models/deepseek_v4_flash.yaml

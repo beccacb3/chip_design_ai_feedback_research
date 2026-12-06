@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_SHIFT_ROTATE.sv:96: FAIL: [REQ_ALU_SHIFT_ROTATE] swap_nibbles failed. Expected: 5a, Got: a6
+       Time: 30000 Scope: tb_REQ_ALU_SHIFT_ROTATE.swap_nibbles

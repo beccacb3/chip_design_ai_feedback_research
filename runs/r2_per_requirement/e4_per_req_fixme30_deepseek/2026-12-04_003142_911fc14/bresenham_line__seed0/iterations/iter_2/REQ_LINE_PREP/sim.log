@@ -1,0 +1,3 @@
+Starting REQ_LINE_PREP tests...
+FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/bresenham_line__seed0/iterations/iter_2/req_tbs/tb_REQ_LINE_PREP.sv:105: FAIL: [REQ_LINE_PREP] Test 1: delta_major = 655360, expected 10
+       Time: 50000 Scope: tb_REQ_LINE_PREP.check_line_prep

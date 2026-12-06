@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e4_single_fixme15_claude_sonnet_5_5/2026-12-05_200528_eeb0ceef/dffr_async__seed0/final/testbench.sv:14: FAIL: [REQ_ASYNC_RESET] q=ff exp=00
+       Time: 9000 Scope: tb.chk
+

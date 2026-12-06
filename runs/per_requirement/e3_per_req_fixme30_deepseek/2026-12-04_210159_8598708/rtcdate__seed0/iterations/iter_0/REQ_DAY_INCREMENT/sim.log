@@ -1,2 +1,0 @@
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_DAY_INCREMENT.sv:90: FAIL: [REQ_DAY_INCREMENT] Day mismatch: expected 01, got 29
-       Time: 530000 Scope: tb_REQ_DAY_INCREMENT.check_date

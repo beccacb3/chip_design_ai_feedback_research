@@ -1,2 +1,0 @@
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spixif__seed0/iterations/iter_0/req_tbs/tb_REQ_RESET_INIT.sv:109: FAIL: [REQ_RESET_INIT] Output changed during reset
-       Time: 15000 Scope: tb_REQ_RESET_INIT

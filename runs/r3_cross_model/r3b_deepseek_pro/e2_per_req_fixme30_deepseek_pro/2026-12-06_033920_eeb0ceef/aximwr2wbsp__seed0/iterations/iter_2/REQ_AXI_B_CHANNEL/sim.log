@@ -1,0 +1,3 @@
+TEST: b_handshake
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/aximwr2wbsp__seed0/iterations/iter_2/req_tbs/tb_REQ_AXI_B_CHANNEL.sv:135: FAIL: [REQ_AXI_B_CHANNEL] Timeout waiting for wb_cyc && wb_stb
+       Time: 10075000 Scope: tb_REQ_AXI_B_CHANNEL.complete_wb_transaction

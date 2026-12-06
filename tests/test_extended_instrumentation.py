@@ -10,7 +10,7 @@ from evaluation.simulation import compile_verilog, run_simulation
 from framework.config import load_experiment
 
 sim = load_experiment(
-    "configs/experiments/single_file/e1_monolithic.yaml"
+    "configs/experiments/r1_single_file/e1_monolithic.yaml"
 ).simulation
 
 rtl = """

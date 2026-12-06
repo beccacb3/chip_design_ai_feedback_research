@@ -1,4 +1,0 @@
-PASS: [REQ_PREDICTOR_INVALID]
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/ima_adpcm_dec__seed0/final/testbench.sv:484: FAIL: [REQ_OUTPUT_INVALID] outValid not 0 after mid-operation reset
-       Time: 896000 Scope: ima_adpcm_dec_combined_tb.u_REQ_OUTPUT_INVALID
-

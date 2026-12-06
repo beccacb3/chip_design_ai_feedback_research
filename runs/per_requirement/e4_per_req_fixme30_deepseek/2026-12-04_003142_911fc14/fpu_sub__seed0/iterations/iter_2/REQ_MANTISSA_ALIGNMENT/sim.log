@@ -1,2 +1,0 @@
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_MANTISSA_ALIGNMENT.sv:29: FAIL: [REQ_MANTISSA_ALIGNMENT] Mismatch: opa=3ff0000000000000 opb=3fe0000000000000 op=0 got sign=0 diff=40000000000000 exp=3fe expected sign=0 diff=08000000000000 exp=3fe
-       Time: 126000 Scope: tb_REQ_MANTISSA_ALIGNMENT.check

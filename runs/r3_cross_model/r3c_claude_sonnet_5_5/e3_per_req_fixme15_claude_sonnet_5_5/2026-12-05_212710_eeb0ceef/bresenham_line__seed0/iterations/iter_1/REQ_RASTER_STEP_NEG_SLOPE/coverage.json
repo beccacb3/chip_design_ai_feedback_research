@@ -1,0 +1,245 @@
+{
+  "available": true,
+  "total_points": 79,
+  "covered_points": 67,
+  "coverage_score": 0.8481,
+  "uncovered_lines": [
+    "bresenham_line.v:101: ydiff                <= pixel0_y_i - pixel1_y_i;",
+    "bresenham_line.v:102: minor_slope_positive <= 1'b1;",
+    "bresenham_line.v:119: ydiff                <= pixel1_y_i - pixel0_y_i;",
+    "bresenham_line.v:120: minor_slope_positive <= 1'b1;",
+    "bresenham_line.v:166: major_o   <=  major_o + 1'b1;",
+    "bresenham_line.v:169: eps     <=  eps_delta_minor - delta_major;",
+    "bresenham_line.v:170: minor_o <=  minor_o + 1'b1;",
+    "bresenham_line.v:173: eps     <=  eps_delta_minor;",
+    "bresenham_line.v:177: major_o   <=  major_o + 1'b1;",
+    "bresenham_line.v:180: eps     <=  eps_delta_minor - delta_major;",
+    "bresenham_line.v:181: minor_o <=  minor_o + 1'b1;",
+    "bresenham_line.v:184: eps     <=  eps_delta_minor;"
+  ],
+  "per_requirement_group": {
+    "REQ_RESET": {
+      "rtl_lines": [
+        40,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "covered_lines": [
+        40,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_WAIT_STATE": {
+      "rtl_lines": [
+        45,
+        84,
+        85,
+        86,
+        89,
+        90,
+        91,
+        92,
+        93,
+        96,
+        97,
+        101,
+        102,
+        107,
+        108,
+        109,
+        110,
+        111,
+        114,
+        115,
+        119,
+        120
+      ],
+      "covered_lines": [
+        45,
+        84,
+        85,
+        86,
+        89,
+        90,
+        91,
+        92,
+        93,
+        96,
+        97,
+        107,
+        108,
+        109,
+        110,
+        111,
+        114,
+        115
+      ],
+      "uncovered_lines": [
+        101,
+        102,
+        119,
+        120
+      ],
+      "coverage_score": 0.8182
+    },
+    "REQ_LINE_PREP": {
+      "rtl_lines": [
+        47,
+        128,
+        129,
+        130,
+        134,
+        135,
+        136
+      ],
+      "covered_lines": [
+        47,
+        128,
+        129,
+        130,
+        134,
+        135,
+        136
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_LINE_STATE_INIT": {
+      "rtl_lines": [
+        49,
+        143,
+        144,
+        145,
+        149,
+        150,
+        151,
+        153,
+        154,
+        155,
+        156
+      ],
+      "covered_lines": [
+        49,
+        143,
+        144,
+        145,
+        149,
+        150,
+        151,
+        153,
+        154,
+        155,
+        156
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RASTER_VALIDITY": {
+      "rtl_lines": [
+        160,
+        161
+      ],
+      "covered_lines": [
+        160,
+        161
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RASTER_STEP_POS_SLOPE": {
+      "rtl_lines": [
+        166,
+        169,
+        170,
+        173,
+        177,
+        180,
+        181,
+        184
+      ],
+      "covered_lines": [],
+      "uncovered_lines": [
+        166,
+        169,
+        170,
+        173,
+        177,
+        180,
+        181,
+        184
+      ],
+      "coverage_score": 0.0
+    },
+    "REQ_RASTER_STEP_NEG_SLOPE": {
+      "rtl_lines": [
+        188,
+        191,
+        192,
+        195,
+        199,
+        202,
+        203,
+        206
+      ],
+      "covered_lines": [
+        188,
+        191,
+        192,
+        195,
+        199,
+        202,
+        203,
+        206
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    },
+    "REQ_RASTER_DONE": {
+      "rtl_lines": [
+        52,
+        210,
+        211
+      ],
+      "covered_lines": [
+        52,
+        210,
+        211
+      ],
+      "uncovered_lines": [],
+      "coverage_score": 1.0
+    }
+  }
+}

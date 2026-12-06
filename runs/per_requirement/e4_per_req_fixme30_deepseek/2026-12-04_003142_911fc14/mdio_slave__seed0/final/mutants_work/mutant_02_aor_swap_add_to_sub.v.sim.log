@@ -1,6 +1,0 @@
-Starting scenario: reset_active
-Starting scenario: reset_active_mdio_high
-Starting scenario: reset_active_mdio_low
-Starting scenario: reset_during_activity
-PASS: [REQ_RESET]
-

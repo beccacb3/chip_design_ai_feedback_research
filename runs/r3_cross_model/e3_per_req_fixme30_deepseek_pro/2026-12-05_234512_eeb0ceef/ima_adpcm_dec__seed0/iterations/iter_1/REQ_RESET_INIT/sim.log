@@ -1,6 +1,0 @@
-Starting REQ_RESET_INIT tests...
-Test 1: Basic reset initialization
-Test 2: Reset during normal operation
-Test 3: Reset overrides state load
-Test 4: Reset clears step index
-PASS: [REQ_RESET_INIT]

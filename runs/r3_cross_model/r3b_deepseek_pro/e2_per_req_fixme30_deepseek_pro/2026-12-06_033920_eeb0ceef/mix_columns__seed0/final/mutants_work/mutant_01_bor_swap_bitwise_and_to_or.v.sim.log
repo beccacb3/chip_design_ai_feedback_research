@@ -1,0 +1,8 @@
+Starting REQ_GF_MULT_02 tests...
+=== REQ_DEC_Y2: Intermediate decryption value y[2] verification ===
+Scenario: y0_y1_distinct
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/final/testbench.sv:234: FAIL: [REQ_GF_MULT_02] For input byte 0x00, expected 0x00 but got 0x1b
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_GF_MULT_02.test_single_byte
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/mix_columns__seed0/final/testbench.sv:335: FAIL: [REQ_ENC_MIXCOLUMNS] byte0_input_nonzero: input=0xab000000, expected=0x4dababe6, got=0xbbb0b010
+       Time: 1000 Scope: mix_columns_combined_tb.u_REQ_ENC_MIXCOLUMNS.check_enc
+

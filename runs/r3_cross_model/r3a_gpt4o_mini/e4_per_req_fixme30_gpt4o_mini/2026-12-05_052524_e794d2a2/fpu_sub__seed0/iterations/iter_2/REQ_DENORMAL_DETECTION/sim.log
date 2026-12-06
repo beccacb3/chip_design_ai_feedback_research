@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/fpu_sub__seed0/iterations/iter_2/req_tbs/tb_REQ_DENORMAL_DETECTION.sv:139: FAIL: [REQ_DENORMAL_DETECTION] small_operand_nonzero_by_mantissa: exponent_2 should be 0
+       Time: 70000 Scope: tb_REQ_DENORMAL_DETECTION.test_small_operand_nonzero_by_mantissa

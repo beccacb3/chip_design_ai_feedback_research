@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/wishbonearb__seed0/final/testbench.sv:158: FAIL: Timeout waiting for gnt0 assertion
-       Time: 10855000 Scope: tb_wishboneArb.wait_grant_assert

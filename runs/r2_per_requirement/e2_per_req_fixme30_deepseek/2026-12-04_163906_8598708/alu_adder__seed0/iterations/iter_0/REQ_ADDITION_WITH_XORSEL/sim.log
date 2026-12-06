@@ -1,0 +1,2 @@
+FATAL: /work/runs/e2_per_req_fixme30_deepseek/2026-12-04_163906_8598708/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_ADDITION_WITH_XORSEL.sv:35: FAIL: [REQ_ADDITION_WITH_XORSEL] xorsel_enabled: z mismatch. Expected 56, got 96
+       Time: 1000 Scope: tb_REQ_ADDITION_WITH_XORSEL.check_z

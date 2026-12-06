@@ -1,6 +1,0 @@
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:220: syntax error
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:220: Syntax in assignment statement l-value.
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:221: syntax error
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:221: Syntax in assignment statement l-value.
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:222: syntax error
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_PIXEL_OUTPUT_VISIBLE.sv:222: Syntax in assignment statement l-value.

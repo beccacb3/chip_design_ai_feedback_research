@@ -1,4 +1,0 @@
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/final/testbench.sv:259: warning: task definition for "test_disabled_zero_data" has an empty port declaration list!
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/final/testbench.sv:276: warning: task definition for "test_disabled_nonzero_data" has an empty port declaration list!
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/final/testbench.sv:293: warning: task definition for "test_all_addresses" has an empty port declaration list!
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-02_042709_3537a93/raminfr__seed0/final/testbench.sv:309: warning: task definition for "test_edge_cases" has an empty port declaration list!

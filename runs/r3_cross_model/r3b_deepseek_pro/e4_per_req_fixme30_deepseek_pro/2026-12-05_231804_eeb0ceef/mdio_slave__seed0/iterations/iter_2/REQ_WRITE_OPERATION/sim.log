@@ -1,0 +1,3 @@
+Test 1: write_opcode_detected
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/mdio_slave__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_OPERATION.sv:107: FAIL: [REQ_WRITE_OPERATION] reg_write not asserted when expected (after last data bit sample)
+       Time: 665000 Scope: tb_REQ_WRITE_OPERATION.send_16bit_and_capture_write

@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_ERROR_RECOVERY.sv:76: FAIL: [REQ_ERROR_RECOVERY] RxError not asserted
+       Time: 72160000 Scope: tb_REQ_ERROR_RECOVERY.err_frame

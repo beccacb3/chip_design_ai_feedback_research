@@ -1,0 +1,392 @@
+`timescale 1ns / 1ps
+
+module tb_rtcdate;
+    // DUT signals
+    reg         i_clk;
+    reg         i_ppd;
+    reg         i_wb_cyc;
+    reg         i_wb_stb;
+    reg         i_wb_we;
+    reg  [31:0] i_wb_data;
+    wire        o_wb_ack;
+    wire        o_wb_stall;
+    wire [31:0] o_wb_data;
+
+    // Testbench state
+    reg [4:0]   exp_day;
+    reg [3:0]   exp_mon;
+    reg [14:0]  exp_year;
+    reg         exp_ack;
+    reg [31:0]  exp_rdata;
+
+    // Clock generation
+    always #5 i_clk = ~i_clk;
+
+    // DUT instantiation
+    rtcdate dut (
+        .i_clk      (i_clk),
+        .i_ppd      (i_ppd),
+        .i_wb_cyc   (i_wb_cyc),
+        .i_wb_stb   (i_wb_stb),
+        .i_wb_we    (i_wb_we),
+        .i_wb_data  (i_wb_data),
+        .o_wb_ack   (o_wb_ack),
+        .o_wb_stall (o_wb_stall),
+        .o_wb_data  (o_wb_data)
+    );
+
+    // Helper functions
+    function automatic integer is_leap_year(input [14:0] year);
+        if ((year % 400) == 0)
+            return 1;
+        else if ((year % 100) == 0)
+            return 0;
+        else if ((year % 4) == 0)
+            return 1;
+        else
+            return 0;
+    endfunction
+
+    function automatic integer days_in_month(input [3:0] month, input [14:0] year);
+        case (month)
+            4'd1:  return 31;
+            4'd2:  return is_leap_year(year) ? 29 : 28;
+            4'd3:  return 31;
+            4'd4:  return 30;
+            4'd5:  return 31;
+            4'd6:  return 30;
+            4'd7:  return 31;
+            4'd8:  return 31;
+            4'd9:  return 30;
+            4'd10: return 31;
+            4'd11: return 30;
+            4'd12: return 31;
+            default: return 31;
+        endcase
+    endfunction
+
+    // Advance expected date by one day
+    task automatic advance_expected_date;
+        integer max_day;
+        max_day = days_in_month(exp_mon, exp_year);
+        if (exp_day == max_day) begin
+            exp_day = 1;
+            if (exp_mon == 12) begin
+                exp_mon = 1;
+                exp_year = exp_year + 1;
+            end else begin
+                exp_mon = exp_mon + 1;
+            end
+        end else begin
+            exp_day = exp_day + 1;
+        end
+    endtask
+
+    // Wishbone write task
+    task automatic wb_write(input [31:0] data);
+        @(negedge i_clk);
+        i_wb_cyc  = 1;
+        i_wb_stb  = 1;
+        i_wb_we   = 1;
+        i_wb_data = data;
+        @(negedge i_clk);
+        while (!o_wb_ack) @(negedge i_clk);
+        i_wb_cyc  = 0;
+        i_wb_stb  = 0;
+        i_wb_we   = 0;
+        @(negedge i_clk);
+    endtask
+
+    // Wishbone read task
+    task automatic wb_read;
+        @(negedge i_clk);
+        i_wb_cyc  = 1;
+        i_wb_stb  = 1;
+        i_wb_we   = 0;
+        @(negedge i_clk);
+        while (!o_wb_ack) @(negedge i_clk);
+        i_wb_cyc  = 0;
+        i_wb_stb  = 0;
+        @(negedge i_clk);
+    endtask
+
+    // Check DUT outputs against expected values
+    task automatic check_date;
+        reg [31:0] dut_val;
+        dut_val = o_wb_data;
+        if (dut_val[4:0]   !== exp_day)  $fatal(1, "FAIL: Day mismatch. Expected %0d, got %0d", exp_day, dut_val[4:0]);
+        if (dut_val[11:8]  !== exp_mon)  $fatal(1, "FAIL: Month mismatch. Expected %0d, got %0d", exp_mon, dut_val[11:8]);
+        if (dut_val[26:12] !== exp_year) $fatal(1, "FAIL: Year mismatch. Expected %0d, got %0d", exp_year, dut_val[26:12]);
+    endtask
+
+    // Pulse i_ppd for one cycle
+    task automatic pulse_ppd;
+        @(negedge i_clk);
+        i_ppd = 1;
+        @(negedge i_clk);
+        i_ppd = 0;
+        advance_expected_date;
+    endtask
+
+    // Initialization
+    initial begin
+        i_clk     = 0;
+        i_ppd     = 0;
+        i_wb_cyc  = 0;
+        i_wb_stb  = 0;
+        i_wb_we   = 0;
+        i_wb_data = 32'h0;
+
+        // Wait for reset-like stabilization
+        repeat(5) @(negedge i_clk);
+
+        // Check o_wb_stall is always 0
+        if (o_wb_stall !== 1'b0)
+            $fatal(1, "FAIL: o_wb_stall should be 0, got %b", o_wb_stall);
+
+        // ============================================
+        // Test 1: Read initial date (should be 1/1/0)
+        // ============================================
+        exp_day  = 1;
+        exp_mon  = 1;
+        exp_year = 0;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 2: Basic day increment
+        // ============================================
+        pulse_ppd; // 2/1/0
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 3: Month boundary (January -> February)
+        // ============================================
+        // Advance to Jan 31
+        while (!(exp_day == 31 && exp_mon == 1 && exp_year == 0))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Feb 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 4: February non-leap year (year 1)
+        // ============================================
+        // Advance to Feb 28, year 1
+        while (!(exp_day == 28 && exp_mon == 2 && exp_year == 1))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Mar 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 5: Year boundary (Dec 31 -> Jan 1)
+        // ============================================
+        // Advance to Dec 31, year 1
+        while (!(exp_day == 31 && exp_mon == 12 && exp_year == 1))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Jan 1, year 2
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 6: Leap year (year 4) - Feb 29
+        // ============================================
+        // Advance to Feb 28, year 4
+        while (!(exp_day == 28 && exp_mon == 2 && exp_year == 4))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Feb 29
+        pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Mar 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 7: Century year (year 100) - not leap
+        // ============================================
+        // Advance to Feb 28, year 100
+        while (!(exp_day == 28 && exp_mon == 2 && exp_year == 100))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Mar 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 8: 400-year leap (year 400) - leap
+        // ============================================
+        // Advance to Feb 28, year 400
+        while (!(exp_day == 28 && exp_mon == 2 && exp_year == 400))
+            pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Feb 29
+        pulse_ppd;
+        wb_read;
+        check_date;
+        // Next day should be Mar 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 9: Wishbone write - set specific date
+        // ============================================
+        // Write 15/6/2023
+        wb_write({15'd2023, 4'd6, 5'd15});
+        exp_day  = 15;
+        exp_mon  = 6;
+        exp_year = 2023;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 10: Increment after write
+        // ============================================
+        pulse_ppd; // 16/6/2023
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 11: Write invalid day (day=0) - correction
+        // ============================================
+        wb_write({15'd2023, 4'd6, 5'd0});
+        // Specification says invalid entries are corrected.
+        // The RTL likely forces day to 1 if 0.
+        exp_day  = 1;
+        exp_mon  = 6;
+        exp_year = 2023;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 12: Write invalid month (month=13) - correction
+        // ============================================
+        wb_write({15'd2023, 4'd13, 5'd10});
+        // RTL likely forces month to 1 if > 12
+        exp_day  = 10;
+        exp_mon  = 1;
+        exp_year = 2023;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 13: Write invalid day for month (Feb 30) - correction
+        // ============================================
+        wb_write({15'd2023, 4'd2, 5'd30});
+        // RTL likely forces day to last day of month (28 for 2023)
+        exp_day  = 28;
+        exp_mon  = 2;
+        exp_year = 2023;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 14: Write leap year Feb 29
+        // ============================================
+        wb_write({15'd2024, 4'd2, 5'd29});
+        exp_day  = 29;
+        exp_mon  = 2;
+        exp_year = 2024;
+        wb_read;
+        check_date;
+        // Increment to Mar 1
+        pulse_ppd;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 15: Write non-leap year Feb 29 - correction
+        // ============================================
+        wb_write({15'd2023, 4'd2, 5'd29});
+        // Should be corrected to Feb 28
+        exp_day  = 28;
+        exp_mon  = 2;
+        exp_year = 2023;
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 16: Multiple consecutive i_ppd pulses
+        // ============================================
+        wb_write({15'd2023, 4'd12, 5'd30});
+        exp_day  = 30;
+        exp_mon  = 12;
+        exp_year = 2023;
+        pulse_ppd; // Dec 31
+        pulse_ppd; // Jan 1 2024
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 17: Wishbone ack behavior
+        // ============================================
+        @(negedge i_clk);
+        i_wb_cyc = 1;
+        i_wb_stb = 1;
+        i_wb_we  = 0;
+        @(negedge i_clk);
+        if (o_wb_ack !== 1'b1)
+            $fatal(1, "FAIL: o_wb_ack not asserted during valid cycle");
+        @(negedge i_clk);
+        i_wb_cyc = 0;
+        i_wb_stb = 0;
+        @(negedge i_clk);
+        if (o_wb_ack !== 1'b0)
+            $fatal(1, "FAIL: o_wb_ack not deasserted after cycle");
+
+        // ============================================
+        // Test 18: Year rollover at 32767 (max 15-bit)
+        // ============================================
+        wb_write({15'd32767, 4'd12, 5'd31});
+        exp_day  = 31;
+        exp_mon  = 12;
+        exp_year = 32767;
+        pulse_ppd; // Should roll to year 0
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 19: Month with 30 days (April)
+        // ============================================
+        wb_write({15'd2023, 4'd4, 5'd30});
+        exp_day  = 30;
+        exp_mon  = 4;
+        exp_year = 2023;
+        pulse_ppd; // May 1
+        wb_read;
+        check_date;
+
+        // ============================================
+        // Test 20: Month with 31 days (May)
+        // ============================================
+        wb_write({15'd2023, 4'd5, 5'd31});
+        exp_day  = 31;
+        exp_mon  = 5;
+        exp_year = 2023;
+        pulse_ppd; // June 1
+        wb_read;
+        check_date;
+
+        $display("ALL TESTS PASSED");
+        $finish;
+    end
+
+endmodule

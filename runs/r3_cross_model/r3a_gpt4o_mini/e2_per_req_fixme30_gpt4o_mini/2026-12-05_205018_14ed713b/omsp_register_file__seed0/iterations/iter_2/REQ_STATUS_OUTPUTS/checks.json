@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/REQ_STATUS_OUTPUTS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:93: warning: task definition for \"test_status_flags_output\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:134: warning: task definition for \"test_gie_output_set\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:144: warning: task definition for \"test_cpuoff_output_set\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:154: warning: task definition for \"test_oscoff_output_set\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:164: warning: task definition for \"test_scg1_output_set\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:174: warning: task definition for \"test_gie_output_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:182: warning: task definition for \"test_cpuoff_output_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:190: warning: task definition for \"test_oscoff_output_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:198: warning: task definition for \"test_scg1_output_clear\" has an empty port declaration list!\n/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:206: warning: task definition for \"test_cpuoff_immediate_write\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:109: FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch\n       Time: 30000 Scope: tb_REQ_STATUS_OUTPUTS.test_status_flags_output",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/omsp_register_file__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_OUTPUTS.sv:109: FAIL: [REQ_STATUS_OUTPUTS] status flags output mismatch\n       Time: 30000 Scope: tb_REQ_STATUS_OUTPUTS.test_status_flags_output",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

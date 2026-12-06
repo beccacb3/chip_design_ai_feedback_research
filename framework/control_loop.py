@@ -1,10 +1,10 @@
 """Control flow loop: orchestrates the E1-E4 iteration loop and the Section 4.1 final evaluation stage.
 
 Entry point for `make run`:
-    python3 -m framework.control_loop configs/experiments/single_file/e1_monolithic.yaml
+    python3 -m framework.control_loop configs/experiments/r1_single_file/e1_monolithic.yaml
 
 Entry point for resuming an interrupted run (opt-in `--auto-archive` archives incomplete trials):
-    python3 -m framework.control_loop --resume configs/experiments/single_file/e1_monolithic.yaml runs/<exp>/<ts>_<sha> [--auto-archive]
+    python3 -m framework.control_loop --resume configs/experiments/r1_single_file/e1_monolithic.yaml runs/<exp>/<ts>_<sha> [--auto-archive]
 
 Entry point for `make eval` (re-runs only the final evaluation stage on a saved run):
     python3 -m framework.control_loop --eval-only runs/<experiment>/<timestamp>_<git_sha>

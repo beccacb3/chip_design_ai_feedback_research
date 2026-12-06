@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_DENORMAL_DETECTION.sv:41: FAIL: [REQ_DENORMAL_DETECTION] small zero exp 1500: value/exponent mismatch (got 1554 exp 1524)
-       Time: 210000 Scope: tb_REQ_DENORMAL_DETECTION.check_inv

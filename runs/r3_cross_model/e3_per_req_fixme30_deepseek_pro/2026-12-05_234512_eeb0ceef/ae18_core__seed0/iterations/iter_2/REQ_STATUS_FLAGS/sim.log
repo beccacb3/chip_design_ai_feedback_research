@@ -1,3 +1,0 @@
-=== Test: status_write ===
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_STATUS_FLAGS.sv:563: FAIL: [REQ_STATUS_FLAGS] status_write_all_set: Expected STATUS=8'h1f, got 8'h00
-       Time: 595000 Scope: tb_REQ_STATUS_FLAGS.run_and_check_status

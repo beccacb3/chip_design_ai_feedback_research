@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/wishbonearb__seed0/iterations/iter_1/req_tbs/tb_REQ_REQUEST_STATE_TRANSITIONS.sv:66: FAIL: [REQ_REQUEST_STATE_TRANSITIONS] gnt0 mismatch
+       Time: 30000 Scope: tb_REQ_REQUEST_STATE_TRANSITIONS.check_grant

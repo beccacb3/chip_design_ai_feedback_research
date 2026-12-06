@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/vga_controller__seed0/iterations/iter_2/REQ_READ_ADDR_GENERATION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:83: FAIL: [REQ_READ_ADDR_GENERATION] Expected read_addr 0, got 1\n       Time: 430000 Scope: tb_REQ_READ_ADDR_GENERATION.test_read_addr_active",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/vga_controller__seed0/iterations/iter_2/req_tbs/tb_REQ_READ_ADDR_GENERATION.sv:83: FAIL: [REQ_READ_ADDR_GENERATION] Expected read_addr 0, got 1\n       Time: 430000 Scope: tb_REQ_READ_ADDR_GENERATION.test_read_addr_active",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

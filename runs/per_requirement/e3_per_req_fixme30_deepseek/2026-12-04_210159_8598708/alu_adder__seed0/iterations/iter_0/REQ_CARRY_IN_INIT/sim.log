@@ -1,4 +1,0 @@
-Testing carry_in = 0
-Testing carry_in = 1
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/alu_adder__seed0/iterations/iter_0/req_tbs/tb_REQ_CARRY_IN_INIT.sv:54: FAIL: [REQ_CARRY_IN_INIT] z[0] = 0, expected 1 (carry_in = 1)
-       Time: 5000 Scope: tb_REQ_CARRY_IN_INIT.check_carry_in_init

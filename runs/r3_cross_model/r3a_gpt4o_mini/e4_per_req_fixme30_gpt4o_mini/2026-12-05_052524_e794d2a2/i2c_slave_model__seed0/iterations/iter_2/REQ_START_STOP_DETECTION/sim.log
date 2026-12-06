@@ -1,0 +1,3 @@
+DEBUG i2c_slave; start condition detected at                 5000
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_START_STOP_DETECTION.sv:27: FAIL: [REQ_START_STOP_DETECTION] Start condition not detected correctly.
+       Time: 6000 Scope: tb_REQ_START_STOP_DETECTION.check_start_condition

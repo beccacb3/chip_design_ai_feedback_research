@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/REQ_ADDITION_WITH_XORSEL/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n============================================================\nStarting REQ_ADDITION_WITH_XORSEL tests\n============================================================\n--- Scenario: xorsel_disabled ---\n--- Scenario: xorsel_enabled ---\n--- Scenario: xorsel_disabled_with_carry ---\n--- Scenario: xorsel_enabled_with_carry ---\n--- Additional XORsel gating verification ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDITION_WITH_XORSEL.sv:114: FAIL: [REQ_ADDITION_WITH_XORSEL] Scenario 'gating_cin1_xorsel1': z mismatch. Got ff, expected 00 (x=a5, y=5a, cin=1, ORsel=0, XORsel=1)\n       Time: 4205000 Scope: tb_REQ_ADDITION_WITH_XORSEL.run_test",
+    "details": {
+      "stdout": "============================================================\nStarting REQ_ADDITION_WITH_XORSEL tests\n============================================================\n--- Scenario: xorsel_disabled ---\n--- Scenario: xorsel_enabled ---\n--- Scenario: xorsel_disabled_with_carry ---\n--- Scenario: xorsel_enabled_with_carry ---\n--- Additional XORsel gating verification ---\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/alu_adder__seed0/iterations/iter_1/req_tbs/tb_REQ_ADDITION_WITH_XORSEL.sv:114: FAIL: [REQ_ADDITION_WITH_XORSEL] Scenario 'gating_cin1_xorsel1': z mismatch. Got ff, expected 00 (x=a5, y=5a, cin=1, ORsel=0, XORsel=1)\n       Time: 4205000 Scope: tb_REQ_ADDITION_WITH_XORSEL.run_test",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

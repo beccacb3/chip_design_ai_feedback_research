@@ -1,2 +1,0 @@
-FATAL: /work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_RECEIVE_OUTPUT.sv:130: FAIL: [REQ_RECEIVE_OUTPUT] alid_output_zero: Timeout waiting for WE_RHR
-       Time: 5786000 Scope: tb_REQ_RECEIVE_OUTPUT.wait_and_check_output

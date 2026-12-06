@@ -1,0 +1,12 @@
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:137: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:145: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:153: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:160: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:168: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:175: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:180: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:186: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:193: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:199: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:206: warning: Numeric constant truncated to 2 bits.
+/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:213: warning: Numeric constant truncated to 2 bits.

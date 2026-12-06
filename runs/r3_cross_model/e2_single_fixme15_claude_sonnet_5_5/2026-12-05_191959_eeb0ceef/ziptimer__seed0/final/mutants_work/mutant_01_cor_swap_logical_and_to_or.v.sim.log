@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e2_single_fixme15_claude_sonnet_5_5/2026-12-05_191959_eeb0ceef/ziptimer__seed0/final/testbench.sv:22: FAIL: [REQ_WB_WRITE_DETECTION] read treated as write
-       Time: 1326000 Scope: tb.chk
-

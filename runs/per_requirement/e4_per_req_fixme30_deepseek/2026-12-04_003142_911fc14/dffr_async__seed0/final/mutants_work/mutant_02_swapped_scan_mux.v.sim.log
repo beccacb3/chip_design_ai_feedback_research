@@ -1,5 +1,0 @@
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dffr_async__seed0/final/testbench.sv:354: FAIL: [REQ_NORMAL_CAPTURE] q did not capture din on clock edge. Expected a, got 0
-       Time: 26000 Scope: dffr_async_combined_tb.u_REQ_NORMAL_CAPTURE
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/dffr_async__seed0/final/testbench.sv:410: FAIL: [REQ_SCAN_CAPTURE] scan_zero: q mismatch. Expected 0, got f
-       Time: 26000 Scope: dffr_async_combined_tb.u_REQ_SCAN_CAPTURE.check_outputs
-

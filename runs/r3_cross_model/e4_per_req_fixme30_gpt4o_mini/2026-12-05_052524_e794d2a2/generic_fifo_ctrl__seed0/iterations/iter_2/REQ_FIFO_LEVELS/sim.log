@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/generic_fifo_ctrl__seed0/iterations/iter_2/req_tbs/tb_REQ_FIFO_LEVELS.sv:132: FAIL: [REQ_FIFO_LEVELS] Expected read level to be non-zero, got 0
-       Time: 180000 Scope: tb_REQ_FIFO_LEVELS.test_fifo_levels

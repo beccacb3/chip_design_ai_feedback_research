@@ -1,2 +1,0 @@
-/work/runs/e3_per_req_fixme30_deepseek/2026-12-04_210159_8598708/aximwr2wbsp__seed0/iterations/iter_0/req_tbs/tb_REQ_AXI_AW_CHANNEL.sv:145: error: Cannot find scope timeout_block in tb_REQ_AXI_AW_CHANNEL.do_aw_handshake
-1 error(s) during elaboration.

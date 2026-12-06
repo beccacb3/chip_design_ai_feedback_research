@@ -1,4 +1,0 @@
-Test: year_ones_increment (1999 -> 2000)
-Test 1: december_last_day
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/rtcdate__seed0/iterations/iter_0/testbench.sv:2030: FAIL: [REQ_WISHBONE_READ] Read ack not asserted
-       Time: 80000 Scope: rtcdate_combined_tb.u_REQ_WISHBONE_READ.$unm_blk_138

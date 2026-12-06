@@ -1,3 +1,0 @@
-Test 1: one_stop_mode with valid stop bit
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_STOP_BITS.sv:157: FAIL: [REQ_STOP_BITS] Timeout waiting for state RxStop
-       Time: 1023775000 Scope: tb_REQ_STOP_BITS.wait_for_state

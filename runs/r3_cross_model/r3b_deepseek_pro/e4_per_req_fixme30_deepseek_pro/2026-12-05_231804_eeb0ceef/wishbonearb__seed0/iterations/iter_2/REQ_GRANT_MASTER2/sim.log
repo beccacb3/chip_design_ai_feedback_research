@@ -1,0 +1,4 @@
+Test: master2_granted_with_request
+Test: master2_granted_request_released
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/wishbonearb__seed0/iterations/iter_2/req_tbs/tb_REQ_GRANT_MASTER2.sv:263: FAIL: [REQ_GRANT_MASTER2] Expected gnt2=0 after req2 deassertion, got gnt2=1
+       Time: 195000 Scope: tb_REQ_GRANT_MASTER2

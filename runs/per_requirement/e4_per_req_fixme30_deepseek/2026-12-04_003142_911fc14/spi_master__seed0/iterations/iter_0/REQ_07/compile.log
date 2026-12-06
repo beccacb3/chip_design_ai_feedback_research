@@ -1,3 +1,0 @@
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_07.sv:60: warning: task definition for "reset_dut" has an empty port declaration list!
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_07.sv:78: warning: task definition for "wait_for_busy" has an empty port declaration list!
-/work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/spi_master__seed0/iterations/iter_0/req_tbs/tb_REQ_07.sv:87: warning: task definition for "wait_for_complete" has an empty port declaration list!

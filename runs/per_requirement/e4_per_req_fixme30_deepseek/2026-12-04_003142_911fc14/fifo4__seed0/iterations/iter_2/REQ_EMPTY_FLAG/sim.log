@@ -1,2 +1,0 @@
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fifo4__seed0/iterations/iter_2/req_tbs/tb_REQ_EMPTY_FLAG.sv:87: FAIL: [REQ_EMPTY_FLAG] after clear - empty flag not asserted when FIFO is empty
-       Time: 86000 Scope: tb_REQ_EMPTY_FLAG.check_empty

@@ -1,2 +1,0 @@
-FATAL: /work/runs/e4_per_req_fixme30_deepseek/2026-12-04_003142_911fc14/fpu_addsub__seed0/iterations/iter_0/req_tbs/tb_REQ_ROUNDING_MODES.sv:82: FAIL: [REQ_ROUNDING_MODES] Timeout waiting for ready signal
-       Time: 1035000 Scope: tb_REQ_ROUNDING_MODES.wait_for_ready

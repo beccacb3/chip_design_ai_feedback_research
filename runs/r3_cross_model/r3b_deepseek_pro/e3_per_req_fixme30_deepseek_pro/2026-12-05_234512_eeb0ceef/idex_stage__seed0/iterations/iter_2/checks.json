@@ -1,0 +1,374 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:164: warning: task definition for \"apply_nonzero_stimulus\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:204: warning: task definition for \"check_all_outputs_zero\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:278: warning: task definition for \"apply_clock_cycle\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:285: warning: task definition for \"apply_reset_and_check\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:1561: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:1601: warning: task definition for \"apply_reset\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:1609: warning: task definition for \"drive_and_clock\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:1930: warning: task definition for \"init_inputs\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/idex_stage__seed0/iterations/iter_2/testbench.sv:1970: warning: task definition for \"apply_reset\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": true,
+    "summary": "Simulation passed on the reference RTL.",
+    "details": {
+      "stdout": "Running ex_stall_active test...\nRunning test: reset_active\nRunning ex_stall_with_id_stall test...\nRunning ex_stall_with_flush test...\nRunning stall_with_changed_operand test...\nPASS: reset_active\nRunning test: reset_with_stall\nPASS: [REQ_EX_STALL]\nPASS: [REQ_EXTRACT_FIELDS]\nPASS: reset_with_stall\nRunning test: reset_with_flush\nPASS: [REQ_LINK_REG_DST]\nPASS: reset_with_flush\nPASS: [REQ_RESET]\nALL TESTS PASSED",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": true,
+    "summary": "Requirement groups passing: 7/7 (exercised: 7/7, 100%).\n  - [REQ_RESET] (When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n): PASS\n  - [REQ_EX_STALL] (When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n): PASS\n  - [REQ_NORMAL_PASS_THROUGH] (When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n): PASS\n  - [REQ_ID_STALL_OR_FLUSH] (When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n): PASS\n  - [REQ_SIGN_EXTEND_IMMEDIATE] (The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n): PASS\n  - [REQ_LINK_REG_DST] (The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n): PASS\n  - [REQ_EXTRACT_FIELDS] (The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n): PASS",
+    "details": {
+      "available": true,
+      "total_groups": 7,
+      "exercised_groups": 7,
+      "passing_groups": 7,
+      "req_group_coverage_score": 1.0,
+      "groups": {
+        "REQ_RESET": {
+          "description": "When reset is asserted, all pipeline registers and outputs must be cleared to their\ndefault zero values, regardless of stall or flush conditions. This ensures the\npipeline stage is in a known state after reset.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EX_STALL": {
+          "description": "When EX_Stall is asserted (and reset is not asserted), all pipeline registers must\nhold their current values, preserving the state of the instruction in the EX stage.\nThis prevents the pipeline from advancing when the EX stage is stalled.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "description": "When neither reset, EX_Stall, ID_Stall, nor ID_Flush is asserted, all pipeline\nregisters must capture the corresponding ID stage inputs on the rising clock edge,\nforwarding the instruction and its control/data signals to the EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "description": "When ID_Stall or ID_Flush is asserted (and reset and EX_Stall are not asserted),\nthe pipeline registers for ALUOp, memory access, register write, trap, error,\nand register-usage signals must be cleared to zero, while other signals still\ncapture the ID stage inputs. This handles pipeline hazards and control flow changes.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "description": "The 17-bit sign-extended immediate value must be extended to a 32-bit value based\non its sign bit. If bit 16 is set, the upper 15 bits are filled with 1s; otherwise,\nthey are filled with 0s. This provides the correct sign-extended immediate for\nthe EX stage.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_LINK_REG_DST": {
+          "description": "The EX_LinkRegDst signal must be generated combinationally based on EX_Link and\nEX_RegDst. It is 2'b10 for link operations, 2'b01 when the rd field specifies the\ndestination, and 2'b00 when the rt field specifies the destination.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "description": "The EX_Rd and EX_Shamt fields must be extracted from the sign-extended immediate\nvalue. EX_Rd is bits [15:11] and EX_Shamt is bits [10:6] of EX_SignExtImm.\n",
+          "exercised": true,
+          "passed": true,
+          "assertion_failures": []
+        }
+      }
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": true,
+    "summary": "RTL code coverage: 37/37 (100%, target 100%).\n  - [REQ_RESET] code coverage: 33/33 (100%)\n  - [REQ_EX_STALL] code coverage: 33/33 (100%)\n  - [REQ_NORMAL_PASS_THROUGH] code coverage: 33/33 (100%)\n  - [REQ_ID_STALL_OR_FLUSH] code coverage: 11/11 (100%)\n  - [REQ_SIGN_EXTEND_IMMEDIATE] code coverage: 1/1 (100%)\n  - [REQ_LINK_REG_DST] code coverage: 1/1 (100%)\n  - [REQ_EXTRACT_FIELDS] code coverage: 2/2 (100%)",
+    "details": {
+      "available": true,
+      "total_points": 37,
+      "covered_points": 37,
+      "coverage_score": 1.0,
+      "uncovered_lines": [],
+      "per_requirement_group": {
+        "REQ_RESET": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_EX_STALL": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_NORMAL_PASS_THROUGH": {
+          "rtl_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "covered_lines": [
+            84,
+            85,
+            86,
+            87,
+            88,
+            89,
+            90,
+            91,
+            92,
+            93,
+            94,
+            95,
+            96,
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_ID_STALL_OR_FLUSH": {
+          "rtl_lines": [
+            87,
+            91,
+            92,
+            98,
+            103,
+            105,
+            106,
+            112,
+            113,
+            114,
+            115
+          ],
+          "covered_lines": [
+            87,
+            91,
+            92,
+            98,
+            103,
+            105,
+            106,
+            112,
+            113,
+            114,
+            115
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_SIGN_EXTEND_IMMEDIATE": {
+          "rtl_lines": [
+            82
+          ],
+          "covered_lines": [
+            82
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_LINK_REG_DST": {
+          "rtl_lines": [
+            79
+          ],
+          "covered_lines": [
+            79
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        },
+        "REQ_EXTRACT_FIELDS": {
+          "rtl_lines": [
+            80,
+            81
+          ],
+          "covered_lines": [
+            80,
+            81
+          ],
+          "uncovered_lines": [],
+          "coverage_score": 1.0
+        }
+      }
+    }
+  }
+]

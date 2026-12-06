@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DEST_REGISTER_WRITE.sv:113: FAIL: [REQ_DEST_REGISTER_WRITE] Stack pointer write failed
+       Time: 25000 Scope: tb_REQ_DEST_REGISTER_WRITE.test_register_write

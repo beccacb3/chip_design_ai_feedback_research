@@ -1,5 +1,0 @@
-Running test: reset_asserted
-Running test: reset_asserted_with_enable
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/final/testbench.sv:209: FAIL: [REQ_SIGN_DETERMINATION] Scenario 'a_greater_than_b_neg': expected sign=1, got sign=0
-       Time: 55000 Scope: fpu_sub_combined_tb.u_REQ_SIGN_DETERMINATION.check_sign
-
