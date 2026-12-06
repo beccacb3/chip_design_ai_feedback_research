@@ -7,7 +7,7 @@ model:      configs/models/gpt4o.yaml
 designs:    configs/designs/fixme30.yaml
 simulation: configs/simulation/iverilog.yaml
 testing:
-  - configs/testing/compile.yaml
-  - configs/testing/simulate.yaml
-feedback:   configs/feedback/e1_monolithic.yaml
+  - configs/in_loop_checks/compile.yaml
+  - configs/in_loop_checks/simulate.yaml
+feedback:   configs/feedback_format/monolithic.yaml
 final_eval: configs/final_eval/standard.yaml

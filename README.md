@@ -109,7 +109,7 @@ All decomposition and operational hardening features are **opt-in** so baseline 
 
 | Flag / Setting | Where Configured | Default | Description |
 | :--- | :--- | :---: | :--- |
-| `per_requirement_files` | `configs/feedback/*.yaml` (`FeedbackConfig`) | `false` | Enables R2 modular decomposition: generates isolated `tb_<REQ_ID>.sv` files per requirement group, freezes passing files while iterating only on failing ones, and deterministically stitches them into `final/testbench.sv`. |
+| `per_requirement_files` | `configs/feedback_format/*.yaml` (`FeedbackConfig`) | `false` | Enables R2 modular decomposition: generates isolated `tb_<REQ_ID>.sv` files per requirement group, freezes passing files while iterating only on failing ones, and deterministically stitches them into `final/testbench.sv`. |
 | `isolate_cwd` | `configs/simulation/*.yaml` (`SimulationConfig`) | `false` | Runs `vvp` inside each iteration's working directory so `.vcd`/dump files do not pollute the repository root. |
 | `--auto-archive` | CLI flag on `--resume` | `false` | Archives incomplete trial directories before re-running them on resume instead of aborting. |
 | `LLM_BUDGET_USD` | Environment variable | unset | Optional hard dollar cap enforced before OpenRouter API calls. |

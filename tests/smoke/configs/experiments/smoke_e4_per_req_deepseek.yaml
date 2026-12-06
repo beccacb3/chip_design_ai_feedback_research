@@ -6,4 +6,4 @@ max_iterations: 2
 seeds: [0]
 designs: tests/smoke/configs/designs/examples.yaml
 simulation: configs/simulation/iverilog_isolated.yaml
-feedback: configs/feedback/e2_per_requirement_files.yaml
+feedback: configs/feedback_format/per_requirement_files.yaml

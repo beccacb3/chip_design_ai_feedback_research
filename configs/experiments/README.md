@@ -14,6 +14,10 @@ Experiment configs are organized into subfolders mirroring the Research Ideation
 ### Smoke Test Config
 - [`smoke/`](smoke/): Single-design smoke config (`smoke_e1_deepseek.yaml` on `dffr_async`) for quick manual verification. Unit-test-only configs and dummy designs live under [`tests/smoke/`](../../tests/smoke/).
 
+### How Feedback Escalation (E1 → E4) Is Configured
+- **`configs/in_loop_checks/`** defines the individual checks that escalate across **E1 → E4** (`compile`, `simulate`, `requirement_groups`, `req_code_coverage`, `req_functional_coverage`). Each experiment YAML in `r1_single_file/` extends the previous level and adds the next check to its `testing:` list.
+- **`configs/feedback_format/`** controls *how* the prompt and testbench are structured (`monolithic.yaml` for E1, `requirement_groups.yaml` shared by single-file E2–E4, and `per_requirement_files.yaml` shared by modular E2–E4).
+
 ## Quick Examples
 
 ```bash

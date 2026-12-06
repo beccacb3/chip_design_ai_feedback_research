@@ -1,0 +1,5 @@
+# Modular per-requirement feedback format (shared by R2/R3 modular E2-E4):
+# generates isolated tb_<REQ_ID>.sv files, freezes passing groups, and stitches into final/testbench.sv.
+extends: configs/feedback_format/requirement_groups.yaml
+name: per_requirement_files
+per_requirement_files: true

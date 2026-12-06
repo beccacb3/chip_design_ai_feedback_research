@@ -2,7 +2,7 @@
 extends: configs/experiments/r1_single_file/e2_requirement_groups.yaml
 name: e3_req_code_coverage
 testing:
-  - configs/testing/compile.yaml
-  - configs/testing/simulate.yaml
-  - configs/testing/requirement_groups.yaml
-  - configs/testing/req_code_coverage.yaml
+  - configs/in_loop_checks/compile.yaml
+  - configs/in_loop_checks/simulate.yaml
+  - configs/in_loop_checks/requirement_groups.yaml
+  - configs/in_loop_checks/req_code_coverage.yaml

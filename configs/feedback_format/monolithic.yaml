@@ -1,5 +1,5 @@
-# E1 feedback: monolithic specification document + repair prompts.
-name: e1_monolithic
+# Monolithic feedback format (used in E1): full specification + single testbench.sv.
+name: monolithic
 generate_prompt: prompts/generate_testbench.md
 root_cause_prompt: prompts/find_root_cause.md
 fix_prompt: prompts/fix_testbench.md
