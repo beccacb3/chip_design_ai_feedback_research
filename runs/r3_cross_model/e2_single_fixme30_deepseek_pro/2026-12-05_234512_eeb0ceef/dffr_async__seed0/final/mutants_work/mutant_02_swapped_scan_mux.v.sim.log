@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/dffr_async__seed0/final/testbench.sv:91: [REQ_NORMAL_CAPTURE] FAIL: After posedge clk, q = 5, expected a
-       Time: 26000 Scope: tb_dffr_async.apply_clock_and_check
-

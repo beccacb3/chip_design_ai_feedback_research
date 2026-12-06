@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_REQUEST_BUFFERING.sv:77: FAIL: [REQ_WRITE_REQUEST_BUFFERING] Expected o_ack to be high after write request accepted.
-       Time: 35000 Scope: tb_REQ_WRITE_REQUEST_BUFFERING

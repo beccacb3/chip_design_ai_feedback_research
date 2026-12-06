@@ -1,3 +1,0 @@
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:82: warning: task definition for "check_reset_initialization" has an empty port declaration list!
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:120: warning: task definition for "verify_internal_state_cleared" has an empty port declaration list!
-/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ima_adpcm_dec__seed0/iterations/iter_1/req_tbs/tb_REQ_RESET_INIT.sv:188: warning: task definition for "check_reset_during_operation" has an empty port declaration list!

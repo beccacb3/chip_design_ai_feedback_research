@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_0/testbench.sv:89: FAIL: [REQ_GMA_ACK_STATE] Acknowledgment not received after address.
-       Time: 90000 Scope: tb_REQ_GMA_ACK_STATE

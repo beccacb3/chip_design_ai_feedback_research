@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/bresenham_line__seed0/iterations/iter_1/req_tbs/tb_REQ_LINE_PREP.sv:71: FAIL: [REQ_LINE_PREP] first major_o 5 expected 0 for (0,5)-(5,0)
+       Time: 2776000 Scope: tb_REQ_LINE_PREP.run

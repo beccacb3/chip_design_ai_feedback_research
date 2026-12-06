@@ -1,0 +1,26 @@
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:161: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:161: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:192: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:192: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:208: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:208: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:227: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:227: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:246: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:246: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:263: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:263: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:279: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:279: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:295: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:295: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:311: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:311: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:342: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:342: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:373: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:373: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:389: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:389: warning: Numeric constant truncated to 128 bits.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:405: warning: extra digits given for sized hex constant.
+/work/runs/r3_cross_model/e2_single_fixme30_gpt4o_mini/2026-12-05_184429_14ed713b/a25_wishbone_buf__seed0/final/testbench.sv:405: warning: Numeric constant truncated to 128 bits.

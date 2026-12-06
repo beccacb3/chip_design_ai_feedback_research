@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_2/REQ_TIMER_RELOAD/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nRunning Test 1: reload_on_zero\nTest 1: reload_on_zero - basic countdown with auto-reload enabled\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_RELOAD.sv:113: FAIL: [REQ_TIMER_RELOAD] Timer value mismatch: expected 2147483648, got 2147483653. Reason: After 5 cycles, timer should have decremented by 5\n       Time: 310000 Scope: tb_REQ_TIMER_RELOAD.check_timer_value",
+    "details": {
+      "stdout": "Running Test 1: reload_on_zero\nTest 1: reload_on_zero - basic countdown with auto-reload enabled\nFATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/ziptimer__seed0/iterations/iter_2/req_tbs/tb_REQ_TIMER_RELOAD.sv:113: FAIL: [REQ_TIMER_RELOAD] Timer value mismatch: expected 2147483648, got 2147483653. Reason: After 5 cycles, timer should have decremented by 5\n       Time: 310000 Scope: tb_REQ_TIMER_RELOAD.check_timer_value",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

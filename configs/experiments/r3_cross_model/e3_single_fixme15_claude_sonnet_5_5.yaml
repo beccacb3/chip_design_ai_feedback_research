@@ -1,5 +1,0 @@
-# R3 Cross-Model (Single-File E3): Claude Sonnet 5.5 on FixMe-15.
-extends: configs/experiments/single_file/e3_req_code_coverage.yaml
-name: e3_single_fixme15_claude_sonnet_5_5
-model: configs/models/claude_sonnet_5_5.yaml
-designs: configs/designs/fixme15.yaml

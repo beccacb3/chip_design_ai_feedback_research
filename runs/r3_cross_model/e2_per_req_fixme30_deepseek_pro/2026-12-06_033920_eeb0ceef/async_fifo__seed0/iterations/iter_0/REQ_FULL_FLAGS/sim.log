@@ -1,3 +1,0 @@
-Test 1: Fill to almost full threshold (occupancy = 3)
-Test 2: Fill to full (occupancy = 4)
-                 355tb_REQ_FULL_FLAGS.dut Error! afifo overflow!

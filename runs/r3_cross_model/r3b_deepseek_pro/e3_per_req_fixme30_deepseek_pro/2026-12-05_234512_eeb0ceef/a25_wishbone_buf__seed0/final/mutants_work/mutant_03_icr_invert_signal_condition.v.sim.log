@@ -1,0 +1,6 @@
+Starting REQ_SIMULTANEOUS_PUSH_POP test...
+Test: output_from_buffer
+Running test_ack_direct_write...
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/final/testbench.sv:634: FAIL: [REQ_ACKNOWLEDGMENT_GENERATION] ack_direct_write: o_ack not asserted when write accepted directly (buffer empty)
+       Time: 55000 Scope: a25_wishbone_buf_combined_tb.u_REQ_ACKNOWLEDGMENT_GENERATION.test_ack_direct_write
+

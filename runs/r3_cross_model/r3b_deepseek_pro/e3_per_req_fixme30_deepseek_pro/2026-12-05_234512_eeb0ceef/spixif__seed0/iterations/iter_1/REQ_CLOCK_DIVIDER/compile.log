@@ -1,0 +1,5 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:43: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:69: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:84: syntax error
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:83: error: Syntax error defining function.
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/spixif__seed0/iterations/iter_1/req_tbs/tb_REQ_CLOCK_DIVIDER.sv:119: syntax error

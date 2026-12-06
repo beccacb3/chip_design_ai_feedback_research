@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/fpu_addsub__seed0/final/testbench.sv:178: FAIL: [REQ_RESET] After reset, 1.0 + 2.0 = 0x0000000000000000, expected 0x4008000000000000 (3.0)
-       Time: 460000 Scope: tb_REQ_RESET
-

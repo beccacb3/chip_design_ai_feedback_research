@@ -122,7 +122,7 @@ def test_e4_per_requirement_group_loop_and_final_stage():
       - Final stage runs all 7 Section 4.1 evaluations (4.1.1 - 4.1.7).
     """
     design = load_design(Path("designs/examples/counter4"))
-    config = load_experiment("configs/experiments/single_file/e4_functional_coverage.yaml")
+    config = load_experiment("configs/experiments/r1_single_file/e4_functional_coverage.yaml")
     golden_tb = Path("designs/examples/counter4/golden/tb/counter4_tb.sv").read_text()
 
     responses = [
@@ -199,7 +199,7 @@ def test_resume_auto_recovery_of_incomplete_trial():
     with TemporaryDirectory() as tmp:
         tmp_dir = Path(tmp)
         test_cfg_path = tmp_dir / "test_exp.yaml"
-        test_cfg_path.write_text("""extends: configs/experiments/single_file/e1_monolithic.yaml
+        test_cfg_path.write_text("""extends: configs/experiments/r1_single_file/e1_monolithic.yaml
 designs: configs/designs/examples.yaml
 max_iterations: 1
 """)

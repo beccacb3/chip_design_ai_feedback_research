@@ -1,0 +1,10 @@
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:95: warning: task definition for "do_reset" has an empty port declaration list!
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:563: syntax error
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:563: error: Malformed event control expression.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:563: error: Invalid event control.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:567: syntax error
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:567: error: Malformed event control expression.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:567: error: Invalid event control.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:585: syntax error
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:585: error: Malformed event control expression.
+/work/runs/r3_cross_model/e1_single_fixme30_deepseek_pro/2026-12-06_112302_eeb0ceef/spi_master__seed0/iterations/iter_4/testbench.sv:585: error: Invalid event control.

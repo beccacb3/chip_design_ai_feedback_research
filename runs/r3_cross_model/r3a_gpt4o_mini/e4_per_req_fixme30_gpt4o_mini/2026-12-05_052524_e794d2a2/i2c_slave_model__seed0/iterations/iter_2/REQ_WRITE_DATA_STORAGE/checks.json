@@ -1,0 +1,50 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/REQ_WRITE_DATA_STORAGE/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:59: warning: task definition for \"start_i2c\" has an empty port declaration list!\n/work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:142: warning: task definition for \"check_memory\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nDEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; stop condition detected at                15000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:97: FAIL: [REQ_WRITE_DATA_STORAGE] DUT did not transition to data_ack state after writing data\n       Time: 280000 Scope: tb_REQ_WRITE_DATA_STORAGE.write_data",
+    "details": {
+      "stdout": "DEBUG i2c_slave; stop condition detected at                 5000\nDEBUG i2c_slave; stop condition detected at                15000\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:97: FAIL: [REQ_WRITE_DATA_STORAGE] DUT did not transition to data_ack state after writing data\n       Time: 280000 Scope: tb_REQ_WRITE_DATA_STORAGE.write_data",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                 5000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\nDEBUG i2c_slave; stop condition detected at                15000\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:97: FAIL: [REQ_WRITE_DATA_STORAGE] DUT did not transition to data_ack state after writing data\n       Time: 280000 Scope: tb_REQ_WRITE_DATA_STORAGE.write_data",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  },
+  {
+    "name": "req_functional_coverage",
+    "passed": false,
+    "summary": "Functional coverage probe failed:\n__FCOV__:REQ_SDA_OUTPUT_CONTROL:sda_released\n__FCOV__:REQ_START_STOP_DETECTION:low_clock_data_zero\n__COV__:i2c_slave_model.v:53\n__COV__:i2c_slave_model.v:173\n__COV__:i2c_slave_model.v:34\n__COV__:i2c_slave_model.v:59\n__COV__:i2c_slave_model.v:60\nDEBUG i2c_slave; stop condition detected at                 5000\n__COV__:i2c_slave_model.v:70\n__COV__:i2c_slave_model.v:71\n__COV__:i2c_slave_model.v:72\n__FCOV__:REQ_START_STOP_DETECTION:stop_detected\n__FCOV__:REQ_RESET_ON_START_STOP:stop_reset\n__COV__:i2c_slave_model.v:66\nDEBUG i2c_slave; stop condition detected at                15000\n__COV__:i2c_slave_model.v:65\n__COV__:i2c_slave_model.v:35\nFATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/i2c_slave_model__seed0/iterations/iter_2/req_tbs/tb_REQ_WRITE_DATA_STORAGE.sv:97: FAIL: [REQ_WRITE_DATA_STORAGE] DUT did not transition to data_ack state after writing data\n       Time: 280000 Scope: tb_REQ_WRITE_DATA_STORAGE.write_data",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "functional_coverage_score": null
+    }
+  }
+]

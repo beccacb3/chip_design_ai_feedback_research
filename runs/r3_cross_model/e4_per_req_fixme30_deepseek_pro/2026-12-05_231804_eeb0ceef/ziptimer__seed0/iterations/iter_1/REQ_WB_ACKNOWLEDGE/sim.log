@@ -1,6 +1,0 @@
-Test: ack_cycle_strobe - Write
-Test: ack_cycle_strobe - Read
-Test: no_ack_no_strobe - Idle bus
-Test: no_ack_no_strobe - cyc without stb
-Test: no_ack_no_strobe - stb without cyc
-PASS: [REQ_WB_ACKNOWLEDGE]

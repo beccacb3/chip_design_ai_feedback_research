@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/REQ_STOP_BITS/sim.out",
+      "diagnostics": "/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:79: warning: task definition for \"test_one_stop_mode\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:99: warning: task definition for \"test_two_stop_mode\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:121: warning: task definition for \"test_first_stop_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:141: warning: task definition for \"test_second_stop_state\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:163: warning: task definition for \"test_valid_stop\" has an empty port declaration list!\n/work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:183: warning: task definition for \"test_invalid_stop\" has an empty port declaration list!"
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:95: FAIL: [REQ_STOP_BITS] One stop bit not detected\n       Time: 240000 Scope: tb_REQ_STOP_BITS.test_one_stop_mode",
+    "details": {
+      "stdout": "FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:95: FAIL: [REQ_STOP_BITS] One stop bit not detected\n       Time: 240000 Scope: tb_REQ_STOP_BITS.test_one_stop_mode",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:UART_RXSM.v:58\n__COV__:UART_RXSM.v:60\n__COV__:UART_RXSM.v:48\n__COV__:UART_RXSM.v:49\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_RECEIVE_TIMING:sampling_disabled\n__COV__:UART_RXSM.v:94\n__FCOV__:REQ_START_DETECTION:waiting_high\n__COV__:UART_RXSM.v:43\n__COV__:UART_RXSM.v:47\n__COV__:UART_RXSM.v:50\n__COV__:UART_RXSM.v:59\n__COV__:UART_RXSM.v:61\n__COV__:UART_RXSM.v:69\n__COV__:UART_RXSM.v:100\n__COV__:UART_RXSM.v:101\n__COV__:UART_RXSM.v:70\n__COV__:UART_RXSM.v:119\n__COV__:UART_RXSM.v:112\n__COV__:UART_RXSM.v:105\n__COV__:UART_RXSM.v:74\n__COV__:UART_RXSM.v:65\n__FCOV__:REQ_RECEIVE_OUTPUT:output_disabled\n__COV__:UART_RXSM.v:89\n__COV__:UART_RXSM.v:90\n__FCOV__:REQ_RESET:reset_released\n__COV__:UART_RXSM.v:114\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/uart_rxsm__seed0/iterations/iter_1/req_tbs/tb_REQ_STOP_BITS.sv:95: FAIL: [REQ_STOP_BITS] One stop bit not detected\n       Time: 240000 Scope: tb_REQ_STOP_BITS.test_one_stop_mode",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

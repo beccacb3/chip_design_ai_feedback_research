@@ -1,3 +1,0 @@
-Test 1: Parity error detection and recovery
-FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/uart_rxsm__seed0/iterations/iter_2/req_tbs/tb_REQ_ERROR_RECOVERY.sv:239: FAIL: [REQ_ERROR_RECOVERY] RxError was not asserted when error expected
-       Time: 7765000 Scope: tb_REQ_ERROR_RECOVERY.check_error_detected

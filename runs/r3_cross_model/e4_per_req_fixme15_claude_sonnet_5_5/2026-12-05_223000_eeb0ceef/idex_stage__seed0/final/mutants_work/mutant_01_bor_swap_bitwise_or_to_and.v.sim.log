@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5/2026-12-05_223000_eeb0ceef/idex_stage__seed0/final/testbench.sv:421: FAIL: [REQ_ID_STALL_OR_FLUSH] ALUOp not cleared
-       Time: 46000 Scope: idex_stage_combined_tb.u_REQ_ID_STALL_OR_FLUSH.fail
-

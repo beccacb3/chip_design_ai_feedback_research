@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/mdio_slave__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_OPERATION.sv:57: FAIL: [REQ_READ_OPERATION] reg_read never asserted
-       Time: 7000000 Scope: tb_REQ_READ_OPERATION.frame

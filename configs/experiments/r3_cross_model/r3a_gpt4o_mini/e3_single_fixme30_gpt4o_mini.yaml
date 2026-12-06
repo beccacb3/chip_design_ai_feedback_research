@@ -1,0 +1,4 @@
+# R3 Cross-Model (Single-File E3): gpt4o_mini on FixMe-30.
+extends: configs/experiments/r1_single_file/e3_req_code_coverage.yaml
+name: e3_single_fixme30_gpt4o_mini
+model: configs/models/gpt4o_mini.yaml

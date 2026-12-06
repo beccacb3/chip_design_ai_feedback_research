@@ -1,0 +1,2 @@
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:95: warning: task definition for "test_busy_reading_set" has an empty port declaration list!
+/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/a25_wishbone_buf__seed0/iterations/iter_2/req_tbs/tb_REQ_BUSY_READING_STATE.sv:181: warning: task definition for "test_busy_reading_clear" has an empty port declaration list!

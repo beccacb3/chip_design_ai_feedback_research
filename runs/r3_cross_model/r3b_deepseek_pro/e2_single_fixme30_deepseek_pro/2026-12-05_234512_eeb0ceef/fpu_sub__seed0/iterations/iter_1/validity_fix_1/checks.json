@@ -1,0 +1,30 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/validity_fix_1/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n========================================\nStarting fpu_sub testbench\n========================================\nPASS [REQ_RESET]: reset_asserted\nPASS [REQ_RESET]: reset_asserted_with_enable\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_operation\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_nonzero_operands\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_denormal_operand\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_zero_operand\nPASS [REQ_OPERAND_DECOMPOSITION]: pipeline_disabled\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_greater\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_equal\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_less\nPASS [REQ_OPERAND_COMPARISON]: equal_exponent_mantissa_a_greater\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/testbench.sv:367: FAIL [REQ_OPERAND_COMPARISON]: equal_exponent_mantissa_a_equal - diff_2 should be 0, got 60000000000000\n       Time: 266000 Scope: tb_fpu_sub.test_comp_equal_exp_man_a_equal",
+    "details": {
+      "stdout": "========================================\nStarting fpu_sub testbench\n========================================\nPASS [REQ_RESET]: reset_asserted\nPASS [REQ_RESET]: reset_asserted_with_enable\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_operation\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_nonzero_operands\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_denormal_operand\nPASS [REQ_OPERAND_DECOMPOSITION]: enabled_with_zero_operand\nPASS [REQ_OPERAND_DECOMPOSITION]: pipeline_disabled\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_greater\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_equal\nPASS [REQ_OPERAND_COMPARISON]: exponent_a_less\nPASS [REQ_OPERAND_COMPARISON]: equal_exponent_mantissa_a_greater\nFATAL: /work/runs/r3_cross_model/e2_single_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/testbench.sv:367: FAIL [REQ_OPERAND_COMPARISON]: equal_exponent_mantissa_a_equal - diff_2 should be 0, got 60000000000000\n       Time: 266000 Scope: tb_fpu_sub.test_comp_equal_exp_man_a_equal",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  }
+]

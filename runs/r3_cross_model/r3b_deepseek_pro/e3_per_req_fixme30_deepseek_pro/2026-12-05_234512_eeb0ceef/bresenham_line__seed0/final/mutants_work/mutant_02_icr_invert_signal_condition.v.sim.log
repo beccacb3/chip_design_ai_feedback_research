@@ -1,0 +1,5 @@
+Test 1: x_major_selected
+Test 1: Reset active check
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/bresenham_line__seed0/final/testbench.sv:472: FAIL: [REQ_LINE_PREP] x_major_selected: Expected x_major_o=1, got 0
+       Time: 45000 Scope: bresenham_line_combined_tb.u_REQ_LINE_PREP
+

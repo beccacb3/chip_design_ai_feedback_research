@@ -1,3 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/dp_mux2es__seed0/final/testbench.sv:87: FAIL: [REQ_SEL_LOW] Output mismatch. Expected: 1010, Got: xxxx
-       Time: 1000 Scope: dp_mux2es_combined_tb.u_REQ_SEL_LOW.check_output
-

@@ -1,2 +1,0 @@
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_CONTROL.sv:74: warning: task definition for "apply_read_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/generic_fifo_ctrl__seed0/iterations/iter_0/req_tbs/tb_REQ_READ_CONTROL.sv:143: warning: task definition for "wait_sync" has an empty port declaration list!

@@ -1,0 +1,40 @@
+[
+  {
+    "name": "compile",
+    "passed": true,
+    "summary": "Compilation succeeded.",
+    "details": {
+      "binary": "/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/REQ_SUBTRACTION/sim.out",
+      "diagnostics": ""
+    }
+  },
+  {
+    "name": "simulate",
+    "passed": false,
+    "summary": "Simulation failed on the reference RTL (assertion failure or runtime error):\n--- Test: subtraction_performed ---\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:189: FAIL: Result mismatch. opa=4008000000000000, opb=4000000000000000, expected_real=1.000000, got_real=0.000000\n       Time: 35000 Scope: tb_REQ_SUBTRACTION.check_subtraction",
+    "details": {
+      "stdout": "--- Test: subtraction_performed ---\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:189: FAIL: Result mismatch. opa=4008000000000000, opb=4000000000000000, expected_real=1.000000, got_real=0.000000\n       Time: 35000 Scope: tb_REQ_SUBTRACTION.check_subtraction",
+      "stderr": ""
+    }
+  },
+  {
+    "name": "requirement_groups",
+    "passed": false,
+    "summary": "Requirement group probe compilation, mapping, or simulation failed.",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "req_group_coverage_score": null
+    }
+  },
+  {
+    "name": "req_code_coverage",
+    "passed": false,
+    "summary": "Code coverage probe failed:\n__COV__:fpu_sub.v:36\n__FCOV__:REQ_RESET:reset_asserted\n__FCOV__:REQ_OPERAND_DECOMPOSITION:pipeline_disabled\n--- Test: subtraction_performed ---\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_with_nonzero_operands\n__FCOV__:REQ_OPERAND_DECOMPOSITION:enabled_operation\n__FCOV__:REQ_SUBTRACTION:subtraction_performed\n__COV__:fpu_sub.v:81\n__COV__:fpu_sub.v:82\n__COV__:fpu_sub.v:83\n__COV__:fpu_sub.v:84\n__COV__:fpu_sub.v:85\n__COV__:fpu_sub.v:86\n__COV__:fpu_sub.v:87\n__COV__:fpu_sub.v:88\n__COV__:fpu_sub.v:89\n__COV__:fpu_sub.v:90\n__COV__:fpu_sub.v:91\n__COV__:fpu_sub.v:92\n__COV__:fpu_sub.v:93\n__COV__:fpu_sub.v:94\n__COV__:fpu_sub.v:95\n__COV__:fpu_sub.v:96\n__COV__:fpu_sub.v:97\n__COV__:fpu_sub.v:98\n__COV__:fpu_sub.v:99\n__COV__:fpu_sub.v:100\n__COV__:fpu_sub.v:101\n__COV__:fpu_sub.v:102\n__COV__:fpu_sub.v:103\n__COV__:fpu_sub.v:104\n__COV__:fpu_sub.v:105\n__COV__:fpu_sub.v:106\n__COV__:fpu_sub.v:107\n__COV__:fpu_sub.v:108\n__COV__:fpu_sub.v:109\n__COV__:fpu_sub.v:110\n__FCOV__:REQ_OPERAND_COMPARISON:exponent_a_equal\n__FCOV__:REQ_OPERAND_COMPARISON:equal_exponent_mantissa_a_greater\nFATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_1/req_tbs/tb_REQ_SUBTRACTION.sv:189: FAIL: Result mismatch. opa=4008000000000000, opb=4000000000000000, expected_real=1.000000, got_real=0.000000\n       Time: 35000 Scope: tb_REQ_SUBTRACTION.check_subtraction",
+    "details": {
+      "available": false,
+      "reason": "probe_failed",
+      "coverage_score": null
+    }
+  }
+]

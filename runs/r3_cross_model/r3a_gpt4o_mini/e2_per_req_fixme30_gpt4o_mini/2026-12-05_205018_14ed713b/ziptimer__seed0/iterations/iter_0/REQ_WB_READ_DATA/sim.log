@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_gpt4o_mini/2026-12-05_205018_14ed713b/ziptimer__seed0/iterations/iter_0/req_tbs/tb_REQ_WB_READ_DATA.sv:146: FAIL: [REQ_WB_READ_DATA] Expected timer value with auto-reload enabled, got 40001
+       Time: 160000 Scope: tb_REQ_WB_READ_DATA.test_read_auto_reload_enabled

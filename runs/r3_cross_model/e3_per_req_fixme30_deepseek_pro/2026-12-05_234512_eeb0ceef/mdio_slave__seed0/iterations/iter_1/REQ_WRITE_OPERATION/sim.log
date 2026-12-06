@@ -1,3 +1,0 @@
-Test 1: write_opcode_detected
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/mdio_slave__seed0/iterations/iter_1/req_tbs/tb_REQ_WRITE_OPERATION.sv:114: FAIL: [REQ_WRITE_OPERATION] reg_write not asserted within 20 cycles after write operation
-       Time: 865000 Scope: tb_REQ_WRITE_OPERATION.wait_reg_write_asserted

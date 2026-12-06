@@ -1,6 +1,0 @@
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:424: warning: task definition for "apply_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:781: warning: task definition for "apply_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:1281: warning: task definition for "apply_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:1544: warning: task definition for "apply_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:1794: warning: task definition for "apply_reset" has an empty port declaration list!
-/work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/p16c5x_alu__seed0/iterations/iter_0/testbench.sv:2194: warning: task definition for "apply_reset" has an empty port declaration list!

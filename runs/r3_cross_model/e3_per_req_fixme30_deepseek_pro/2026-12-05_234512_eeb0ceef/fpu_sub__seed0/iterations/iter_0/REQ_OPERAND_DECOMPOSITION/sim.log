@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/fpu_sub__seed0/iterations/iter_0/req_tbs/tb_REQ_OPERAND_DECOMPOSITION.sv:149: FAIL: [REQ_OPERAND_DECOMPOSITION] exponent_a not cleared after reset: got xxx
-       Time: 5000 Scope: tb_REQ_OPERAND_DECOMPOSITION.check_reset

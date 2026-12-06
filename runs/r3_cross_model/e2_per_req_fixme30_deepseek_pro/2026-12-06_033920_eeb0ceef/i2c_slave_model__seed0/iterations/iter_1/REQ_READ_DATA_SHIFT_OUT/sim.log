@@ -1,7 +1,0 @@
-Starting REQ_READ_DATA_SHIFT_OUT tests...
-Test 1: read_data_shift
-DEBUG i2c_slave; stop condition detected at              2000000
-DEBUG i2c_slave; start condition detected at              2250000
-DEBUG i2c_slave; stop condition detected at              4750000
-DEBUG i2c_slave; start condition detected at              5750000
-DEBUG i2c_slave; stop condition detected at             10750000

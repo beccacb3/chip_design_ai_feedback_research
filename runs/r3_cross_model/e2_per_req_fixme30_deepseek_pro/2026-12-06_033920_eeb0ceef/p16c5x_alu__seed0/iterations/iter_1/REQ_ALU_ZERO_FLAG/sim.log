@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e2_per_req_fixme30_deepseek_pro/2026-12-06_033920_eeb0ceef/p16c5x_alu__seed0/iterations/iter_1/req_tbs/tb_REQ_ALU_ZERO_FLAG.sv:106: FAIL: [REQ_ALU_ZERO_FLAG] Scenario 'zero_test_nonzero_result' - Z mismatch. Expected 0, got 1
-       Time: 40000 Scope: tb_REQ_ALU_ZERO_FLAG.check_z

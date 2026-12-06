@@ -145,7 +145,7 @@ class PerRequirementFilesTests(unittest.TestCase):
 
     def test_run_design_per_requirement_files_only_repairs_failures(self):
         design = load_design(Path("designs/examples/counter4"))
-        config = load_experiment("configs/experiments/single_file/e4_functional_coverage.yaml")
+        config = load_experiment("configs/experiments/r1_single_file/e4_functional_coverage.yaml")
         config.feedback.per_requirement_files = True
         config.max_iterations = 2
 
@@ -233,7 +233,7 @@ endmodule
         self.assertTrue(cfg.feedback.per_requirement_files)
         self.assertTrue(cfg.simulation.isolate_cwd)
 
-        baseline = load_experiment("configs/experiments/single_file/e4_functional_coverage_deepseek.yaml")
+        baseline = load_experiment("configs/experiments/r1_single_file/e4_functional_coverage_deepseek.yaml")
         self.assertTrue(baseline.feedback.decompose_requirements)
         self.assertFalse(baseline.feedback.per_requirement_files)
         self.assertFalse(baseline.simulation.isolate_cwd)

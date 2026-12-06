@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/bresenham_line__seed0/iterations/iter_0/req_tbs/tb_REQ_WAIT_STATE.sv:49: FAIL: [REQ_WAIT_STATE] first major wrong got 8 exp 1
+       Time: 1200000 Scope: tb_REQ_WAIT_STATE.run

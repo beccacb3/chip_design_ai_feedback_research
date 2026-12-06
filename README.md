@@ -15,7 +15,7 @@ A config-driven experimental framework evaluating how **localized, specification
 | **Refinement & Regression Mitigation** | [`docs/refinement_strategies.md`](docs/refinement_strategies.md) — Implemented mitigations (modular decomposition, bounded context, reasoning caps) and future work |
 | **FixMe-30 Benchmark Audit** | [`docs/fixme30_issues.md`](docs/fixme30_issues.md) — 30-design audit of spec–RTL discrepancies, RTL bugs, and unreachable code/coverpoints (11 clean / 19 audited) |
 | **Reference Testbench Validation** | [`reference_validation/README.md`](reference_validation/README.md) — Validation of all 30 `golden/tb/` reference testbenches and 86 rule-based mutants |
-| **Experiment Configs Index** | [`configs/experiments/README.md`](configs/experiments/README.md) — Proposal-aligned YAML hierarchy (`single_file/`, `per_requirement/`, `r3_cross_model/`, `profiles/`) |
+| **Experiment Configs Index** | [`configs/experiments/README.md`](configs/experiments/README.md) — Proposal-aligned YAML hierarchy (`r1_single_file/`, `r2_per_requirement/`, `r3_cross_model/`, `profiles/`) |
 | **Experiment Runs Index** | [`runs/README.md`](runs/README.md) — Complete index of all 28 committed runs + reference validation |
 
 ---
@@ -26,8 +26,8 @@ All **28/28** proposal-aligned experiments and **30/30** reference validations a
 
 | Proposal Section | Config Folder | Run Folder | Status | Scope |
 | :--- | :--- | :--- | :---: | :--- |
-| **R1 (§2.3.1)** Base single-file feedback ladder (E1–E4) | [`configs/experiments/single_file/`](configs/experiments/single_file/) | [`runs/single_file/`](runs/single_file/) | **4/4 Done** | `deepseek/deepseek-v4-flash-0731` on `fixme30` (`max_iterations=5`, `temperature=0`, `seed=0`) |
-| **R2 (§2.3.2)** Modular per-requirement decomposition (E2–E4) | [`configs/experiments/per_requirement/`](configs/experiments/per_requirement/) | [`runs/per_requirement/`](runs/per_requirement/) | **3/3 Done** | `deepseek/deepseek-v4-flash-0731` with isolated `tb_<REQ_ID>.sv` files on `fixme30` (`max_iterations=3`) |
+| **R1 (§2.3.1)** Base single-file feedback ladder (E1–E4) | [`configs/experiments/r1_single_file/`](configs/experiments/r1_single_file/) | [`runs/r1_single_file/`](runs/r1_single_file/) | **4/4 Done** | `deepseek/deepseek-v4-flash-0731` on `fixme30` (`max_iterations=5`, `temperature=0`, `seed=0`) |
+| **R2 (§2.3.2)** Modular per-requirement decomposition (E2–E4) | [`configs/experiments/r2_per_requirement/`](configs/experiments/r2_per_requirement/) | [`runs/r2_per_requirement/`](runs/r2_per_requirement/) | **3/3 Done** | `deepseek/deepseek-v4-flash-0731` with isolated `tb_<REQ_ID>.sv` files on `fixme30` (`max_iterations=3`) |
 | **R3 (§2.3.3)** Cross-model comparisons (Single E1–E4 + Modular E2–E4) | [`configs/experiments/r3_cross_model/`](configs/experiments/r3_cross_model/) | [`runs/r3_cross_model/`](runs/r3_cross_model/) | **21/21 Done** | `openai/gpt-4o-mini` (`fixme30`, 7/7), `deepseek/deepseek-v4-pro` (`fixme30`, 7/7), `anthropic/claude-sonnet-5.5` (`fixme15`, 7/7) |
 | **§4.1.1** Reference testbench & mutant validation | [`reference_validation/`](reference_validation/) | [`runs/reference_validation/`](runs/reference_validation/) | **30/30 Done** | 30/30 compile & golden pass; 75/86 mutants detected; 96.4% code / 98.8% req / 95.3% func cov |
 
@@ -75,7 +75,7 @@ make image
 make check
 
 # Print the resolved ExperimentConfig (after multi-parent `extends:` resolution)
-make show-config CONFIG=configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml
+make show-config CONFIG=configs/experiments/r2_per_requirement/e4_per_req_fixme30_deepseek.yaml
 
 # Run the full Python unittest suite (98 tests) inside Docker image `spec-fidelity`
 make test
@@ -88,13 +88,13 @@ make report
 
 ```bash
 # Run an R1 single-file config (E1–E4)
-python3 -m framework.control_loop configs/experiments/single_file/e4_functional_coverage_deepseek.yaml
+python3 -m framework.control_loop configs/experiments/r1_single_file/e4_functional_coverage_deepseek.yaml
 
 # Run an R2 modular per-requirement config (E2–E4)
-python3 -m framework.control_loop configs/experiments/per_requirement/e4_per_req_fixme30_deepseek.yaml
+python3 -m framework.control_loop configs/experiments/r2_per_requirement/e4_per_req_fixme30_deepseek.yaml
 
 # Run an R3 cross-model config (gpt-4o-mini, deepseek-v4-pro, or claude-sonnet-5.5)
-python3 -m framework.control_loop configs/experiments/r3_cross_model/e4_per_req_fixme15_claude_sonnet_5_5.yaml
+python3 -m framework.control_loop configs/experiments/r3_cross_model/r3c_claude_sonnet_5_5/e4_per_req_fixme15_claude_sonnet_5_5.yaml
 
 # Resume an interrupted run (add --auto-archive to archive incomplete trials automatically)
 python3 -m framework.control_loop --resume configs/experiments/<group>/<config>.yaml runs/<group>/<exp>/<ts>_<sha> --auto-archive

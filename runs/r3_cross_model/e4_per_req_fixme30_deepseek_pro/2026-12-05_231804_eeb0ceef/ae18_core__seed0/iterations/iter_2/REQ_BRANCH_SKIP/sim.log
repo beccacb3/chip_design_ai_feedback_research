@@ -1,6 +1,0 @@
-========================================
-Starting REQ_BRANCH_SKIP tests...
-========================================
-Verifying basic core operation with NOPs...
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/ae18_core__seed0/iterations/iter_2/req_tbs/tb_REQ_BRANCH_SKIP.sv:157: FAIL: [REQ_BRANCH_SKIP] Timeout waiting for Wishbone transaction
-       Time: 10805000 Scope: tb_REQ_BRANCH_SKIP.wait_wb_transaction

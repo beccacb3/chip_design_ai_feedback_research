@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/ziptimer__seed0/iterations/iter_1/req_tbs/tb_REQ_TIMER_RELOAD.sv:65: FAIL: [REQ_TIMER_RELOAD] Expected timer value to be 0 after interrupt.
-       Time: 65000 Scope: tb_REQ_TIMER_RELOAD

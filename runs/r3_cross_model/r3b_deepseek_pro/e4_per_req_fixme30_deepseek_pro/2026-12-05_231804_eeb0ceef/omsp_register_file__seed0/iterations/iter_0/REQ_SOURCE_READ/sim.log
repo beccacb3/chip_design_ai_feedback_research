@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_SOURCE_READ.sv:142: FAIL: [REQ_SOURCE_READ] read_r1: reg_src = 0x1110, expected = 0x1111
+       Time: 170000 Scope: tb_REQ_SOURCE_READ.check_reg_src

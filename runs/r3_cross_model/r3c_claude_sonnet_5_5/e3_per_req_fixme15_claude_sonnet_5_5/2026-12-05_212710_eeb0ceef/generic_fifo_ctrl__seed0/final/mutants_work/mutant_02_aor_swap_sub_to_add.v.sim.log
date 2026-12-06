@@ -1,0 +1,3 @@
+FATAL: /work/runs/r3_cross_model/e3_per_req_fixme15_claude_sonnet_5_5/2026-12-05_212710_eeb0ceef/generic_fifo_ctrl__seed0/final/testbench.sv:761: FAIL: [REQ_WRITE_STATUS] walmost_full wrong at level 2 (fill)
+       Time: 91000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_WRITE_STATUS.check
+

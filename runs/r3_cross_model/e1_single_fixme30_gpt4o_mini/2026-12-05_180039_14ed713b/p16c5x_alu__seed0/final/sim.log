@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e1_single_fixme30_gpt4o_mini/2026-12-05_180039_14ed713b/p16c5x_alu__seed0/final/testbench.sv:200: FAIL: Expected DO = 1f, got 1b
-       Time: 40000 Scope: tb_P16C5x_ALU.check_result

@@ -1,5 +1,0 @@
-Test 1: Reset with default inputs - capturing reset values
-Test 2: Reset with non-zero inputs
-Test 3: Reset active high sustained check
-Test 4: Multiple resets in sequence
-PASS: [REQ_RESET_INIT]

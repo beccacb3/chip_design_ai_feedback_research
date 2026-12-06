@@ -1,0 +1,2 @@
+FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_gpt4o_mini/2026-12-05_052524_e794d2a2/rtcdate__seed0/iterations/iter_0/req_tbs/tb_REQ_LAST_DAY_OF_YEAR.sv:99: FAIL: [REQ_LAST_DAY_OF_YEAR] Expected last_day_of_year to be asserted
+       Time: 30000 Scope: tb_REQ_LAST_DAY_OF_YEAR.check_last_day_of_year

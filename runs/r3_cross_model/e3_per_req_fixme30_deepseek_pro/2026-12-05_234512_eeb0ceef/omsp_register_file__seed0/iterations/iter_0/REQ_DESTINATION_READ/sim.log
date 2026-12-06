@@ -1,2 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_deepseek_pro/2026-12-05_234512_eeb0ceef/omsp_register_file__seed0/iterations/iter_0/req_tbs/tb_REQ_DESTINATION_READ.sv:162: FAIL: [REQ_DESTINATION_READ] reg_dest for r1 mismatch. Expected: 0x1111, Got: 0x0000
-       Time: 318000 Scope: tb_REQ_DESTINATION_READ.check_dest

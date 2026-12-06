@@ -1,9 +1,0 @@
-============================================
-Starting REQ_FRAME_COMPLETION tests
-============================================
-INFO: Post-reset state verified (FRE=0, FWE=0)
---- Test 1: frame_complete_with_data (MSB-first, Mode 0) ---
-INFO: FRE asserted correctly
-INFO: SS deasserted correctly
-FATAL: /work/runs/r3_cross_model/e4_per_req_fixme30_deepseek_pro/2026-12-05_231804_eeb0ceef/spixif__seed0/iterations/iter_2/req_tbs/tb_REQ_FRAME_COMPLETION.sv:289: FAIL: [REQ_FRAME_COMPLETION] RD mismatch: expected 0x5a, got 0x2d
-       Time: 286000 Scope: tb_REQ_FRAME_COMPLETION

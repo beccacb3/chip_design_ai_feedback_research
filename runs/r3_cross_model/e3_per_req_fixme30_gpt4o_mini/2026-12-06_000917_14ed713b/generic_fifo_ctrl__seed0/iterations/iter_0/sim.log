@@ -1,4 +1,0 @@
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/testbench.sv:69: FAIL: [REQ_WRITE_CONTROL] Write not accepted during filling.
-       Time: 30000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_WRITE_CONTROL.$ivl_for_loop0
-FATAL: /work/runs/r3_cross_model/e3_per_req_fixme30_gpt4o_mini/2026-12-06_000917_14ed713b/generic_fifo_ctrl__seed0/iterations/iter_0/testbench.sv:1038: FAIL: [REQ_READ_STATUS] FIFO should not be almost empty.
-       Time: 30000 Scope: generic_fifo_ctrl_combined_tb.u_REQ_READ_STATUS.test_fifo_empty
